@@ -53,6 +53,7 @@ namespace LazyKickers.UI
         bool flightCaptured,mixedCaptured,flightMoveRequested;
         bool finalSeasonDone;
         bool preparingM5Ui;
+        readonly bool[] multiplierCaptured=new bool[4];
         string modalKey;
         double modalReadyAt;
         long lastOfflineSequence=-1;
@@ -211,6 +212,12 @@ namespace LazyKickers.UI
             }
             if(game.Session.Frozen)return;
             var state=game.Session.State;
+            if(Flag("-qaM5Ui150")&&state.prestigeCount>0&&!multiplierCaptured[state.prestigeCount])
+            {
+                foreach(var label in GameObject.Find("UI").GetComponentsInChildren<TMPro.TextMeshProUGUI>())
+                    if(label.text.Contains("シーズン更新 "+state.prestigeCount+"/3"))
+                    {multiplierCaptured[state.prestigeCount]=true;Debug.Log("QA_M5_MULTIPLIER_VISIBLE p="+state.prestigeCount);StartCoroutine(CaptureAfterUiRefresh("multiplier-"+state.prestigeCount+".png"));break;}
+            }
             if(GameObject.Find("PrestigePanel")!=null){if(ModalReady(state.seasonId+":confirm","confirm-"+state.prestigeCount+".png"))TryInvoke("ConfirmPrestige");return;}
             if(GameObject.Find("ResultPanel")!=null)
             {

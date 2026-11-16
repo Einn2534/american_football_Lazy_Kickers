@@ -79,6 +79,6 @@ result = {'build': run['build'], 'verdict': '合格', 'seed': run['seed'], 'fixt
           'input': run['input'], 'seasons': per_season, 'prestigeCount': 3, 'uniqueSeasonIds': len(ids),
           'finalTD': s['lifetimeTD'], 'finalIncome': s['lifetimeIncome'], 'finalCoins': s['coins'],
           'fixtureFirstClearSeconds': first_clear, 'checkpoints': 7,
-          'limits': 'Shortened boundary configuration; not normal-value progression, first-clear timing, defense, performance or physical-click evidence. All checkpoint saves separately decoded by production SaveCodec.'}
+          'limits': 'Shortened boundary configuration; not normal-value progression, first-clear timing, defense, performance or physical-click evidence. Production SaveCodec confirmation is recorded separately; this script checks JSON arithmetic and state transitions.'}
 (d/'verification.json').write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding='utf-8')
 print(json.dumps(result, ensure_ascii=False))

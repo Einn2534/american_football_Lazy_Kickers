@@ -42,7 +42,7 @@ namespace LazyKickers.UI
         {
             foreach(var notice in notices)if(notice.id==id)return;
             if(notices.Count==3)notices.RemoveAt(0);
-            notices.Add(new Notice{id=id,text=text,target=target,until=WallSeconds+(target>0?30:8)});
+            notices.Add(new Notice{id=id,text=text,target=target});
         }
         void OnAchievement(int id)=>AddNotice("ACH"+id,"実績解除！\n"+Simulation.Config.achievements[id].name);
         void OnLeagueCleared(int league)
@@ -54,8 +54,16 @@ namespace LazyKickers.UI
         {
             if(guidancePanel==null)return;
             double elapsed=Math.Max(0,WallSeconds-lastGuidanceWall);lastGuidanceWall=WallSeconds;
-            if(Clock.Paused||UtilityOpen||ProgressionModalOpen||OfflineModalOpen)foreach(var notice in notices)notice.until+=elapsed;
-            for(int i=notices.Count-1;i>=0;i--)if(WallSeconds>=notices[i].until)notices.RemoveAt(i);
+            // A queued notice gets its full lifetime when it first reaches the front.
+            // Result/confirmation time must not expire an unseen season multiplier.
+            if(notices.Count>0)
+            {
+                var front=notices[0];
+                if(front.until==0)front.until=WallSeconds+(front.target>0?30:8);
+                else if(Clock.Paused||UtilityOpen||ProgressionModalOpen||OfflineModalOpen)front.until+=elapsed;
+                if(WallSeconds>=front.until)notices.RemoveAt(0);
+            }
+            if(notices.Count>0&&notices[0].until==0)notices[0].until=WallSeconds+(notices[0].target>0?30:8);
             var s=Session.State;
             if(!Session.Paused&&!Session.Frozen&&!stagnationShown&&s.currentLeague>=2&&s.onlineSeconds-visitStart>=30&&s.leagues[s.currentLeague-1].td==visitTD)
             {stagnationShown=true;AddNotice("STAGNATION","突破が難しいときは、\nリーグ1で資金を増やせます。",1);}

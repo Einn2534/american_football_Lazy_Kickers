@@ -162,8 +162,11 @@ namespace LazyKickers.UI
         }
         IEnumerator Finish(double seconds)
         {
+            int renderedAtCutoff=Time.renderedFrameCount-startRendered;
+            double onlineAtCutoff=game.Session.State.onlineSeconds-startOnline;
+            long tdAtCutoff=game.Session.State.lifetimeTD-startTD;
             SampleMemory(seconds);if(GameObject.Find("Pause")?.GetComponent<UnityEngine.UI.Button>().IsInteractable()==true)Click("Pause");yield return new WaitForSecondsRealtime(.3f);
-            File.WriteAllText(Path.Combine(directory,"hour-result.json"),Newtonsoft.Json.JsonConvert.SerializeObject(new{build=game.Simulation.Config.buildNumber,memoryOnly=MemoryOnly,actualSeconds=seconds,onlineSeconds=game.Session.State.onlineSeconds-startOnline,tdAdded=game.Session.State.lifetimeTD-startTD,renderedFrames=Time.renderedFrameCount-startRendered,failures,endingPauseFrames,frameSamples=frameCount,kind="Real elapsed native Player; normal master; max configuration workload fixture, not earned progression"},Newtonsoft.Json.Formatting.Indented));
+            File.WriteAllText(Path.Combine(directory,"hour-result.json"),Newtonsoft.Json.JsonConvert.SerializeObject(new{build=game.Simulation.Config.buildNumber,memoryOnly=MemoryOnly,actualSeconds=seconds,onlineSeconds=onlineAtCutoff,tdAdded=tdAtCutoff,renderedFrames=renderedAtCutoff,renderCountAtCutoff=true,failures,endingPauseFrames,frameSamples=frameCount,kind="Real elapsed native Player; normal master; max configuration workload fixture, not earned progression"},Newtonsoft.Json.Formatting.Indented));
             ScreenCapture.CaptureScreenshot(Path.Combine(directory,"one-hour.png"));Debug.Log("QA_PERFORMANCE_COMPLETE failures="+failures+" wall="+seconds+" online="+(game.Session.State.onlineSeconds-startOnline));
             yield return new WaitForSecondsRealtime(.3f);if(GameObject.Find("QuitGame")?.GetComponent<UnityEngine.UI.Button>().IsInteractable()==true)Click("QuitGame");else Application.Quit();
         }

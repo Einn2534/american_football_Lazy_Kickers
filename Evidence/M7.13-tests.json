@@ -6,7 +6,7 @@
     "parameters": {},
     "result": {
       "status": "completed",
-      "duration": 3.46,
+      "duration": 3.52,
       "summary": {
         "total": 12,
         "passed": 12,
@@ -18,84 +18,84 @@
         {
           "fullName": "LazyKickers.Tests.PreferenceAndIncomeTests.CompactMoneyUsesOneDecimalWithoutRoundingUpTheWallet",
           "status": "Passed",
-          "duration": 0.2692603,
+          "duration": 0.2946025,
           "message": null,
           "stackTrace": null
         },
         {
           "fullName": "LazyKickers.Tests.PreferenceAndIncomeTests.FailedSettingsNeverPublishAndRetryKeepsNewlyEarnedCoins",
           "status": "Passed",
-          "duration": 0.4892016,
+          "duration": 0.4409744,
           "message": null,
           "stackTrace": null
         },
         {
           "fullName": "LazyKickers.Tests.PreferenceAndIncomeTests.PendingTitlePreferencesRequireBothSaveIdentityAndRevisionAndAreConsumed",
           "status": "Passed",
-          "duration": 0.0594797,
+          "duration": 0.071204,
           "message": null,
           "stackTrace": null
         },
         {
           "fullName": "LazyKickers.Tests.PreferenceAndIncomeTests.PrestigeSuppressesBasicAutoGuidesWithoutDiscardingHistory",
           "status": "Passed",
-          "duration": 0.0083473,
+          "duration": 0.0102385,
           "message": null,
           "stackTrace": null
         },
         {
           "fullName": "LazyKickers.Tests.PreferenceAndIncomeTests.ReducedMutedPresentationAndStandardHaveIdenticalOnlineIncome",
           "status": "Passed",
-          "duration": 0.0302454,
+          "duration": 0.025604,
           "message": null,
           "stackTrace": null
         },
         {
           "fullName": "LazyKickers.Tests.PreferenceAndIncomeTests.RepeatedScoreDoesNotDuplicateTheNewHudWindowOrEconomy",
           "status": "Passed",
-          "duration": 0.0109425,
+          "duration": 0.0108431,
           "message": null,
           "stackTrace": null
         },
         {
           "fullName": "LazyKickers.Tests.PreferenceAndIncomeTests.ReversedExitAndTitlePreferencesSurviveUncertainResolutionTogether",
           "status": "Passed",
-          "duration": 0.1974314,
+          "duration": 0.2041292,
           "message": null,
           "stackTrace": null
         },
         {
           "fullName": "LazyKickers.Tests.PreferenceAndIncomeTests.UncertainSettingsResolveWithoutRebuildingAnActiveAttack",
           "status": "Passed",
-          "duration": 0.1718616,
+          "duration": 0.1625555,
           "message": null,
           "stackTrace": null
         },
         {
           "fullName": "LazyKickers.Tests.SettingsRetryTests.CancellingPointerDiscardsAStaleDragWithoutChangingSettings",
           "status": "Passed",
-          "duration": 1.3011865,
+          "duration": 1.349498,
           "message": null,
           "stackTrace": null
         },
         {
           "fullName": "LazyKickers.Tests.SettingsRetryTests.FailedScaleChangeRetriesTheDesiredValueRatherThanTheOldValue",
           "status": "Passed",
-          "duration": 0.0466297,
+          "duration": 0.0478395,
           "message": null,
           "stackTrace": null
         },
         {
           "fullName": "LazyKickers.Tests.SettingsRetryTests.ResolvingAnUncertainToggleDoesNotToggleTheConfirmedSettingBack",
           "status": "Passed",
-          "duration": 0.060793,
+          "duration": 0.0401111,
           "message": null,
           "stackTrace": null
         },
         {
           "fullName": "LazyKickers.Tests.SettingsRetryTests.SuccessfulTitleSettingClearsOnlyItsOwnFailure",
           "status": "Passed",
-          "duration": 0.0481968,
+          "duration": 0.0535175,
           "message": null,
           "stackTrace": null
         }

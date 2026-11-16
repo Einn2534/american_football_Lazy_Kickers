@@ -6,7 +6,7 @@
     "parameters": {},
     "result": {
       "entries": [],
-      "cursor": 1451,
+      "cursor": 1463,
       "session": "6507ac098a7d47278da43c0cfc0b161e",
       "returned": 0,
       "dropped": false,
@@ -14,11 +14,11 @@
       "counts": {
         "error": 1,
         "warn": 14,
-        "log": 1299
+        "log": 1311
       },
       "groundTruth": {
-        "sampledUtc": "2026-11-16T23:37:43.1839107Z",
-        "ageMs": 225,
+        "sampledUtc": "2026-11-16T23:42:53.0451523Z",
+        "ageMs": 35,
         "compilationFailed": false,
         "compiling": false,
         "consoleErrors": 0,
