@@ -28,7 +28,7 @@ namespace LazyKickers.UI
             double elapsed=Time.realtimeSinceStartupAsDouble-began;
             if(!captured && elapsed>=.5)
             {captured=true;ScreenCapture.CaptureScreenshot(Path.Combine(directory,"save-inspection.png"));}
-            if(!reset){if(elapsed>=1.5)InvokeButton("Quit");return;}
+            if(!reset){if(elapsed>=1.5)InvokeButton(Flag("-qaContinueAfterInspect")?"Continue":"Quit");return;}
             if(!newRequested && elapsed>=1){newRequested=true;InvokeButton("NewGame");}
             if(!confirmationCaptured && elapsed>=1.3)
             {

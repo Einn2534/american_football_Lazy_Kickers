@@ -20,6 +20,7 @@ namespace LazyKickers.UI
         static bool ModeM4=>Flag("-qaM4");
         static bool ModeM5=>Flag("-qaM5");
         static bool ModeM6=>Flag("-qaM6");
+        static bool HourMode=>Flag("-qaHour");
         public static void ApplyFixture(LazyKickers.Core.GameConfig config)
         {
             if(!Flag("-qaShortLeagues"))return;
@@ -54,6 +55,14 @@ namespace LazyKickers.UI
         long lastOfflineSequence=-1;
         bool failureCaptured,didWakeProbe;
         double offlineReadyAt,activePlayStarted=-1;
+        bool hourReached,hourUnexpected;
+        [Serializable] sealed class HourEvidence
+        {
+            public string build,input;
+            public double wallSeconds,simulationSeconds,onlineSeconds;
+            public long touchdowns,coins,offlineIncome,claimSequence;
+            public int inventory,activeAttacks;
+        }
         [Serializable] sealed class QuoteEvidence
         {
             public string originUtc,endUtc,eligibleSeconds,rate;
@@ -76,6 +85,7 @@ namespace LazyKickers.UI
             Debug.Log("QA_INITIAL_STATE mode="+(ContinueRequested?"continue":"new")+" coins="+game.Session.State.coins+" paidRB="+game.Session.State.paidHires[0]+" supply="+game.Session.State.levels[4]+" td="+initialTD+" runtimeStock="+game.Simulation.Supply.Inventory);
             if(ContinueRequested)StartCoroutine(CaptureAfterUiRefresh("resumed-initial.png"));
             if(ModeM5){game.Session.PrestigeChanged+=SnapshotPrestige;game.Session.ResultConfirmed+=SnapshotResult;}
+            if(ModeM6)game.Session.OfflineSettled+=OnM6Settlement;
         }
         void Update()
         {
@@ -86,6 +96,7 @@ namespace LazyKickers.UI
             }
             if(!capturedFirst && game.Session.State.lifetimeTD>initialTD)
             {capturedFirst=true;StartCoroutine(CaptureAfterUiRefresh("first-td.png"));}
+            if(HourMode){UpdateHour();return;}
             if(ModeM2){UpdateM2();return;}
             if(ModeM3){UpdateM3();return;}
             if(ModeM4){UpdateM4();return;}
@@ -93,6 +104,24 @@ namespace LazyKickers.UI
             if(ModeM6){UpdateM6();return;}
             if(!capturedEnd && game.WallSeconds>=600){capturedEnd=true;StartCoroutine(CaptureAfterUiRefresh("ten-minutes.png"));}
             if(game.WallSeconds>=605)Application.Quit();
+        }
+        void UpdateHour()
+        {
+            if(game.Session.OfflineActive && !hourUnexpected){hourUnexpected=true;Debug.LogError("QA_FAILURE: 通常値1時間放置中に中断精算が発生しました。");}
+            if(!capturedEnd && game.Simulation.Seconds>=600){capturedEnd=true;StartCoroutine(CaptureAfterUiRefresh("ten-minutes.png"));}
+            if(!hourReached && game.Simulation.Seconds>=3600)
+            {
+                hourReached=true;quitAt=game.WallSeconds+.7;
+                var s=game.Session.State;
+                var record=new HourEvidence {build=game.Simulation.Config.buildNumber,input="automatic new-game UI event; no purchases; actual elapsed time",wallSeconds=game.WallSeconds,
+                    simulationSeconds=game.Simulation.Seconds,onlineSeconds=s.onlineSeconds,touchdowns=s.lifetimeTD,coins=s.coins,offlineIncome=s.lifetimeOfflineIncome,
+                    claimSequence=s.offline.claimSequence,inventory=game.Simulation.Supply.Inventory,activeAttacks=game.Simulation.ActiveAttackCount};
+                File.WriteAllText(Path.Combine(directory,"hour-reached.json"),JsonUtility.ToJson(record,true));
+                Debug.Log("QA_HOUR_REACHED wall="+game.WallSeconds.ToString("F3",CultureInfo.InvariantCulture)+" sim="+game.Simulation.Seconds.ToString("F3",CultureInfo.InvariantCulture)+" td="+s.lifetimeTD+" coins="+s.coins);
+                StartCoroutine(CaptureAfterUiRefresh("one-hour.png"));
+            }
+            if(hourReached && !pauseRequested && game.WallSeconds>=quitAt){pauseRequested=true;quitAt=game.WallSeconds+.3;Invoke("Pause");}
+            if(pauseRequested && !quitRequested && game.WallSeconds>=quitAt && game.Clock.Paused){quitRequested=true;Invoke("QuitGame");}
         }
         void SaveQuote(long sequence)
         {
@@ -102,6 +131,14 @@ namespace LazyKickers.UI
                 claimSequence=sequence,paused=q.paused,clockReversed=q.clockReversed};
             File.WriteAllText(Path.Combine(directory,"offline-quote-"+sequence+".json"),JsonUtility.ToJson(data,true));
             Debug.Log("QA_M6_QUOTE seq="+sequence+" coins="+q.coins+" seconds="+q.eligibleSeconds+" committed="+game.Session.OfflineResultReady);
+        }
+        void OnM6Settlement(LazyKickers.Core.OfflineQuote quote)=>CaptureM6Claim();
+        void CaptureM6Claim()
+        {
+            long sequence=game.Session.State.offline.claimSequence;if(sequence==lastOfflineSequence)return;
+            if(Flag("-qaM6ExpectFailure") && !failureCaptured)Debug.LogError("QA_FAILURE: 書込不可fixtureが失敗しませんでした。");
+            lastOfflineSequence=sequence;SaveQuote(sequence);CopyCheckpoint("offline-claim-"+sequence);
+            offlineReadyAt=game.WallSeconds+1;activePlayStarted=-1;
         }
         void UpdateM6()
         {
@@ -128,13 +165,7 @@ namespace LazyKickers.UI
             }
             if(game.Session.OfflineResultReady)
             {
-                long sequence=game.Session.State.offline.claimSequence;
-                if(sequence!=lastOfflineSequence)
-                {
-                    if(Flag("-qaM6ExpectFailure") && !failureCaptured)Debug.LogError("QA_FAILURE: 書込不可fixtureが失敗しませんでした。");
-                    lastOfflineSequence=sequence;SaveQuote(sequence);CopyCheckpoint("offline-claim-"+sequence);
-                    offlineReadyAt=game.WallSeconds+1;activePlayStarted=-1;
-                }
+                CaptureM6Claim();
                 if(game.WallSeconds>=offlineReadyAt)TryInvoke("CloseOffline");
                 return;
             }
@@ -295,7 +326,7 @@ namespace LazyKickers.UI
             yield return new WaitForSecondsRealtime(.3f);
             ScreenCapture.CaptureScreenshot(Path.Combine(directory,name));Debug.Log("QA_SCREENSHOT path="+Path.Combine(directory,name));
         }
-        void OnDestroy(){if(game!=null && ModeM5){game.Session.PrestigeChanged-=SnapshotPrestige;game.Session.ResultConfirmed-=SnapshotResult;}}
+        void OnDestroy(){if(game!=null && ModeM5){game.Session.PrestigeChanged-=SnapshotPrestige;game.Session.ResultConfirmed-=SnapshotResult;}if(game!=null && ModeM6)game.Session.OfflineSettled-=OnM6Settlement;}
     }
 }
 #endif

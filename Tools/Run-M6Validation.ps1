@@ -1,4 +1,4 @@
-param([string]$BuildNumber='M6.1',[string]$RunTag=('M6-'+[DateTime]::UtcNow.ToString('yyyyMMddHHmmss')))
+param([string]$BuildNumber='M6.2',[string]$RunTag=('M6-'+[DateTime]::UtcNow.ToString('yyyyMMddHHmmss')))
 $ErrorActionPreference='Stop'
 if($BuildNumber -notmatch '^M6\.\d+$' -or $RunTag -notmatch '^M6-[0-9]{14}$'){throw 'Invalid validation identifier'}
 $taskRoot=Split-Path -Parent $PSScriptRoot
@@ -21,15 +21,15 @@ function Start-Phase([string]$name,[string]$tag,[string[]]$flags){
     if(Test-Path -LiteralPath $phaseDirectory){throw 'Existing phase evidence must be preserved'}
     New-Item -ItemType Directory -Path $phaseDirectory | Out-Null
     $screens=Join-Path $phaseDirectory 'screens';New-Item -ItemType Directory -Path $screens | Out-Null
-    $profile=Join-Path $profileRoot $tag;$initial=@{}
+    $qaProfilePath=Join-Path $profileRoot $tag;$initial=@{}
     foreach($file in @('save.json','save.bak','fixture-valid-save.json','fixture-origin.txt')){
-        $source=Join-Path $profile $file
+        $source=Join-Path $qaProfilePath $file
         if(Test-Path -LiteralPath $source){Copy-Item -LiteralPath $source -Destination (Join-Path $phaseDirectory ('initial-'+$file));$initial[$file]=(Get-FileHash -LiteralPath $source -Algorithm SHA256).Hash}
     }
     $log=Join-Path $phaseDirectory 'player.log'
     $arguments=@('-screen-width','1280','-screen-height','720','-screen-fullscreen','0','-qaM6','-qaProfile',$tag,'-qaEvidenceDirectory',$screens,'-logFile',$log)+$flags
     $process=Start-Process -FilePath $executable -ArgumentList $arguments -WindowStyle Normal -PassThru
-    $record=[ordered]@{name=$name;build=$BuildNumber;profileTag=$tag;profile=$profile;pid=$process.Id;startedUtc=[DateTime]::UtcNow.ToString('o');input='automatic normal UI events; isolated boundary fixture';initialHashes=$initial;log=$log}
+    $record=[ordered]@{name=$name;build=$BuildNumber;profileTag=$tag;profile=$qaProfilePath;pid=$process.Id;startedUtc=[DateTime]::UtcNow.ToString('o');input='automatic normal UI events; isolated boundary fixture';initialHashes=$initial;log=$log}
     Write-Host ('PLAYER_STARTED phase='+$name+' pid='+$process.Id)
     return @{process=$process;record=$record;directory=$phaseDirectory}
 }
@@ -71,6 +71,7 @@ $records+=Finish-Phase (Start-Phase 'repeat' $cap @('-qaContinue'))
 foreach($mode in @('retry','rollback','corrupt','future','both-corrupt')){
     $tag=New-Fixture $mode;$flags=@('-qaContinue')
     if($mode -eq 'retry'){$flags+='-qaM6ExpectFailure'}
+    if($mode -eq 'corrupt'){$flags+=@('-qaInspectTitle','-qaContinueAfterInspect')}
     if($mode -in @('future','both-corrupt')){$flags+='-qaInspectTitle'}
     $records+=Finish-Phase (Start-Phase $mode $tag $flags)
 }
