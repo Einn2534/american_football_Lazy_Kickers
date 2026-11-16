@@ -1,0 +1,18 @@
+{
+  "success": true,
+  "command": "command script eval",
+  "data": {
+    "command": "script eval",
+    "parameters": {
+      "code": "string relative=\"Assets/Scripts/Tests\";string full=System.IO.Path.GetFullPath(relative);string expected=System.IO.Path.Combine(System.IO.Path.GetFullPath(UnityEngine.Application.dataPath),\"Scripts\",\"Tests\");if(!string.Equals(full,expected,System.StringComparison.OrdinalIgnoreCase))throw new System.InvalidOperationException(\"Unexpected test deletion path\");var files=System.IO.Directory.GetFiles(full,\"*.cs\",System.IO.SearchOption.AllDirectories);System.IO.File.WriteAllText(\"Evidence/test-reset-20261117.txt\",\"User requested one-time deletion when EditMode/PlayMode count exceeds 50. Last completed result: 128/128. Source retained in prior Git commit. Deleted test source files=\"+files.Length+\"\\n\"+string.Join(\"\\n\",files));if(!UnityEditor.AssetDatabase.DeleteAsset(relative))throw new System.IO.IOException(\"Test asset deletion failed\");UnityEditor.AssetDatabase.Refresh();UnityEngine.Debug.Log(\"REQUESTED_TEST_RESET files=\"+files.Length);"
+    },
+    "result": null,
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "F:\\Unity\\american_football_Lazy_Kickers"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

@@ -1,0 +1,12 @@
+{
+  "success": false,
+  "command": "unity command script recompile_status",
+  "data": null,
+  "errors": [
+    {
+      "code": "COMMAND_FAILED",
+      "message": "プロジェクト F:\\Unity\\american_football_Lazy_Kickers の Pipeline インスタンスが見つかりません。Pipeline パッケージがインストールされた状態で Unity Editor が実行中であることを確認してください。"
+    }
+  ],
+  "warnings": []
+}

@@ -1,5 +1,0 @@
-{
-  "name": "LazyKickers.PlayMode",
-  "references": ["LazyKickers.Core", "LazyKickers.Simulation", "LazyKickers.Save", "LazyKickers.Economy", "LazyKickers.UI", "Unity.ugui"],
-  "optionalUnityReferences": ["TestAssemblies"]
-}

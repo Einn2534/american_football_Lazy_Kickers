@@ -6,7 +6,7 @@
 
 - 正本Docs/american_football_idle_spec_v1.txt（指定原本コピー、全748行読了）。適用F:/Unity/AGENTS.md。空フォルダから制作、既存ユーザー保存を保全。Gameplay MCPを他プロジェクトから導入しない。
 - 最新版指定を優先し、着手時の最新正式安定版6000.6.9f1 (8c45277fb9c5)、ugui/TMP2.6.0・test-framework1.8.0・Pipeline1.0.0と推移依存を固定。Evidence/unity-release-selection.json。自動更新なし。内容1.0.0/セーブ形式1、minimumReaderLevel現在5（後工程6..8へ）。十進固定価格の雇用18,585,375/強化35,463,838を検算。基準PCはEvidence/reference-pc.json。
-- 常駐headless Editor PID33872 / Pipeline7800（利用前に実在確認）。M6.2の通常値1h Player PID57752、監視session53606、Evidence/M6.2-M6H-20261116183022で03:30JSTから稼働中（購入/不在入金0）。過去CUAは物理Escapeで停止し指示通り終了した。必要なら新規CUAセッションで再開。
+- 常駐headless Editor PID33872 / Pipeline7800（利用前に実在確認）。M6.2の1h試行は実1584.417秒/150TDで正常終了、原因入力不明のため未達。旧証拠を保全し、監視へhour到達必須を追加。M6.3通常値1h Player PID72656、監視session13593、Evidence/M6.3-M6H-20261116190024で04:00JSTから最小化起動・再実行中（購入/不在入金0）。過去CUAは物理Escapeで停止し指示通り終了した。必要なら新規CUAセッションで再開。
 
 ## 保存した工程配布物
 
@@ -40,3 +40,8 @@
 - M6.2境界10phaseは実Player/実保存/保存指紋照合が合格。Evidence/M6.2-M6-20261116183022/verification.json、製品Codec32保存読み戻し、独立SHA照合も一致。明示時刻・収益fixtureと12秒main-thread中断であり、実OSsleep・物理入力の代用にしない。2回目wake-quitはquote/実保存あり、PNGなし。
 - M6.3で独立レビューP2（精算I/O後UTC上書き、起動購読前、結果中終了の逆行見逃し）を修正。認識済み終端をViewへ継承、追加逆行のアンカーを保全し、固定quote/入金を変えずサンプルを次候補で破棄する。5回帰追加、117/117合格、Console0。金額・時刻規則は変更なし。quote証拠へ開始時の正確な分子/分母を追加。最新版最終再試験/ビルド/境界実測は作業中。reader6。
 - M3以後の並行アート制作: Tools/author_art.pyで自作5×8キャラ/4球/14icon/5VFX/8背景、compose_audio.pyで自作12SFX/2BGM/優勝jingle。Sprite Editor Data Providerの能力検査と安定IDを使い63slice取込。公式com.unity.2d.sprite@1.0.0追加固定。画像一覧と背景を視認、音の構造/無音/clip検査合格。最終ゲーム内統合/試聴/UI/音量検証はM7未実施。
+
+## 2026-11-17 テスト削除の追加指示
+
+- ユーザーが「EditMode／PlayModeテストが50件超えたらいったん削除」を指定。128/128実行済み時点で、一度テストコード12ファイルとテスト用assembly/folderをEditor AssetDatabase経由で削除。削除前ソース483fcf8a64b503691155ae98afcbe127eb8f628e、既存実行証拠は維持。現在の実行可能テストは0件であり、過去128件を現コードの試験結果とは呼ばない。以後も50件を超えた時点で削除する。完成条件/QAは軽減しない。
+- M7途中: 応援3秒/20秒CD/整数25%・不在基準除外、15実績・案内条件を追加し、削除前120→128件合格。UIのTab/Enter独自navigationを追加、Compile確認済み・UI統合検証は未実施。Spaceが購入のSubmitへ流れないようEventSystemの標準navigationを止める。M7.1/reader7作業中。M6.3は別ビルドとして保全。

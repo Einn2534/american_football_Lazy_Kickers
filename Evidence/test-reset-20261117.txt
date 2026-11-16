@@ -1,0 +1,13 @@
+User requested one-time deletion when EditMode/PlayMode count exceeds 50. Last completed result: 128/128. Source retained in prior Git commit. Deleted test source files=12
+F:\Unity\american_football_Lazy_Kickers\Assets\Scripts\Tests\EditMode\CheerTests.cs
+F:\Unity\american_football_Lazy_Kickers\Assets\Scripts\Tests\EditMode\ConfigTests.cs
+F:\Unity\american_football_Lazy_Kickers\Assets\Scripts\Tests\EditMode\DefenseTests.cs
+F:\Unity\american_football_Lazy_Kickers\Assets\Scripts\Tests\EditMode\EconomyTests.cs
+F:\Unity\american_football_Lazy_Kickers\Assets\Scripts\Tests\EditMode\MilestoneTests.cs
+F:\Unity\american_football_Lazy_Kickers\Assets\Scripts\Tests\EditMode\OfflineTests.cs
+F:\Unity\american_football_Lazy_Kickers\Assets\Scripts\Tests\EditMode\PassTests.cs
+F:\Unity\american_football_Lazy_Kickers\Assets\Scripts\Tests\EditMode\SaveTests.cs
+F:\Unity\american_football_Lazy_Kickers\Assets\Scripts\Tests\EditMode\SimulationTests.cs
+F:\Unity\american_football_Lazy_Kickers\Assets\Scripts\Tests\PlayMode\BootstrapTests.cs
+F:\Unity\american_football_Lazy_Kickers\Assets\Scripts\Tests\PlayMode\GameClockTests.cs
+F:\Unity\american_football_Lazy_Kickers\Assets\Scripts\Tests\PlayMode\ProgressionUiTests.cs
