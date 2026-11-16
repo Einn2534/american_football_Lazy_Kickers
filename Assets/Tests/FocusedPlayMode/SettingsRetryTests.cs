@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.IO;
 using LazyKickers.Core;
 using LazyKickers.UI;
 using NUnit.Framework;
@@ -13,7 +14,7 @@ namespace LazyKickers.Tests
     {
         UiFactory ui;
         [UnityTearDown] public IEnumerator Cleanup()
-        {if(ui!=null){UnityEngine.Object.Destroy(ui.Canvas.gameObject);ui.Dispose();}if(EventSystem.current!=null)UnityEngine.Object.Destroy(EventSystem.current.gameObject);yield return null;}
+        {if(ui!=null){if(ui.Canvas!=null)UnityEngine.Object.Destroy(ui.Canvas.gameObject);ui.Dispose();ui=null;}if(EventSystem.current!=null)UnityEngine.Object.Destroy(EventSystem.current.gameObject);yield return null;}
         SettingsView Create(Func<GameSettings> read,Func<Action<GameSettings>,bool> write,Action retry)
         {
             ui=new UiFactory();var view=new SettingsView(ui,ui.Root,read,write,()=>"Controlled settings write boundary",()=>{},()=>{},retry);view.Root.SetActive(true);return view;
@@ -34,6 +35,28 @@ namespace LazyKickers.Tests
             yield return null;Button("ToggleReducedEffects").onClick.Invoke();Assert.That(state.reducedEffects,Is.False);
             Button("RetrySettingsSave").onClick.Invoke();yield return null;
             Assert.That(state.reducedEffects,Is.True);Assert.That(writes,Is.EqualTo(1));
+        }
+        [UnityTest] public IEnumerator SuccessfulTitleSettingClearsOnlyItsOwnFailure()
+        {
+            string directory=Path.Combine(Path.GetTempPath(),"LazyKickersFocusedTests",Guid.NewGuid().ToString("N"));
+            ProfileHost host=null;
+            try
+            {
+                Assert.That(ProfileHost.Instance,Is.Null);ProfileHost.TestDirectory=directory;host=ProfileHost.Ensure(GameConfig.Load());
+                typeof(ProfileHost).GetProperty("Error").SetValue(host,"Existing financial save failure");
+                Assert.That(host.ChangeTitleSettings(s=>s.uiScale=999),Is.False);Assert.That(host.SettingsError,Is.Not.Null);
+                Assert.That(host.Preferences.uiScale,Is.EqualTo(100));
+                Assert.That(host.ChangeTitleSettings(s=>s.uiScale=125),Is.True);Assert.That(host.SettingsError,Is.Null);
+                Assert.That(host.Error,Is.EqualTo("Existing financial save failure"));Assert.That(host.Preferences.uiScale,Is.EqualTo(125));
+            }
+            finally
+            {
+                if(host!=null)UnityEngine.Object.DestroyImmediate(host.gameObject);ProfileHost.TestDirectory=null;TitlePreferences.Consume(directory);
+                string full=Path.GetFullPath(directory),root=Path.GetFullPath(Path.Combine(Path.GetTempPath(),"LazyKickersFocusedTests"))+Path.DirectorySeparatorChar;
+                if(!full.StartsWith(root,StringComparison.OrdinalIgnoreCase)||!Guid.TryParse(Path.GetFileName(full),out _))throw new InvalidOperationException("Unsafe test cleanup");
+                if(Directory.Exists(full))Directory.Delete(full,true);
+            }
+            yield return null;
         }
     }
 }

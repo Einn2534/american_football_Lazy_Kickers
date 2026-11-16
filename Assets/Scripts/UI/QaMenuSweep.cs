@@ -14,6 +14,11 @@ namespace LazyKickers.UI
     public sealed class QaMenuSweep : MonoBehaviour
     {
         GamePresentation game;string directory;int failures;
+        int unscriptedInputs;
+        void Update()
+        {
+            if(Input.anyKeyDown){unscriptedInputs++;Debug.Log("QA_MENU_UNSCRIPTED_INPUT focused="+Application.isFocused+" mouse="+(Input.GetMouseButtonDown(0)||Input.GetMouseButtonDown(1)));}
+        }
         [Serializable] sealed class TextEvidence {public string path,text;public float pixels;public bool overflow;}
         [Serializable] sealed class ScreenEvidence {public string build,input,musicClip;public int width,height,uiScale,failures,audioSources,listeners;public float maxSourceVolume;public LazyKickers.Core.GameSettings titlePreferences;public LazyKickers.Core.GameState state,committed;public TextEvidence[] text;}
         public void Initialize(GamePresentation view)
@@ -25,7 +30,7 @@ namespace LazyKickers.UI
         bool Click(string name)
         {
             var obj=GameObject.Find(name);var button=obj==null?null:obj.GetComponent<UnityEngine.UI.Button>();
-            bool ready=button!=null&&button.IsInteractable();Check(ready,"Cannot operate "+name);
+            bool ready=button!=null&&button.IsInteractable();Check(ready,"Cannot operate "+name+" paused="+game.Session.Paused+" frozen="+game.Session.Frozen+" cheerCooldown="+game.Session.State.cheerCooldownRemaining);
             if(ready){Debug.Log("QA_MENU_INPUT automatic-ui-event "+name);button.onClick.Invoke();}return ready;
         }
         IEnumerator Press(string name){Click(name);yield return new WaitForSecondsRealtime(.3f);}
@@ -48,7 +53,7 @@ namespace LazyKickers.UI
             Check(sources.Length==13,"Expected twelve effect sources plus one music source");
             if(preferences.masterVolume==0)Check(volume==0,"Muted settings left an audible source");
             var evidence=new ScreenEvidence{build=game.Simulation.Config.buildNumber,input="normal Button.onClick and UiNavigation.MoveFocus; not physical mouse/keyboard",width=Screen.width,height=Screen.height,
-                uiScale=preferences.uiScale,failures=failures,audioSources=sources.Length,listeners=UnityEngine.Object.FindObjectsByType<AudioListener>(FindObjectsSortMode.None).Length,maxSourceVolume=volume,musicClip=music,
+                uiScale=preferences.uiScale,failures=failures,audioSources=sources.Length,listeners=UnityEngine.Object.FindObjectsByType<AudioListener>().Length,maxSourceVolume=volume,musicClip=music,
                 titlePreferences=TitlePreferences.Copy(ProfileHost.Instance.Preferences),state=SaveCodec.Clone(game.Session.State),committed=ProfileHost.Instance.Store.ReadCommittedState(),text=records.ToArray()};
             File.WriteAllText(Path.Combine(directory,name+".json"),JsonUtility.ToJson(evidence,true));
             ScreenCapture.CaptureScreenshot(Path.Combine(directory,name+".png"));yield return new WaitForSecondsRealtime(.2f);
@@ -104,8 +109,8 @@ namespace LazyKickers.UI
             Check(ProfileHost.Instance.Store.ReadCommittedState().coins==s.coins,"Title settings changed money");
             yield return Capture("title-settings");yield return Traverse();yield return Press("CloseSettings");
             yield return Press("TitleCredits");yield return Capture("title-credits");yield return Traverse();yield return Press("CloseTitleInformation");
-            File.WriteAllText(Path.Combine(directory,"sweep-result.json"),"{\"failures\":"+failures+",\"input\":\"normal UI events; not physical input\"}");
-            Debug.Log("QA_MENU_SWEEP_COMPLETE failures="+failures);Click("Quit");
+            File.WriteAllText(Path.Combine(directory,"sweep-result.json"),"{\"failures\":"+failures+",\"unscriptedInputs\":"+unscriptedInputs+",\"input\":\"normal UI events; not physical input\"}");
+            Debug.Log("QA_MENU_SWEEP_COMPLETE failures="+failures+" unscriptedInputs="+unscriptedInputs);Click("Quit");
         }
     }
 }

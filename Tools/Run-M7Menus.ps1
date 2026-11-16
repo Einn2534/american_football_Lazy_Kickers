@@ -1,4 +1,4 @@
-param([string]$BuildNumber='M7.2',[string]$ProfileTag=('M7Menu-'+[DateTime]::UtcNow.ToString('yyyyMMddHHmmss')))
+param([string]$BuildNumber='M7.4',[string]$ProfileTag=('M7Menu-'+[DateTime]::UtcNow.ToString('yyyyMMddHHmmss')),[ValidateSet('Normal','Minimized')][string]$WindowStyle='Minimized')
 $ErrorActionPreference='Stop'
 if($BuildNumber -notmatch '^M7\.\d+$' -or $ProfileTag -notmatch '^M7Menu-[0-9]{14}$'){throw 'Invalid UI scenario identifier'}
 $taskRoot=Split-Path -Parent $PSScriptRoot
@@ -7,8 +7,8 @@ $evidence=Join-Path $taskRoot ('Evidence/'+$BuildNumber+'-'+$ProfileTag)
 if(Test-Path -LiteralPath $evidence){throw 'Existing evidence must be preserved'}
 $screens=Join-Path $evidence 'screens';New-Item -ItemType Directory -Path $screens | Out-Null
 $log=Join-Path $evidence 'player.log'
-$p=Start-Process -FilePath $exe -ArgumentList @('-screen-width','1920','-screen-height','1080','-screen-fullscreen','0','-qaStart','-qaM7','-qaProfile',$ProfileTag,'-qaEvidenceDirectory',$screens,'-logFile',$log) -WindowStyle Normal -PassThru
-$record=[ordered]@{build=$BuildNumber;profileTag=$ProfileTag;pid=$p.Id;startedUtc=[DateTime]::UtcNow.ToString('o');input='normal UI events and same navigation method as Tab; not physical input'}
+$p=Start-Process -FilePath $exe -ArgumentList @('-screen-width','1920','-screen-height','1080','-screen-fullscreen','0','-qaStart','-qaM7','-qaProfile',$ProfileTag,'-qaEvidenceDirectory',$screens,'-logFile',$log) -WindowStyle $WindowStyle -PassThru
+$record=[ordered]@{build=$BuildNumber;profileTag=$ProfileTag;pid=$p.Id;windowStyle=$WindowStyle;startedUtc=[DateTime]::UtcNow.ToString('o');input='normal UI events and same navigation method as Tab; not physical input'}
 $record|ConvertTo-Json|Set-Content (Join-Path $evidence 'run-start.json') -Encoding utf8
 Write-Output ('MENU_PLAYER_STARTED pid='+$p.Id+' evidence='+$evidence)
 if(-not $p.WaitForExit(180000)){throw 'Menu scenario timed out; inspect the owned Player before stopping it'}

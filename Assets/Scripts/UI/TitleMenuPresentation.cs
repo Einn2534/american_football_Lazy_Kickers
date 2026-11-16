@@ -22,7 +22,7 @@ namespace LazyKickers.UI
             titleCreditsButton=ui.Button(parent,"TitleCredits","クレジット",new Vector2(.30f,.19f),new Vector2(.70f,.28f),()=>ShowTitleInformation(false,false));
             titleSettings=new SettingsView(ui,parent,()=>host.Preferences,edit=>{
                 bool saved=host.ChangeTitleSettings(edit);if(saved)titleAudio.SetPreferences(host.Preferences);return saved;
-            },()=>"設定は進行の再開前にも保存できます。\n最大8時間・基準収益の50%を不在時に精算。\n"+(host.Error??host.Loaded?.message)+"\n内容 1.0.0 / "+config.buildNumber,CloseTitleUtility,()=>ShowTitleInformation(true,true),()=>{});
+            },()=>"設定は進行の再開前にも保存できます。\n最大8時間・基準収益の50%を不在時に精算。\n"+(host.SettingsError??host.Error??host.Loaded?.message)+"\n内容 1.0.0 / "+config.buildNumber,CloseTitleUtility,()=>ShowTitleInformation(true,true),()=>{});
             var panel=ui.Panel("TitleInformation",parent,new Color(.025f,.06f,.1f),Vector2.zero,Vector2.one);panel.GetComponent<UnityEngine.UI.Image>().raycastTarget=true;
             titleInformation=panel.gameObject;titleInfoHeading=ui.Label(panel,"",42,new Vector2(.08f,.88f),new Vector2(.92f,.98f));
             var credits=ui.ScrollContent("CreditsScroll",panel,new Vector2(.10f,.15f),new Vector2(.90f,.87f));titleCreditsScroll=credits.parent.parent.gameObject;

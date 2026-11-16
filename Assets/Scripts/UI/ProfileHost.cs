@@ -19,6 +19,7 @@ namespace LazyKickers.UI
         public SaveStore Store { get; private set; }
         public LoadResult Loaded { get; private set; }
         public string Error { get; private set; }
+        public string SettingsError {get;private set;}
         public bool Duplicate { get; private set; }
         public bool PendingNewGame { get; private set; }
         public bool HasPlayed { get; private set; }
@@ -60,8 +61,8 @@ namespace LazyKickers.UI
         {
             if(Duplicate||Store?.HasPending==true)return false;
             var candidate=TitlePreferences.Copy(Preferences);edit(candidate);
-            try{TitlePreferences.Save(Store?.DirectoryPath??Application.persistentDataPath,Store?.SaveId,Store?.Revision??0,candidate);Preferences=candidate;return true;}
-            catch(Exception e) when(e is PlayerPrefsException||e is ArgumentException){Error="設定を保存できません："+e.Message;return false;}
+            try{TitlePreferences.Save(Store?.DirectoryPath??Application.persistentDataPath,Store?.SaveId,Store?.Revision??0,candidate);Preferences=candidate;SettingsError=null;return true;}
+            catch(Exception e) when(e is PlayerPrefsException||e is ArgumentException){SettingsError="設定を保存できません："+e.Message;return false;}
         }
         public bool StartNewGame()
         {
