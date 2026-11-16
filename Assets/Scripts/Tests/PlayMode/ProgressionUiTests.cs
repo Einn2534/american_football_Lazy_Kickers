@@ -61,5 +61,36 @@ namespace LazyKickers.Tests
             Assert.That(game.Clock.Paused,Is.False);Assert.That(game.Session.State.prestigeCount,Is.EqualTo(3));
             Assert.That(game.Session.State.currentLeague,Is.EqualTo(8));Assert.That(game.Session.State.coins,Is.EqualTo(123));
         }
+        [UnityTest] public IEnumerator QueuedLeagueMoveThenResultInSameInputFrameCannotTrapModal()
+        {
+            Create(0);yield return null;yield return null;Button("EndingContinue").onClick.Invoke();
+            // No yield between these real UI events: the 20 Hz step has not consumed the move yet.
+            Button("LeagueTab").onClick.Invoke();Button("MoveLeague1").onClick.Invoke();Button("OpenResult").onClick.Invoke();
+            Assert.That(game.Session.State.currentLeague,Is.EqualTo(1));Assert.That(game.Clock.Paused,Is.True);
+            Assert.That(GameObject.Find("ResultPanel"),Is.Not.Null);Button("EndingContinue").onClick.Invoke();
+            yield return null;Assert.That(game.Clock.Paused,Is.False);Assert.That(GameObject.Find("ResultPanel"),Is.Null);
+            Assert.That(game.Session.State.currentLeague,Is.EqualTo(1));Assert.That(game.Session.State.coins,Is.EqualTo(123));
+        }
+        void CheckNavigationStaysInside(string panel,string start)
+        {
+            var root=GameObject.Find(panel).transform;
+            foreach(var direction in new[]{MoveDirection.Up,MoveDirection.Down,MoveDirection.Left,MoveDirection.Right})
+            {
+                EventSystem.current.SetSelectedGameObject(Button(start).gameObject);
+                var axis=new AxisEventData(EventSystem.current){moveDir=direction};
+                ExecuteEvents.Execute(EventSystem.current.currentSelectedGameObject,axis,ExecuteEvents.moveHandler);
+                Assert.That(EventSystem.current.currentSelectedGameObject.transform.IsChildOf(root),Is.True,"Navigation escaped "+panel+" toward "+direction);
+            }
+        }
+        [UnityTest] public IEnumerator ResultAndConfirmationBlockKeyboardNavigationToBackgroundPause()
+        {
+            Create(0);yield return null;yield return null;
+            Assert.That(GameObject.Find("Resume"),Is.Null);CheckNavigationStaysInside("ResultPanel","EndingContinue");
+            game.SetPaused(false);Assert.That(game.Clock.Paused,Is.True);
+            long tick=game.Simulation.Tick;yield return new WaitForSecondsRealtime(.15f);Assert.That(game.Simulation.Tick,Is.EqualTo(tick));
+            Button("EndingNextSeason").onClick.Invoke();Assert.That(GameObject.Find("Resume"),Is.Null);
+            CheckNavigationStaysInside("PrestigePanel","CancelPrestige");game.SetPaused(false);Assert.That(game.Clock.Paused,Is.True);
+            tick=game.Simulation.Tick;yield return new WaitForSecondsRealtime(.15f);Assert.That(game.Simulation.Tick,Is.EqualTo(tick));
+        }
     }
 }

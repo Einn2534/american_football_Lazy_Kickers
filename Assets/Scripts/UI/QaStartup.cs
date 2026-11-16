@@ -47,6 +47,8 @@ namespace LazyKickers.UI
         long initialRbTD,initialWrTD;
         bool flightCaptured,mixedCaptured,flightMoveRequested;
         bool finalSeasonDone;
+        string modalKey;
+        double modalReadyAt;
         public static IEnumerator StartNewGame(UnityEngine.UI.Button button)=>Activate(button,"NewGame");
         public static IEnumerator Activate(UnityEngine.UI.Button button,string action)
         {
@@ -100,9 +102,10 @@ namespace LazyKickers.UI
             }
             if(game.Session.Frozen)return;
             var state=game.Session.State;
-            if(GameObject.Find("PrestigePanel")!=null){TryInvoke("ConfirmPrestige");return;}
+            if(GameObject.Find("PrestigePanel")!=null){if(ModalReady(state.seasonId+":confirm","confirm-"+state.prestigeCount+".png"))TryInvoke("ConfirmPrestige");return;}
             if(GameObject.Find("ResultPanel")!=null)
             {
+                if(!ModalReady(state.seasonId+":ending","ending-"+state.prestigeCount+".png"))return;
                 if(state.prestigeCount<3)TryInvoke("EndingNextSeason");
                 else
                 {
@@ -116,6 +119,11 @@ namespace LazyKickers.UI
             if(state.highestLeague>state.currentLeague && !game.Clock.Paused)
             {TryInvoke("LeagueTab");TryInvoke("MoveLeague"+(state.currentLeague+1));}
             if(game.WallSeconds>=480){Debug.LogError("QA_FAILURE: M5の4シーズン通しが完了しません。");finalSeasonDone=true;quitAt=game.WallSeconds;}
+        }
+        bool ModalReady(string key,string capture)
+        {
+            if(modalKey!=key){modalKey=key;modalReadyAt=game.WallSeconds+1;StartCoroutine(CaptureAfterUiRefresh(capture));}
+            return game.WallSeconds>=modalReadyAt;
         }
         void UpdateM4()
         {

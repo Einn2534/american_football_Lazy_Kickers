@@ -49,6 +49,13 @@ namespace LazyKickers.Simulation
         public void Step()
         {
             if(Paused || Frozen || saving) return;
+            ProcessCommands();
+            if(Frozen)return;
+            Simulation.Step();
+            if(ProgressionService.Evaluate(config,State))LeagueCleared?.Invoke(State.currentLeague);
+        }
+        void ProcessCommands()
+        {
             while(count>0)
             {
                 var command=commands[head]; head=(head+1)%commands.Length; count--;
@@ -62,8 +69,6 @@ namespace LazyKickers.Simulation
                 LastPurchase=receipt;
                 if(purchased) { Simulation.SyncRoster(); Purchased?.Invoke(command.kind,command.index,receipt); }
             }
-            Simulation.Step();
-            if(ProgressionService.Evaluate(config,State))LeagueCleared?.Invoke(State.currentLeague);
         }
         void MoveLeague(int target)
         {
@@ -112,7 +117,13 @@ namespace LazyKickers.Simulation
             else if(kind==TransitionKind.Prestige)PrestigeChanged?.Invoke(State.prestigeCount);
             else ResultConfirmed?.Invoke();
         }
-        public void SetPaused(bool value) { Paused=value; }
+        public void SetPaused(bool value)
+        {
+            // A pause is also an input boundary: settle earlier commands without advancing time.
+            // A modal must never strand an unprocessed purchase or league change behind its pause.
+            if(value && !Paused && !Frozen && !saving)ProcessCommands();
+            Paused=value;
+        }
         public WriteStatus SaveSnapshot(string sessionState)
         {
             if(store==null) { SaveError="保存先が接続されていません。"; return WriteStatus.Failed; }

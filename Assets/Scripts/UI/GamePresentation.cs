@@ -130,7 +130,7 @@ namespace LazyKickers.UI
             field.Interpolation=Mathf.Clamp01((float)(Clock.Remainder/Simulation.Config.rules.tickSeconds)); field.SetVerticesDirty();
             if(!Clock.Paused && !Session.Frozen && Session.State.onlineSeconds-lastSaveAttempt>=Simulation.Config.rules.saveInterval)
             {lastSaveAttempt=Session.State.onlineSeconds;Session.SaveSnapshot("running");}
-            pausePanel.SetActive(Clock.Paused || Session.Frozen);
+            pausePanel.SetActive((Clock.Paused || Session.Frozen) && !ProgressionModalOpen);
             resume.interactable=!Session.Frozen;
             retrySave.interactable=Session.SaveError!=null || Session.Frozen;
             if(Session.Frozen)pauseHeading.text="保存の確定を確認できません。再試行してください。";
@@ -175,9 +175,10 @@ namespace LazyKickers.UI
         public void SetPaused(bool paused)
         {
             if(Session.Frozen)return;
+            if(!paused && ProgressionModalOpen)return;
             Session.SetPaused(paused);Clock.SetPaused(paused);
             Session.SaveSnapshot(paused?"paused":"running");lastUpdateWall=wall.Elapsed.TotalSeconds;
-            pausePanel.SetActive(paused);Refresh();
+            pausePanel.SetActive(paused && !ProgressionModalOpen);Refresh();
             if(paused)EventSystem.current.SetSelectedGameObject(resume.gameObject);
         }
         void RetrySave(){Session.SaveSnapshot(Clock.Paused?"paused":"running");lastUpdateWall=wall.Elapsed.TotalSeconds;Refresh();}

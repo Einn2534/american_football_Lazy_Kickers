@@ -81,6 +81,15 @@ namespace LazyKickers.Tests
             Assert.That(session.Simulation.Balls[slot].attackId,Is.EqualTo(ball.attackId));Assert.That(session.Simulation.Balls[slot].active,Is.True);
             long revision=store.Revision;Assert.That(session.ConfirmResult(before.seasonId),Is.EqualTo(WriteStatus.Saved));Assert.That(store.Revision,Is.EqualTo(revision));
         }
+        [Test] public void PausingSettlesEarlierPurchaseOnceBeforeResultConfirmation()
+        {
+            var s=Champion();store.NewProfile(s);var session=new GameSession(config,store.ReadCommittedState(),store);
+            long cost=config.roles[0].prices[s.paidHires[0]];
+            session.EnqueuePurchase(LazyKickers.Economy.PurchaseKind.Hire,0,LazyKickers.Economy.PurchaseAmount.One);session.SetPaused(true);
+            Assert.That(session.State.paidHires[0],Is.EqualTo(s.paidHires[0]+1));Assert.That(session.State.coins,Is.EqualTo(s.coins-cost));
+            Assert.That(session.ConfirmResult(s.seasonId),Is.EqualTo(WriteStatus.Saved));session.SetPaused(false);session.Step();
+            Assert.That(session.State.paidHires[0],Is.EqualTo(s.paidHires[0]+1));Assert.That(session.State.coins,Is.EqualTo(s.coins-cost));
+        }
         [Test] public void QA12_SpendingWalletCannotRevokeLifetimeLeagueIncomeOrUnlock()
         {
             var s=new GameState {coins=30,lifetimeIncome=400,lifetimeTD=40};s.leagues[0].td=40;s.leagues[0].earnedCoins=400;

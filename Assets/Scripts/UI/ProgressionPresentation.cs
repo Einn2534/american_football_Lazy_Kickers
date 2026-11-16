@@ -44,7 +44,7 @@ namespace LazyKickers.UI
         void ShowResult()
         {
             if(!Session.State.champion || Session.Frozen)return;
-            SetPaused(true);resultPanel.SetActive(true);prestigePanel.SetActive(false);RefreshProgressionPanels();
+            SetPaused(true);resultPanel.SetActive(true);prestigePanel.SetActive(false);pausePanel.SetActive(false);RefreshProgressionPanels();
             EventSystem.current.SetSelectedGameObject(resultContinue.gameObject);
             UnityEngine.Debug.Log("RESULT_OPEN season="+Session.State.seasonId+" p="+Session.State.prestigeCount+" first="+!Session.State.firstEndingSeen);
         }
@@ -63,7 +63,7 @@ namespace LazyKickers.UI
             if(!Session.CanPrestige(Session.State.seasonId) || Session.Frozen)return;
             if(fromResult && !SaveResult())return;
             SetPaused(true);prestigeSeason=Session.State.seasonId;prestigeFromResult=fromResult;
-            resultPanel.SetActive(false);prestigePanel.SetActive(true);RefreshProgressionPanels();
+            resultPanel.SetActive(false);prestigePanel.SetActive(true);pausePanel.SetActive(false);RefreshProgressionPanels();
             EventSystem.current.SetSelectedGameObject(prestigeBack.gameObject);
         }
         void ConfirmPrestige()

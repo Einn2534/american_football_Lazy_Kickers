@@ -1,4 +1,4 @@
-param([string]$BuildNumber='M5.1',[string]$ProfileTag=('M5-'+[DateTime]::UtcNow.ToString('yyyyMMddHHmmss')))
+param([string]$BuildNumber='M5.2',[string]$ProfileTag=('M5-'+[DateTime]::UtcNow.ToString('yyyyMMddHHmmss')))
 $ErrorActionPreference='Stop'
 if($BuildNumber -notmatch '^M5\.\d+$' -or $ProfileTag -notmatch '^M5-[0-9]{14}$'){throw 'Invalid validation identifier'}
 $taskRoot=Split-Path -Parent $PSScriptRoot
