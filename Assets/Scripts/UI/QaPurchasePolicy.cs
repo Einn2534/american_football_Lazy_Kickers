@@ -12,9 +12,10 @@ namespace LazyKickers.UI
     // Measurement input only. Purchases and promotions pass through the ordinary visible UI.
     public sealed class QaPurchasePolicy : MonoBehaviour
     {
+        static readonly string[] Arguments=Environment.GetCommandLineArgs();
         public static string Requested
         {
-            get{var args=Environment.GetCommandLineArgs();int i=Array.IndexOf(args,"-qaPolicy");return i<0?null:i+1<args.Length?args[i+1]:"invalid";}
+            get{int i=Array.IndexOf(Arguments,"-qaPolicy");return i<0?null:i+1<Arguments.Length?Arguments[i+1]:"invalid";}
         }
         static readonly double[][] HireWeights={new double[]{5,3,1,1},new double[]{1,3,3,5},new double[]{3,3,2,3}};
         static readonly double[][] UpgradeWeights={new double[]{5,3,1,1,4,4},new double[]{1,3,4,5,4,4},new double[]{3,3,2,3,4,4}};
@@ -37,7 +38,7 @@ namespace LazyKickers.UI
         [System.Runtime.InteropServices.DllImport("user32.dll")] static extern bool ShowWindow(IntPtr window,int command);
         [System.Runtime.InteropServices.DllImport("user32.dll")] static extern bool IsIconic(IntPtr window);
 #endif
-        bool Smoke=>Array.IndexOf(Environment.GetCommandLineArgs(),"-qaPolicySmoke")>=0;
+        bool Smoke=>Array.IndexOf(Arguments,"-qaPolicySmoke")>=0;
         public void Initialize(GamePresentation view)
         {
             game=view;policy=Requested;Select(game.Session,policy);

@@ -25,6 +25,7 @@ with (d/'screens/memory.csv').open(encoding='utf-8-sig',newline='') as f:memory=
 assert len(memory)>=61 and memory[0]['wallSeconds']<1 and memory[-1]['wallSeconds']>=3600
 assert all(0<=b['wallSeconds']-a['wallSeconds']<65 for a,b in zip(memory,memory[1:]))
 for row in memory:
+    assert all(row[key]>0 for key in ['privateBytes','workingSetBytes','unityAllocated','unityReserved','monoUsed','monoHeap','gcUsed','objects'])
     assert row['width']==1920 and row['height']==1080 and row['agents']==200 and row['defenders']==30
     assert row['audioSources']==13 and row['fontAtlases']==1 and row['ballSlots']==160
     assert 0<=row['activeAttacks']<=160 and 0<=row['inventory']<=50 and 0<=row['retainedAttackIds']<=360 and 0<=row['historyBits']<=9600 and 0<=row['particles']<=64

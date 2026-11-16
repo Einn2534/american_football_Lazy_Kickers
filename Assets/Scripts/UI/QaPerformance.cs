@@ -14,7 +14,8 @@ namespace LazyKickers.UI
     [DefaultExecutionOrder(10000)]
     public sealed class QaPerformance : MonoBehaviour
     {
-        public static bool Requested=>Array.IndexOf(Environment.GetCommandLineArgs(),"-qaPerformance")>=0;
+        static readonly string[] Arguments=Environment.GetCommandLineArgs();
+        public static bool Requested=>Array.IndexOf(Arguments,"-qaPerformance")>=0;
         readonly double[] frames=new double[1_000_000];
         readonly bool[] foreground=new bool[1_000_000];
         GamePresentation game;FieldEffects effects;string directory;System.Diagnostics.Process process;
@@ -22,7 +23,22 @@ namespace LazyKickers.UI
         double began,lastFrame,startOnline,nextMemory;long startTD;
 #if UNITY_STANDALONE_WIN
         [System.Runtime.InteropServices.DllImport("user32.dll")] static extern bool SetForegroundWindow(IntPtr window);
+        [System.Runtime.InteropServices.StructLayout(System.Runtime.InteropServices.LayoutKind.Sequential)]
+        struct MemoryCounters
+        {
+            public uint size,pageFaults;
+            public UIntPtr peakWorkingSet,workingSet,peakPagedPool,pagedPool,peakNonPagedPool,nonPagedPool,pagefile,peakPagefile,privateUsage;
+        }
+        [System.Runtime.InteropServices.DllImport("psapi.dll",SetLastError=true)] static extern bool GetProcessMemoryInfo(IntPtr handle,out MemoryCounters counters,uint size);
 #endif
+        public static bool ReadProcessMemory(out long privateBytes,out long workingBytes)
+        {
+#if UNITY_STANDALONE_WIN
+            if(GetProcessMemoryInfo(new IntPtr(-1),out var counters,(uint)System.Runtime.InteropServices.Marshal.SizeOf<MemoryCounters>()))
+            {privateBytes=checked((long)counters.privateUsage.ToUInt64());workingBytes=checked((long)counters.workingSet.ToUInt64());return privateBytes>0&&workingBytes>0;}
+#endif
+            privateBytes=workingBytes=0;return false;
+        }
         public void Initialize(GamePresentation view)
         {
             game=view;var args=Environment.GetCommandLineArgs();int index=Array.IndexOf(args,"-qaEvidenceDirectory");
@@ -30,7 +46,7 @@ namespace LazyKickers.UI
             directory=args[index+1];Directory.CreateDirectory(directory);process=System.Diagnostics.Process.GetCurrentProcess();effects=UnityEngine.Object.FindAnyObjectByType<FieldEffects>();
             if(effects==null)throw new InvalidOperationException("Performance field renderer missing");
             File.WriteAllText(Path.Combine(directory,"runtime-config.json"),JsonUtility.ToJson(game.Simulation.Config,true));
-            File.WriteAllText(Path.Combine(directory,"environment.json"),Newtonsoft.Json.JsonConvert.SerializeObject(new{build=game.Simulation.Config.buildNumber,cpu=SystemInfo.processorType,gpu=SystemInfo.graphicsDeviceName,ramMB=SystemInfo.systemMemorySize,os=SystemInfo.operatingSystem,quality=QualitySettings.names[QualitySettings.GetQualityLevel()],vSync=QualitySettings.vSyncCount,frameLimit=Application.targetFrameRate},Newtonsoft.Json.Formatting.Indented));
+            File.WriteAllText(Path.Combine(directory,"environment.json"),Newtonsoft.Json.JsonConvert.SerializeObject(new{build=game.Simulation.Config.buildNumber,pid=process.Id,cpu=SystemInfo.processorType,gpu=SystemInfo.graphicsDeviceName,ramMB=SystemInfo.systemMemorySize,os=SystemInfo.operatingSystem,quality=QualitySettings.names[QualitySettings.GetQualityLevel()],vSync=QualitySettings.vSyncCount,frameLimit=Application.targetFrameRate,memoryCounter="Win32 GetProcessMemoryInfo / PROCESS_MEMORY_COUNTERS_EX"},Newtonsoft.Json.Formatting.Indented));
             File.WriteAllText(Path.Combine(directory,"memory.csv"),"wallSeconds,onlineSeconds,privateBytes,workingSetBytes,unityAllocated,unityReserved,monoUsed,monoHeap,gcUsed,objects,audioSources,fontAtlases,agents,defenders,ballSlots,activeAttacks,inventory,retainedAttackIds,historyBits,particles,width,height,foreground,unityFocused,paused,td\n");
             StartCoroutine(Prepare());
         }
@@ -54,9 +70,19 @@ namespace LazyKickers.UI
             if(game.Session.Paused&&!Click("Resume")){AbortPreparation("Workload resume unavailable");yield break;}
             if(!WorkloadValid()||game.Session.Paused||game.Session.Frozen||game.Session.SaveError!=null){AbortPreparation("Initial workload conditions not met");yield break;}
 #if UNITY_STANDALONE_WIN
-            Debug.Log("QA_PERFORMANCE_FOREGROUND_REQUEST accepted="+SetForegroundWindow(process.MainWindowHandle));
+            yield return new WaitForSecondsRealtime(1);process.Refresh();
+            Debug.Log("QA_PERFORMANCE_FOREGROUND_REQUEST handle="+process.MainWindowHandle.ToInt64()+" accepted="+SetForegroundWindow(process.MainWindowHandle));
 #endif
-            Debug.Log("QA_PERFORMANCE_WARMUP actualSeconds=60");yield return new WaitForSecondsRealtime(60);
+            Debug.Log("QA_PERFORMANCE_WARMUP needs=60_continuous_foreground_seconds initial_focus_click_is_preparation");
+            deadline=Time.realtimeSinceStartupAsDouble+300;double quietSince=-1;
+            while(quietSince<0||Time.realtimeSinceStartupAsDouble-quietSince<60)
+            {
+                if(Time.realtimeSinceStartupAsDouble>=deadline){AbortPreparation("Foreground quiet period unavailable within five minutes");yield break;}
+                if(!WorkloadValid()||game.Session.Paused||game.Session.Frozen||game.Session.SaveError!=null||game.Session.OfflineActive){AbortPreparation("Workload changed before timed measurement");yield break;}
+                if(!WindowInput.Active||Input.anyKeyDown)quietSince=-1;
+                else if(quietSince<0)quietSince=Time.realtimeSinceStartupAsDouble;
+                yield return null;
+            }
             began=lastFrame=Time.realtimeSinceStartupAsDouble;startOnline=game.Session.State.onlineSeconds;startTD=game.Session.State.lifetimeTD;
             nextMemory=0;measuring=true;Debug.Log("QA_PERFORMANCE_BEGIN actualSeconds=3600 frameSeconds=600");
             ScreenCapture.CaptureScreenshot(Path.Combine(directory,"measurement-start.png"));
@@ -109,7 +135,9 @@ namespace LazyKickers.UI
         // Probe and screenshot overhead remains in the following frame samples; it is never filtered out.
         void SampleMemory(double seconds)
         {
-            process.Refresh();var sim=game.Simulation;var ids=new HashSet<LazyKickers.Simulation.AttackId>();int bits=0,active=0;
+            bool memoryAvailable=ReadProcessMemory(out long privateBytes,out long workingBytes);
+            if(!memoryAvailable)Fail("Win32 process memory counters unavailable");
+            var sim=game.Simulation;var ids=new HashSet<LazyKickers.Simulation.AttackId>();int bits=0,active=0;
             foreach(var ball in sim.Balls)
             {
                 if(ball.attackId.sequence!=0)ids.Add(ball.attackId);if(ball.active)active++;
@@ -120,9 +148,9 @@ namespace LazyKickers.UI
             int objects=Resources.FindObjectsOfTypeAll<UnityEngine.Object>().Length,audio=GameAudio.Current.GetComponents<AudioSource>().Length;
             int atlases=Resources.Load<TMPro.TMP_FontAsset>("Fonts/UI-Japanese").atlasTextures.Length;
             if(audio!=13||atlases!=1)Fail("audio/font storage changed");
-            var values=new object[]{seconds.ToString("F3",CultureInfo.InvariantCulture),game.Session.State.onlineSeconds.ToString("F3",CultureInfo.InvariantCulture),process.PrivateMemorySize64,process.WorkingSet64,Profiler.GetTotalAllocatedMemoryLong(),Profiler.GetTotalReservedMemoryLong(),Profiler.GetMonoUsedSizeLong(),Profiler.GetMonoHeapSizeLong(),GC.GetTotalMemory(false),objects,audio,atlases,sim.AgentCount,sim.DefenseCount,sim.Balls.Length,sim.ActiveAttackCount,sim.Supply.Inventory,ids.Count,bits,effects.ActiveParticleCount,Screen.width,Screen.height,WindowInput.Active?1:0,Application.isFocused?1:0,game.Session.Paused?1:0,game.Session.State.lifetimeTD};
+            var values=new object[]{seconds.ToString("F3",CultureInfo.InvariantCulture),game.Session.State.onlineSeconds.ToString("F3",CultureInfo.InvariantCulture),privateBytes,workingBytes,Profiler.GetTotalAllocatedMemoryLong(),Profiler.GetTotalReservedMemoryLong(),Profiler.GetMonoUsedSizeLong(),Profiler.GetMonoHeapSizeLong(),GC.GetTotalMemory(false),objects,audio,atlases,sim.AgentCount,sim.DefenseCount,sim.Balls.Length,sim.ActiveAttackCount,sim.Supply.Inventory,ids.Count,bits,effects.ActiveParticleCount,Screen.width,Screen.height,WindowInput.Active?1:0,Application.isFocused?1:0,game.Session.Paused?1:0,game.Session.State.lifetimeTD};
             File.AppendAllText(Path.Combine(directory,"memory.csv"),string.Join(",",values)+"\n");
-            Debug.Log("QA_PERFORMANCE_MEMORY wall="+seconds+" private="+process.PrivateMemorySize64+" objects="+objects+" ids="+ids.Count+" bits="+bits);
+            Debug.Log("QA_PERFORMANCE_MEMORY wall="+seconds+" private="+privateBytes+" objects="+objects+" ids="+ids.Count+" bits="+bits);
         }
         IEnumerator Finish(double seconds)
         {

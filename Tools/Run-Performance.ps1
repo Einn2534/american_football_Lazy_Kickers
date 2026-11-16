@@ -1,4 +1,4 @@
-param([string]$BuildNumber='M7.9')
+param([string]$BuildNumber='M7.10')
 $ErrorActionPreference='Stop'
 if($BuildNumber -notmatch '^M[78]\.\d+$'){throw 'Invalid build identifier'}
 $taskRoot=Split-Path -Parent $PSScriptRoot
@@ -33,7 +33,7 @@ while(-not $taskPlayer.HasExited){
         if($taskLive -and $taskLive.Path -eq $taskExe){Stop-Process -Id $taskLive.Id;$taskRecord.terminatedAfterFailure=$true}
         break
     }
-    if($taskTimer.Elapsed.TotalSeconds -gt 4100){
+    if($taskTimer.Elapsed.TotalSeconds -gt 4500){
         $taskLive=Get-Process -Id $taskPlayer.Id -ErrorAction SilentlyContinue
         if($taskLive -and $taskLive.Path -eq $taskExe){Stop-Process -Id $taskLive.Id}
         throw 'Owned performance measurement timed out; all evidence retained'

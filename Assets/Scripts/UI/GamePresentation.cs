@@ -45,6 +45,7 @@ namespace LazyKickers.UI
         double nextStatus,nextReport,lastUpdateWall,lastSaveAttempt;
         readonly Stopwatch wall=new Stopwatch();
         bool firstReported;
+        string verificationPrefix;
         Action step;
         Func<bool> inputBoundary;
         public Func<DateTime> UtcNowProvider=()=>DateTime.UtcNow;
@@ -53,6 +54,11 @@ namespace LazyKickers.UI
         bool Blocked => Clock.Paused || Session.Frozen || UtilityOpen;
         public void Initialize(GameConfig config,GameSession session)
         {
+            verificationPrefix=config.verificationLabel==null?"":"短縮検証｜";
+#if UNITY_EDITOR || LAZYKICKERS_QA
+            if(QaPerformance.Requested)verificationPrefix="性能検証｜";
+            else if(Array.IndexOf(Environment.GetCommandLineArgs(),"-qaM7MaxUi")>=0)verificationPrefix="構成検証｜";
+#endif
             Session=session ?? throw new ArgumentNullException(nameof(session));
             Clock=new SimulationClock(config.rules);Clock.SetPaused(Session.Paused); step=Session.Step; ui=new UiFactory();
             audio=gameObject.AddComponent<GameAudio>();audio.Initialize(Session.State.settings,Session.State.currentLeague);
@@ -218,7 +224,7 @@ namespace LazyKickers.UI
             }
             stageInfo.text=$"TD {progress.td:N0} / {league.requiredTD:N0}\n累計収益 {progress.earnedCoins:N0} / {league.requiredCoins:N0} コイン";
             leagueInfo.text=$"L{s.currentLeague} {league.name}\n報酬{league.multiplier}倍・守備{Simulation.DefenseCount}人\n移動は無料。進捗は保持します。";
-            header.text=(c.verificationLabel==null?"":"短縮検証｜")+$"L{s.currentLeague} {league.name}　{s.coins:N0} コイン";
+            header.text=verificationPrefix+$"L{s.currentLeague} {league.name}　{s.coins:N0} コイン";
             metrics.text=$"{Simulation.Recent.CoinsPerSecond:F2} コイン/秒　{Simulation.Recent.TouchdownsPerMinute} TD/分\n{Simulation.AgentCount}人　シーズン更新 {s.prestigeCount}/3";
             for(int i=0;i<4;i++)roleLabels[i].text=RoleDescription(i);
             double supply=c.rules.baseSupply*Math.Pow(c.rules.supplyGrowth,s.levels[4]);

@@ -12,7 +12,8 @@ namespace LazyKickers.UI
     [DefaultExecutionOrder(-10000)]
     public sealed class QaStartup : MonoBehaviour
     {
-        static bool Flag(string name)=>Array.IndexOf(Environment.GetCommandLineArgs(),name)>=0;
+        static readonly string[] Arguments=Environment.GetCommandLineArgs();
+        static bool Flag(string name)=>Array.IndexOf(Arguments,name)>=0;
         public static bool ContinueRequested=>Flag("-qaContinue");
         public static bool Enabled=>Flag("-qaStart") || ContinueRequested;
         static bool ModeM2=>Flag("-qaM2");

@@ -12,3 +12,7 @@
 
 測定Player以外の3購入方針Playerが同時に動作する場合はそのPIDと条件を記録する。性能結果の解釈に必要な負荷条件として残し、他のユーザーアプリを停止しない。測定構成の不一致、保存エラー、不在精算、オンライン進行不足、採取欠落は不合格または測定不成立として保全する。短縮時計・加速実行・別環境の模擬は使わない。
 
+前面への最初のクリックは準備段階の入力として扱い、60秒連続で前面・無入力になってから採取を開始する。5分以内に確保できなければ準備失敗として終了し、背景の速いフレームを前面性能の合格にはしない。
+
+M7.9の初回試行ではMonoのProcess.PrivateMemorySize64/WorkingSet64が0だったため、そのカウンターは測定不能とした。M7.10以降はWindowsの[GetProcessMemoryInfo](https://learn.microsoft.com/en-us/windows/win32/api/psapi/nf-psapi-getprocessmemoryinfo)と[PROCESS_MEMORY_COUNTERS_EX](https://learn.microsoft.com/en-us/windows/win32/api/psapi/ns-psapi-process_memory_counters_ex)を使用する。PrivateUsageはそのプロセスのprivate commit、WorkingSetSizeはworking setとして別々に記録し、0/取得不能は不合格にする。Unity allocated/reserved/Mono/GCの各値も0を許さない。
+
