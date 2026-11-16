@@ -1,0 +1,87 @@
+{
+  "success": true,
+  "command": "command console get",
+  "data": {
+    "command": "console get",
+    "parameters": {
+      "level": "error",
+      "tail": "8"
+    },
+    "result": {
+      "entries": [
+        {
+          "seq": 65,
+          "timestampUtc": "2026-11-16T15:14:34.4165283Z",
+          "level": "error",
+          "logType": "Error",
+          "message": "Assets\\Scripts\\Tests\\EditMode\\SaveTests.cs(7,7): error CS0246: The type or namespace name 'Newtonsoft' could not be found (are you missing a using directive or an assembly reference?)",
+          "stackTrace": "",
+          "seeded": false
+        },
+        {
+          "seq": 66,
+          "timestampUtc": "2026-11-16T15:14:34.4165283Z",
+          "level": "error",
+          "logType": "Error",
+          "message": "Assets\\Scripts\\Tests\\EditMode\\SaveTests.cs(8,7): error CS0246: The type or namespace name 'Newtonsoft' could not be found (are you missing a using directive or an assembly reference?)",
+          "stackTrace": "",
+          "seeded": false
+        },
+        {
+          "seq": 70,
+          "timestampUtc": "2026-11-16T15:24:04.5804359Z",
+          "level": "error",
+          "logType": "Error",
+          "message": "Assets\\Scripts\\Tests\\PlayMode\\GameClockTests.cs(17,40): error CS0012: The type 'SaveStore' is defined in an assembly that is not referenced. You must add a reference to assembly 'LazyKickers.Save, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null'.",
+          "stackTrace": "",
+          "seeded": false
+        },
+        {
+          "seq": 73,
+          "timestampUtc": "2026-11-16T15:25:05.3999216Z",
+          "level": "error",
+          "logType": "Error",
+          "message": "All compiler errors have to be fixed before you can enter playmode!",
+          "stackTrace": "UnityEditor.SceneView:ShowCompileErrorNotification ()\n",
+          "seeded": false
+        },
+        {
+          "seq": 134,
+          "timestampUtc": "2026-11-16T16:11:32.8596066Z",
+          "level": "error",
+          "logType": "Error",
+          "message": "Error building Player because scripts are compiling",
+          "stackTrace": "",
+          "seeded": false
+        }
+      ],
+      "cursor": 134,
+      "session": "6507ac098a7d47278da43c0cfc0b161e",
+      "returned": 5,
+      "dropped": false,
+      "reset": false,
+      "counts": {
+        "error": 5,
+        "warn": 2,
+        "log": 127
+      },
+      "groundTruth": {
+        "sampledUtc": "2026-11-16T16:11:39.4145601Z",
+        "ageMs": 6,
+        "compilationFailed": false,
+        "compiling": false,
+        "consoleErrors": 1,
+        "consoleWarnings": 0,
+        "consoleLogs": 0,
+        "seeded": true
+      }
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "F:\\Unity\\american_football_Lazy_Kickers"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

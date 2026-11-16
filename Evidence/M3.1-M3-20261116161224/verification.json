@@ -1,0 +1,31 @@
+{
+  "build": "M3.1",
+  "seed": 1,
+  "verdict": "合格",
+  "L2EnteredWallSeconds": 167.481,
+  "coins": 248,
+  "td": 53,
+  "income": 630,
+  "spent": 382,
+  "blocks": 51,
+  "paidHires": [
+    2,
+    3,
+    0,
+    0
+  ],
+  "leagues": [
+    {
+      "td": 43,
+      "earnedCoins": 430,
+      "cleared": true
+    },
+    {
+      "td": 10,
+      "earnedCoins": 200,
+      "cleared": false
+    }
+  ],
+  "input": "automatic normal UI events",
+  "limits": "Real time and normal values. Automatic Button.onClick events, not physical clicks. Save checksum/ranges separately decoded by production SaveCodec."
+}

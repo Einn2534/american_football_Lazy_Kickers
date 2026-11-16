@@ -1,0 +1,12 @@
+{
+  "success": false,
+  "command": "unity command script eval",
+  "data": null,
+  "errors": [
+    {
+      "code": "COMMAND_FAILED",
+      "message": "Pipeline server returned 400 Bad Request: Command Execution Failed. RUNTIME_EXCEPTION: Runtime Error. Exception: Windowsビルドに失敗しました。\n  at LazyKickers.Editor.BuildProject.BuildTo (System.String output, System.Boolean qaHarness) [0x0021d] in F:\\Unity\\american_football_Lazy_Kickers\\Assets\\Editor\\BuildProject.cs:75 \r\n  at Script+<<Initialize>>d__0.MoveNext () [0x00007] in eval.cs:1 \r\n  at Unity.Pipeline.Compilation.EvalCodeCompiler.Run (Unity.Pipeline.Compilation.CompilationResult compilation, System.Boolean dryRun, System.Diagnostics.Stopwatch stopwatch, Unity.Pipeline.Telemetry.EvalAnalyticsDetails details) [0x00117] in .\\Library\\PackageCache\\com.unity.pipeline@178b93997022\\Runtime\\Compilation\\EvalCodeCompiler.cs:129 "
+    }
+  ],
+  "warnings": []
+}

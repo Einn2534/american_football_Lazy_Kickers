@@ -1,0 +1,18 @@
+{
+  "success": true,
+  "command": "command script eval",
+  "data": {
+    "command": "script eval",
+    "parameters": {
+      "code": "var c=LazyKickers.Core.GameConfig.Load(); var e=LazyKickers.Save.SaveCodec.Decode(System.IO.File.ReadAllText(\"Evidence/M3.2-M3-20261116161703/save.json\"),c); UnityEngine.Debug.Log(\"M3_ACTUAL_SAVE_VALID revision=\"+e.saveRevision+\" coins=\"+e.payload.coins+\" td=\"+e.payload.lifetimeTD+\" league=\"+e.payload.currentLeague+\" blocks=\"+e.payload.blocks);"
+    },
+    "result": null,
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "F:\\Unity\\american_football_Lazy_Kickers"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

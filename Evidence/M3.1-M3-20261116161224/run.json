@@ -1,0 +1,13 @@
+{
+  "build": "M3.1",
+  "profileTag": "M3-20261116161224",
+  "pid": 74684,
+  "startedUtc": "2026-11-16T16:12:25.1531832Z",
+  "input": "automatic normal UI events",
+  "seed": 1,
+  "log": "F:\\Unity\\american_football_Lazy_Kickers\\Evidence\\M3.1-M3-20261116161224\\player.log",
+  "finishedUtc": "2026-11-16T16:16:26.6295129Z",
+  "exitCode": 0,
+  "profile": "C:\\Users\\einn\\AppData\\LocalLow\\LazyKickersProject\\アメフト放置ゲーム\\Verification\\M3-20261116161224",
+  "saveSha256": "17DB51F0E12F09A6B31CB4DE4AA847637005730B1978336AC40A6B752BCF5E19"
+}
