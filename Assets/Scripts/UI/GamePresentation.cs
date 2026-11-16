@@ -24,9 +24,10 @@ namespace LazyKickers.UI
         public SimulationClock Clock { get; private set; }
         public double WallSeconds => wall.Elapsed.TotalSeconds;
         UiFactory ui;
-        TextMeshProUGUI header,saveStatus,pauseHeading;
+        TextMeshProUGUI header,saveStatus,pauseHeading,stageInfo,leagueInfo;
         FieldGraphic field;
-        GameObject teamPage,equipmentPage,pausePanel;
+        GameObject teamPage,equipmentPage,leaguePage,pausePanel;
+        readonly List<UnityEngine.UI.Button> leagueButtons=new List<UnityEngine.UI.Button>();
         UnityEngine.UI.Button resume,retrySave;
         readonly List<UnityEngine.UI.Button> controls=new List<UnityEngine.UI.Button>();
         readonly List<PurchaseView> purchases=new List<PurchaseView>();
@@ -49,16 +50,25 @@ namespace LazyKickers.UI
             fieldGo.transform.SetParent(frame,false);
             var aspect=fieldGo.GetComponent<UnityEngine.UI.AspectRatioFitter>(); aspect.aspectMode=UnityEngine.UI.AspectRatioFitter.AspectMode.FitInParent; aspect.aspectRatio=100f/60;
             field=fieldGo.GetComponent<FieldGraphic>(); field.raycastTarget=false; field.Simulation=Simulation;
-            ui.Label(bg,"RBが自動でボールを運びます。増員と強化で流れを改善。\nM2検証段階：守備・パス・不在精算・最終アートは後工程です。",27,new Vector2(.02f,.12f),new Vector2(.68f,.21f));
+            stageInfo=ui.Label(bg,"",25,new Vector2(.02f,.12f),new Vector2(.68f,.21f));
             saveStatus=ui.Label(bg,"",27,new Vector2(.02f,.01f),new Vector2(.68f,.11f));
             teamPage=ui.Panel("TeamPage",bg,Color.clear,new Vector2(.70f,.19f),new Vector2(.98f,.85f)).gameObject;
             equipmentPage=ui.Panel("EquipmentPage",bg,Color.clear,new Vector2(.70f,.19f),new Vector2(.98f,.85f)).gameObject;
+            leaguePage=ui.Panel("LeaguePage",bg,new Color(.065f,.12f,.17f),new Vector2(.70f,.19f),new Vector2(.98f,.85f)).gameObject;
+            leagueInfo=ui.Label(leaguePage.transform,"",27,new Vector2(.04f,.48f),new Vector2(.96f,.97f));
+            for(int n=1;n<=config.availableLeagues;n++)
+            {
+                int target=n;float bottom=.44f-(n-1)*.17f;
+                leagueButtons.Add(MainButton(leaguePage.transform,"MoveLeague"+n,"",new Vector2(.04f,bottom),new Vector2(.96f,bottom+.13f),()=>Session.EnqueueLeague(target)));
+            }
             for(int i=0;i<4;i++) BuildRoleCard(teamPage.transform,i,config);
             BuildEquipmentCard(equipmentPage.transform,4,.51f,config);
             BuildEquipmentCard(equipmentPage.transform,5,.02f,config);
             equipmentPage.SetActive(false);
-            MainButton(bg,"TeamTab","チーム",new Vector2(.70f,.86f),new Vector2(.835f,.90f),()=>ShowTab(true));
-            MainButton(bg,"EquipmentTab","設備",new Vector2(.845f,.86f),new Vector2(.98f,.90f),()=>ShowTab(false));
+            leaguePage.SetActive(false);
+            MainButton(bg,"TeamTab","チーム",new Vector2(.70f,.86f),new Vector2(.79f,.90f),()=>ShowTab(0));
+            MainButton(bg,"EquipmentTab","設備",new Vector2(.795f,.86f),new Vector2(.885f,.90f),()=>ShowTab(1));
+            MainButton(bg,"LeagueTab","リーグ",new Vector2(.89f,.86f),new Vector2(.98f,.90f),()=>ShowTab(2));
             MainButton(bg,"BuyOne","1",new Vector2(.70f,.13f),new Vector2(.79f,.18f),()=>SetAmount(PurchaseAmount.One));
             MainButton(bg,"BuyTen","10",new Vector2(.795f,.13f),new Vector2(.885f,.18f),()=>SetAmount(PurchaseAmount.Ten));
             MainButton(bg,"BuyMax","MAX",new Vector2(.89f,.13f),new Vector2(.98f,.18f),()=>SetAmount(PurchaseAmount.Max));
@@ -73,6 +83,7 @@ namespace LazyKickers.UI
             pausePanel=overlay.gameObject; pausePanel.SetActive(false);
             Simulation.Touchdown+=OnTouchdown;
             Session.Purchased+=OnPurchased;Session.Saved+=OnSaved;
+            Session.LeagueChanged+=OnLeagueChanged;
             lastSaveAttempt=Session.State.onlineSeconds; nextReport=60; wall.Start(); Refresh();
             UnityEngine.Debug.Log("GAME_SESSION build="+config.buildNumber+" coins="+Session.State.coins+" paidRB="+Session.State.paidHires[0]+" supply="+Session.State.levels[4]);
 #if UNITY_EDITOR || LAZYKICKERS_QA
@@ -103,7 +114,7 @@ namespace LazyKickers.UI
             var button=MainButton(parent,name,"",min,max,()=>Session.EnqueuePurchase(kind,index,amount));
             purchases.Add(new PurchaseView {kind=kind,index=index,button=button,text=button.GetComponentInChildren<TextMeshProUGUI>()});
         }
-        void ShowTab(bool team) { teamPage.SetActive(team); equipmentPage.SetActive(!team); }
+        void ShowTab(int tab) { teamPage.SetActive(tab==0); equipmentPage.SetActive(tab==1);leaguePage.SetActive(tab==2);Refresh(); }
         void SetAmount(PurchaseAmount value) { amount=value; Refresh(); }
         void Update()
         {
@@ -128,12 +139,21 @@ namespace LazyKickers.UI
         {
             if(Session==null)return;
             var state=Session.State; var config=Simulation.Config;
+            var league=config.leagues[state.currentLeague-1];var progress=state.leagues[state.currentLeague-1];
+            stageInfo.text=$"L{state.currentLeague}目標 TD {progress.td:N0}/{league.requiredTD:N0}　累計 {progress.earnedCoins:N0}/{league.requiredCoins:N0}\n"+(state.highestLeague>state.currentLeague?"次のリーグを解放しました。リーグタブから進むか、このまま稼げます。":"M3検証段階：守備とOL・L1〜2。パスと最終素材は後工程です。");
+            leagueInfo.text=$"L{state.currentLeague} {league.name}\n倍率{league.multiplier} / 守備{Simulation.DefenseCount}人\nTD {progress.td:N0}/{league.requiredTD:N0}\n累計 {progress.earnedCoins:N0}/{league.requiredCoins:N0}\n"+(progress.cleared?"クリア済み":"両方の目標でクリア")+"\n移動は無料。進捗を保持します。";
             header.text=$"アメフト放置ゲーム 1.0.0 / {config.buildNumber}    L{state.currentLeague}    {state.coins:N0} コイン    TD {state.lifetimeTD:N0}";
             for(int i=0;i<4;i++)roleLabels[i].text=$"{config.roles[i].name}  {config.roles[i].freeCount+state.paidHires[i]} / {config.roles[i].maxCount}人\n能力Lv{state.levels[i]}";
             supplyLabel.text=$"ボール供給 Lv{state.levels[4]}\n{config.rules.baseSupply*Math.Pow(config.rules.supplyGrowth,state.levels[4]):F2} 球 / 秒\n在庫 {Simulation.Supply.Inventory} / {config.rules.inventoryCap}";
             long reward=config.leagues[state.currentLeague-1].multiplier*(long)(config.rules.baseReward+state.levels[5])*(4+state.prestigeCount)/4;
             rewardLabel.text=$"TD報酬 Lv{state.levels[5]}\n1TD {reward:N0}コイン";
             foreach(var control in controls)control.interactable=!Blocked;
+            for(int i=0;i<leagueButtons.Count;i++)
+            {
+                var b=leagueButtons[i];int target=i+1;
+                b.GetComponentInChildren<TextMeshProUGUI>().text=$"L{target} "+(target==state.currentLeague?"現在地":target<=state.highestLeague?"無料で移動":"未解放");
+                b.interactable=!Blocked && target<=state.highestLeague && target!=state.currentLeague;
+            }
             foreach(var view in purchases)
             {
                 var quote=Session.Economy.Quote(state,view.kind,view.index,amount);
@@ -166,7 +186,8 @@ namespace LazyKickers.UI
         void Report(string tag)=>UnityEngine.Debug.Log(tag+" wall="+WallSeconds.ToString("F3",CultureInfo.InvariantCulture)+" sim="+Simulation.Seconds.ToString("F3",CultureInfo.InvariantCulture)+" td="+Session.State.lifetimeTD+" coins="+Session.State.coins+" roster="+Simulation.AgentCount);
         void OnPurchased(PurchaseKind kind,int index,PurchaseQuote quote)=>UnityEngine.Debug.Log("PURCHASE kind="+kind+" index="+index+" count="+quote.count+" cost="+quote.cost+" coins="+Session.State.coins);
         void OnSaved(long revision,string state)=>UnityEngine.Debug.Log("SAVE_SUCCESS revision="+revision+" session="+state+" coins="+Session.State.coins+" paidRB="+Session.State.paidHires[0]+" supply="+Session.State.levels[4]);
+        void OnLeagueChanged(int target){UnityEngine.Debug.Log("LEAGUE_MOVED target="+target+" coins="+Session.State.coins+" defenses="+Simulation.DefenseCount);Refresh();}
         void OnApplicationQuit(){if(Session!=null)Report("GAME_EXIT");}
-        void OnDestroy(){if(Session!=null){Simulation.Touchdown-=OnTouchdown;Session.Purchased-=OnPurchased;Session.Saved-=OnSaved;}ui?.Dispose();}
+        void OnDestroy(){if(Session!=null){Simulation.Touchdown-=OnTouchdown;Session.Purchased-=OnPurchased;Session.Saved-=OnSaved;Session.LeagueChanged-=OnLeagueChanged;}ui?.Dispose();}
     }
 }

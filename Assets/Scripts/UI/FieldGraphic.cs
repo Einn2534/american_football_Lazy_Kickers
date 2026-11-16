@@ -15,14 +15,23 @@ namespace LazyKickers.UI
             for (int i = 1; i < 10; i++) AddRect(mesh, area.xMin+area.width*i/10, area.yMin, 1.5f, area.height, new Color(1,1,1,.25f));
             for (int i = 1; i < 3; i++) AddRect(mesh, area.xMin, area.yMin+area.height*i/3, area.width, 1.5f, new Color(1,1,1,.35f));
             if (Simulation == null) return;
+            for(int i=0;i<Simulation.DefenseCount;i++)
+            {
+                var d=Simulation.Defenders[i];float x=area.xMin+(float)(d.previousX+(d.x-d.previousX)*Interpolation)/100*area.width;
+                float y=area.yMin+Simulation.Config.rules.lanes[d.lane]/60*area.height;
+                var color=d.blockRemaining>0?new Color(.65f,.55f,.8f):new Color(1,.32f,.32f);
+                AddRect(mesh,x-11,y-11,22,22,color);
+                if(d.blockRemaining>0)AddRect(mesh,x-16,y+15,32,4,new Color(1,.85f,.3f));
+            }
             for (int i = 0; i < Simulation.AgentCount; i++)
             {
                 var a = Simulation.Agents[i];
                 float x = area.xMin + (float)(a.previousX+(a.x-a.previousX)*Interpolation)/100*area.width;
-                float y = area.yMin + Simulation.Config.rules.lanes[a.lane]/60*area.height;
+                float offset=((a.id-1)%7-3)*.65f;
+                float y = area.yMin + (Simulation.Config.rules.lanes[a.lane]+offset)/60*area.height;
                 bool holding = a.state == AgentState.Carrying;
                 if (holding) AddRect(mesh,x-13,y-13,26,26,new Color(1,.85f,.35f));
-                AddRect(mesh,x-10,y-10,20,20,a.state == AgentState.Celebrating ? Color.white : new Color(.2f,.7f,1));
+                AddRect(mesh,x-10,y-10,20,20,a.state == AgentState.Celebrating ? Color.white : a.role==1?new Color(.45f,.95f,.6f):new Color(.2f,.7f,1));
                 if (holding) AddRect(mesh,x+7,y-4,12,8,new Color(.75f,.35f,.12f));
             }
         }

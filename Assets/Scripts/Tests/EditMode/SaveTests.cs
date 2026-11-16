@@ -32,6 +32,45 @@ namespace LazyKickers.Tests
         }
         GameState Funded(long coins=100) => new GameState {coins=coins,lifetimeIncome=100};
         void Reopen() { store.Dispose(); store=new SaveStore(directory,config,files); }
+        [Test] public void LaterStageReconcilesNextLeagueFromExistingClearsWhileInLowerLeague()
+        {
+            var state=Funded();state.highestLeague=2;state.leagues[0].cleared=state.leagues[1].cleared=true;
+            state.leagues[0].td=40;state.leagues[0].earnedCoins=400;state.leagues[1].td=300;state.leagues[1].earnedCoins=6000;
+            store.NewProfile(state);store.Dispose();
+            config.availableLeagues=3;store=new SaveStore(directory,config,files);store.Load();
+            var session=new GameSession(config,store.ReadCommittedState(),store);session.Step();
+            Assert.That(session.State.highestLeague,Is.EqualTo(3));Assert.That(session.State.currentLeague,Is.EqualTo(1));
+            Assert.That(session.SaveSnapshot("running"),Is.EqualTo(WriteStatus.Saved));
+            Assert.That(SaveCodec.Decode(File.ReadAllText(Main),config).payload.highestLeague,Is.EqualTo(3));
+        }
+        [Test] public void QA13_FreeReturnKeepsProgressAndUnlockedOlButClearsOldAttacks()
+        {
+            var state=Funded();state.currentLeague=state.highestLeague=2;state.roleUnlocked[1]=true;
+            state.paidHires[1]=1;state.leagues[1].td=10;state.leagues[1].earnedCoins=200;
+            store.NewProfile(state);var session=new GameSession(config,store.ReadCommittedState(),store);
+            for(int i=0;i<40;i++)session.Step();var oldBall=session.Simulation.Balls[session.Simulation.Agents[0].ballSlot];
+            Assert.That(session.EnqueueLeague(1),Is.True);Assert.That(session.EnqueuePurchase(LazyKickers.Economy.PurchaseKind.Hire,0,LazyKickers.Economy.PurchaseAmount.One),Is.False);
+            session.Step();Assert.That(session.State.currentLeague,Is.EqualTo(1));Assert.That(session.State.coins,Is.EqualTo(100));
+            Assert.That(session.State.roleUnlocked[1],Is.True);Assert.That(session.State.leagues[1].earnedCoins,Is.EqualTo(200));
+            Assert.That(session.Simulation.ActiveAttackCount,Is.Zero);Assert.That(session.Simulation.DefenseCount,Is.Zero);
+            Assert.That(session.Simulation.ResolveAttack(oldBall.attackId,oldBall.ballId,AttackResult.Touchdown),Is.False);
+            Assert.That(SaveCodec.Decode(File.ReadAllText(Main),config).payload.currentLeague,Is.EqualTo(1));
+            for(int i=0;i<220;i++)session.Step();Assert.That(session.State.coins,Is.GreaterThan(100));
+        }
+        [Test] public void LeagueMoveFailureOrUncertainCommitCannotPublishPartialState()
+        {
+            var state=Funded();state.highestLeague=2;store.NewProfile(state);
+            var session=new GameSession(config,store.ReadCommittedState(),store);
+            files.failWrite=true;session.EnqueueLeague(2);session.Step();
+            Assert.That(session.State.currentLeague,Is.EqualTo(1));Assert.That(session.State.roleUnlocked[1],Is.False);
+            Assert.That(SaveCodec.Decode(File.ReadAllText(Main),config).payload.currentLeague,Is.EqualTo(1));
+            files.failWrite=false;files.failReplaceAfterOnce=true;files.blockProbe=true;session.EnqueueLeague(2);session.Step();
+            Assert.That(session.Frozen,Is.True);Assert.That(session.State.currentLeague,Is.EqualTo(1));
+            files.blockProbe=false;Assert.That(session.SaveSnapshot("paused"),Is.EqualTo(WriteStatus.Saved));
+            Assert.That(session.State.currentLeague,Is.EqualTo(2));Assert.That(session.State.roleUnlocked[1],Is.True);
+            Assert.That(session.Simulation.DefenseCount,Is.EqualTo(3));
+            Assert.That(SaveCodec.Decode(File.ReadAllText(Main),config).payload.currentLeague,Is.EqualTo(2));
+        }
         [Test] public void RoundtripAndOneGenerationBackupUseRealFiles()
         {
             Assert.That(store.NewProfile(Funded()),Is.EqualTo(WriteStatus.Saved));

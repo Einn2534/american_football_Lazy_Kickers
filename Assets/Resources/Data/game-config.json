@@ -1,8 +1,9 @@
 {
   "contentVersion": "1.0.0",
-  "buildNumber": "M2.1",
+  "buildNumber": "M3.2",
   "schemaVersion": 1,
-  "saveReaderLevel": 2,
+  "saveReaderLevel": 3,
+  "availableLeagues": 2,
   "roles": [
     {
       "id": "rb",
@@ -672,6 +673,23 @@
       "target": 3
     }
   ],
+  "defenses": [
+    {
+      "id": "tackler",
+      "speed": 6,
+      "detection": 8
+    },
+    {
+      "id": "chaser",
+      "speed": 10,
+      "detection": 12
+    },
+    {
+      "id": "pass_guard",
+      "speed": 4,
+      "detection": 8
+    }
+  ],
   "rules": {
     "tickSeconds": 0.05,
     "maxCatchUp": 5,
@@ -702,6 +720,29 @@
     "offlineEfficiency": 0.5,
     "maxPrestige": 3,
     "moneyCap": 9000000000000000,
-    "rbSpeedPerLevel": 0.04
+    "rbSpeedPerLevel": 0.04,
+    "olSpeedPerLevel": 0.02,
+    "defenseRoam": 6,
+    "defenseLimitX": 95,
+    "defenseSingleX": 55,
+    "defenseFirstX": 25,
+    "defenseLastX": 90,
+    "blockRadius": 2,
+    "blockTimeout": 8,
+    "blockBase": 1.5,
+    "blockPerLevel": 0.1,
+    "blockPerDefense": 0.05,
+    "blockMin": 0.8,
+    "blockMax": 4,
+    "olRest": 1,
+    "blockResistance": 0.8,
+    "tackleRadius": 1.5,
+    "tackleCooldown": 1.5,
+    "tackleImmunity": 0.4,
+    "breakthroughBase": 0.45,
+    "breakthroughPerLevel": 0.02,
+    "breakthroughPerDefense": 0.03,
+    "breakthroughMin": 0.05,
+    "breakthroughMax": 0.85
   }
 }

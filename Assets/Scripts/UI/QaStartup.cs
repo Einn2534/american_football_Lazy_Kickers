@@ -15,6 +15,7 @@ namespace LazyKickers.UI
         public static bool ContinueRequested=>Flag("-qaContinue");
         public static bool Enabled=>Flag("-qaStart") || ContinueRequested;
         static bool ModeM2=>Flag("-qaM2");
+        static bool ModeM3=>Flag("-qaM3");
         public static string ProfileDirectory
         {
             get
@@ -30,6 +31,8 @@ namespace LazyKickers.UI
         bool capturedFirst,capturedEnd,firstBallReported,hireRequested,supplyRequested,growthCaptured,pauseRequested,quitRequested;
         long initialTD;
         double quitAt;
+        bool visitedL2,returnedL1,blockCaptured;
+        double enteredL2At;
         public static IEnumerator StartNewGame(UnityEngine.UI.Button button)=>Activate(button,"NewGame");
         public static IEnumerator Activate(UnityEngine.UI.Button button,string action)
         {
@@ -55,8 +58,50 @@ namespace LazyKickers.UI
             if(!capturedFirst && game.Session.State.lifetimeTD>initialTD)
             {capturedFirst=true;StartCoroutine(CaptureAfterUiRefresh("first-td.png"));}
             if(ModeM2){UpdateM2();return;}
+            if(ModeM3){UpdateM3();return;}
             if(!capturedEnd && game.WallSeconds>=600){capturedEnd=true;StartCoroutine(CaptureAfterUiRefresh("ten-minutes.png"));}
             if(game.WallSeconds>=605)Application.Quit();
+        }
+        void UpdateM3()
+        {
+            var state=game.Session.State;
+            if(pauseRequested)
+            {
+                if(!quitRequested && game.WallSeconds>=quitAt && game.Clock.Paused){quitRequested=true;Invoke("QuitGame");}
+                return;
+            }
+            if(!visitedL2 && state.currentLeague==2)
+            {
+                visitedL2=true;enteredL2At=game.WallSeconds;
+                Debug.Log("QA_M3_L2_ENTERED wall="+enteredL2At.ToString("F3",CultureInfo.InvariantCulture)+" coins="+state.coins);
+                StartCoroutine(CaptureAfterUiRefresh("l2-entered.png"));
+            }
+            if(visitedL2 && state.currentLeague==1)
+            {
+                if(!returnedL1)
+                {returnedL1=true;quitAt=game.WallSeconds+15;Debug.Log("QA_M3_RETURNED_L1 coins="+state.coins+" blocks="+state.blocks+" l2td="+state.leagues[1].td);StartCoroutine(CaptureAfterUiRefresh("returned-l1.png"));}
+                if(game.WallSeconds>=quitAt){pauseRequested=true;quitAt=game.WallSeconds+.3;Invoke("Pause");}
+                return;
+            }
+            if(game.Clock.Paused || game.Session.Frozen)return;
+            if(state.currentLeague==1)
+            {
+                if(state.highestLeague>=2){TryInvoke("LeagueTab");TryInvoke("MoveLeague2");return;}
+                if(state.paidHires[0]<2 && game.Session.Economy.Quote(state,PurchaseKind.Hire,0,PurchaseAmount.One).count>0)
+                {TryInvoke("TeamTab");TryInvoke("Hire0");return;}
+                if(state.paidHires[0]>=2 && state.levels[4]==0 && game.Session.Economy.Quote(state,PurchaseKind.Upgrade,4,PurchaseAmount.One).count>0)
+                {TryInvoke("EquipmentTab");TryInvoke("Upgrade4");}
+            }
+            else if(state.currentLeague==2)
+            {
+                if(state.paidHires[1]<3 && game.Session.Economy.Quote(state,PurchaseKind.Hire,1,PurchaseAmount.One).count>0)
+                {TryInvoke("TeamTab");TryInvoke("Hire1");}
+                if(!blockCaptured && state.blocks>=3)
+                {blockCaptured=true;StartCoroutine(CaptureAfterUiRefresh("ol-blocks.png"));}
+                if(state.paidHires[1]>=3 && state.blocks>=20 && state.leagues[1].td>=5 && game.WallSeconds-enteredL2At>=45)
+                {TryInvoke("LeagueTab");TryInvoke("MoveLeague1");}
+            }
+            if(game.WallSeconds>=590){Debug.LogError("QA_FAILURE: M3の通し操作が時間内に完了しません。");pauseRequested=true;quitAt=game.WallSeconds+.3;Invoke("Pause");}
         }
         void UpdateM2()
         {

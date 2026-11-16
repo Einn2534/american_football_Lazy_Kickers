@@ -75,10 +75,12 @@ namespace LazyKickers.Tests
         {
             const long cap = 9000000000000000;
             Assert.That(Amount.Add(cap - 3, long.MaxValue, cap), Is.EqualTo(cap));
-            var sim = Fresh(); sim.State.coins = cap - 1;
+            var sim = Fresh(); sim.State.coins = sim.State.lifetimeIncome = cap - 1;
             for (int i = 0; i < 200; i++) sim.Step();
             Assert.That(sim.State.coins, Is.EqualTo(cap));
-            Assert.That(sim.State.leagues[0].earnedCoins, Is.EqualTo(10));
+            Assert.That(sim.State.leagues[0].earnedCoins, Is.EqualTo(1));
+            Assert.That(sim.State.lifetimeIncome, Is.EqualTo(cap));
+            Assert.That(sim.State.lifetimeTD, Is.EqualTo(1));
         }
         [Test] public void ClockCarriesRemainderButDiscardsPausedTime()
         {

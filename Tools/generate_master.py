@@ -39,13 +39,20 @@ for n,(name,condition,target) in enumerate([
     ('10万回の得点','lifetimeTD',100000),('地区の王者','clearedLeague',4),
     ('チャンピオン','clearedLeague',8),('次のシーズンへ','prestige',1),('常勝チーム','prestige',3)],1):
     achievements.append(dict(id='ACH%02d'%n,name=name,condition=condition,target=target))
-data=dict(contentVersion='1.0.0',buildNumber='M2.1',schemaVersion=1,saveReaderLevel=2,roles=roles,upgrades=upgrades,leagues=leagues,achievements=achievements,
+data=dict(contentVersion='1.0.0',buildNumber='M3.2',schemaVersion=1,saveReaderLevel=3,availableLeagues=2,roles=roles,upgrades=upgrades,leagues=leagues,achievements=achievements,
+          defenses=[dict(id='tackler',speed=6,detection=8),dict(id='chaser',speed=10,detection=12),dict(id='pass_guard',speed=4,detection=8)],
           rules=dict(tickSeconds=0.05, maxCatchUp=5, fieldWidth=100, fieldHeight=60, lanes=[10,30,50],
                      startX=5, olStartX=12, baseWRWaitX=45, inventoryCap=50, ballPoolCap=160,
                      allyCap=200, defenseCap=30, baseSupply=0.5, supplyGrowth=1.12, baseReward=10,
                      celebrationSeconds=0.6, recoverySeconds=2, passPrepareSeconds=0.25, passSpeed=45,
                      saveInterval=30, suspendThreshold=10, offlineCap=28800, offlineEfficiency=0.5,
-                     maxPrestige=3, moneyCap=9000000000000000, rbSpeedPerLevel=0.04))
+                     maxPrestige=3, moneyCap=9000000000000000, rbSpeedPerLevel=0.04,
+                     olSpeedPerLevel=0.02, defenseRoam=6, defenseLimitX=95, defenseSingleX=55,
+                     defenseFirstX=25, defenseLastX=90, blockRadius=2, blockTimeout=8,
+                     blockBase=1.5, blockPerLevel=0.10, blockPerDefense=0.05, blockMin=0.8, blockMax=4,
+                     olRest=1, blockResistance=0.8, tackleRadius=1.5, tackleCooldown=1.5, tackleImmunity=0.4,
+                     breakthroughBase=0.45, breakthroughPerLevel=0.02, breakthroughPerDefense=0.03,
+                     breakthroughMin=0.05, breakthroughMax=0.85))
 assert sum(sum(x['prices']) for x in roles)==18585375
 assert sum(sum(x['prices']) for x in upgrades)==35463838
 target=ROOT/'Assets/Resources/Data/game-config.json'

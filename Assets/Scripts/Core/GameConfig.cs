@@ -39,16 +39,22 @@ namespace LazyKickers.Core
         public int baseReward, saveInterval, suspendThreshold, offlineCap;
         public double offlineEfficiency, rbSpeedPerLevel;
         public long moneyCap;
+        public double olSpeedPerLevel, defenseRoam, defenseLimitX, defenseSingleX, defenseFirstX, defenseLastX;
+        public double blockRadius, blockTimeout, blockBase, blockPerLevel, blockPerDefense, blockMin, blockMax;
+        public double olRest, blockResistance, tackleRadius, tackleCooldown, tackleImmunity;
+        public double breakthroughBase, breakthroughPerLevel, breakthroughPerDefense, breakthroughMin, breakthroughMax;
     }
+    [Serializable] public sealed class DefenseDefinition { public string id; public double speed, detection; }
     [Serializable] public sealed class GameConfig
     {
         public string contentVersion, buildNumber;
-        public int schemaVersion, saveReaderLevel;
+        public int schemaVersion, saveReaderLevel, availableLeagues;
         public RoleDefinition[] roles;
         public UpgradeDefinition[] upgrades;
         public LeagueDefinition[] leagues;
         public AchievementDefinition[] achievements;
         public Rules rules;
+        public DefenseDefinition[] defenses;
 
         public static GameConfig Load()
         {
@@ -62,8 +68,12 @@ namespace LazyKickers.Core
         {
             Require(contentVersion == "1.0.0" && schemaVersion == 1, "構成の版が一致しません。");
             Require(saveReaderLevel>=1 && saveReaderLevel<=8,"保存互換レベルが不正です。");
+            Require(availableLeagues>=1 && availableLeagues<=8,"工程リーグ範囲が不正です。");
             Require(roles?.Length == 4 && upgrades?.Length == 6 && leagues?.Length == 8 && achievements?.Length == 15, "定義数が一致しません。");
             Require(rules != null && rules.lanes?.Length == 3, "3レーンの定義が必要です。");
+            Require(defenses?.Length==3 && defenses[0].id=="tackler" && defenses[1].id=="chaser" && defenses[2].id=="pass_guard", "守備の定義が不正です。");
+            foreach(var d in defenses)Require(d.speed>0 && d.detection>0 && !double.IsInfinity(d.speed) && !double.IsInfinity(d.detection),"守備の速度/範囲が不正です。");
+            Require(rules.blockMin>0 && rules.blockMax>=rules.blockMin && rules.blockTimeout>0 && rules.blockResistance>0 && rules.olRest>0 && rules.tackleCooldown>0 && rules.tackleImmunity>0,"守備の待機が不正です。");
             Require(rules.lanes[0] == 10 && rules.lanes[1] == 30 && rules.lanes[2] == 50, "レーン座標が不正です。");
             Require(rules.fieldWidth == 100 && rules.fieldHeight == 60 && rules.startX == 5, "フィールド座標が不正です。");
             Require(rules.inventoryCap == 50 && rules.ballPoolCap == 160 && rules.allyCap == 200 && rules.defenseCap == 30, "構成上限が不正です。");

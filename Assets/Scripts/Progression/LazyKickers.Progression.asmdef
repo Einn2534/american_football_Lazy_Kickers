@@ -1,0 +1,5 @@
+{
+  "name": "LazyKickers.Progression",
+  "references": ["LazyKickers.Core"],
+  "autoReferenced": true
+}

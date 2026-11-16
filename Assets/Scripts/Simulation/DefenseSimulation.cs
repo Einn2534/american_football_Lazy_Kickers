@@ -1,0 +1,143 @@
+using System;
+using LazyKickers.Core;
+
+namespace LazyKickers.Simulation
+{
+    public struct DefenseRuntime
+    {
+        public int id, type, lane, reservedBy;
+        public double x, previousX, homeX, blockRemaining, resistanceRemaining, tackleCooldown, interceptCooldown;
+    }
+    public sealed partial class FootballSimulation
+    {
+        public readonly DefenseRuntime[] Defenders;
+        public int DefenseCount { get; private set; }
+        public long TackleAttempts { get; private set; }
+        public long Breakthroughs { get; private set; }
+        public long RandomDrawCount { get; private set; }
+        uint randomState;
+        double Draw()
+        {
+            uint x=randomState; x^=x<<13; x^=x>>17; x^=x<<5; randomState=x;
+            RandomDrawCount++;return x/4294967296.0;
+        }
+        static double Clamp(double value,double min,double max)=>Math.Max(min,Math.Min(max,value));
+        static double Toward(double value,double target,double step)=>value<target?Math.Min(value+step,target):Math.Max(value-step,target);
+        void BuildDefense()
+        {
+            Array.Clear(Defenders,0,Defenders.Length); DefenseCount=0;
+            var counts=Config.leagues[State.currentLeague-1].defenseCounts;
+            int perLane=(counts[0]+counts[1]+counts[2])/3;
+            for(int lane=0;lane<3;lane++)
+            {
+                int ordinal=0;
+                for(int type=0;type<3;type++)for(int n=0;n<counts[type]/3;n++)
+                {
+                    double x=perLane==1?Config.rules.defenseSingleX:Config.rules.defenseFirstX+(Config.rules.defenseLastX-Config.rules.defenseFirstX)*ordinal/(perLane-1);
+                    int index=DefenseCount++;
+                    Defenders[index]=new DefenseRuntime {id=index+1,type=type,lane=lane,x=x,previousX=x,homeX=x,reservedBy=-1};ordinal++;
+                }
+            }
+        }
+        void UpdateDefenseTimers(double dt)
+        {
+            for(int i=0;i<DefenseCount;i++)
+            {
+                ref var d=ref Defenders[i];d.previousX=d.x;
+                d.tackleCooldown=Math.Max(0,d.tackleCooldown-dt);d.interceptCooldown=Math.Max(0,d.interceptCooldown-dt);
+                d.resistanceRemaining=Math.Max(0,d.resistanceRemaining-dt);
+                if(d.blockRemaining<=0)continue;
+                d.blockRemaining=Math.Max(0,d.blockRemaining-dt);
+                if(d.blockRemaining>1e-9)continue;
+                d.blockRemaining=0;d.resistanceRemaining=Config.rules.blockResistance;
+                int blocker=d.reservedBy;d.reservedBy=-1;
+                if(blocker>=0 && blocker<AgentCount && Agents[blocker].targetDefense==i)
+                {
+                    Agents[blocker].targetDefense=-1;Agents[blocker].state=AgentState.Recovering;
+                    Agents[blocker].stateRemaining=Config.rules.olRest;
+                }
+            }
+        }
+        bool CanReserve(int defense,int agent)
+        {
+            ref var d=ref Defenders[defense];
+            return d.lane==Agents[agent].lane && d.blockRemaining<=0 && d.resistanceRemaining<=1e-9 && (d.reservedBy<0 || d.reservedBy==agent);
+        }
+        void ReleaseReservation(int agent)
+        {
+            int target=Agents[agent].targetDefense;
+            if(target>=0 && target<DefenseCount && Defenders[target].reservedBy==agent)Defenders[target].reservedBy=-1;
+            Agents[agent].targetDefense=-1;Agents[agent].reservationSeconds=0;
+        }
+        void MoveDefenseAndBlockers(double dt)
+        {
+            for(int i=0;i<DefenseCount;i++)
+            {
+                ref var d=ref Defenders[i];if(d.blockRemaining>0)continue;
+                var definition=Config.defenses[d.type];int nearest=-1;double distance=double.MaxValue;
+                for(int n=0;n<AgentCount;n++)
+                {
+                    var a=Agents[n];if(a.state!=AgentState.Carrying || a.lane!=d.lane)continue;
+                    double gap=Math.Abs(a.x-d.x);
+                    if(gap<=definition.detection && (gap<distance || (gap==distance && (nearest<0 || a.id<Agents[nearest].id)))){nearest=n;distance=gap;}
+                }
+                double target=nearest<0?d.homeX:Agents[nearest].x;
+                target=Clamp(target,d.homeX-Config.rules.defenseRoam,Math.Min(Config.rules.defenseLimitX,d.homeX+Config.rules.defenseRoam));
+                d.x=Toward(d.x,target,definition.speed*dt);
+            }
+            // Stable role IDs also define the order of simultaneous reservation attempts.
+            for(int ordinal=1;ordinal<=Config.roles[1].maxCount;ordinal++)
+            {
+                int i=-1;for(int n=0;n<AgentCount;n++)if(Agents[n].id==1000+ordinal){i=n;break;}
+                if(i<0)break;
+                ref var a=ref Agents[i];if(a.state!=AgentState.Seeking)continue;
+                if(a.targetDefense>=0)
+                {
+                    a.reservationSeconds+=dt;
+                    if(!CanReserve(a.targetDefense,i) || a.reservationSeconds+1e-9>=Config.rules.blockTimeout)ReleaseReservation(i);
+                }
+                if(a.targetDefense<0)
+                {
+                    int candidate=-1;double distance=double.MaxValue;
+                    for(int n=0;n<DefenseCount;n++)if(CanReserve(n,i))
+                    {
+                        double gap=Math.Abs(Defenders[n].x-a.x);
+                        if(gap<distance || (gap==distance && (candidate<0 || Defenders[n].id<Defenders[candidate].id))){candidate=n;distance=gap;}
+                    }
+                    if(candidate>=0){a.targetDefense=candidate;a.reservationSeconds=0;Defenders[candidate].reservedBy=i;}
+                }
+                if(a.targetDefense>=0)a.x=Toward(a.x,Defenders[a.targetDefense].x,Config.roles[1].baseSpeed*(1+Config.rules.olSpeedPerLevel*State.levels[1])*dt);
+            }
+        }
+        void BeginBlocks()
+        {
+            for(int i=0;i<AgentCount;i++)
+            {
+                ref var a=ref Agents[i];if(a.role!=1 || a.state!=AgentState.Seeking || a.targetDefense<0)continue;
+                ref var d=ref Defenders[a.targetDefense];
+                if(!CanReserve(a.targetDefense,i) || Math.Abs(d.x-a.x)>Config.rules.blockRadius)continue;
+                d.blockRemaining=Clamp(Config.rules.blockBase+Config.rules.blockPerLevel*State.levels[1]-Config.rules.blockPerDefense*Config.leagues[State.currentLeague-1].defenseRating,Config.rules.blockMin,Config.rules.blockMax);
+                a.state=AgentState.Blocking;State.blocks=Amount.Add(State.blocks,1,Config.rules.moneyCap);
+            }
+        }
+        void ResolveTackles()
+        {
+            for(int i=0;i<AgentCount;i++)
+            {
+                ref var a=ref Agents[i];if(a.state!=AgentState.Carrying || a.immunitySeconds>1e-9)continue;
+                ref var ball=ref Balls[a.ballSlot];int candidate=-1;double distance=double.MaxValue;
+                for(int n=0;n<DefenseCount;n++)
+                {
+                    var d=Defenders[n];if(d.lane!=a.lane || d.blockRemaining>0 || d.tackleCooldown>1e-9 || (ball.tackledDefenses&(1u<<n))!=0)continue;
+                    double gap=Math.Abs(d.x-a.x);
+                    if(gap<=Config.rules.tackleRadius && (gap<distance || (gap==distance && (candidate<0 || d.id<Defenders[candidate].id)))){candidate=n;distance=gap;}
+                }
+                if(candidate<0)continue;
+                ball.tackledDefenses|=1u<<candidate;Defenders[candidate].tackleCooldown=Config.rules.tackleCooldown;TackleAttempts++;
+                double probability=Clamp(Config.rules.breakthroughBase+Config.rules.breakthroughPerLevel*State.levels[a.role]-Config.rules.breakthroughPerDefense*Config.leagues[State.currentLeague-1].defenseRating,Config.rules.breakthroughMin,Config.rules.breakthroughMax);
+                if(Draw()<probability){a.immunitySeconds=Config.rules.tackleImmunity;Breakthroughs++;}
+                else ResolveAttack(ball.attackId,ball.ballId,AttackResult.Failed);
+            }
+        }
+    }
+}
