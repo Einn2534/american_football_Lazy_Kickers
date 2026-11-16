@@ -34,9 +34,25 @@ namespace LazyKickers.Core
             Require(Unit(settings.masterVolume) && Unit(settings.musicVolume) && Unit(settings.effectsVolume),"音量が不正です。");
             Require(settings.width>=1280 && settings.height>=720 && settings.width<=7680 && settings.height<=4320,"解像度が不正です。");
             Require(settings.uiScale==100 || settings.uiScale==125 || settings.uiScale==150,"UI倍率が不正です。");
-            Length(s.offline.baseBuckets,300); FiniteNonnegative(s.offline.baseCoinsPerSecond); FiniteNonnegative(s.offline.sampleSeconds);
+            Length(s.offline.baseBuckets,300);Length(s.offline.tickBuckets,6000); FiniteNonnegative(s.offline.baseCoinsPerSecond); FiniteNonnegative(s.offline.sampleSeconds);
             Require(s.offline.sampleSeconds<=300 && s.offline.claimSequence>=0 && s.offline.sampleSecond>=0,"収益サンプルが不正です。");
+            Require(s.offline.sampleTicks>=0 && s.offline.sampleTicks<=6000 && s.offline.bucketTicks>=0 && s.offline.bucketTicks<=20,"収益サンプルの更新数が不正です。");
+            Require(s.offline.baseRateDenominatorTicks==0 || (s.offline.baseRateDenominatorTicks>=1200 && s.offline.baseRateDenominatorTicks<=6000),"基準率の分母が不正です。");
+            Require(s.offline.baseCoinsNumerator>=0 && s.offline.baseCoinsNumerator<=c.rules.moneyCap*300 && s.offline.baseCoinsPerSecond<=c.rules.moneyCap,"基準収益が不正です。");
             foreach (long value in s.offline.baseBuckets) Money(value,c);
+            Require(s.offline.tickCursor>=-1 && s.offline.tickCursor<6000,"収益記録の位置が不正です。");
+            Require((s.offline.sampleTicks==0 && s.offline.tickCursor==-1)||(s.offline.sampleTicks>0 && s.offline.tickCursor>=0),"収益記録の時刻が不正です。");
+            for(int bucket=0;bucket<300;bucket++)
+            {
+                long sum=0;
+                for(int tick=0;tick<20;tick++)
+                {
+                    long value=s.offline.tickBuckets[bucket*20+tick];Money(value,c);
+                    Require(value<=c.rules.moneyCap-sum,"収益記録の合計が不正です。");sum+=value;
+                }
+                if(s.offline.sampleTicks>0)Require(sum==s.offline.baseBuckets[bucket],"秒記録と更新記録が一致しません。");
+                else Require(sum==0,"未計測の更新記録が不正です。");
+            }
         }
         public static DateTime ParseUtc(string value)
         {

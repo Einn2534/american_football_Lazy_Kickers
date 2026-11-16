@@ -49,9 +49,15 @@ namespace LazyKickers.Core
         public long claimSequence, sampleSecond;
         public long[] baseBuckets = new long[300];
         public bool observed;
+        public int sampleTicks,bucketTicks,baseRateDenominatorTicks;
+        public long baseCoinsNumerator;
+        public int tickCursor=-1;
+        public long[] tickBuckets=new long[6000];
         public void ResetSamples()
         {
             baseCoinsPerSecond = 0; sampleSeconds = 0; sampleSecond = 0; observed = false;
+            sampleTicks=bucketTicks=baseRateDenominatorTicks=0;baseCoinsNumerator=0;
+            tickCursor=-1;Array.Clear(tickBuckets,0,tickBuckets.Length);
             Array.Clear(baseBuckets, 0, baseBuckets.Length);
         }
     }

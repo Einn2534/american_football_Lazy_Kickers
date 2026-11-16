@@ -102,6 +102,7 @@ namespace LazyKickers.Simulation
             double dt = Config.rules.tickSeconds;
             State.onlineSeconds += dt;
             State.seasonSeconds += dt;
+            IncomeSamples.AdvanceTick(State.offline);
             for (int i = 0; i < AgentCount; i++)
             {
                 ref var a = ref Agents[i]; a.previousX = a.x;
@@ -188,6 +189,7 @@ namespace LazyKickers.Simulation
             {
                 var league = Config.leagues[State.currentLeague - 1];
                 long reward = league.multiplier * (long)(Config.rules.baseReward + State.levels[5]) * (4 + State.prestigeCount) / 4;
+                IncomeSamples.RecordBaseReward(State.offline,reward,Config.rules.moneyCap);
                 long cap = Config.rules.moneyCap;
                 reward=Math.Min(reward,cap-State.coins);
                 State.coins = Amount.Add(State.coins, reward, cap);

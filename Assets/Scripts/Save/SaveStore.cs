@@ -107,6 +107,7 @@ namespace LazyKickers.Save
                 }
                 var envelope=new SaveEnvelope { minimumReaderLevel=config.saveReaderLevel,saveId=reset?Guid.NewGuid().ToString("N"):current?.saveId ?? Guid.NewGuid().ToString("N"),
                     saveRevision=reset?1:Revision+1,payload=SaveCodec.Clone(snapshot),preservedPreviousFiles=preserved };
+                IncomeSamples.FreezeRate(envelope.payload.offline);
                 string encoded=SaveCodec.Encode(envelope,config);
                 files.WriteFlushed(temp,encoded);
                 var verified=SaveCodec.Decode(files.Read(temp),config);
@@ -136,8 +137,8 @@ namespace LazyKickers.Save
             {
                 if(files.Exists(main))
                 {
-                    string hash=files.HashFile(main);
-                    if(hash==pendingHash) { SaveCodec.Decode(files.Read(main),config); ConfirmPending(); return WriteStatus.Saved; }
+                    var snapshot=files.ReadSnapshot(main);string hash=snapshot.hash;
+                    if(hash==pendingHash) { SaveCodec.Decode(snapshot.text,config); ConfirmPending(); return WriteStatus.Saved; }
                     if(hash!=mainHash) { Error="保存の確定を確認できません。ファイルを保全して再試行してください。"; return WriteStatus.Uncertain; }
                 }
                 else if(mainHash!=null) { Error="保存の確定を確認できません。再試行してください。"; return WriteStatus.Uncertain; }

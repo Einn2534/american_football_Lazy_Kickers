@@ -66,7 +66,10 @@ namespace LazyKickers.UI
         {
             if(!CanContinue) return false;
             var candidate=new GameSession(config,Store.ReadCommittedState(),Store);
-            if(candidate.SaveSnapshot("running")!=WriteStatus.Saved) { Error=candidate.SaveError; return false; }
+            var state=candidate.State;
+            if(!candidate.BeginOfflineSettlement(StateValidation.ParseUtc(state.accountedThroughUtc),DateTime.UtcNow,state.lastSessionState=="paused",false))
+            {Error="不在精算を開始できません。保存を確認してください。";return false;}
+            candidate.RetryOfflineSettlement();
             Session=candidate; Error=null; EnterGame(); return true;
         }
         public void RetryStart()
@@ -97,6 +100,7 @@ namespace LazyKickers.UI
         public bool ReturnToTitle()
         {
             if(Session==null) return false;
+            if(!Session.PrepareExternalCommand())return false;
             Session.SetPaused(true);
             if(Session.SaveSnapshot("paused")!=WriteStatus.Saved) { Error=Session.SaveError; return false; }
             Error=null; SceneManager.LoadScene("Title"); return true;
@@ -105,6 +109,7 @@ namespace LazyKickers.UI
         {
             if(Store?.HasPending==true && PendingNewGame) { Error="新規開始の保存確定を再試行してください。"; return false; }
             if(Session==null || !HasPlayed) return true;
+            if(!Session.PrepareExternalCommand())return false;
             Session.SetPaused(true);
             bool saved=Session.SaveSnapshot("exited")==WriteStatus.Saved;
             if(!saved) Error=Session.SaveError; return saved;

@@ -6,12 +6,13 @@ using LazyKickers.Progression;
 
 namespace LazyKickers.Simulation
 {
-    public sealed class GameSession
+    public sealed partial class GameSession
     {
         struct PurchaseCommand { public PurchaseKind kind; public int index, league; public PurchaseAmount amount; }
         readonly PurchaseCommand[] commands=new PurchaseCommand[64];
         readonly GameConfig config;
         readonly SaveStore store;
+        readonly Func<DateTime> utcNow;
         int head,count;
         bool saving,transitionQueued;
         GameState pendingTransition;
@@ -21,7 +22,7 @@ namespace LazyKickers.Simulation
         public readonly FootballSimulation Simulation;
         public readonly EconomyService Economy;
         public bool Paused { get; private set; }
-        public bool Frozen => store?.HasPending ?? false;
+        public bool Frozen => (store?.HasPending ?? false) || OfflinePending;
         public string SaveError { get; private set; }
         public string LastSuccessUtc => store?.LastSuccessUtc;
         public PurchaseQuote LastPurchase { get; private set; }
@@ -31,18 +32,23 @@ namespace LazyKickers.Simulation
         public event Action<int> LeagueCleared;
         public event Action<int> PrestigeChanged;
         public event Action ResultConfirmed;
-        public GameSession(GameConfig config,GameState state,SaveStore store=null)
+        public event Action SaveAttemptFinished;
+        public Func<bool> BeforeExternalCommand;
+        public bool PrepareExternalCommand()=>BeforeExternalCommand?.Invoke()??true;
+        public GameSession(GameConfig config,GameState state,SaveStore store=null,Func<DateTime> utcNow=null)
         {
-            this.config=config; State=state; this.store=store;
+            this.config=config; State=state; this.store=store;this.utcNow=utcNow??(()=>DateTime.UtcNow);
             Economy=new EconomyService(config); Simulation=new FootballSimulation(config,state);
         }
         public bool EnqueuePurchase(PurchaseKind kind,int index,PurchaseAmount amount)
         {
+            if(!PrepareExternalCommand())return false;
             if(Paused || Frozen || saving || transitionQueued || count==commands.Length) return false;
             commands[(head+count)%commands.Length]=new PurchaseCommand { kind=kind,index=index,amount=amount }; count++; return true;
         }
         public bool EnqueueLeague(int target)
         {
+            if(!PrepareExternalCommand())return false;
             if(Paused || Frozen || saving || transitionQueued || count==commands.Length || !ProgressionService.CanMove(config,State,target))return false;
             commands[(head+count)%commands.Length]=new PurchaseCommand {league=target};count++;transitionQueued=true;return true;
         }
@@ -79,20 +85,22 @@ namespace LazyKickers.Simulation
         public bool CanPrestige(string seasonId)=>ProgressionService.CanPrestige(config,State,seasonId);
         public WriteStatus ConfirmPrestige(string seasonId)
         {
-            if(store==null || saving || Frozen || transitionQueued || count>0 || !CanPrestige(seasonId))return WriteStatus.Failed;
+            if(!PrepareExternalCommand())return WriteStatus.Failed;
+            if(store==null || saving || Frozen || OfflineActive || transitionQueued || count>0 || !CanPrestige(seasonId))return WriteStatus.Failed;
             var candidate=SaveCodec.Clone(State);ProgressionService.ApplyPrestige(candidate);
             return CommitImportant(candidate,TransitionKind.Prestige);
         }
         public WriteStatus ConfirmResult(string seasonId)
         {
-            if(store==null || saving || Frozen || transitionQueued || count>0 || seasonId!=State.seasonId || !State.champion)return WriteStatus.Failed;
+            if(!PrepareExternalCommand())return WriteStatus.Failed;
+            if(store==null || saving || Frozen || OfflineActive || transitionQueued || count>0 || seasonId!=State.seasonId || !State.champion)return WriteStatus.Failed;
             if(State.seasonResultSeen)return WriteStatus.Saved;
             var candidate=SaveCodec.Clone(State);candidate.firstEndingSeen=candidate.seasonResultSeen=true;
             return CommitImportant(candidate,TransitionKind.Result);
         }
         WriteStatus CommitImportant(GameState candidate,TransitionKind kind)
         {
-            candidate.savedAtUtc=candidate.accountedThroughUtc=DateTime.UtcNow.ToString("O");
+            candidate.savedAtUtc=candidate.accountedThroughUtc=UtcNow().ToString("O");
             candidate.lastSessionState=Paused?"paused":"running";
             saving=true;
             try
@@ -102,7 +110,7 @@ namespace LazyKickers.Simulation
                 else {SaveError=store.Error;if(result==WriteStatus.Uncertain){pendingTransition=candidate;pendingKind=kind;}}
                 return result;
             }
-            finally {saving=false;}
+            finally {saving=false;SaveAttemptFinished?.Invoke();}
         }
         void PublishTransition(TransitionKind kind)
         {
@@ -119,6 +127,8 @@ namespace LazyKickers.Simulation
         }
         public void SetPaused(bool value)
         {
+            if(!value && OfflineActive)return;
+            if(!PrepareExternalCommand())return;
             // A pause is also an input boundary: settle earlier commands without advancing time.
             // A modal must never strand an unprocessed purchase or league change behind its pause.
             if(value && !Paused && !Frozen && !saving)ProcessCommands();
@@ -126,8 +136,12 @@ namespace LazyKickers.Simulation
         }
         public WriteStatus SaveSnapshot(string sessionState)
         {
+            if(OfflinePending){SaveError="不在精算の保存を再試行してください。進行と通常保存を停止しています。";return WriteStatus.Failed;}
+            if(OfflineClosing){SaveError="結果を閉じる保存の確定を再試行してください。";return WriteStatus.Failed;}
+            if(OfflineActive && sessionState=="running"){SaveError="不在精算の結果を閉じてから再開してください。";return WriteStatus.Failed;}
             if(store==null) { SaveError="保存先が接続されていません。"; return WriteStatus.Failed; }
             if(saving) return WriteStatus.Failed;
+            if(!PrepareExternalCommand())return WriteStatus.Failed;
             saving=true;
             try
             {
@@ -138,9 +152,10 @@ namespace LazyKickers.Simulation
                     if(result!=WriteStatus.Saved) {if(result==WriteStatus.Failed)pendingTransition=null; SaveError=store.Error; return result; }
                     if(pendingTransition!=null)PublishTransition(pendingKind);else ApplySaveMetadata();
                 }
+                IncomeSamples.FreezeRate(State.offline);
                 var snapshot=SaveCodec.Clone(State);
                 snapshot.lastSessionState=sessionState;
-                snapshot.savedAtUtc=snapshot.accountedThroughUtc=DateTime.UtcNow.ToString("O");
+                snapshot.savedAtUtc=snapshot.accountedThroughUtc=UtcNow().ToString("O");
                 result=store.Save(snapshot);
                 if(result==WriteStatus.Saved)
                 {
@@ -149,12 +164,16 @@ namespace LazyKickers.Simulation
                 else SaveError=store.Error;
                 return result;
             }
-            finally { saving=false; }
+            finally { saving=false;SaveAttemptFinished?.Invoke(); }
         }
         void ApplySaveMetadata()
         {
             var committed=store.ReadCommittedState();
             State.savedAtUtc=committed.savedAtUtc; State.accountedThroughUtc=committed.accountedThroughUtc; State.lastSessionState=committed.lastSessionState;
+        }
+        DateTime UtcNow()
+        {
+            var now=utcNow();if(now.Kind!=DateTimeKind.Utc)throw new InvalidOperationException("UTC clock required");return now;
         }
     }
 }

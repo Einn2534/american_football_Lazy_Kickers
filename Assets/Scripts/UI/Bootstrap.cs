@@ -49,7 +49,8 @@ namespace LazyKickers.UI
             EventSystem.current.SetSelectedGameObject(host.CanContinue?continued.gameObject:start.gameObject);
             if(host.Duplicate) StartCoroutine(ExitDuplicate());
 #if UNITY_EDITOR || LAZYKICKERS_QA
-            if(QaStartup.Enabled && host.Store!=null)
+            if(QaTitleProbe.Requested)gameObject.AddComponent<QaTitleProbe>().Initialize(host);
+            else if(QaStartup.Enabled && host.Store!=null)
             {
                 if(QaStartup.ContinueRequested && host.CanContinue)StartCoroutine(QaStartup.Activate(continued,"Continue"));
                 else if(!QaStartup.ContinueRequested && !host.Store.HasFiles)StartCoroutine(QaStartup.StartNewGame(start));

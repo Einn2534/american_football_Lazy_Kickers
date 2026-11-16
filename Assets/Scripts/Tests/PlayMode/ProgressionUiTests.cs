@@ -17,12 +17,13 @@ namespace LazyKickers.Tests
         SaveStore store;
         GameObject owner;
         GamePresentation game;
-        void Create(int prestige)
+        void Create(int prestige,bool resultSeen=false)
         {
             directory=Path.Combine(Path.GetTempPath(),"LazyKickersTests",System.Guid.NewGuid().ToString("N"));
             var c=GameConfig.Load();var s=new GameState {currentLeague=8,highestLeague=8,champion=true,prestigeCount=prestige,firstEndingSeen=prestige>0,firstClearSeconds=100,
                 roleUnlocked=new[]{true,true,true,true},coins=123,lifetimeIncome=50000000,seasonIncome=50000000,lifetimeTD=50000,seasonTD=50000};
             s.leagues[7]=new LeagueProgress {td=50000,earnedCoins=50000000,cleared=true};s.seasonRoleTD[0]=s.roleTD[0]=50000;
+            s.seasonResultSeen=resultSeen;s.firstEndingSeen|=resultSeen;
             store=new SaveStore(directory,c);store.Load();Assert.That(store.NewProfile(s),Is.EqualTo(WriteStatus.Saved));
             owner=new GameObject("TestProgression",typeof(GamePresentation));game=owner.GetComponent<GamePresentation>();
             game.Initialize(c,new GameSession(c,store.ReadCommittedState(),store));
@@ -91,6 +92,60 @@ namespace LazyKickers.Tests
             Button("EndingNextSeason").onClick.Invoke();Assert.That(GameObject.Find("Resume"),Is.Null);
             CheckNavigationStaysInside("PrestigePanel","CancelPrestige");game.SetPaused(false);Assert.That(game.Clock.Paused,Is.True);
             tick=game.Simulation.Tick;yield return new WaitForSecondsRealtime(.15f);Assert.That(game.Simulation.Tick,Is.EqualTo(tick));
+        }
+        [UnityTest] public IEnumerator QA19_SameProcessGapUsesLastProcessedUtcInsteadOfSavedTimestamp()
+        {
+            Create(0,true);var saved=StateValidation.ParseUtc(game.Session.State.accountedThroughUtc);
+            var now=saved.AddSeconds(29);game.UtcNowProvider=()=>now;yield return null;yield return null;
+            Assert.That(game.LastProcessedUtc,Is.EqualTo(now));long tick=game.Simulation.Tick;now=now.AddSeconds(600);
+            var method=typeof(GamePresentation).GetMethod("DetectInterruption",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic);
+            Assert.That((bool)method.Invoke(game,new object[]{600.0,now}),Is.True);
+            Assert.That(game.Session.OfflineResult.eligibleSeconds,Is.EqualTo(600));
+            Assert.That(game.Simulation.Tick,Is.EqualTo(tick),"No catch-up steps for the suspended interval");
+            yield return null;Assert.That(game.Clock.Paused,Is.True);Button("CloseOffline").onClick.Invoke();yield return null;
+            Assert.That(game.Clock.Paused,Is.False);
+        }
+        [UnityTest] public IEnumerator OfflineOverEndingKeepsKeyboardInsideTopModalAndReturnsToEnding()
+        {
+            Create(0);yield return null;yield return null;
+            var now=System.DateTime.UtcNow;
+            Assert.That(game.Session.BeginOfflineSettlement(now.AddSeconds(-600),now,true,true),Is.True);game.Session.RetryOfflineSettlement();
+            yield return null;
+            Assert.That(GameObject.Find("OfflinePanel"),Is.Not.Null);CheckNavigationStaysInside("OfflinePanel","CloseOffline");
+            Assert.That(Button("EndingContinue").IsInteractable(),Is.False);game.SetPaused(false);Assert.That(game.Clock.Paused,Is.True);
+            Button("CloseOffline").onClick.Invoke();yield return null;
+            Assert.That(GameObject.Find("ResultPanel"),Is.Not.Null);Assert.That(Button("EndingContinue").IsInteractable(),Is.True);
+            Button("EndingContinue").onClick.Invoke();yield return null;Assert.That(game.Clock.Paused,Is.False);
+        }
+        [UnityTest] public IEnumerator WakeMenuInputCannotSaveAwayAnUndetectedGap()
+        {
+            Create(0,true);var now=StateValidation.ParseUtc(game.Session.State.accountedThroughUtc).AddSeconds(29);
+            game.UtcNowProvider=()=>now;yield return null;yield return null;now=now.AddSeconds(600);
+            typeof(GamePresentation).GetField("lastUpdateWall",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic).SetValue(game,game.WallSeconds-600);
+            Button("Pause").onClick.Invoke();
+            Assert.That(game.Session.OfflineActive,Is.True);Assert.That(game.Session.OfflineResult.eligibleSeconds,Is.EqualTo(600));
+            Assert.That(game.Session.State.lastSessionState,Is.EqualTo("paused"));
+        }
+        [UnityTest] public IEnumerator WakeExitPreflightAndRollbackSaveCannotEraseTheOldOrigin()
+        {
+            Create(0,true);var now=StateValidation.ParseUtc(game.Session.State.accountedThroughUtc).AddSeconds(29);
+            game.UtcNowProvider=()=>now;yield return null;yield return null;now=now.AddSeconds(600);
+            typeof(GamePresentation).GetField("lastUpdateWall",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic).SetValue(game,game.WallSeconds-600);
+            Assert.That(game.Session.PrepareExternalCommand(),Is.False,"Host quit/return preflight must stop for settlement first");
+            Assert.That(game.Session.OfflineResult.eligibleSeconds,Is.EqualTo(600));yield return null;Button("CloseOffline").onClick.Invoke();yield return null;
+            now=now.AddDays(-1);Button("Pause").onClick.Invoke();
+            Assert.That(game.Session.OfflineActive,Is.True);Assert.That(game.Session.OfflineResult.clockReversed,Is.True);
+            Assert.That(game.Session.State.offline.observed,Is.False);
+        }
+        [UnityTest] public IEnumerator ClockRollbackDuringSaveRemainsVisibleToNextUpdate()
+        {
+            Create(0,true);var now=StateValidation.ParseUtc(game.Session.State.accountedThroughUtc).AddSeconds(29);
+            game.UtcNowProvider=()=>now;yield return null;yield return null;
+            bool changed=false;var old=now;
+            game.Session.Saved+=(_,__)=>{if(!changed){changed=true;now=old.AddDays(-1);}};
+            Assert.That(game.Session.SaveSnapshot("running"),Is.EqualTo(WriteStatus.Saved));
+            Assert.That(game.LastProcessedUtc,Is.EqualTo(old));yield return null;yield return null;
+            Assert.That(game.Session.OfflineActive,Is.True);Assert.That(game.Session.OfflineResult.clockReversed,Is.True);
         }
     }
 }

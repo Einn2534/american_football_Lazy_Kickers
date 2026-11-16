@@ -1,0 +1,102 @@
+using System;
+using LazyKickers.Core;
+using LazyKickers.Save;
+
+namespace LazyKickers.Simulation
+{
+    public sealed partial class GameSession
+    {
+        sealed class OfflineWork
+        {
+            public readonly OfflineQuote quote;
+            public readonly GameState candidate;
+            public readonly bool resumePaused;
+            public bool committed,closing;
+            public OfflineWork(OfflineQuote quote,GameState candidate,bool resumePaused)
+            {this.quote=quote;this.candidate=candidate;this.resumePaused=resumePaused;}
+        }
+        OfflineWork offlineWork;
+        public bool OfflineActive=>offlineWork!=null;
+        public bool OfflinePending=>offlineWork!=null && !offlineWork.committed;
+        public bool OfflineResultReady=>offlineWork?.committed??false;
+        public bool OfflineClosing=>offlineWork?.closing??false;
+        public OfflineQuote OfflineResult=>offlineWork?.quote??default;
+        public event Action<OfflineQuote> OfflineSettled;
+        public bool BeginOfflineSettlement(DateTime originUtc,DateTime endUtc,bool wasPaused,bool useCurrentSamples)
+        {
+            if(store==null || saving || OfflineActive || (store.HasPending) || pendingTransition!=null)return false;
+            if(useCurrentSamples)IncomeSamples.FreezeRate(State.offline);
+            var quote=OfflineCalculator.Quote(config,State,originUtc,endUtc,wasPaused);
+            var candidate=SaveCodec.Clone(State);long cap=config.rules.moneyCap;
+            candidate.coins=Amount.Add(candidate.coins,quote.coins,cap);
+            candidate.lifetimeIncome=Amount.Add(candidate.lifetimeIncome,quote.coins,cap);
+            candidate.lifetimeOfflineIncome=Amount.Add(candidate.lifetimeOfflineIncome,quote.coins,cap);
+            candidate.offline.claimSequence=Amount.Add(candidate.offline.claimSequence,1,long.MaxValue);
+            if(quote.clockReversed)candidate.offline.ResetSamples();
+            if(!wasPaused && !quote.clockReversed)
+            {
+                double elapsed=(endUtc-originUtc).TotalSeconds;
+                candidate.cheerCooldownRemaining=Math.Max(0,candidate.cheerCooldownRemaining-elapsed);
+            }
+            candidate.lastSessionState="paused";
+            offlineWork=new OfflineWork(quote,candidate,wasPaused);Paused=true;
+            return true;
+        }
+        public WriteStatus RetryOfflineSettlement()
+        {
+            if(offlineWork==null || store==null || saving)return WriteStatus.Failed;
+            if(offlineWork.committed)return offlineWork.closing?CloseOfflineResult():WriteStatus.Saved;
+            saving=true;
+            try
+            {
+                if(store.HasPending)
+                {
+                    var resolved=store.ResolvePending();
+                    if(resolved==WriteStatus.Saved){PublishOfflineSettlement();return resolved;}
+                    if(resolved==WriteStatus.Uncertain){SaveError=store.Error;return resolved;}
+                    // The previous candidate did not reach disk. Keep its quote and try the same amount.
+                }
+                var candidate=SaveCodec.Clone(offlineWork.candidate);
+                candidate.savedAtUtc=candidate.accountedThroughUtc=UtcNow().ToString("O");
+                candidate.lastSessionState="paused";
+                var result=store.Save(candidate);
+                if(result==WriteStatus.Saved)PublishOfflineSettlement();else SaveError=store.Error;
+                return result;
+            }
+            finally {saving=false;SaveAttemptFinished?.Invoke();}
+        }
+        void PublishOfflineSettlement()
+        {
+            State=store.ReadCommittedState();Simulation.ReplaceState(State);offlineWork.committed=true;SaveError=null;Paused=true;
+            Saved?.Invoke(store.Revision,"paused");OfflineSettled?.Invoke(offlineWork.quote);
+        }
+        public WriteStatus CloseOfflineResult()
+        {
+            if(!OfflineResultReady || store==null || saving)return WriteStatus.Failed;
+            bool resumePaused=offlineWork.resumePaused;
+            saving=true;
+            try
+            {
+                if(store.HasPending)
+                {
+                    bool wasClosing=offlineWork.closing;
+                    var resolved=store.ResolvePending();
+                    if(resolved==WriteStatus.Uncertain){SaveError=store.Error;return resolved;}
+                    if(resolved==WriteStatus.Saved)
+                    {
+                        ApplySaveMetadata();
+                        if(wasClosing){FinishOfflineClose(resumePaused);return WriteStatus.Saved;}
+                    }
+                }
+                var candidate=SaveCodec.Clone(State);candidate.lastSessionState=resumePaused?"paused":"running";
+                candidate.savedAtUtc=candidate.accountedThroughUtc=UtcNow().ToString("O");offlineWork.closing=true;
+                var result=store.Save(candidate);
+                if(result==WriteStatus.Saved){ApplySaveMetadata();FinishOfflineClose(resumePaused);}
+                else {offlineWork.closing=result==WriteStatus.Uncertain;SaveError=store.Error;}
+                return result;
+            }
+            finally {saving=false;SaveAttemptFinished?.Invoke();}
+        }
+        void FinishOfflineClose(bool resumePaused){offlineWork=null;Paused=resumePaused;SaveError=null;Saved?.Invoke(store.Revision,resumePaused?"paused":"running");}
+    }
+}

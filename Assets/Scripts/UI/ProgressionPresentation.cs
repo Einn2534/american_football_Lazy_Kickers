@@ -11,6 +11,7 @@ namespace LazyKickers.UI
         GameObject resultPanel,prestigePanel;
         TextMeshProUGUI resultText,prestigeText;
         UnityEngine.UI.Button resultContinue,resultNext,prestigeConfirm,prestigeBack,prestigeOpen,resultOpen;
+        UnityEngine.UI.Button resultRetry,prestigeRetry;
         string prestigeSeason;
         bool prestigeFromResult,resumeAfterPrestige;
         bool ProgressionModalOpen=>(resultPanel?.activeSelf??false)||(prestigePanel?.activeSelf??false);
@@ -23,14 +24,14 @@ namespace LazyKickers.UI
             resultText=ui.Label(result,"",38,new Vector2(.08f,.35f),new Vector2(.92f,.94f));
             resultContinue=ui.Button(result,"EndingContinue","続ける",new Vector2(.10f,.16f),new Vector2(.45f,.29f),ContinueAfterResult);
             resultNext=ui.Button(result,"EndingNextSeason","シーズン更新を見る",new Vector2(.55f,.16f),new Vector2(.90f,.29f),()=>ShowPrestige(true));
-            ui.Button(result,"RetryResultSave","保存を再試行",new Vector2(.30f,.03f),new Vector2(.70f,.12f),RetrySave);
+            resultRetry=ui.Button(result,"RetryResultSave","保存を再試行",new Vector2(.30f,.03f),new Vector2(.70f,.12f),RetrySave);
             resultPanel=result.gameObject;resultPanel.SetActive(false);
             var confirmation=ui.Panel("PrestigePanel",parent,new Color(.025f,.06f,.1f,.99f),Vector2.zero,Vector2.one);
             confirmation.GetComponent<UnityEngine.UI.Image>().raycastTarget=true;
             prestigeText=ui.Label(confirmation,"",33,new Vector2(.08f,.34f),new Vector2(.92f,.94f));
             prestigeBack=ui.Button(confirmation,"CancelPrestige","戻る",new Vector2(.10f,.16f),new Vector2(.45f,.29f),ProgressionBack);
             prestigeConfirm=ui.Button(confirmation,"ConfirmPrestige","更新する",new Vector2(.55f,.16f),new Vector2(.90f,.29f),ConfirmPrestige);
-            ui.Button(confirmation,"RetryPrestigeSave","保存を再試行",new Vector2(.30f,.03f),new Vector2(.70f,.12f),RetrySave);
+            prestigeRetry=ui.Button(confirmation,"RetryPrestigeSave","保存を再試行",new Vector2(.30f,.03f),new Vector2(.70f,.12f),RetrySave);
             prestigePanel=confirmation.gameObject;prestigePanel.SetActive(false);
         }
         void UpdateProgressionPanels()
@@ -39,17 +40,19 @@ namespace LazyKickers.UI
             {
                 resumeAfterPrestige=false;resultPanel.SetActive(false);prestigePanel.SetActive(false);SetPaused(false);
             }
-            if(Session.State.champion && !Session.State.seasonResultSeen && !ProgressionModalOpen && !Session.Frozen)ShowResult();
+            if(Session.State.champion && !Session.State.seasonResultSeen && !ProgressionModalOpen && !Session.OfflineActive && !Session.Frozen)ShowResult();
         }
         void ShowResult()
         {
-            if(!Session.State.champion || Session.Frozen)return;
+            if(!PrepareExternalAction())return;
+            if(!Session.State.champion || Session.Frozen || Session.OfflineActive)return;
             SetPaused(true);resultPanel.SetActive(true);prestigePanel.SetActive(false);pausePanel.SetActive(false);RefreshProgressionPanels();
             EventSystem.current.SetSelectedGameObject(resultContinue.gameObject);
             UnityEngine.Debug.Log("RESULT_OPEN season="+Session.State.seasonId+" p="+Session.State.prestigeCount+" first="+!Session.State.firstEndingSeen);
         }
         bool SaveResult()
         {
+            if(!PrepareExternalAction())return false;
             if(Session.ConfirmResult(Session.State.seasonId)==WriteStatus.Saved)return true;
             RefreshProgressionPanels();return false;
         }
@@ -60,7 +63,8 @@ namespace LazyKickers.UI
         }
         void ShowPrestige(bool fromResult)
         {
-            if(!Session.CanPrestige(Session.State.seasonId) || Session.Frozen)return;
+            if(!PrepareExternalAction())return;
+            if(!Session.CanPrestige(Session.State.seasonId) || Session.Frozen || Session.OfflineActive)return;
             if(fromResult && !SaveResult())return;
             SetPaused(true);prestigeSeason=Session.State.seasonId;prestigeFromResult=fromResult;
             resultPanel.SetActive(false);prestigePanel.SetActive(true);pausePanel.SetActive(false);RefreshProgressionPanels();
@@ -95,9 +99,11 @@ namespace LazyKickers.UI
             resultOpen.interactable=!Blocked && s.champion;
             prestigeOpen.interactable=!Blocked && Session.CanPrestige(s.seasonId);
             prestigeOpen.GetComponentInChildren<TextMeshProUGUI>().text=s.prestigeCount>=3?"更新上限（3/3）":"シーズン更新";
-            resultContinue.interactable=!Session.Frozen;resultNext.interactable=!Session.Frozen && Session.CanPrestige(s.seasonId);
+            bool frontAllowed=!Session.Frozen && !Session.OfflineActive;
+            resultContinue.interactable=frontAllowed;resultNext.interactable=frontAllowed && Session.CanPrestige(s.seasonId);
             resultNext.GetComponentInChildren<TextMeshProUGUI>().text=s.prestigeCount>=3?"更新上限（3/3）":"シーズン更新を見る";
-            prestigeConfirm.interactable=!Session.Frozen && Session.CanPrestige(prestigeSeason);
+            prestigeConfirm.interactable=frontAllowed && Session.CanPrestige(prestigeSeason);prestigeBack.interactable=frontAllowed;
+            resultRetry.interactable=prestigeRetry.interactable=!Session.OfflineActive && (Session.Frozen || Session.SaveError!=null);
         }
     }
 }

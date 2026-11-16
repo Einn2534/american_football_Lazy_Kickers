@@ -39,7 +39,7 @@ for n,(name,condition,target) in enumerate([
     ('10万回の得点','lifetimeTD',100000),('地区の王者','clearedLeague',4),
     ('チャンピオン','clearedLeague',8),('次のシーズンへ','prestige',1),('常勝チーム','prestige',3)],1):
     achievements.append(dict(id='ACH%02d'%n,name=name,condition=condition,target=target))
-data=dict(contentVersion='1.0.0',buildNumber='M5.2',schemaVersion=1,saveReaderLevel=5,availableLeagues=8,roles=roles,upgrades=upgrades,leagues=leagues,achievements=achievements,
+data=dict(contentVersion='1.0.0',buildNumber='M6.1',schemaVersion=1,saveReaderLevel=6,availableLeagues=8,roles=roles,upgrades=upgrades,leagues=leagues,achievements=achievements,
           defenses=[dict(id='tackler',speed=6,detection=8),dict(id='chaser',speed=10,detection=12),dict(id='pass_guard',speed=4,detection=8)],
           rules=dict(tickSeconds=0.05, maxCatchUp=5, fieldWidth=100, fieldHeight=60, lanes=[10,30,50],
                      startX=5, olStartX=12, baseWRWaitX=45, inventoryCap=50, ballPoolCap=160,

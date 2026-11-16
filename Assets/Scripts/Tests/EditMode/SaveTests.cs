@@ -32,6 +32,108 @@ namespace LazyKickers.Tests
         }
         GameState Funded(long coins=100) => new GameState {coins=coins,lifetimeIncome=100};
         void Reopen() { store.Dispose(); store=new SaveStore(directory,config,files); }
+        GameState OfflineFixture(DateTime origin)
+        {
+            var s=Funded();s.savedAtUtc=s.accountedThroughUtc=origin.ToString("O");s.lastSessionState="exited";
+            for(int tick=0;tick<1200;tick++)
+            {IncomeSamples.AdvanceTick(s.offline);if(tick%50==49)IncomeSamples.RecordBaseReward(s.offline,10,config.rules.moneyCap);}
+            return s;
+        }
+        [Test] public void QA16_OfflineCreditIsOneAtomicSaveWithoutLeagueOrPlaytimeGains()
+        {
+            var origin=new DateTime(2026,11,17,0,0,0,DateTimeKind.Utc);var now=origin.AddHours(10);
+            store.NewProfile(OfflineFixture(origin));var session=new GameSession(config,store.ReadCommittedState(),store,()=>now);
+            Assert.That(session.BeginOfflineSettlement(origin,now,false,false),Is.True);Assert.That(session.State.coins,Is.EqualTo(100));
+            Assert.That(session.OfflineResult.coins,Is.EqualTo(57600));Assert.That(session.RetryOfflineSettlement(),Is.EqualTo(WriteStatus.Saved));
+            Assert.That(session.State.coins,Is.EqualTo(57700));Assert.That(session.State.lifetimeIncome,Is.EqualTo(57700));Assert.That(session.State.lifetimeOfflineIncome,Is.EqualTo(57600));
+            Assert.That(session.State.lifetimeTD,Is.Zero);Assert.That(session.State.seasonIncome,Is.Zero);Assert.That(session.State.onlineSeconds,Is.Zero);
+            foreach(var p in session.State.leagues){Assert.That(p.td,Is.Zero);Assert.That(p.earnedCoins,Is.Zero);Assert.That(p.cleared,Is.False);}
+            Assert.That(session.State.lastSessionState,Is.EqualTo("paused"));Assert.That(session.State.offline.claimSequence,Is.EqualTo(1));
+            Assert.That(session.BeginOfflineSettlement(origin,now,false,false),Is.False);
+            now=now.AddMinutes(2);Assert.That(session.CloseOfflineResult(),Is.EqualTo(WriteStatus.Saved));
+            Assert.That(session.CloseOfflineResult(),Is.EqualTo(WriteStatus.Failed));Assert.That(session.State.coins,Is.EqualTo(57700));
+            Assert.That(StateValidation.ParseUtc(session.State.accountedThroughUtc),Is.EqualTo(now));
+        }
+        [Test] public void QA22_FailedOfflineSaveHoldsFixedAmountBlocksOtherCommandsAndExcludesRetryWait()
+        {
+            var origin=new DateTime(2026,11,17,0,0,0,DateTimeKind.Utc);var now=origin.AddSeconds(600);
+            store.NewProfile(OfflineFixture(origin));string original=File.ReadAllText(Main);var session=new GameSession(config,store.ReadCommittedState(),store,()=>now);
+            session.BeginOfflineSettlement(origin,now,false,false);files.failWrite=true;
+            Assert.That(session.RetryOfflineSettlement(),Is.EqualTo(WriteStatus.Failed));Assert.That(session.Frozen,Is.True);
+            Assert.That(session.State.coins,Is.EqualTo(100));Assert.That(File.ReadAllText(Main),Is.EqualTo(original));
+            now=now.AddSeconds(600);session.SetPaused(false);for(int n=0;n<100;n++)session.Step();
+            Assert.That(session.Paused,Is.True);Assert.That(session.State.onlineSeconds,Is.Zero);
+            Assert.That(session.SaveSnapshot("exited"),Is.EqualTo(WriteStatus.Failed));Assert.That(File.ReadAllText(Main),Is.EqualTo(original));
+            Assert.That(session.EnqueueLeague(1),Is.False);Assert.That(session.EnqueuePurchase(LazyKickers.Economy.PurchaseKind.Hire,0,LazyKickers.Economy.PurchaseAmount.One),Is.False);
+            files.failWrite=false;Assert.That(session.RetryOfflineSettlement(),Is.EqualTo(WriteStatus.Saved));
+            Assert.That(session.State.coins,Is.EqualTo(1300));Assert.That(session.OfflineResult.eligibleSeconds,Is.EqualTo(600));
+            Assert.That(StateValidation.ParseUtc(session.State.accountedThroughUtc),Is.EqualTo(now));
+            Assert.That(SaveCodec.Decode(File.ReadAllText(Main),config).payload.coins,Is.EqualTo(1300));
+        }
+        [Test] public void OfflineUnknownCommitPublishesOnlyAfterReconciliationAndNeverCreditsTwice()
+        {
+            var origin=new DateTime(2026,11,17,0,0,0,DateTimeKind.Utc);var now=origin.AddSeconds(600);
+            store.NewProfile(OfflineFixture(origin));var session=new GameSession(config,store.ReadCommittedState(),store,()=>now);
+            session.BeginOfflineSettlement(origin,now,false,false);files.failReplaceAfterOnce=true;files.blockProbe=true;
+            Assert.That(session.RetryOfflineSettlement(),Is.EqualTo(WriteStatus.Uncertain));Assert.That(session.State.coins,Is.EqualTo(100));
+            now=now.AddHours(1);files.blockProbe=false;
+            Assert.That(session.RetryOfflineSettlement(),Is.EqualTo(WriteStatus.Saved));Assert.That(session.State.coins,Is.EqualTo(1300));
+            long revision=store.Revision;Assert.That(session.RetryOfflineSettlement(),Is.EqualTo(WriteStatus.Saved));Assert.That(store.Revision,Is.EqualTo(revision));
+            Assert.That(session.State.offline.claimSequence,Is.EqualTo(1));Assert.That(session.State.lastSessionState,Is.EqualTo("paused"));
+        }
+        [Test] public void QA17_AbnormalExitAtResultCannotRepeatWhileNormalExitFromPauseAllowsNewAwayTime()
+        {
+            var origin=new DateTime(2026,11,17,0,0,0,DateTimeKind.Utc);var now=origin.AddSeconds(600);
+            store.NewProfile(OfflineFixture(origin));var session=new GameSession(config,store.ReadCommittedState(),store,()=>now);
+            session.BeginOfflineSettlement(origin,now,false,false);session.RetryOfflineSettlement();Reopen();var loaded=store.Load().state;
+            Assert.That(loaded.lastSessionState,Is.EqualTo("paused"));now=now.AddSeconds(600);
+            session=new GameSession(config,loaded,store,()=>now);session.BeginOfflineSettlement(StateValidation.ParseUtc(loaded.accountedThroughUtc),now,true,false);
+            Assert.That(session.OfflineResult.coins,Is.Zero);session.RetryOfflineSettlement();Assert.That(session.State.coins,Is.EqualTo(1300));
+            session.CloseOfflineResult();Assert.That(session.Paused,Is.True);Assert.That(session.SaveSnapshot("exited"),Is.EqualTo(WriteStatus.Saved));
+            Reopen();loaded=store.Load().state;now=now.AddSeconds(600);session=new GameSession(config,loaded,store,()=>now);
+            session.BeginOfflineSettlement(StateValidation.ParseUtc(loaded.accountedThroughUtc),now,false,false);session.RetryOfflineSettlement();
+            Assert.That(session.State.coins,Is.EqualTo(2500));Assert.That(session.State.lifetimeOfflineIncome,Is.EqualTo(2400));
+        }
+        [Test] public void QA18_RollbackPaysZeroResetsSamplesAndCanResumeNormalScoring()
+        {
+            var origin=new DateTime(2026,11,17,0,0,0,DateTimeKind.Utc);var now=origin.AddDays(-1);
+            store.NewProfile(OfflineFixture(origin));var session=new GameSession(config,store.ReadCommittedState(),store,()=>now);
+            session.BeginOfflineSettlement(origin,now,false,false);session.RetryOfflineSettlement();
+            Assert.That(session.State.coins,Is.EqualTo(100));Assert.That(session.State.offline.observed,Is.False);Assert.That(session.State.offline.baseCoinsPerSecond,Is.Zero);
+            Assert.That(StateValidation.ParseUtc(session.State.accountedThroughUtc),Is.EqualTo(now));session.CloseOfflineResult();
+            for(int n=0;n<1200;n++)session.Step();IncomeSamples.FreezeRate(session.State.offline);
+            Assert.That(session.State.coins,Is.EqualTo(150));Assert.That(session.State.offline.baseCoinsPerSecond,Is.GreaterThan(0));
+        }
+        [Test] public void CloseResultUnknownCommitRetainsMoneyAndCompletesOnceWithoutAnotherClaim()
+        {
+            var origin=new DateTime(2026,11,17,0,0,0,DateTimeKind.Utc);var now=origin.AddSeconds(600);
+            store.NewProfile(OfflineFixture(origin));var session=new GameSession(config,store.ReadCommittedState(),store,()=>now);
+            session.BeginOfflineSettlement(origin,now,false,false);session.RetryOfflineSettlement();
+            files.failReplaceAfterOnce=true;files.blockProbeAfterReplace=true;
+            Assert.That(session.CloseOfflineResult(),Is.EqualTo(WriteStatus.Uncertain));Assert.That(session.OfflineClosing,Is.True);
+            Assert.That(session.State.coins,Is.EqualTo(1300));Assert.That(session.SaveSnapshot("exited"),Is.EqualTo(WriteStatus.Failed));
+            files.blockProbe=false;files.blockProbeAfterReplace=false;now=now.AddMinutes(10);
+            Assert.That(session.RetryOfflineSettlement(),Is.EqualTo(WriteStatus.Saved));Assert.That(session.OfflineActive,Is.False);Assert.That(session.Paused,Is.False);
+            Assert.That(session.State.coins,Is.EqualTo(1300));Assert.That(session.State.offline.claimSequence,Is.EqualTo(1));
+        }
+        [TestCase(137)] [TestCase(6017)] public void PartialAndWrappedIncomeRingSurvivesRealSaveLoadAndContinuesIdentically(int checkpoint)
+        {
+            var original=Funded();var uninterrupted=Funded();
+            System.Action<GameState,int> input=(state,tick)=>
+            {
+                IncomeSamples.AdvanceTick(state.offline);
+                if(tick%7==0)IncomeSamples.RecordBaseReward(state.offline,10+tick%11,config.rules.moneyCap);
+            };
+            for(int n=0;n<checkpoint;n++){input(original,n);input(uninterrupted,n);}
+            Assert.That(store.NewProfile(original),Is.EqualTo(WriteStatus.Saved));Reopen();var resumed=store.Load().state;
+            Assert.That(resumed.offline.baseCoinsPerSecond,Is.GreaterThan(0),"The writer freezes the rate on every save path");
+            for(int n=checkpoint;n<checkpoint+500;n++){input(resumed,n);input(uninterrupted,n);}
+            IncomeSamples.FreezeRate(resumed.offline);IncomeSamples.FreezeRate(uninterrupted.offline);
+            Assert.That(JsonConvert.SerializeObject(resumed.offline),Is.EqualTo(JsonConvert.SerializeObject(uninterrupted.offline)));
+            var a=OfflineCalculator.Quote(config,resumed,DateTime.UtcNow.Date,DateTime.UtcNow.Date.AddHours(10),false);
+            var b=OfflineCalculator.Quote(config,uninterrupted,DateTime.UtcNow.Date,DateTime.UtcNow.Date.AddHours(10),false);
+            Assert.That(a.coins,Is.EqualTo(b.coins));
+        }
         GameState Champion()
         {
             var s=new GameState {coins=123,lifetimeIncome=60000000,lifetimeTD=60000,currentLeague=8,highestLeague=8,champion=true,firstClearSeconds=18000,
@@ -214,6 +316,21 @@ namespace LazyKickers.Tests
             Assert.That(store.ReadCommittedState().coins,Is.EqualTo(20)); Assert.That(store.HasPending,Is.False);
             Assert.That(SaveCodec.Decode(File.ReadAllText(Main),config).payload.coins,Is.EqualTo(20));
         }
+        [TestCase(false)] [TestCase(true)] public void PendingReconciliationUsesHashAndContentFromOneSnapshot(bool otherProfile)
+        {
+            store.NewProfile(Funded());string original=File.ReadAllText(Main);string replacement=original;
+            if(otherProfile){var root=JObject.Parse(original);root["saveId"]=Guid.NewGuid().ToString("N");replacement=root.ToString(Formatting.None);}
+            files.failReplaceAfterOnce=true;files.replaceMainBeforeProbeRead=replacement;
+            var result=store.Save(Funded(20));
+            Assert.That(result,Is.EqualTo(otherProfile?WriteStatus.Uncertain:WriteStatus.Failed));
+            Assert.That(store.ReadCommittedState().coins,Is.EqualTo(100));Assert.That(File.ReadAllText(Main),Is.EqualTo(replacement));
+            if(otherProfile)
+            {
+                Assert.That(store.HasPending,Is.True);File.WriteAllText(Main,files.lastReplacedMain);
+                Assert.That(store.ResolvePending(),Is.EqualTo(WriteStatus.Saved));Assert.That(store.ReadCommittedState().coins,Is.EqualTo(20));
+            }
+            else Assert.That(store.HasPending,Is.False);
+        }
         [Test] public void UncertainCommitFreezesSimulationUntilFileReconciles()
         {
             store.NewProfile(Funded()); var session=new GameSession(config,store.ReadCommittedState(),store);
@@ -340,13 +457,17 @@ namespace LazyKickers.Tests
         sealed class FaultFiles : ISaveFiles
         {
             readonly PhysicalSaveFiles inner=new PhysicalSaveFiles();
-            public bool failWrite,failReplaceBefore,failReplaceAfterOnce,failCopy,blockProbe,failReadMainOnce,swapMainAfterSnapshot,swapBackupAfterSnapshot;
+            public bool failWrite,failReplaceBefore,failReplaceAfterOnce,failCopy,blockProbe,blockProbeAfterReplace,failReadMainOnce,swapMainAfterSnapshot,swapBackupAfterSnapshot;
             public int mainHashReads;
+            public string replaceMainBeforeProbeRead,lastReplacedMain;
             bool replaced;
             public bool Exists(string path)=>inner.Exists(path);
             public string Read(string path)=>ReadSnapshot(path).text;
             public SaveRead ReadSnapshot(string path)
             {
+                if(replaced && blockProbe && path.EndsWith("save.json"))throw new IOException("Injected probe read failure");
+                if(replaced && replaceMainBeforeProbeRead!=null && path.EndsWith("save.json"))
+                {File.WriteAllText(path,replaceMainBeforeProbeRead);replaceMainBeforeProbeRead=null;}
                 if(failReadMainOnce && path.EndsWith("save.json")){failReadMainOnce=false;throw new IOException("Injected read failure");}
                 var read=inner.ReadSnapshot(path);
                 if((swapMainAfterSnapshot && path.EndsWith("save.json")) || (swapBackupAfterSnapshot && path.EndsWith("save.bak")))
@@ -358,7 +479,8 @@ namespace LazyKickers.Tests
             public void Replace(string source,string target,string backup)
             {
                 if(failReplaceBefore) throw new IOException("Injected replace failure");
-                inner.Replace(source,target,backup); replaced=true;
+                inner.Replace(source,target,backup); replaced=true;lastReplacedMain=File.ReadAllText(target);
+                if(blockProbeAfterReplace)blockProbe=true;
                 if(failReplaceAfterOnce) { failReplaceAfterOnce=false; throw new IOException("Injected post-commit failure"); }
             }
             public void Move(string source,string target)=>inner.Move(source,target);

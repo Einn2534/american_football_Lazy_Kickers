@@ -9,6 +9,7 @@ using UnityEngine;
 namespace LazyKickers.UI
 {
     // 検証専用。通常UIイベントと通常実時間を使用し、時計・通貨・進行値を書き換えない。
+    [DefaultExecutionOrder(-10000)]
     public sealed class QaStartup : MonoBehaviour
     {
         static bool Flag(string name)=>Array.IndexOf(Environment.GetCommandLineArgs(),name)>=0;
@@ -18,6 +19,7 @@ namespace LazyKickers.UI
         static bool ModeM3=>Flag("-qaM3");
         static bool ModeM4=>Flag("-qaM4");
         static bool ModeM5=>Flag("-qaM5");
+        static bool ModeM6=>Flag("-qaM6");
         public static void ApplyFixture(LazyKickers.Core.GameConfig config)
         {
             if(!Flag("-qaShortLeagues"))return;
@@ -49,6 +51,15 @@ namespace LazyKickers.UI
         bool finalSeasonDone;
         string modalKey;
         double modalReadyAt;
+        long lastOfflineSequence=-1;
+        bool failureCaptured,didWakeProbe;
+        double offlineReadyAt,activePlayStarted=-1;
+        [Serializable] sealed class QuoteEvidence
+        {
+            public string originUtc,endUtc,eligibleSeconds,rate;
+            public long coins,beforeCoins,claimSequence;
+            public bool paused,clockReversed;
+        }
         public static IEnumerator StartNewGame(UnityEngine.UI.Button button)=>Activate(button,"NewGame");
         public static IEnumerator Activate(UnityEngine.UI.Button button,string action)
         {
@@ -79,8 +90,63 @@ namespace LazyKickers.UI
             if(ModeM3){UpdateM3();return;}
             if(ModeM4){UpdateM4();return;}
             if(ModeM5){UpdateM5();return;}
+            if(ModeM6){UpdateM6();return;}
             if(!capturedEnd && game.WallSeconds>=600){capturedEnd=true;StartCoroutine(CaptureAfterUiRefresh("ten-minutes.png"));}
             if(game.WallSeconds>=605)Application.Quit();
+        }
+        void SaveQuote(long sequence)
+        {
+            var q=game.Session.OfflineResult;
+            var data=new QuoteEvidence {originUtc=q.originUtc.ToString("O"),endUtc=q.endUtc.ToString("O"),eligibleSeconds=q.eligibleSeconds.ToString(CultureInfo.InvariantCulture),
+                rate=q.rate.ToString(CultureInfo.InvariantCulture),coins=q.coins,beforeCoins=game.Session.State.coins-(game.Session.OfflineResultReady?q.coins:0),
+                claimSequence=sequence,paused=q.paused,clockReversed=q.clockReversed};
+            File.WriteAllText(Path.Combine(directory,"offline-quote-"+sequence+".json"),JsonUtility.ToJson(data,true));
+            Debug.Log("QA_M6_QUOTE seq="+sequence+" coins="+q.coins+" seconds="+q.eligibleSeconds+" committed="+game.Session.OfflineResultReady);
+        }
+        void UpdateM6()
+        {
+            if(pauseRequested)
+            {if(!quitRequested && game.WallSeconds>=quitAt && game.Clock.Paused){quitRequested=true;Invoke("QuitGame");}return;}
+            if(game.Session.OfflinePending)
+            {
+                if(!failureCaptured)
+                {
+                    failureCaptured=true;offlineReadyAt=game.WallSeconds+3;CopyCheckpoint("before-offline-retry");SaveQuote(game.Session.State.offline.claimSequence+1);
+                    Debug.Log("QA_M6_WRITE_FAILURE_VISIBLE coins="+game.Session.State.coins);
+                }
+                if(game.WallSeconds>=offlineReadyAt)
+                {
+                    if(Flag("-qaM6ExpectFailure"))
+                    {
+                        string profile=ProfileHost.Instance.Store.DirectoryPath;
+                        if(Path.GetFullPath(profile)!=Path.GetFullPath(ProfileDirectory))throw new InvalidOperationException("Unexpected fixture path");
+                        string temp=Path.Combine(profile,"save.tmp");if(File.Exists(temp))File.SetAttributes(temp,FileAttributes.Normal);
+                    }
+                    TryInvoke("RetryOffline");
+                }
+                return;
+            }
+            if(game.Session.OfflineResultReady)
+            {
+                long sequence=game.Session.State.offline.claimSequence;
+                if(sequence!=lastOfflineSequence)
+                {
+                    if(Flag("-qaM6ExpectFailure") && !failureCaptured)Debug.LogError("QA_FAILURE: 書込不可fixtureが失敗しませんでした。");
+                    lastOfflineSequence=sequence;SaveQuote(sequence);CopyCheckpoint("offline-claim-"+sequence);
+                    offlineReadyAt=game.WallSeconds+1;activePlayStarted=-1;
+                }
+                if(game.WallSeconds>=offlineReadyAt)TryInvoke("CloseOffline");
+                return;
+            }
+            if(game.Clock.Paused){TryInvoke("Resume");return;}
+            if(activePlayStarted<0)activePlayStarted=game.WallSeconds;
+            if(Flag("-qaM6WakeQuit") && !didWakeProbe && game.WallSeconds-activePlayStarted>=5)
+            {
+                didWakeProbe=true;Debug.Log("QA_M6_REAL_MAIN_THREAD_SUSPEND seconds=12");System.Threading.Thread.Sleep(12000);
+                Debug.Log("QA_INPUT source=native-quit-request action=quit-before-update-after-real-suspension");Application.Quit();return;
+            }
+            if(game.WallSeconds-activePlayStarted>=15)
+            {pauseRequested=true;quitAt=game.WallSeconds+.3;StartCoroutine(CaptureAfterUiRefresh("m6-before-exit.png"));Invoke("Pause");}
         }
         void SnapshotPrestige(int count)=>CopyCheckpoint("prestige-"+count);
         void SnapshotResult()=>CopyCheckpoint("result-"+game.Session.State.prestigeCount);
