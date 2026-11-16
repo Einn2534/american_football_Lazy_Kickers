@@ -1,0 +1,14 @@
+{
+  "build": "M4.1",
+  "profileTag": "M4-20261116163259",
+  "pid": 67640,
+  "startedUtc": "2026-11-16T16:33:00.3839821Z",
+  "input": "automatic normal UI events",
+  "seed": 1,
+  "fixture": "predefined M4 roster and L1/L2 history; not a from-new playthrough",
+  "log": "F:\\Unity\\american_football_Lazy_Kickers\\Evidence\\M4.1-M4-20261116163259\\player.log",
+  "finishedUtc": "2026-11-16T16:34:22.9625408Z",
+  "exitCode": 0,
+  "profile": "C:\\Users\\einn\\AppData\\LocalLow\\LazyKickersProject\\アメフト放置ゲーム\\Verification\\M4-20261116163259",
+  "saveSha256": "75A03D2F2509C0999CDB0F67EE9FCCB77E0D2D9EAB388FB0A4F757BD2DEE58B3"
+}

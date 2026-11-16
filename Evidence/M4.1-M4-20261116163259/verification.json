@@ -1,0 +1,21 @@
+{
+  "build": "M4.1",
+  "seed": 1,
+  "verdict": "合格",
+  "fixture": "predefined M4 roster and L1/L2 history; not a from-new playthrough",
+  "input": "automatic normal UI events",
+  "newRbTD": 16,
+  "newWrTD": 15,
+  "catches": 21,
+  "attempts": 23,
+  "coins": 3060,
+  "income": 7210,
+  "paidCost": 4150,
+  "L3": {
+    "td": 25,
+    "earnedCoins": 750,
+    "cleared": false
+  },
+  "finalLeague": 1,
+  "limits": "Explicit boundary fixture. Real-time Player uses normal gameplay values and UI events. Does not prove from-new real-time progression or physical mouse input. Save checksum/ranges separately decoded by production SaveCodec."
+}

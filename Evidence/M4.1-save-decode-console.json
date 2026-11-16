@@ -1,0 +1,59 @@
+{
+  "success": true,
+  "command": "command console get",
+  "data": {
+    "command": "console get",
+    "parameters": {
+      "tail": "2"
+    },
+    "result": {
+      "entries": [
+        {
+          "seq": 222,
+          "timestampUtc": "2026-11-16T16:35:29.2136552Z",
+          "level": "log",
+          "logType": "Log",
+          "message": "M4_ACTUAL_SAVE_VALID name=fixture-save.json revision=1 coins=2250 td=340 wrTD=0",
+          "stackTrace": "UnityEngine.Debug:Log (object)\nScript/<<Initialize>>d__0:MoveNext () (at eval.cs:1)\nSystem.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<object>:Start<Script/<<Initialize>>d__0> (Script/<<Initialize>>d__0&)\nScript:<Initialize> ()\nScript:<Factory> (object[])\nSystem.Reflection.MethodBase:Invoke (object,object[])\nUnity.Pipeline.Compilation.EvalCodeCompiler/<Run>d__6:MoveNext () (at ./Library/PackageCache/com.unity.pipeline@178b93997022/Runtime/Compilation/EvalCodeCompiler.cs:128)\nSystem.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<Unity.Pipeline.Models.EvalResponse>:Start<Unity.Pipeline.Compilation.EvalCodeCompiler/<Run>d__6> (Unity.Pipeline.Compilation.EvalCodeCompiler/<Run>d__6&)\nUnity.Pipeline.Compilation.EvalCodeCompiler:Run (Unity.Pipeline.Compilation.CompilationResult,bool,System.Diagnostics.Stopwatch,Unity.Pipeline.Telemetry.EvalAnalyticsDetails)\nUnity.Pipeline.Compilation.EvalCodeCompiler/<CompileAndExecuteAsync>d__5:MoveNext () (at ./Library/PackageCache/com.unity.pipeline@178b93997022/Runtime/Compilation/EvalCodeCompiler.cs:87)\nSystem.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<Unity.Pipeline.Models.EvalResponse>:Start<Unity.Pipeline.Compilation.EvalCodeCompiler/<CompileAndExecuteAsync>d__5> (Unity.Pipeline.Compilation.EvalCodeCompiler/<CompileAndExecuteAsync>d__5&)\nUnity.Pipeline.Compilation.EvalCodeCompiler:CompileAndExecuteAsync (string,System.Diagnostics.Stopwatch,bool,bool,bool,Unity.Pipeline.Telemetry.EvalAnalyticsDetails)\nUnity.Pipeline.Runtime.Commands.CodeEvalCommand/<EvaluateSource>d__10:MoveNext () (at ./Library/PackageCache/com.unity.pipeline@178b93997022/Runtime/Commands/CodeEvalCommand.cs:207)\nSystem.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<Unity.Pipeline.Models.EvalResponse>:Start<Unity.Pipeline.Runtime.Commands.CodeEvalCommand/<EvaluateSource>d__10> (Unity.Pipeline.Runtime.Commands.CodeEvalCommand/<EvaluateSource>d__10&)\nUnity.Pipeline.Runtime.Commands.CodeEvalCommand:EvaluateSource (string,string,bool,bool,bool)\nUnity.Pipeline.Runtime.Commands.CodeEvalCommand/<EvaluateAsync>d__2:MoveNext () (at ./Library/PackageCache/com.unity.pipeline@178b93997022/Runtime/Commands/CodeEvalCommand.cs:54)\nSystem.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<Unity.Pipeline.Models.EvalResponse>:Start<Unity.Pipeline.Runtime.Commands.CodeEvalCommand/<EvaluateAsync>d__2> (Unity.Pipeline.Runtime.Commands.CodeEvalCommand/<EvaluateAsync>d__2&)\nUnity.Pipeline.Runtime.Commands.CodeEvalCommand:EvaluateAsync (string,string,bool,bool,bool)\nUnity.Pipeline.Runtime.Commands.CodeEvalCommand/<Eval>d__1:MoveNext () (at ./Library/PackageCache/com.unity.pipeline@178b93997022/Runtime/Commands/CodeEvalCommand.cs:30)\nSystem.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<Unity.Pipeline.Commands.ExitCode>:Start<Unity.Pipeline.Runtime.Commands.CodeEvalCommand/<Eval>d__1> (Unity.Pipeline.Runtime.Commands.CodeEvalCommand/<Eval>d__1&)\nUnity.Pipeline.Runtime.Commands.CodeEvalCommand:Eval (Unity.Pipeline.Commands.CommandContext,string,string,double,bool,bool,bool)\nSystem.Reflection.MethodBase:Invoke (object,object[])\nUnity.Pipeline.Commands.DefaultCommandQueue:InvokeDirect (Unity.Pipeline.Commands.CommandExecutionContext,Unity.Pipeline.Commands.CommandInfo,object[]) (at ./Library/PackageCache/com.unity.pipeline@178b93997022/Runtime/CommandExecution/CommandQueue/DefaultCommandQueue.cs:646)\nUnity.Pipeline.Commands.DefaultCommandQueue/<>c__DisplayClass21_0:<Invoke>b__2 () (at ./Library/PackageCache/com.unity.pipeline@178b93997022/Runtime/CommandExecution/CommandQueue/DefaultCommandQueue.cs:542)\nUnity.Pipeline.Threading.Dispatcher/WorkItem`1<object>:ExecuteCore () (at ./Library/PackageCache/com.unity.pipeline@178b93997022/Runtime/Common/Dispatcher.cs:342)\nUnity.Pipeline.Threading.Dispatcher/WorkItem:Execute () (at ./Library/PackageCache/com.unity.pipeline@178b93997022/Runtime/Common/Dispatcher.cs:285)\nUnity.Pipeline.Threading.Dispatcher:ProcessWorkQueue (int) (at ./Library/PackageCache/com.unity.pipeline@178b93997022/Runtime/Common/Dispatcher.cs:251)\nUnity.Pipeline.Threading.Dispatcher:ProcessWorkQueue () (at ./Library/PackageCache/com.unity.pipeline@178b93997022/Runtime/Common/Dispatcher.cs:266)\nUnityEditor.EditorApplication:Internal_CallUpdateFunctions ()\n",
+          "seeded": false
+        },
+        {
+          "seq": 223,
+          "timestampUtc": "2026-11-16T16:35:29.2151934Z",
+          "level": "log",
+          "logType": "Log",
+          "message": "M4_ACTUAL_SAVE_VALID name=save.json revision=7 coins=3060 td=371 wrTD=15",
+          "stackTrace": "UnityEngine.Debug:Log (object)\nScript/<<Initialize>>d__0:MoveNext () (at eval.cs:1)\nSystem.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<object>:Start<Script/<<Initialize>>d__0> (Script/<<Initialize>>d__0&)\nScript:<Initialize> ()\nScript:<Factory> (object[])\nSystem.Reflection.MethodBase:Invoke (object,object[])\nUnity.Pipeline.Compilation.EvalCodeCompiler/<Run>d__6:MoveNext () (at ./Library/PackageCache/com.unity.pipeline@178b93997022/Runtime/Compilation/EvalCodeCompiler.cs:128)\nSystem.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<Unity.Pipeline.Models.EvalResponse>:Start<Unity.Pipeline.Compilation.EvalCodeCompiler/<Run>d__6> (Unity.Pipeline.Compilation.EvalCodeCompiler/<Run>d__6&)\nUnity.Pipeline.Compilation.EvalCodeCompiler:Run (Unity.Pipeline.Compilation.CompilationResult,bool,System.Diagnostics.Stopwatch,Unity.Pipeline.Telemetry.EvalAnalyticsDetails)\nUnity.Pipeline.Compilation.EvalCodeCompiler/<CompileAndExecuteAsync>d__5:MoveNext () (at ./Library/PackageCache/com.unity.pipeline@178b93997022/Runtime/Compilation/EvalCodeCompiler.cs:87)\nSystem.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<Unity.Pipeline.Models.EvalResponse>:Start<Unity.Pipeline.Compilation.EvalCodeCompiler/<CompileAndExecuteAsync>d__5> (Unity.Pipeline.Compilation.EvalCodeCompiler/<CompileAndExecuteAsync>d__5&)\nUnity.Pipeline.Compilation.EvalCodeCompiler:CompileAndExecuteAsync (string,System.Diagnostics.Stopwatch,bool,bool,bool,Unity.Pipeline.Telemetry.EvalAnalyticsDetails)\nUnity.Pipeline.Runtime.Commands.CodeEvalCommand/<EvaluateSource>d__10:MoveNext () (at ./Library/PackageCache/com.unity.pipeline@178b93997022/Runtime/Commands/CodeEvalCommand.cs:207)\nSystem.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<Unity.Pipeline.Models.EvalResponse>:Start<Unity.Pipeline.Runtime.Commands.CodeEvalCommand/<EvaluateSource>d__10> (Unity.Pipeline.Runtime.Commands.CodeEvalCommand/<EvaluateSource>d__10&)\nUnity.Pipeline.Runtime.Commands.CodeEvalCommand:EvaluateSource (string,string,bool,bool,bool)\nUnity.Pipeline.Runtime.Commands.CodeEvalCommand/<EvaluateAsync>d__2:MoveNext () (at ./Library/PackageCache/com.unity.pipeline@178b93997022/Runtime/Commands/CodeEvalCommand.cs:54)\nSystem.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<Unity.Pipeline.Models.EvalResponse>:Start<Unity.Pipeline.Runtime.Commands.CodeEvalCommand/<EvaluateAsync>d__2> (Unity.Pipeline.Runtime.Commands.CodeEvalCommand/<EvaluateAsync>d__2&)\nUnity.Pipeline.Runtime.Commands.CodeEvalCommand:EvaluateAsync (string,string,bool,bool,bool)\nUnity.Pipeline.Runtime.Commands.CodeEvalCommand/<Eval>d__1:MoveNext () (at ./Library/PackageCache/com.unity.pipeline@178b93997022/Runtime/Commands/CodeEvalCommand.cs:30)\nSystem.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<Unity.Pipeline.Commands.ExitCode>:Start<Unity.Pipeline.Runtime.Commands.CodeEvalCommand/<Eval>d__1> (Unity.Pipeline.Runtime.Commands.CodeEvalCommand/<Eval>d__1&)\nUnity.Pipeline.Runtime.Commands.CodeEvalCommand:Eval (Unity.Pipeline.Commands.CommandContext,string,string,double,bool,bool,bool)\nSystem.Reflection.MethodBase:Invoke (object,object[])\nUnity.Pipeline.Commands.DefaultCommandQueue:InvokeDirect (Unity.Pipeline.Commands.CommandExecutionContext,Unity.Pipeline.Commands.CommandInfo,object[]) (at ./Library/PackageCache/com.unity.pipeline@178b93997022/Runtime/CommandExecution/CommandQueue/DefaultCommandQueue.cs:646)\nUnity.Pipeline.Commands.DefaultCommandQueue/<>c__DisplayClass21_0:<Invoke>b__2 () (at ./Library/PackageCache/com.unity.pipeline@178b93997022/Runtime/CommandExecution/CommandQueue/DefaultCommandQueue.cs:542)\nUnity.Pipeline.Threading.Dispatcher/WorkItem`1<object>:ExecuteCore () (at ./Library/PackageCache/com.unity.pipeline@178b93997022/Runtime/Common/Dispatcher.cs:342)\nUnity.Pipeline.Threading.Dispatcher/WorkItem:Execute () (at ./Library/PackageCache/com.unity.pipeline@178b93997022/Runtime/Common/Dispatcher.cs:285)\nUnity.Pipeline.Threading.Dispatcher:ProcessWorkQueue (int) (at ./Library/PackageCache/com.unity.pipeline@178b93997022/Runtime/Common/Dispatcher.cs:251)\nUnity.Pipeline.Threading.Dispatcher:ProcessWorkQueue () (at ./Library/PackageCache/com.unity.pipeline@178b93997022/Runtime/Common/Dispatcher.cs:266)\nUnityEditor.EditorApplication:Internal_CallUpdateFunctions ()\n",
+          "seeded": false
+        }
+      ],
+      "cursor": 223,
+      "session": "6507ac098a7d47278da43c0cfc0b161e",
+      "returned": 2,
+      "dropped": false,
+      "reset": false,
+      "counts": {
+        "error": 0,
+        "warn": 0,
+        "log": 86
+      },
+      "groundTruth": {
+        "sampledUtc": "2026-11-16T16:35:29.9660751Z",
+        "ageMs": 22,
+        "compilationFailed": false,
+        "compiling": false,
+        "consoleErrors": 0,
+        "consoleWarnings": 0,
+        "consoleLogs": 5,
+        "seeded": true
+      }
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "F:\\Unity\\american_football_Lazy_Kickers"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

@@ -1,0 +1,2 @@
+M4 boundary fixture; not a real-time playthrough from new game.
+seed=1; normal gameplay values; predefined roster and L1/L2 history.
