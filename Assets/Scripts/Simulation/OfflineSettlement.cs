@@ -11,7 +11,7 @@ namespace LazyKickers.Simulation
             public readonly OfflineQuote quote;
             public readonly GameState candidate;
             public readonly bool resumePaused;
-            public bool committed,closing;
+            public bool committed,closing,discardSamples;
             public OfflineWork(OfflineQuote quote,GameState candidate,bool resumePaused)
             {this.quote=quote;this.candidate=candidate;this.resumePaused=resumePaused;}
         }
@@ -20,6 +20,8 @@ namespace LazyKickers.Simulation
         public bool OfflinePending=>offlineWork!=null && !offlineWork.committed;
         public bool OfflineResultReady=>offlineWork?.committed??false;
         public bool OfflineClosing=>offlineWork?.closing??false;
+        public bool OfflineSamplesInvalidated=>offlineWork?.discardSamples??false;
+        public void InvalidateOfflineIncomeSamples(){if(offlineWork!=null)offlineWork.discardSamples=true;}
         public OfflineQuote OfflineResult=>offlineWork?.quote??default;
         public event Action<OfflineQuote> OfflineSettled;
         public bool BeginOfflineSettlement(DateTime originUtc,DateTime endUtc,bool wasPaused,bool useCurrentSamples)
@@ -57,6 +59,7 @@ namespace LazyKickers.Simulation
                     // The previous candidate did not reach disk. Keep its quote and try the same amount.
                 }
                 var candidate=SaveCodec.Clone(offlineWork.candidate);
+                if(offlineWork.discardSamples)candidate.offline.ResetSamples();
                 candidate.savedAtUtc=candidate.accountedThroughUtc=UtcNow().ToString("O");
                 candidate.lastSessionState="paused";
                 var result=store.Save(candidate);
@@ -68,6 +71,7 @@ namespace LazyKickers.Simulation
         void PublishOfflineSettlement()
         {
             State=store.ReadCommittedState();Simulation.ReplaceState(State);offlineWork.committed=true;SaveError=null;Paused=true;
+            if(offlineWork.discardSamples)State.offline.ResetSamples();
             Saved?.Invoke(store.Revision,"paused");OfflineSettled?.Invoke(offlineWork.quote);
         }
         public WriteStatus CloseOfflineResult()
@@ -85,10 +89,11 @@ namespace LazyKickers.Simulation
                     if(resolved==WriteStatus.Saved)
                     {
                         ApplySaveMetadata();
-                        if(wasClosing){FinishOfflineClose(resumePaused);return WriteStatus.Saved;}
+                        if(wasClosing && !offlineWork.discardSamples){FinishOfflineClose(resumePaused);return WriteStatus.Saved;}
                     }
                 }
                 var candidate=SaveCodec.Clone(State);candidate.lastSessionState=resumePaused?"paused":"running";
+                if(offlineWork.discardSamples)candidate.offline.ResetSamples();
                 candidate.savedAtUtc=candidate.accountedThroughUtc=UtcNow().ToString("O");offlineWork.closing=true;
                 var result=store.Save(candidate);
                 if(result==WriteStatus.Saved){ApplySaveMetadata();FinishOfflineClose(resumePaused);}
@@ -97,6 +102,6 @@ namespace LazyKickers.Simulation
             }
             finally {saving=false;SaveAttemptFinished?.Invoke();}
         }
-        void FinishOfflineClose(bool resumePaused){offlineWork=null;Paused=resumePaused;SaveError=null;Saved?.Invoke(store.Revision,resumePaused?"paused":"running");}
+        void FinishOfflineClose(bool resumePaused){if(offlineWork.discardSamples)State.offline.ResetSamples();offlineWork=null;Paused=resumePaused;SaveError=null;Saved?.Invoke(store.Revision,resumePaused?"paused":"running");}
     }
 }

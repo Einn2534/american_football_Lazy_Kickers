@@ -147,5 +147,62 @@ namespace LazyKickers.Tests
             Assert.That(game.LastProcessedUtc,Is.EqualTo(old));yield return null;yield return null;
             Assert.That(game.Session.OfflineActive,Is.True);Assert.That(game.Session.OfflineResult.clockReversed,Is.True);
         }
+        void SeedIncome()
+        {
+            var sample=game.Session.State.offline;
+            for(int i=0;i<1200;i++){IncomeSamples.AdvanceTick(sample);if(i%50==49)IncomeSamples.RecordBaseReward(sample,10,game.Simulation.Config.rules.moneyCap);}
+        }
+        IEnumerator RollbackDuringOfflineIo(int operation)
+        {
+            Create(0,true);var now=StateValidation.ParseUtc(game.Session.State.accountedThroughUtc).AddSeconds(29);
+            game.UtcNowProvider=()=>now;yield return null;yield return null;SeedIncome();
+            if(operation==0)now=now.AddSeconds(600);
+            else
+            {
+                Assert.That(game.Session.BeginOfflineSettlement(now.AddSeconds(-600),now,false,true),Is.True);
+                if(operation==2)Assert.That(game.Session.RetryOfflineSettlement(),Is.EqualTo(WriteStatus.Saved));
+                yield return null;
+            }
+            bool changed=false;var old=now;
+            game.Session.Saved+=(_,__)=>{if(!changed){changed=true;now=old.AddDays(-1);}};
+            if(operation==0)
+                typeof(GamePresentation).GetMethod("DetectInterruption",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic).Invoke(game,new object[]{600.0,now});
+            else Button(operation==1?"RetryOffline":"CloseOffline").onClick.Invoke();
+            Assert.That(changed,Is.True);Assert.That(game.LastProcessedUtc,Is.EqualTo(old));
+            if(operation!=2){yield return null;Button("CloseOffline").onClick.Invoke();}
+            yield return null;yield return null;
+            Assert.That(game.Session.OfflineActive,Is.True);Assert.That(game.Session.OfflineResult.clockReversed,Is.True);
+            Assert.That(game.Session.State.offline.observed,Is.False);Assert.That(game.Session.State.offline.sampleTicks,Is.Zero);
+        }
+        [UnityTest] public IEnumerator RollbackDuringInterruptionClaimIsNotHidden()=>RollbackDuringOfflineIo(0);
+        [UnityTest] public IEnumerator RollbackDuringOfflineRetryButtonIsNotHidden()=>RollbackDuringOfflineIo(1);
+        [UnityTest] public IEnumerator RollbackDuringOfflineCloseButtonIsNotHidden()=>RollbackDuringOfflineIo(2);
+        [UnityTest] public IEnumerator StartupClaimPassesItsUtcAnchorToTheNewView()
+        {
+            Create(0,true);var session=game.Session;SeedIncome();var end=System.DateTime.UtcNow;
+            Assert.That(session.BeginOfflineSettlement(end.AddSeconds(-600),end,false,true),Is.True);
+            Assert.That(session.RetryOfflineSettlement(),Is.EqualTo(WriteStatus.Saved));
+            Object.Destroy(owner);Object.Destroy(GameObject.Find("UI"));Object.Destroy(EventSystem.current.gameObject);yield return null;
+            owner=new GameObject("TestStartupClaim",typeof(GamePresentation));game=owner.GetComponent<GamePresentation>();
+            game.UtcNowProvider=()=>end.AddDays(-1);game.Initialize(GameConfig.Load(),session);
+            Assert.That(game.LastProcessedUtc,Is.EqualTo(end));yield return null;Button("CloseOffline").onClick.Invoke();
+            yield return null;yield return null;
+            Assert.That(session.OfflineResult.clockReversed,Is.True);Assert.That(session.State.offline.observed,Is.False);
+        }
+        [UnityTest] public IEnumerator RollbackWhileResultIsOpenClearsSamplesBeforeNormalExit()
+        {
+            Create(0,true);var now=System.DateTime.UtcNow.AddSeconds(29);game.UtcNowProvider=()=>now;
+            yield return null;yield return null;SeedIncome();
+            Assert.That(game.Session.BeginOfflineSettlement(now.AddSeconds(-600),now,false,true),Is.True);
+            var fixedQuote=game.Session.OfflineResult;Assert.That(game.Session.RetryOfflineSettlement(),Is.EqualTo(WriteStatus.Saved));
+            long wallet=game.Session.State.coins,income=game.Session.State.lifetimeIncome;
+            now=now.AddDays(-1);
+            // Same preflight and exited snapshot used by native quit / return-to-title.
+            Assert.That(game.Session.PrepareExternalCommand(),Is.True);Assert.That(game.Session.OfflineSamplesInvalidated,Is.True);
+            game.Session.SetPaused(true);Assert.That(game.Session.SaveSnapshot("exited"),Is.EqualTo(WriteStatus.Saved));
+            var disk=store.ReadCommittedState();Assert.That(disk.offline.observed,Is.False);Assert.That(disk.offline.sampleTicks,Is.Zero);
+            Assert.That(disk.coins,Is.EqualTo(wallet));Assert.That(disk.lifetimeIncome,Is.EqualTo(income));
+            Assert.That(game.Session.OfflineResult.coins,Is.EqualTo(fixedQuote.coins));Assert.That(disk.lastSessionState,Is.EqualTo("exited"));
+        }
     }
 }

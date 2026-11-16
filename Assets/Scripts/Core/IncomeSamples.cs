@@ -56,9 +56,11 @@ namespace LazyKickers.Core
         public readonly DateTime originUtc,endUtc;
         public readonly decimal eligibleSeconds,rate;
         public readonly long coins;
+        public readonly long baseCoinsNumerator;
+        public readonly int baseRateDenominatorTicks;
         public readonly bool clockReversed,paused;
-        public OfflineQuote(DateTime origin,DateTime end,decimal seconds,decimal rate,long coins,bool reversed,bool paused)
-        {originUtc=origin;endUtc=end;eligibleSeconds=seconds;this.rate=rate;this.coins=coins;clockReversed=reversed;this.paused=paused;}
+        public OfflineQuote(DateTime origin,DateTime end,decimal seconds,decimal rate,long coins,bool reversed,bool paused,long numerator=0,int denominator=0)
+        {originUtc=origin;endUtc=end;eligibleSeconds=seconds;this.rate=rate;this.coins=coins;clockReversed=reversed;this.paused=paused;baseCoinsNumerator=numerator;baseRateDenominatorTicks=denominator;}
     }
     public static class OfflineCalculator
     {
@@ -72,7 +74,7 @@ namespace LazyKickers.Core
                 decimal.Floor((decimal)state.offline.baseCoinsNumerator*20*seconds*(decimal)config.rules.offlineEfficiency/state.offline.baseRateDenominatorTicks):
                 decimal.Floor(rate*seconds*(decimal)config.rules.offlineEfficiency);
             long coins=(long)Math.Min(reward,config.rules.moneyCap-state.coins);
-            return new OfflineQuote(originUtc,nowUtc,seconds,rate,coins,reversed,paused);
+            return new OfflineQuote(originUtc,nowUtc,seconds,rate,coins,reversed,paused,state.offline.baseCoinsNumerator,state.offline.baseRateDenominatorTicks);
         }
     }
 }

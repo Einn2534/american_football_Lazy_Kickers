@@ -154,12 +154,13 @@ namespace LazyKickers.Simulation
                 }
                 IncomeSamples.FreezeRate(State.offline);
                 var snapshot=SaveCodec.Clone(State);
+                if(OfflineSamplesInvalidated)snapshot.offline.ResetSamples();
                 snapshot.lastSessionState=sessionState;
                 snapshot.savedAtUtc=snapshot.accountedThroughUtc=UtcNow().ToString("O");
                 result=store.Save(snapshot);
                 if(result==WriteStatus.Saved)
                 {
-                    ApplySaveMetadata(); SaveError=null; Saved?.Invoke(store.Revision,sessionState);
+                    ApplySaveMetadata();if(OfflineSamplesInvalidated)State.offline.ResetSamples();SaveError=null; Saved?.Invoke(store.Revision,sessionState);
                 }
                 else SaveError=store.Error;
                 return result;

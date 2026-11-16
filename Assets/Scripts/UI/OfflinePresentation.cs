@@ -28,26 +28,35 @@ namespace LazyKickers.UI
         }
         bool DetectInterruption(double elapsed,DateTime endUtc)
         {
-            if(Session.OfflineActive || Session.Frozen)return false;
+            if(Session.OfflineActive)
+            {
+                if(endUtc<lastProcessedUtc)Session.InvalidateOfflineIncomeSamples();
+                return false;
+            }
+            if(Session.Frozen)return false;
             if(elapsed<Simulation.Config.rules.suspendThreshold && endUtc>=lastProcessedUtc)return false;
             bool wasPaused=Session.Paused || Clock.Paused;
             if(Session.BeginOfflineSettlement(lastProcessedUtc,endUtc,wasPaused,true))
             {
+                // The quoted interval is handled, including an already-detected rollback.
+                // Preserve any additional rollback that happens during the following I/O.
+                lastProcessedUtc=endUtc;
                 Clock.SetPaused(true);Session.RetryOfflineSettlement();
                 UnityEngine.Debug.Log("INTERRUPTION_SETTLEMENT seconds="+Session.OfflineResult.eligibleSeconds+" paused="+wasPaused+" coins="+Session.OfflineResult.coins);
             }
-            lastUpdateWall=WallSeconds;lastProcessedUtc=UtcNowProvider();return true;
+            OnSaveAttemptFinished();return true;
         }
         void RetryOffline()
         {
             if(Session.OfflinePending || Session.OfflineClosing)Session.RetryOfflineSettlement();else Session.SaveSnapshot("paused");
-            Clock.SetPaused(Session.Paused);lastUpdateWall=WallSeconds;lastProcessedUtc=UtcNowProvider();Refresh();
+            Clock.SetPaused(Session.Paused);OnSaveAttemptFinished();Refresh();
         }
         void CloseOffline()
         {
+            PrepareExternalAction();
             if(Session.CloseOfflineResult()!=WriteStatus.Saved){RefreshOfflinePanel();return;}
             offlinePanel.SetActive(false);offlineWasVisible=false;Clock.SetPaused(Session.Paused);
-            lastUpdateWall=WallSeconds;lastProcessedUtc=UtcNowProvider();Refresh();
+            OnSaveAttemptFinished();Refresh();
             pausePanel.SetActive(Session.Paused && !ProgressionModalOpen);
             var selection=resultPanel.activeSelf?resultContinue.gameObject:prestigePanel.activeSelf?prestigeBack.gameObject:Session.Paused?resume.gameObject:GameObject.Find("Pause");
             EventSystem.current.SetSelectedGameObject(selection);

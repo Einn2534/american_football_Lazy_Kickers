@@ -92,7 +92,10 @@ namespace LazyKickers.UI
             Session.LeagueChanged+=OnLeagueChanged;
             Session.PrestigeChanged+=OnPrestigeChanged;
             Session.SaveAttemptFinished+=OnSaveAttemptFinished;
-            lastSaveAttempt=Session.State.onlineSeconds; nextReport=60;lastProcessedUtc=UtcNowProvider(); wall.Start(); Refresh();
+            lastSaveAttempt=Session.State.onlineSeconds; nextReport=60;lastProcessedUtc=UtcNowProvider();
+            // A startup claim may have saved before this view subscribed to I/O events.
+            if(Session.OfflineActive && Session.OfflineResult.endUtc>lastProcessedUtc)lastProcessedUtc=Session.OfflineResult.endUtc;
+            wall.Start(); Refresh();
             inputBoundary=PrepareExternalAction;Session.BeforeExternalCommand=inputBoundary;
             UnityEngine.Debug.Log("GAME_SESSION build="+config.buildNumber+" coins="+Session.State.coins+" paidRB="+Session.State.paidHires[0]+" supply="+Session.State.levels[4]);
 #if UNITY_EDITOR || LAZYKICKERS_QA
@@ -216,6 +219,7 @@ namespace LazyKickers.UI
             lastUpdateWall=WallSeconds;var utc=UtcNowProvider();
             // Do not hide a clock rollback that happened while synchronous I/O was running.
             if(utc>=lastProcessedUtc)lastProcessedUtc=utc;
+            else if(Session.OfflineActive)Session.InvalidateOfflineIncomeSamples();
         }
         void OnApplicationQuit(){if(Session!=null)Report("GAME_EXIT");}
         void OnDestroy(){if(Session!=null){Simulation.Touchdown-=OnTouchdown;Session.Purchased-=OnPurchased;Session.Saved-=OnSaved;Session.LeagueChanged-=OnLeagueChanged;Session.PrestigeChanged-=OnPrestigeChanged;Session.SaveAttemptFinished-=OnSaveAttemptFinished;if(Session.BeforeExternalCommand==inputBoundary)Session.BeforeExternalCommand=null;}ui?.Dispose();}

@@ -71,7 +71,9 @@ for record in run['records']:
         seconds = Decimal(q['eligibleSeconds'])
         elapsed = utc_seconds(q['endUtc'])-utc_seconds(q['originUtc'])
         assert seconds == (Decimal(0) if q['clockReversed'] or q['paused'] else min(Decimal(28800),max(Decimal(0),elapsed)))
-        rate = claim['offline']
+        # M6.3 quotes retain their original exact rate even after a later rollback
+        # correctly discards the saved samples. Older evidence predates these fields.
+        rate = q if 'baseRateDenominatorTicks' in q else claim['offline']
         amount = Decimal(0) if q['clockReversed'] or q['paused'] else (
             Decimal(rate['baseCoinsNumerator'])*20*seconds/2/rate['baseRateDenominatorTicks'] if rate['baseRateDenominatorTicks'] else Decimal(q['rate'])*seconds/2)
         expected = min(int(amount.to_integral_value(rounding=ROUND_FLOOR)),9000000000000000-q['beforeCoins'])

@@ -67,6 +67,8 @@ namespace LazyKickers.UI
         {
             public string originUtc,endUtc,eligibleSeconds,rate;
             public long coins,beforeCoins,claimSequence;
+            public long baseCoinsNumerator;
+            public int baseRateDenominatorTicks;
             public bool paused,clockReversed;
         }
         public static IEnumerator StartNewGame(UnityEngine.UI.Button button)=>Activate(button,"NewGame");
@@ -128,7 +130,7 @@ namespace LazyKickers.UI
             var q=game.Session.OfflineResult;
             var data=new QuoteEvidence {originUtc=q.originUtc.ToString("O"),endUtc=q.endUtc.ToString("O"),eligibleSeconds=q.eligibleSeconds.ToString(CultureInfo.InvariantCulture),
                 rate=q.rate.ToString(CultureInfo.InvariantCulture),coins=q.coins,beforeCoins=game.Session.State.coins-(game.Session.OfflineResultReady?q.coins:0),
-                claimSequence=sequence,paused=q.paused,clockReversed=q.clockReversed};
+                claimSequence=sequence,paused=q.paused,clockReversed=q.clockReversed,baseCoinsNumerator=q.baseCoinsNumerator,baseRateDenominatorTicks=q.baseRateDenominatorTicks};
             File.WriteAllText(Path.Combine(directory,"offline-quote-"+sequence+".json"),JsonUtility.ToJson(data,true));
             Debug.Log("QA_M6_QUOTE seq="+sequence+" coins="+q.coins+" seconds="+q.eligibleSeconds+" committed="+game.Session.OfflineResultReady);
         }
