@@ -12,7 +12,7 @@ namespace LazyKickers.UI
         public FootballSimulation Simulation { get; private set; }
         public SimulationClock Clock { get; private set; }
         UiFactory ui; TextMeshProUGUI status; FieldGraphic field; GameObject pausePanel;
-        double nextStatus, nextReport;
+        double nextStatus, nextReport, lastUpdateWall;
         readonly Stopwatch wall = new Stopwatch(); bool firstReported;
         public double WallSeconds => wall.Elapsed.TotalSeconds;
         System.Action step;
@@ -47,7 +47,9 @@ namespace LazyKickers.UI
         {
             if (Simulation == null) return;
             if (Input.GetKeyDown(KeyCode.Escape)) SetPaused(!Clock.Paused);
-            Clock.Advance(Time.unscaledDeltaTime,step);
+            double now=wall.Elapsed.TotalSeconds;
+            double elapsed=now-lastUpdateWall; lastUpdateWall=now;
+            Clock.Advance(elapsed,step);
             field.Interpolation=Mathf.Clamp01((float)(Clock.Remainder/Simulation.Config.rules.tickSeconds)); field.SetVerticesDirty();
             if (wall.Elapsed.TotalSeconds >= nextStatus)
             {
@@ -69,7 +71,7 @@ namespace LazyKickers.UI
                 " sim="+Simulation.Seconds.ToString("F3",CultureInfo.InvariantCulture)+" td="+Simulation.State.lifetimeTD+
                 " coins="+Simulation.State.coins+" stock="+Simulation.Supply.Inventory+" active="+Simulation.ActiveAttackCount);
         }
-        public void SetPaused(bool paused) { Clock.SetPaused(paused); pausePanel.SetActive(paused); }
+        public void SetPaused(bool paused) { Clock.SetPaused(paused); lastUpdateWall=wall.Elapsed.TotalSeconds; pausePanel.SetActive(paused); }
         void OnApplicationQuit() { if (Simulation != null) Report("M1_EXIT"); }
         void OnDestroy() { if (Simulation != null) Simulation.Touchdown -= OnTouchdown; ui?.Dispose(); }
     }

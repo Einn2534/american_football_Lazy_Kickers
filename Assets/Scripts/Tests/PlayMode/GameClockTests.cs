@@ -16,6 +16,7 @@ namespace LazyKickers.Tests
             var game = go.GetComponent<GamePresentation>(); game.Initialize(GameConfig.Load());
             yield return new WaitForSecondsRealtime(.3f);
             Assert.That(game.Simulation.Tick, Is.GreaterThan(0));
+            Assert.That(System.Math.Abs(game.WallSeconds-game.Simulation.Seconds), Is.LessThan(.075), "初期化前のフレーム時間を持ち込まない");
             GameObject.Find("Pause").GetComponent<UnityEngine.UI.Button>().onClick.Invoke();
             long tick = game.Simulation.Tick;
             yield return new WaitForSecondsRealtime(.2f);

@@ -12,7 +12,7 @@ namespace LazyKickers.UI
         public static bool Enabled => Array.IndexOf(Environment.GetCommandLineArgs(), "-qaStart") >= 0;
         GamePresentation game;
         string directory;
-        bool capturedFirst, capturedEnd;
+        bool capturedFirst, capturedEnd, firstBallReported;
         public static IEnumerator StartNewGame(UnityEngine.UI.Button button)
         {
             yield return null;
@@ -29,6 +29,11 @@ namespace LazyKickers.UI
         void Update()
         {
             if (game == null) return;
+            if (!firstBallReported && game.Simulation.ActiveAttackCount > 0)
+            {
+                firstBallReported=true;
+                Debug.Log("QA_FIRST_BALL wall="+game.WallSeconds.ToString("F3",System.Globalization.CultureInfo.InvariantCulture)+" sim="+game.Simulation.Seconds.ToString("F3",System.Globalization.CultureInfo.InvariantCulture));
+            }
             if (!capturedFirst && game.Simulation.State.lifetimeTD > 0)
             {
                 capturedFirst=true; StartCoroutine(CaptureAfterUiRefresh("first-td.png"));
