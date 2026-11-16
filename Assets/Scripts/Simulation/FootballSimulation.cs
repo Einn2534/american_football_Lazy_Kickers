@@ -75,6 +75,7 @@ namespace LazyKickers.Simulation
         public double FirstTDSeconds { get; private set; } = -1;
         public event Action<long> Touchdown;
         public event Action<SimulationFeedback> Feedback;
+        public readonly OnlineWindow Recent=new OnlineWindow();
         public double CheerRemaining { get; private set; }
         internal bool TryStartCheer()
         {
@@ -108,6 +109,7 @@ namespace LazyKickers.Simulation
         public void Step()
         {
             Tick++;
+            Recent.Advance();
             double dt = Config.rules.tickSeconds;
             CheerRemaining=Math.Max(0,CheerRemaining-dt);
             State.cheerCooldownRemaining=Math.Max(0,State.cheerCooldownRemaining-dt);
@@ -131,7 +133,9 @@ namespace LazyKickers.Simulation
             }
             UpdatePassTimers(dt);
             UpdateDefenseTimers(dt);
+            int stockBefore=Supply.Inventory;
             Supply.Step(dt, Config.rules.baseSupply * Math.Pow(Config.rules.supplyGrowth, State.levels[4]));
+            if(Supply.Inventory>stockBefore)Feedback?.Invoke(new SimulationFeedback(FeedbackKind.Supply,0,5));
             MoveReceivers(dt);AssignBalls();
             for (int i = 0; i < AgentCount; i++)
             {
@@ -218,6 +222,7 @@ namespace LazyKickers.Simulation
                 long cap = Config.rules.moneyCap;
                 reward=Math.Min(reward,cap-State.coins);
                 State.coins = Amount.Add(State.coins, reward, cap);
+                Recent.Score(reward);
                 State.lifetimeTD = Amount.Add(State.lifetimeTD, 1, cap);
                 State.lifetimeIncome = Amount.Add(State.lifetimeIncome, reward, cap);
                 int role=Agents[ownerIndex].role;
@@ -230,7 +235,9 @@ namespace LazyKickers.Simulation
                 progress.earnedCoins = Amount.Add(progress.earnedCoins, reward, cap);
                 if (FirstTDSeconds < 0) FirstTDSeconds = Seconds;
                 Touchdown?.Invoke(reward);
+                Feedback?.Invoke(new SimulationFeedback(FeedbackKind.Touchdown,Agents[ownerIndex].lane,100,role,reward));
             }
+            else if(result!=AttackResult.Cancelled)Feedback?.Invoke(new SimulationFeedback(FeedbackKind.Fail,ball.lane,hasOwner?Agents[ownerIndex].x:ball.x));
             return true;
         }
         public void SyncRoster()

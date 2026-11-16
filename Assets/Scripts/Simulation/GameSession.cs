@@ -16,7 +16,7 @@ namespace LazyKickers.Simulation
         int head,count;
         bool saving,transitionQueued;
         GameState pendingTransition;
-        enum TransitionKind { League, Prestige, Result }
+        enum TransitionKind { League, Prestige, Result, Settings }
         TransitionKind pendingKind;
         public GameState State { get; private set; }
         public readonly FootballSimulation Simulation;
@@ -91,6 +91,22 @@ namespace LazyKickers.Simulation
             CommitImportant(candidate,TransitionKind.League);
         }
         public bool CanPrestige(string seasonId)=>ProgressionService.CanPrestige(config,State,seasonId);
+        public WriteStatus UpdateSettings(Action<GameSettings> edit)
+            =>UpdatePresentationState(s=>edit(s.settings));
+        public WriteStatus DismissGuide(int index,bool all)
+        {
+            if(index<0||index>=8)return WriteStatus.Failed;
+            return UpdatePresentationState(s=>{
+                if(all){s.tutorialAllSkipped=true;foreach(var flag in s.tutorial)flag.skipped=true;}
+                else s.tutorial[index].skipped=true;
+            });
+        }
+        WriteStatus UpdatePresentationState(Action<GameState> edit)
+        {
+            if(!PrepareExternalCommand() || store==null || saving || Frozen || OfflineActive || transitionQueued || count>0)return WriteStatus.Failed;
+            var candidate=SaveCodec.Clone(State);edit(candidate);
+            return CommitImportant(candidate,TransitionKind.Settings);
+        }
         public WriteStatus ConfirmPrestige(string seasonId)
         {
             if(!PrepareExternalCommand())return WriteStatus.Failed;
@@ -125,17 +141,19 @@ namespace LazyKickers.Simulation
         {
             var committed=store.ReadCommittedState();
             int newly=0;for(int i=0;i<15;i++)if(committed.achievements[i]&&!State.achievements[i])newly|=1<<i;
-            if(kind==TransitionKind.Result)
+            if(kind==TransitionKind.Result || kind==TransitionKind.Settings)
             {
                 State.firstEndingSeen=committed.firstEndingSeen;State.seasonResultSeen=committed.seasonResultSeen;ApplySaveMetadata();
                 State.achievements=committed.achievements;State.tutorial=committed.tutorial;
+                State.settings=committed.settings;
+                State.tutorialAllSkipped=committed.tutorialAllSkipped;
             }
             else {State=committed;Simulation.ReplaceState(State);head=count=0;transitionQueued=false;}
             pendingTransition=null;SaveError=null;Saved?.Invoke(store.Revision,State.lastSessionState);
             AnnounceAchievements(newly);
             if(kind==TransitionKind.League)LeagueChanged?.Invoke(State.currentLeague);
             else if(kind==TransitionKind.Prestige)PrestigeChanged?.Invoke(State.prestigeCount);
-            else ResultConfirmed?.Invoke();
+            else if(kind==TransitionKind.Result)ResultConfirmed?.Invoke();
         }
         void EvaluateMilestones()=>AnnounceAchievements(MilestoneTracker.Evaluate(config,State));
         void AnnounceAchievements(int bits){for(int i=0;i<15;i++)if((bits&(1<<i))!=0)AchievementUnlocked?.Invoke(i);}
@@ -148,7 +166,7 @@ namespace LazyKickers.Simulation
             if(value && !Paused && !Frozen && !saving)ProcessCommands();
             Paused=value;
         }
-        public WriteStatus SaveSnapshot(string sessionState)
+        public WriteStatus SaveSnapshot(string sessionState,GameSettings preferences=null)
         {
             if(OfflinePending){SaveError="不在精算の保存を再試行してください。進行と通常保存を停止しています。";return WriteStatus.Failed;}
             if(OfflineClosing){SaveError="結果を閉じる保存の確定を再試行してください。";return WriteStatus.Failed;}
@@ -168,13 +186,18 @@ namespace LazyKickers.Simulation
                 }
                 IncomeSamples.FreezeRate(State.offline);
                 var snapshot=SaveCodec.Clone(State);
+                if(preferences!=null)snapshot.settings=UnityEngine.JsonUtility.FromJson<GameSettings>(UnityEngine.JsonUtility.ToJson(preferences));
                 if(OfflineSamplesInvalidated)snapshot.offline.ResetSamples();
                 snapshot.lastSessionState=sessionState;
-                snapshot.savedAtUtc=snapshot.accountedThroughUtc=UtcNow().ToString("O");
+                var stamp=UtcNow();bool reversed=stamp<StateValidation.ParseUtc(State.accountedThroughUtc);
+                if(reversed)snapshot.offline.ResetSamples();
+                snapshot.savedAtUtc=snapshot.accountedThroughUtc=stamp.ToString("O");
                 result=store.Save(snapshot);
                 if(result==WriteStatus.Saved)
                 {
-                    ApplySaveMetadata();if(OfflineSamplesInvalidated)State.offline.ResetSamples();SaveError=null; Saved?.Invoke(store.Revision,sessionState);
+                    ApplySaveMetadata();if(OfflineSamplesInvalidated||reversed)State.offline.ResetSamples();
+                    if(preferences!=null)State.settings=store.ReadCommittedState().settings;
+                    SaveError=null; Saved?.Invoke(store.Revision,sessionState);
                 }
                 else SaveError=store.Error;
                 return result;
@@ -185,6 +208,9 @@ namespace LazyKickers.Simulation
         {
             var committed=store.ReadCommittedState();
             State.savedAtUtc=committed.savedAtUtc; State.accountedThroughUtc=committed.accountedThroughUtc; State.lastSessionState=committed.lastSessionState;
+            // A resolved ordinary snapshot can contain a rollback reset or title preferences.
+            // Simulation is frozen while the write is uncertain; publish those confirmed fields too.
+            State.offline=committed.offline;State.settings=committed.settings;
         }
         DateTime UtcNow()
         {

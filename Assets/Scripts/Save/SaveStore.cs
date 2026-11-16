@@ -30,6 +30,7 @@ namespace LazyKickers.Save
         public string Error { get; private set; }
         public string LastSuccessUtc { get; private set; }
         public long Revision => current?.saveRevision ?? 0;
+        public string SaveId=>current?.saveId;
         public bool HasFiles => files.Exists(main) || files.Exists(backup);
 
         public SaveStore(string directory,GameConfig config,ISaveFiles files=null)

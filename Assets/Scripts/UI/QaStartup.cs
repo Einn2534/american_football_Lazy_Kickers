@@ -20,6 +20,7 @@ namespace LazyKickers.UI
         static bool ModeM4=>Flag("-qaM4");
         static bool ModeM5=>Flag("-qaM5");
         static bool ModeM6=>Flag("-qaM6");
+        static bool ModeM7=>Flag("-qaM7");
         static bool HourMode=>Flag("-qaHour");
         public static void ApplyFixture(LazyKickers.Core.GameConfig config)
         {
@@ -88,6 +89,7 @@ namespace LazyKickers.UI
             if(ContinueRequested)StartCoroutine(CaptureAfterUiRefresh("resumed-initial.png"));
             if(ModeM5){game.Session.PrestigeChanged+=SnapshotPrestige;game.Session.ResultConfirmed+=SnapshotResult;}
             if(ModeM6)game.Session.OfflineSettled+=OnM6Settlement;
+            if(ModeM7)game.gameObject.AddComponent<QaMenuSweep>().Initialize(game);
         }
         void Update()
         {
@@ -99,6 +101,7 @@ namespace LazyKickers.UI
             if(!capturedFirst && game.Session.State.lifetimeTD>initialTD)
             {capturedFirst=true;StartCoroutine(CaptureAfterUiRefresh("first-td.png"));}
             if(HourMode){UpdateHour();return;}
+            if(ModeM7)return;
             if(ModeM2){UpdateM2();return;}
             if(ModeM3){UpdateM3();return;}
             if(ModeM4){UpdateM4();return;}

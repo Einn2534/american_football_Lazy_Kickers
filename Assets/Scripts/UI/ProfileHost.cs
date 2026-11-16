@@ -11,6 +11,7 @@ namespace LazyKickers.UI
     public sealed class ProfileHost : MonoBehaviour
     {
         public static ProfileHost Instance { get; private set; }
+        public GameSettings Preferences {get;private set;}=new GameSettings();
 #if UNITY_EDITOR
         public static string TestDirectory;
 #endif
@@ -53,23 +54,32 @@ namespace LazyKickers.UI
             catch(UnauthorizedAccessException e) { Error="保存先を開けません: "+e.Message; }
             catch(ArgumentException e) { Error="保存先の指定が不正です: "+e.Message; }
             Application.wantsToQuit+=WantsToQuit;
+            Preferences=TitlePreferences.Load(Store?.DirectoryPath??directory,Store?.SaveId,Store?.Revision??0,Session?.State.settings??new GameSettings());
+        }
+        public bool ChangeTitleSettings(Action<GameSettings> edit)
+        {
+            if(Duplicate||Store?.HasPending==true)return false;
+            var candidate=TitlePreferences.Copy(Preferences);edit(candidate);
+            try{TitlePreferences.Save(Store?.DirectoryPath??Application.persistentDataPath,Store?.SaveId,Store?.Revision??0,candidate);Preferences=candidate;return true;}
+            catch(Exception e) when(e is PlayerPrefsException||e is ArgumentException){Error="設定を保存できません："+e.Message;return false;}
         }
         public bool StartNewGame()
         {
             if(Store==null || Store.HasPending) return false;
-            var candidate=new GameState();
+            var candidate=new GameState{settings=TitlePreferences.Copy(Preferences)};
             var result=Store.NewProfile(candidate);
-            if(result==WriteStatus.Saved) { Session=new GameSession(config,Store.ReadCommittedState(),Store); Loaded=new LoadResult {status=LoadStatus.Loaded,message="新規プロフィールを保存しました。"}; Error=null; EnterGame(); return true; }
+            if(result==WriteStatus.Saved) { TitlePreferences.Consume(Store.DirectoryPath);Session=new GameSession(config,Store.ReadCommittedState(),Store); Loaded=new LoadResult {status=LoadStatus.Loaded,message="新規プロフィールを保存しました。"}; Error=null; EnterGame(); return true; }
             PendingNewGame=result==WriteStatus.Uncertain; Error=Store.Error; return false;
         }
         public bool ContinueGame()
         {
             if(!CanContinue) return false;
             var candidate=new GameSession(config,Store.ReadCommittedState(),Store);
+            candidate.State.settings=TitlePreferences.Copy(Preferences);
             var state=candidate.State;
             if(!candidate.BeginOfflineSettlement(StateValidation.ParseUtc(state.accountedThroughUtc),DateTime.UtcNow,state.lastSessionState=="paused",false))
             {Error="不在精算を開始できません。保存を確認してください。";return false;}
-            candidate.RetryOfflineSettlement();
+            if(candidate.RetryOfflineSettlement()==WriteStatus.Saved)TitlePreferences.Consume(Store.DirectoryPath);else candidate.OfflineSettled+=_=>TitlePreferences.Consume(Store.DirectoryPath);
             Session=candidate; Error=null; EnterGame(); return true;
         }
         public void RetryStart()
@@ -78,7 +88,7 @@ namespace LazyKickers.UI
             if(PendingNewGame)
             {
                 var result=Store.ResolvePending();
-                if(result==WriteStatus.Saved) { PendingNewGame=false; Session=new GameSession(config,Store.ReadCommittedState(),Store); Loaded=new LoadResult {status=LoadStatus.Loaded,message="新規プロフィールを保存しました。"}; Error=null; EnterGame(); }
+                if(result==WriteStatus.Saved) { TitlePreferences.Consume(Store.DirectoryPath);PendingNewGame=false; Session=new GameSession(config,Store.ReadCommittedState(),Store); Loaded=new LoadResult {status=LoadStatus.Loaded,message="新規プロフィールを保存しました。"}; Error=null; EnterGame(); }
                 else { PendingNewGame=result==WriteStatus.Uncertain; Error=Store.Error; }
             }
             else if(Session!=null)
@@ -103,7 +113,7 @@ namespace LazyKickers.UI
             if(!Session.PrepareExternalCommand())return false;
             Session.SetPaused(true);
             if(Session.SaveSnapshot("paused")!=WriteStatus.Saved) { Error=Session.SaveError; return false; }
-            Error=null; SceneManager.LoadScene("Title"); return true;
+            Preferences=TitlePreferences.Copy(Session.State.settings);Error=null; SceneManager.LoadScene("Title"); return true;
         }
         bool WantsToQuit()
         {
@@ -111,7 +121,9 @@ namespace LazyKickers.UI
             if(Session==null || !HasPlayed) return true;
             if(!Session.PrepareExternalCommand())return false;
             Session.SetPaused(true);
-            bool saved=Session.SaveSnapshot("exited")==WriteStatus.Saved;
+            bool atTitle=SceneManager.GetActiveScene().name=="Title";
+            bool saved=Session.SaveSnapshot("exited",atTitle?Preferences:null)==WriteStatus.Saved;
+            if(saved&&atTitle)TitlePreferences.Consume(Store.DirectoryPath);
             if(!saved) Error=Session.SaveError; return saved;
         }
         public void OpenSaveFolder()

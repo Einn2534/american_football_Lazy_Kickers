@@ -1,0 +1,98 @@
+#if UNITY_EDITOR || LAZYKICKERS_QA
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.IO;
+using LazyKickers.Save;
+using TMPro;
+using UnityEngine;
+using UnityEngine.EventSystems;
+
+namespace LazyKickers.UI
+{
+    // Uses normal UI events and the same navigation method as Tab. Never fabricates currency or time.
+    public sealed class QaMenuSweep : MonoBehaviour
+    {
+        GamePresentation game;string directory;int failures;
+        [Serializable] sealed class TextEvidence {public string path,text;public float pixels;public bool overflow;}
+        [Serializable] sealed class ScreenEvidence {public string build,input;public int width,height,uiScale,failures;public LazyKickers.Core.GameState state,committed;public TextEvidence[] text;}
+        public void Initialize(GamePresentation view)
+        {
+            game=view;var args=Environment.GetCommandLineArgs();int i=Array.IndexOf(args,"-qaEvidenceDirectory");
+            if(i<0)throw new ArgumentException("UI sweep requires an isolated evidence directory");directory=args[i+1];StartCoroutine(Run());
+        }
+        void Check(bool condition,string reason){if(!condition){failures++;Debug.LogError("QA_FAILURE: "+reason);}}
+        bool Click(string name)
+        {
+            var obj=GameObject.Find(name);var button=obj==null?null:obj.GetComponent<UnityEngine.UI.Button>();
+            bool ready=button!=null&&button.IsInteractable();Check(ready,"Cannot operate "+name);
+            if(ready){Debug.Log("QA_MENU_INPUT automatic-ui-event "+name);button.onClick.Invoke();}return ready;
+        }
+        IEnumerator Press(string name){Click(name);yield return new WaitForSecondsRealtime(.3f);}
+        string PathOf(Transform item){string p=item.name;while(item.parent!=null){item=item.parent;p=item.name+"/"+p;}return p;}
+        IEnumerator Capture(string name)
+        {
+            yield return new WaitForSecondsRealtime(.25f);Canvas.ForceUpdateCanvases();
+            var canvas=GameObject.Find("UI").GetComponent<Canvas>();var records=new List<TextEvidence>();
+            foreach(var text in canvas.GetComponentsInChildren<TextMeshProUGUI>())
+            {
+                if(string.IsNullOrWhiteSpace(text.text))continue;text.ForceMeshUpdate();float pixels=text.fontSize*canvas.scaleFactor;
+                records.Add(new TextEvidence{path=PathOf(text.transform),text=text.text,pixels=pixels,overflow=text.isTextOverflowing});
+                Check(pixels>=17.8f,"Body text smaller than 18px: "+PathOf(text.transform));
+                Check(!text.isTextOverflowing,"Text overflow: "+PathOf(text.transform)+" "+text.text);
+            }
+            var evidence=new ScreenEvidence{build=game.Simulation.Config.buildNumber,input="normal Button.onClick and UiNavigation.MoveFocus; not physical mouse/keyboard",width=Screen.width,height=Screen.height,
+                uiScale=game.Session.State.settings.uiScale,failures=failures,state=SaveCodec.Clone(game.Session.State),committed=ProfileHost.Instance.Store.ReadCommittedState(),text=records.ToArray()};
+            File.WriteAllText(Path.Combine(directory,name+".json"),JsonUtility.ToJson(evidence,true));
+            ScreenCapture.CaptureScreenshot(Path.Combine(directory,name+".png"));yield return new WaitForSecondsRealtime(.2f);
+        }
+        IEnumerator Traverse()
+        {
+            var ui=GameObject.Find("UI");var nav=ui.GetComponent<UiNavigation>();
+            var scope=nav.ScopeProvider?.Invoke()??ui.transform;int count=0;
+            foreach(var selectable in scope.GetComponentsInChildren<UnityEngine.UI.Selectable>())if(selectable.IsInteractable())count++;
+            for(int i=0;i<count;i++)
+            {
+                nav.MoveFocus(1);yield return null;var selected=EventSystem.current.currentSelectedGameObject;
+                Check(selected!=null&&selected.transform.IsChildOf(scope),"Focus escaped front screen");if(selected==null)continue;
+                var scroll=selected.GetComponentInParent<UnityEngine.UI.ScrollRect>();
+                if(scroll!=null)
+                {
+                    var bounds=RectTransformUtility.CalculateRelativeRectTransformBounds(scroll.viewport,selected.transform);var rect=scroll.viewport.rect;
+                    Check(bounds.min.y>=rect.yMin-2&&bounds.max.y<=rect.yMax+2,"Focused control clipped: "+PathOf(selected.transform));
+                }
+            }
+        }
+        IEnumerator Run()
+        {
+            while(game.Simulation.Seconds<17.8)yield return null;yield return Press("Cheer");
+            while(game.Simulation.Seconds<31.3)yield return null;yield return Press("Hire0");
+            Check(game.Session.State.paidHires[0]==1,"Paid hire did not commit");
+            Check(game.Session.State.lifetimeIncome==32&&game.Session.State.coins==2,"Live cheer/hire accounting differs from 3TD +2 bonus -30 cost");
+            yield return Press("Pause");yield return Capture("pause");yield return Traverse();
+            yield return Press("OpenSettings");yield return Press("CycleResolution");yield return Press("CycleResolution");
+            yield return Press("CycleUiScale");yield return Press("CycleUiScale");
+            Check(Screen.width==1280&&Screen.height==720&&game.Session.State.settings.uiScale==150,"Expected 1280x720 / 150%");
+            yield return Capture("settings-150");yield return Traverse();
+            long bank=game.Session.State.coins,td=game.Session.State.lifetimeTD;
+            var slider=GameObject.Find("VolumeSlider0").GetComponent<UnityEngine.UI.Slider>();slider.value=0;
+            yield return Press("ToggleReducedEffects");yield return Capture("settings-muted-reduced");
+            Check(game.Session.State.coins==bank&&game.Session.State.lifetimeTD==td,"Settings changed the economy while paused");
+            slider.value=.8f;yield return Press("ToggleReducedEffects");yield return Press("CloseSettings");
+            yield return Press("OpenRecords");long tick=game.Simulation.Tick;yield return new WaitForSecondsRealtime(3);
+            Check(game.Simulation.Tick>tick+20,"Records screen did not continue normal simulation");yield return Capture("records-150");yield return Traverse();
+            yield return Press("CloseUtility");yield return Press("OpenHelp");yield return Capture("help-150");yield return Traverse();yield return Press("CloseUtility");
+            yield return Press("Resume");yield return Press("TeamTab");yield return Capture("team-150");yield return Traverse();
+            yield return Press("EquipmentTab");yield return Capture("equipment-150");yield return Traverse();
+            yield return Press("LeagueTab");yield return Capture("league-150");yield return Traverse();
+            yield return Press("Pause");
+            var s=game.Session.State;var saved=ProfileHost.Instance.Store.ReadCommittedState();
+            Check(s.coins==s.lifetimeIncome-30&&s.lifetimeIncome==s.lifetimeTD*10+2&&s.lifetimeOfflineIncome==0,"Final online accounting mismatch");
+            Check(saved.coins==s.coins&&saved.lifetimeIncome==s.lifetimeIncome&&saved.lifetimeTD==s.lifetimeTD,"Pause save differs from memory");
+            yield return Capture("final-pause");
+            File.WriteAllText(Path.Combine(directory,"sweep-result.json"),"{\"failures\":"+failures+",\"input\":\"normal UI events; not physical input\"}");
+            Debug.Log("QA_MENU_SWEEP_COMPLETE failures="+failures);Click("QuitGame");
+        }
+    }
+}
+#endif

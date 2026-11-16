@@ -17,8 +17,8 @@ namespace LazyKickers.UI
         bool ProgressionModalOpen=>(resultPanel?.activeSelf??false)||(prestigePanel?.activeSelf??false);
         void BuildProgressionPanels(Transform parent,GameConfig config)
         {
-            resultOpen=MainButton(leaguePage.transform,"OpenResult","優勝結果",new Vector2(.02f,.005f),new Vector2(.49f,.045f),ShowResult);
-            prestigeOpen=MainButton(leaguePage.transform,"OpenPrestige","シーズン更新",new Vector2(.51f,.005f),new Vector2(.98f,.045f),()=>ShowPrestige(false));
+            resultOpen=MainButton(leagueActions,"OpenResult","優勝結果",new Vector2(.02f,.54f),new Vector2(.98f,.96f),ShowResult);
+            prestigeOpen=MainButton(leagueActions,"OpenPrestige","シーズン更新",new Vector2(.02f,.04f),new Vector2(.98f,.46f),()=>ShowPrestige(false));
             var result=ui.Panel("ResultPanel",parent,new Color(.025f,.06f,.1f,.99f),Vector2.zero,Vector2.one);
             result.GetComponent<UnityEngine.UI.Image>().raycastTarget=true;
             resultText=ui.Label(result,"",38,new Vector2(.08f,.35f),new Vector2(.92f,.94f));
@@ -47,6 +47,7 @@ namespace LazyKickers.UI
             if(!PrepareExternalAction())return;
             if(!Session.State.champion || Session.Frozen || Session.OfflineActive)return;
             SetPaused(true);resultPanel.SetActive(true);prestigePanel.SetActive(false);pausePanel.SetActive(false);RefreshProgressionPanels();
+            if(!Session.State.seasonResultSeen)audio?.Champion();
             EventSystem.current.SetSelectedGameObject(resultContinue.gameObject);
             UnityEngine.Debug.Log("RESULT_OPEN season="+Session.State.seasonId+" p="+Session.State.prestigeCount+" first="+!Session.State.firstEndingSeen);
         }
@@ -98,6 +99,8 @@ namespace LazyKickers.UI
             prestigeText.text=$"シーズンを更新しますか？\n更新 {s.prestigeCount} → {s.prestigeCount+1} / 3　報酬 {(5+s.prestigeCount)/4.0:F2}倍\n初期化: 財布・有料人数・全Lv・リーグ進捗・不在サンプル\n保持: 役割解放・実績・通算記録・初回終了・案内・設定\n無料RB1人、L1、0コインから再出発します。"+(Session.SaveError==null?"":"\n"+Session.SaveError);
             resultOpen.interactable=!Blocked && s.champion;
             prestigeOpen.interactable=!Blocked && Session.CanPrestige(s.seasonId);
+            menuPrestige.interactable=!Session.Frozen&&!Session.OfflineActive&&Session.CanPrestige(s.seasonId);
+            menuPrestige.GetComponentInChildren<TextMeshProUGUI>().text=s.prestigeCount>=3?"更新上限（3/3）":s.champion?"シーズン更新":"8リーグ優勝でシーズン更新";
             prestigeOpen.GetComponentInChildren<TextMeshProUGUI>().text=s.prestigeCount>=3?"更新上限（3/3）":"シーズン更新";
             bool frontAllowed=!Session.Frozen && !Session.OfflineActive;
             resultContinue.interactable=frontAllowed;resultNext.interactable=frontAllowed && Session.CanPrestige(s.seasonId);

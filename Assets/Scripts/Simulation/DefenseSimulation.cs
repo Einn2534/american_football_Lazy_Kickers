@@ -118,6 +118,7 @@ namespace LazyKickers.Simulation
                 if(!CanReserve(a.targetDefense,i) || Math.Abs(d.x-a.x)>Config.rules.blockRadius)continue;
                 d.blockRemaining=Clamp(Config.rules.blockBase+Config.rules.blockPerLevel*State.levels[1]-Config.rules.blockPerDefense*Config.leagues[State.currentLeague-1].defenseRating,Config.rules.blockMin,Config.rules.blockMax);
                 a.state=AgentState.Blocking;State.blocks=Amount.Add(State.blocks,1,Config.rules.moneyCap);
+                Feedback?.Invoke(new SimulationFeedback(FeedbackKind.Block,a.lane,d.x,1));
             }
         }
         void ResolveTackles()

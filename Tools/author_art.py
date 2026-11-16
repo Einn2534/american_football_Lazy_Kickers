@@ -2,7 +2,7 @@
 Run with Python + Pillow. Unity owns all import metadata and sprite identifiers.
 """
 from pathlib import Path
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFilter
 import math
 
 OUT = Path(__file__).resolve().parents[1] / 'Assets/Resources/Art'
@@ -94,6 +94,11 @@ for role, name in enumerate(names):
     for frame in range(8):
         sheet.alpha_composite(athlete(role,frame), (frame*64,0))
     sheet.save(OUT / f'{name}.png')
+    if role in (0,3):
+        alpha=sheet.getchannel('A')
+        edge=alpha.filter(ImageFilter.MaxFilter(5))
+        outlined=Image.new('RGBA',sheet.size,GOLD);outlined.putalpha(edge)
+        outlined.alpha_composite(sheet);outlined.save(OUT/f'{name}Holding.png')
     contact.alpha_composite(sheet, (0, role*64))
 
 balls = Image.new('RGBA', (256,64))

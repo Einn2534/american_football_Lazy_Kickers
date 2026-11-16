@@ -75,6 +75,7 @@ namespace LazyKickers.Simulation
                     ball.state=BallState.Flying;ball.ownerIndex=-1;ball.flightElapsed=0;
                     a.state=AgentState.QbCooldown;a.stateRemaining=Config.rules.qbCooldown/(1+Config.rules.qbCooldownPerLevel*State.levels[2]);
                     State.passAttempts=Amount.Add(State.passAttempts,1,Config.rules.moneyCap);
+                    Feedback?.Invoke(new SimulationFeedback(FeedbackKind.Throw,a.lane,a.x,2));
                 }
             }
         }
@@ -133,6 +134,7 @@ namespace LazyKickers.Simulation
                 ball.ownerIndex=receiver;ball.state=BallState.Held;
                 Agents[receiver].ballSlot=slot;Agents[receiver].linkedAttack=ball.attackId;Agents[receiver].state=AgentState.Carrying;
                 State.catches=Amount.Add(State.catches,1,Config.rules.moneyCap);
+                Feedback?.Invoke(new SimulationFeedback(FeedbackKind.Catch,Agents[receiver].lane,Agents[receiver].x,3));
             }
         }
     }

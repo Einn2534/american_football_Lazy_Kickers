@@ -52,6 +52,12 @@ namespace LazyKickers.UI
                 if(Input.GetKeyDown(KeyCode.LeftArrow))slider.value-=.05f;
                 if(Input.GetKeyDown(KeyCode.RightArrow))slider.value+=.05f;
             }
+            var scrollbar=selected.GetComponent<UnityEngine.UI.Scrollbar>();
+            if(scrollbar!=null)
+            {
+                if(Input.GetKeyDown(KeyCode.UpArrow))scrollbar.value+=.1f;
+                if(Input.GetKeyDown(KeyCode.DownArrow))scrollbar.value-=.1f;
+            }
             if(Input.GetKeyDown(KeyCode.Return)||Input.GetKeyDown(KeyCode.KeypadEnter))
                 ExecuteEvents.Execute(selected,new BaseEventData(EventSystem.current),ExecuteEvents.submitHandler);
         }

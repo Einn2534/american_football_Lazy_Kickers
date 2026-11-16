@@ -8,6 +8,7 @@ namespace LazyKickers.UI
     // Fixed pool: no AudioSources or clips allocated during gameplay events.
     public sealed class GameAudio : MonoBehaviour
     {
+        public static GameAudio Current {get;private set;}
         readonly AudioSource[] voices=new AudioSource[12];
         readonly AudioClip[] clips=new AudioClip[12];
         readonly double[] lastPlayed=new double[12];
@@ -24,6 +25,8 @@ namespace LazyKickers.UI
         }
         public void Initialize(GameSettings preferences,int initialLeague)
         {
+            Current=this;
+            if(UnityEngine.Object.FindAnyObjectByType<AudioListener>()==null)gameObject.AddComponent<AudioListener>();
             settings=preferences;
             for(int i=0;i<voices.Length;i++)
             {
@@ -35,6 +38,8 @@ namespace LazyKickers.UI
             music=gameObject.AddComponent<AudioSource>();music.playOnAwake=false;music.spatialBlend=0;
             SetLeague(initialLeague);RefreshVolumes();
         }
+        public void SetPreferences(GameSettings preferences){settings=preferences;RefreshVolumes();}
+        void OnDestroy(){if(Current==this)Current=null;}
         public void RefreshVolumes()
         {
             if(settings==null)return;
