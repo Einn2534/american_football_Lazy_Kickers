@@ -15,7 +15,7 @@ namespace LazyKickers.UI
     {
         GamePresentation game;string directory;int failures;
         [Serializable] sealed class TextEvidence {public string path,text;public float pixels;public bool overflow;}
-        [Serializable] sealed class ScreenEvidence {public string build,input;public int width,height,uiScale,failures;public LazyKickers.Core.GameState state,committed;public TextEvidence[] text;}
+        [Serializable] sealed class ScreenEvidence {public string build,input,musicClip;public int width,height,uiScale,failures,audioSources,listeners;public float maxSourceVolume;public LazyKickers.Core.GameSettings titlePreferences;public LazyKickers.Core.GameState state,committed;public TextEvidence[] text;}
         public void Initialize(GamePresentation view)
         {
             game=view;var args=Environment.GetCommandLineArgs();int i=Array.IndexOf(args,"-qaEvidenceDirectory");
@@ -41,8 +41,15 @@ namespace LazyKickers.UI
                 Check(pixels>=17.8f,"Body text smaller than 18px: "+PathOf(text.transform));
                 Check(!text.isTextOverflowing,"Text overflow: "+PathOf(text.transform)+" "+text.text);
             }
+            bool title=UnityEngine.SceneManagement.SceneManager.GetActiveScene().name=="Title";
+            var preferences=title?ProfileHost.Instance.Preferences:game.Session.State.settings;
+            var sources=GameAudio.Current.GetComponents<AudioSource>();float volume=0;string music="";
+            foreach(var source in sources){volume=Mathf.Max(volume,source.volume);if(source.loop&&source.clip!=null)music=source.clip.name;}
+            Check(sources.Length==13,"Expected twelve effect sources plus one music source");
+            if(preferences.masterVolume==0)Check(volume==0,"Muted settings left an audible source");
             var evidence=new ScreenEvidence{build=game.Simulation.Config.buildNumber,input="normal Button.onClick and UiNavigation.MoveFocus; not physical mouse/keyboard",width=Screen.width,height=Screen.height,
-                uiScale=game.Session.State.settings.uiScale,failures=failures,state=SaveCodec.Clone(game.Session.State),committed=ProfileHost.Instance.Store.ReadCommittedState(),text=records.ToArray()};
+                uiScale=preferences.uiScale,failures=failures,audioSources=sources.Length,listeners=UnityEngine.Object.FindObjectsByType<AudioListener>(FindObjectsSortMode.None).Length,maxSourceVolume=volume,musicClip=music,
+                titlePreferences=TitlePreferences.Copy(ProfileHost.Instance.Preferences),state=SaveCodec.Clone(game.Session.State),committed=ProfileHost.Instance.Store.ReadCommittedState(),text=records.ToArray()};
             File.WriteAllText(Path.Combine(directory,name+".json"),JsonUtility.ToJson(evidence,true));
             ScreenCapture.CaptureScreenshot(Path.Combine(directory,name+".png"));yield return new WaitForSecondsRealtime(.2f);
         }
@@ -90,8 +97,15 @@ namespace LazyKickers.UI
             Check(s.coins==s.lifetimeIncome-30&&s.lifetimeIncome==s.lifetimeTD*10+2&&s.lifetimeOfflineIncome==0,"Final online accounting mismatch");
             Check(saved.coins==s.coins&&saved.lifetimeIncome==s.lifetimeIncome&&saved.lifetimeTD==s.lifetimeTD,"Pause save differs from memory");
             yield return Capture("final-pause");
+            yield return Press("ReturnToTitle");yield return new WaitForSecondsRealtime(.5f);
+            yield return Press("TitleSettings");yield return Press("CycleUiScale");
+            GameObject.Find("VolumeSlider0").GetComponent<UnityEngine.UI.Slider>().value=.25f;yield return new WaitForSecondsRealtime(.3f);
+            Check(ProfileHost.Instance.Preferences.uiScale==100&&Mathf.Abs(ProfileHost.Instance.Preferences.masterVolume-.25f)<.001f,"Pending title preferences did not change");
+            Check(ProfileHost.Instance.Store.ReadCommittedState().coins==s.coins,"Title settings changed money");
+            yield return Capture("title-settings");yield return Traverse();yield return Press("CloseSettings");
+            yield return Press("TitleCredits");yield return Capture("title-credits");yield return Traverse();yield return Press("CloseTitleInformation");
             File.WriteAllText(Path.Combine(directory,"sweep-result.json"),"{\"failures\":"+failures+",\"input\":\"normal UI events; not physical input\"}");
-            Debug.Log("QA_MENU_SWEEP_COMPLETE failures="+failures);Click("QuitGame");
+            Debug.Log("QA_MENU_SWEEP_COMPLETE failures="+failures);Click("Quit");
         }
     }
 }

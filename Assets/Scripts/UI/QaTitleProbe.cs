@@ -27,7 +27,11 @@ namespace LazyKickers.UI
         {
             double elapsed=Time.realtimeSinceStartupAsDouble-began;
             if(!captured && elapsed>=.5)
-            {captured=true;ScreenCapture.CaptureScreenshot(Path.Combine(directory,"save-inspection.png"));}
+            {
+                captured=true;ScreenCapture.CaptureScreenshot(Path.Combine(directory,"save-inspection.png"));
+                File.WriteAllText(Path.Combine(directory,"title-preferences.json"),JsonUtility.ToJson(host.Preferences,true));
+                File.WriteAllText(Path.Combine(directory,"title-screen.json"),"{\"width\":"+Screen.width+",\"height\":"+Screen.height+"}");
+            }
             if(!reset){if(elapsed>=1.5)InvokeButton(Flag("-qaContinueAfterInspect")?"Continue":"Quit");return;}
             if(!newRequested && elapsed>=1){newRequested=true;InvokeButton("NewGame");}
             if(!confirmationCaptured && elapsed>=1.3)

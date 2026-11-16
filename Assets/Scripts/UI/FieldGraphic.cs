@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace LazyKickers.UI
 {
-    public sealed class FieldGraphic : UnityEngine.UI.Graphic
+    public sealed class FieldGraphic : UnityEngine.UI.MaskableGraphic
     {
         FootballSimulation simulation;
         readonly List<UnityEngine.UI.Graphic> layers=new List<UnityEngine.UI.Graphic>(9);
@@ -22,7 +22,7 @@ namespace LazyKickers.UI
         }
         void CreateLayers()
         {
-            for(int role=0;role<5;role++){AddActors(role,false);if(role==0||role==3)AddActors(role,true);}
+            for(int role=0;role<5;role++){AddActors(role,false);if(role==0||role==2||role==3)AddActors(role,true);}
             Layer<FieldBallLayer>("Footballs").Owner=this;Layer<FieldDefenseMarks>("DefenseDecorations").Owner=this;
         }
         void AddActors(int role,bool holding)=>Layer<FieldActorLayer>("Actors"+role+(holding?"Holding":"")).Configure(this,role,holding);
@@ -53,7 +53,7 @@ namespace LazyKickers.UI
             mesh.AddTriangle(n,n+1,n+2);mesh.AddTriangle(n,n+2,n+3);
         }
     }
-    public sealed class FieldActorLayer : UnityEngine.UI.Graphic
+    public sealed class FieldActorLayer : UnityEngine.UI.MaskableGraphic
     {
         FieldGraphic owner;int role;bool holding;Texture2D sheet;
         public override Texture mainTexture=>sheet==null?Texture2D.whiteTexture:sheet;
@@ -79,13 +79,16 @@ namespace LazyKickers.UI
             for(int i=0;i<sim.AgentCount;i++)
             {
                 var a=sim.Agents[i];if(a.role!=role)continue;
-                bool carrier=a.state==AgentState.Carrying;if((role==0||role==3)&&carrier!=holding)continue;
+                bool carrier=a.state==AgentState.Carrying||a.state==AgentState.Preparing;if((role==0||role==2||role==3)&&carrier!=holding)continue;
                 int frame;
                 switch(a.state)
                 {
-                    case AgentState.Recovering:case AgentState.Missed:frame=7;break;
-                    case AgentState.Celebrating:case AgentState.Blocking:case AgentState.Preparing:frame=5+(int)(sim.Tick/4%2);break;
-                    case AgentState.Waiting:case AgentState.AwaitPass:case AgentState.QbCooldown:frame=4;break;
+                    case AgentState.Recovering:frame=a.lastAttackFailed?7:4;break;
+                    case AgentState.Missed:frame=7;break;
+                    case AgentState.Celebrating:frame=a.lastAttackFailed?7:5+(int)(sim.Tick/4%2);break;
+                    case AgentState.Blocking:case AgentState.Preparing:frame=5+(int)(sim.Tick/4%2);break;
+                    case AgentState.AwaitPass:frame=a.reservedBallSlot>=0?5+(int)(sim.Tick/4%2):4;break;
+                    case AgentState.Waiting:case AgentState.QbCooldown:frame=4;break;
                     default:frame=(int)((sim.Tick/3+a.id)%4);break;
                 }
                 Draw(mesh,owner.Position(a.previousX+(a.x-a.previousX)*owner.Interpolation,a.lane,((a.id-1)%7-3)*.65f),frame,a.x<a.previousX);
@@ -94,7 +97,7 @@ namespace LazyKickers.UI
         static void Draw(UnityEngine.UI.VertexHelper mesh,Vector2 p,int frame,bool flip)
             =>FieldGraphic.Quad(mesh,new Rect(p.x-34,p.y-31,68,68),new Rect(frame/8f,0,1/8f,1),Color.white,flip);
     }
-    public sealed class FieldBallLayer : UnityEngine.UI.Graphic
+    public sealed class FieldBallLayer : UnityEngine.UI.MaskableGraphic
     {
         public FieldGraphic Owner;Texture2D sheet;
         public override Texture mainTexture=>sheet==null?Texture2D.whiteTexture:sheet;
@@ -117,7 +120,7 @@ namespace LazyKickers.UI
             }
         }
     }
-    public sealed class FieldDefenseMarks : UnityEngine.UI.Graphic
+    public sealed class FieldDefenseMarks : UnityEngine.UI.MaskableGraphic
     {
         public FieldGraphic Owner;
         static readonly Color Gold=new Color(1,.81f,.35f),Ice=new Color(.6f,.97f,1);

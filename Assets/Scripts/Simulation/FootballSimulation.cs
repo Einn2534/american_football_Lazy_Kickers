@@ -27,6 +27,7 @@ namespace LazyKickers.Simulation
         public int reservedBallSlot;
         public AttackId linkedAttack;
         public bool inBallQueue;
+        public bool lastAttackFailed;
     }
     public struct BallRuntime
     {
@@ -210,6 +211,7 @@ namespace LazyKickers.Simulation
             ball.active = false; ActiveAttackCount--;
             if(hasOwner)
             {
+                Agents[ownerIndex].lastAttackFailed=!scored;
                 Agents[ownerIndex].ballSlot=-1;Agents[ownerIndex].inBallQueue=false;
                 Agents[ownerIndex].state=AgentState.Celebrating;Agents[ownerIndex].stateRemaining=Config.rules.celebrationSeconds;
             }

@@ -89,7 +89,7 @@ namespace LazyKickers.UI
             if(ContinueRequested)StartCoroutine(CaptureAfterUiRefresh("resumed-initial.png"));
             if(ModeM5){game.Session.PrestigeChanged+=SnapshotPrestige;game.Session.ResultConfirmed+=SnapshotResult;}
             if(ModeM6)game.Session.OfflineSettled+=OnM6Settlement;
-            if(ModeM7)game.gameObject.AddComponent<QaMenuSweep>().Initialize(game);
+            if(ModeM7)ProfileHost.Instance.gameObject.AddComponent<QaMenuSweep>().Initialize(game);
         }
         void Update()
         {

@@ -70,7 +70,7 @@ namespace LazyKickers.UI
             var effectsGo=new GameObject("FieldEffects",typeof(RectTransform),typeof(FieldEffects));effectsGo.transform.SetParent(field.transform,false);
             var effectsRect=effectsGo.GetComponent<RectTransform>();effectsRect.anchorMin=Vector2.zero;effectsRect.anchorMax=Vector2.one;effectsRect.offsetMin=effectsRect.offsetMax=Vector2.zero;
             effects=effectsGo.GetComponent<FieldEffects>();effects.Initialize(field,ui);
-            stageInfo=ui.Label(bg,"",34,new Vector2(.01f,.045f),new Vector2(.56f,.13f));ui.Important(stageInfo);
+            stageInfo=ui.Label(bg,"",34,new Vector2(.01f,.045f),new Vector2(.56f,.139f));ui.Important(stageInfo);
             stageInfo.lineSpacing=-6;
             saveStatus=ui.Label(bg,"",27,new Vector2(.01f,.005f),new Vector2(.56f,.045f));
             teamPage=ui.Panel("TeamPage",bg,Color.clear,new Vector2(.74f,.15f),new Vector2(.99f,.84f)).gameObject;
@@ -124,6 +124,7 @@ namespace LazyKickers.UI
             BuildOfflinePanel(bg);
             Simulation.Touchdown+=OnTouchdown;
             Session.Purchased+=OnPurchased;Session.Saved+=OnSaved;
+            Session.PurchaseRejected+=OnPurchaseRejected;
             Session.LeagueChanged+=OnLeagueChanged;
             Session.PrestigeChanged+=OnPrestigeChanged;
             Session.SaveAttemptFinished+=OnSaveAttemptFinished;
@@ -186,7 +187,7 @@ namespace LazyKickers.UI
                 if(!Blocked)
                 {
                     if(Input.GetKeyDown(KeyCode.Alpha1))ShowTab(0);if(Input.GetKeyDown(KeyCode.Alpha2))ShowTab(1);if(Input.GetKeyDown(KeyCode.Alpha3))ShowTab(2);
-                    if(Input.GetKeyDown(KeyCode.Space))Session.TryCheer();
+                    if(Input.GetKeyDown(KeyCode.Space)&&!Session.TryCheer())audio?.Play(GameSound.Denied);
                 }
                 if(!Session.Frozen)Clock.Advance(Math.Max(0,elapsed),step);
             }
@@ -215,7 +216,7 @@ namespace LazyKickers.UI
             }
             stageInfo.text=$"TD {progress.td:N0} / {league.requiredTD:N0}\n累計収益 {progress.earnedCoins:N0} / {league.requiredCoins:N0} コイン";
             leagueInfo.text=$"L{s.currentLeague} {league.name}\n報酬{league.multiplier}倍・守備{Simulation.DefenseCount}人\n移動は無料。進捗は保持します。";
-            header.text=$"L{s.currentLeague} {league.name}　{s.coins:N0} コイン";
+            header.text=(c.verificationLabel==null?"":"短縮検証｜")+$"L{s.currentLeague} {league.name}　{s.coins:N0} コイン";
             metrics.text=$"{Simulation.Recent.CoinsPerSecond:F2} コイン/秒　{Simulation.Recent.TouchdownsPerMinute} TD/分\n{Simulation.AgentCount}人　シーズン更新 {s.prestigeCount}/3";
             for(int i=0;i<4;i++)roleLabels[i].text=RoleDescription(i);
             double supply=c.rules.baseSupply*Math.Pow(c.rules.supplyGrowth,s.levels[4]);
@@ -287,6 +288,7 @@ namespace LazyKickers.UI
         }
         void Report(string tag)=>UnityEngine.Debug.Log(tag+" wall="+WallSeconds.ToString("F3",CultureInfo.InvariantCulture)+" sim="+Simulation.Seconds.ToString("F3",CultureInfo.InvariantCulture)+" td="+Session.State.lifetimeTD+" coins="+Session.State.coins+" roster="+Simulation.AgentCount);
         void OnPurchased(PurchaseKind kind,int index,PurchaseQuote quote){audio?.Play(kind==PurchaseKind.Hire?GameSound.Hire:GameSound.Upgrade);UnityEngine.Debug.Log("PURCHASE kind="+kind+" index="+index+" count="+quote.count+" cost="+quote.cost+" coins="+Session.State.coins);}
+        void OnPurchaseRejected(PurchaseReason reason){audio?.Play(GameSound.Denied);AddNotice("PURCHASE_REJECTED",reason==PurchaseReason.Insufficient?"資金が足りません。\n必要額と不足額をご確認ください。":reason==PurchaseReason.Limit?"人数・Lvは上限です。":"今は購入できません。\n解放条件をご確認ください。");}
         void OnSaved(long revision,string state)=>UnityEngine.Debug.Log("SAVE_SUCCESS revision="+revision+" session="+state+" coins="+Session.State.coins+" paidRB="+Session.State.paidHires[0]+" supply="+Session.State.levels[4]);
         void OnLeagueChanged(int target){audio?.SetLeague(target);ResetVisit();UnityEngine.Debug.Log("LEAGUE_MOVED target="+target+" coins="+Session.State.coins+" defenses="+Simulation.DefenseCount);Refresh();}
         void OnFeedback(SimulationFeedback feedback)
@@ -311,6 +313,6 @@ namespace LazyKickers.UI
             else if(Session.OfflineActive)Session.InvalidateOfflineIncomeSamples();
         }
         void OnApplicationQuit(){if(Session!=null)Report("GAME_EXIT");}
-        void OnDestroy(){if(Session!=null){Simulation.Touchdown-=OnTouchdown;Simulation.Feedback-=OnFeedback;Session.AchievementUnlocked-=OnAchievement;Session.LeagueCleared-=OnLeagueCleared;Session.Purchased-=OnPurchased;Session.Saved-=OnSaved;Session.LeagueChanged-=OnLeagueChanged;Session.PrestigeChanged-=OnPrestigeChanged;Session.SaveAttemptFinished-=OnSaveAttemptFinished;if(Session.BeforeExternalCommand==inputBoundary)Session.BeforeExternalCommand=null;}ui?.Dispose();}
+        void OnDestroy(){if(Session!=null){Simulation.Touchdown-=OnTouchdown;Simulation.Feedback-=OnFeedback;Session.AchievementUnlocked-=OnAchievement;Session.LeagueCleared-=OnLeagueCleared;Session.PurchaseRejected-=OnPurchaseRejected;Session.Purchased-=OnPurchased;Session.Saved-=OnSaved;Session.LeagueChanged-=OnLeagueChanged;Session.PrestigeChanged-=OnPrestigeChanged;Session.SaveAttemptFinished-=OnSaveAttemptFinished;if(Session.BeforeExternalCommand==inputBoundary)Session.BeforeExternalCommand=null;}ui?.Dispose();}
     }
 }

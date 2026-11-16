@@ -58,9 +58,8 @@ def athlete(role, frame):
             limb([(40, y+2), (47, y-8), (49, y-16)], light)
             limb([(24, y+1), (30, y-9), (42, y-16)], light)
         else:
-            limb([(40, y+1), (46, y+9), (39, y+10)], light)
-            d.ellipse((37, y+3, 50, y+11), fill='#b96c42', outline=INK, width=2)
-            d.line((41, y+5, 46, y+8), fill=PAPER, width=1)
+            limb([(40, y+1), (47, y-8), (51, y-15)], light)
+            limb([(20, y+2), (16, y-8), (21, y-16)], light)
     else:
         swing = stride[1]//2
         limb([(20, y+2), (17, y+8+swing), (22, y+12+swing)], light)
@@ -94,7 +93,7 @@ for role, name in enumerate(names):
     for frame in range(8):
         sheet.alpha_composite(athlete(role,frame), (frame*64,0))
     sheet.save(OUT / f'{name}.png')
-    if role in (0,3):
+    if role in (0,2,3):
         alpha=sheet.getchannel('A')
         edge=alpha.filter(ImageFilter.MaxFilter(5))
         outlined=Image.new('RGBA',sheet.size,GOLD);outlined.putalpha(edge)

@@ -7,7 +7,7 @@ import hashlib,json,wave
 root=Path(__file__).resolve().parents[1]
 art=root/'Assets/Resources/Art';audio=root/'Assets/Resources/Audio'
 records=[]
-for name,count in [('RB',8),('OL',8),('QB',8),('WR',8),('Defense',8),('Ball',4),('Icons',14),('Effects',5),('RBHolding',8),('WRHolding',8)]:
+for name,count in [('RB',8),('OL',8),('QB',8),('WR',8),('Defense',8),('Ball',4),('Icons',14),('Effects',5),('RBHolding',8),('QBHolding',8),('WRHolding',8)]:
     path=art/f'{name}.png';im=Image.open(path).convert('RGBA')
     assert im.size==(count*64,64),(name,im.size)
     frames=[im.crop((i*64,0,(i+1)*64,64)) for i in range(count)]
@@ -28,4 +28,4 @@ for path in sorted(audio.glob('*.wav')):
 assert len(list(audio.glob('*.wav')))==15
 report={'result':'pass','checks':records,'fieldPalettes':8,'limits':'Structure, distinct frames and non-silent unclipped PCM only. In-game appearance, audible mix and accessibility require Player verification.'}
 (root/'Evidence/art-audio-structure.json').write_text(json.dumps(report,indent=2),encoding='utf-8')
-print('PASS: 63 base frames plus 16 holding outlines, 8 fields, 15 non-silent unclipped audio files.')
+print('PASS: 63 base frames plus 24 holding outlines, 8 fields, 15 non-silent unclipped audio files.')

@@ -4,7 +4,7 @@ using TMPro;
 
 namespace LazyKickers.UI
 {
-    public sealed class FieldEffects : UnityEngine.UI.Graphic
+    public sealed class FieldEffects : UnityEngine.UI.MaskableGraphic
     {
         struct Particle {public float life,total;public int type,lane;public double x;public Vector2 offset,velocity;}
         sealed class Number {public TextMeshProUGUI text;public float life;public Vector2 position;}

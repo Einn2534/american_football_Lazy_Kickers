@@ -27,6 +27,7 @@ namespace LazyKickers.Simulation
         public string LastSuccessUtc => store?.LastSuccessUtc;
         public PurchaseQuote LastPurchase { get; private set; }
         public event Action<PurchaseKind,int,PurchaseQuote> Purchased;
+        public event Action<PurchaseReason> PurchaseRejected;
         public event Action<long,string> Saved;
         public event Action<int> LeagueChanged;
         public event Action<int> LeagueCleared;
@@ -82,6 +83,7 @@ namespace LazyKickers.Simulation
                 bool purchased=Economy.TryPurchase(State,command.kind,command.index,command.amount,out var receipt);
                 LastPurchase=receipt;
                 if(purchased) { Simulation.SyncRoster();EvaluateMilestones();Purchased?.Invoke(command.kind,command.index,receipt); }
+                else PurchaseRejected?.Invoke(receipt.reason);
             }
         }
         void MoveLeague(int target)

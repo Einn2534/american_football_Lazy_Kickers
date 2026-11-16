@@ -17,7 +17,7 @@ namespace LazyKickers.Editor
             foreach(string path in Directory.GetFiles("Assets/Resources/Art","*.png"))
             {
                 string name=Path.GetFileNameWithoutExtension(path);
-                bool sheet=name=="RB"||name=="OL"||name=="QB"||name=="WR"||name=="Defense"||name=="Ball"||name=="Icons"||name=="Effects"||name=="RBHolding"||name=="WRHolding";
+                bool sheet=name=="RB"||name=="OL"||name=="QB"||name=="WR"||name=="Defense"||name=="Ball"||name=="Icons"||name=="Effects"||name=="RBHolding"||name=="QBHolding"||name=="WRHolding";
                 var importer=(TextureImporter)AssetImporter.GetAtPath(path);
                 importer.textureType=TextureImporterType.Sprite;
                 importer.spriteImportMode=sheet?SpriteImportMode.Multiple:SpriteImportMode.Single;
