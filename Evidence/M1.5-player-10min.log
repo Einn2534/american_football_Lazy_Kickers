@@ -1,0 +1,74 @@
+Mono path[0] = 'F:/Unity/american_football_Lazy_Kickers/Builds/M1.5-1.0.0/FootballIdle-1.0.0_Data/Managed'
+Mono config path = 'F:/Unity/american_football_Lazy_Kickers/Builds/M1.5-1.0.0/MonoBleedingEdge/etc'
+CodeReloadManager initialized
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.6.9f1 (8c45277fb9c5)
+[EntityIdStore] init: VM path (explicit commit), pageSize=4096, blockCount=262144, entitiesPerBlock=1024, blocksPerSlotPage=0, slots reserved=4294967296 bytes
+[Subsystems] Discovering subsystems at path F:/Unity/american_football_Lazy_Kickers/Builds/M1.5-1.0.0/FootballIdle-1.0.0_Data/UnitySubsystems
+[D3D12 Device Filter] Vendor Name: NVIDIA
+[D3D12 Device Filter] Device Name: NVIDIA GeForce RTX 3080
+[D3D12 Device Filter] Driver Version: 32.0.16.1088
+[D3D12 Device Filter] Feature Level: 12.2
+[D3D12 Device Filter] Graphics Memory: 10051 MB
+[D3D12 Device Filter] Processor Count: 20
+[D3D12 Device Filter] Device Type: Discrete
+GfxDevice: creating device client; kGfxThreadingModeSplitJobs
+d3d12: failed to query info queue interface (0x80004002).
+Direct3D:
+    Version:         Direct3D 12 [level 12.2]
+    Renderer:        NVIDIA GeForce RTX 3080 (ID=0x2216)
+    Vendor:          NVIDIA
+    VRAM:            10051 MB
+    App VRAM Budget: 9283 MB
+    Driver:          32.0.16.1088
+Begin MonoManager ReloadAssembly
+- Finished resetting the current domain, in  0.008 seconds
+[Physics::Module] Selected backend (deferred post-plugins).
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+<RI> Input initialized.
+UnloadTime: 0.903000 ms
+BOOT_OK content=1.0.0 editor=6000.6.9f1
+Unloading 6 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 0.570400 ms
+Unloading 4 unused Assets to reduce memory usage. Loaded Objects now: 267.
+Total: 0.822600 ms (FindLiveObjects: 0.028700 ms CreateObjectMapping: 0.003800 ms MarkObjects: 0.769100 ms  DeleteObjects: 0.007900 ms)
+
+BOOT_OK content=1.0.0 editor=6000.6.9f1
+QA_INPUT source=automatic-ui-event action=NewGame
+Unloading 5 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 4.490900 ms
+Unloading 2 unused Assets to reduce memory usage. Loaded Objects now: 291.
+Total: 0.735200 ms (FindLiveObjects: 0.038600 ms CreateObjectMapping: 0.005000 ms MarkObjects: 0.664500 ms  DeleteObjects: 0.009700 ms)
+
+BOOT_OK content=1.0.0 editor=6000.6.9f1
+M1_NEW_GAME build=M1.5 normalValues=true seed=1947 (no random draws in M1)
+QA_FIRST_BALL wall=2.003 sim=2.000
+Direct3D: detected that IDXGISwapChain::GetFrameStatistics is broken (it does not return proper timestamps). Delta time will now be calculated using cpu-side time stampling until the game window is moved.
+M1_FIRST_TD wall=9.903 sim=9.900 td=1 coins=10 stock=3 active=0
+FIRST_TD_FROM_NEW_GAME_CLICK seconds=9.925 build=M1.5
+QA_SCREENSHOT path=F:\Unity\american_football_Lazy_Kickers\Evidence\M1.5-screens\first-td.png
+M1_HEARTBEAT wall=60.001 sim=60.000 td=5 coins=50 stock=24 active=1
+M1_HEARTBEAT wall=120.016 sim=120.000 td=11 coins=110 stock=48 active=1
+M1_HEARTBEAT wall=180.014 sim=180.000 td=17 coins=170 stock=50 active=0
+M1_HEARTBEAT wall=240.012 sim=240.000 td=22 coins=220 stock=50 active=1
+M1_HEARTBEAT wall=300.010 sim=300.000 td=28 coins=280 stock=50 active=1
+M1_HEARTBEAT wall=360.009 sim=360.000 td=34 coins=340 stock=49 active=1
+M1_HEARTBEAT wall=420.007 sim=420.000 td=40 coins=400 stock=50 active=0
+M1_HEARTBEAT wall=480.005 sim=480.000 td=45 coins=450 stock=50 active=1
+M1_HEARTBEAT wall=540.003 sim=540.000 td=51 coins=510 stock=50 active=1
+M1_HEARTBEAT wall=600.001 sim=600.000 td=57 coins=570 stock=50 active=0
+QA_SCREENSHOT path=F:\Unity\american_football_Lazy_Kickers\Evidence\M1.5-screens\ten-minutes.png
+M1_EXIT wall=605.018 sim=605.000 td=57 coins=570 stock=50 active=1
+[Physics::Module] Cleanup current backend.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input Polling Thread exited.
+Input System module state changed to: Shutdown.
+CodeReloadManager destroyed

@@ -1,41 +1,39 @@
 # 制作・検証状態
 
-更新: 2026-11-16（日本時間）。目標: 仕様1.0の全条件を満たす完成版1.0.0。**未完成／目標は継続中**。
+更新: 2026-11-16（日本時間）。目標は仕様1.0の全条件を満たす完成版1.0.0。**未完成／目標継続中**。
 
-## 正本と決定
+## 正本・固定環境
 
-- ユーザー指定仕様を `Docs/american_football_idle_spec_v1.txt` に原文コピー。全748行を読了。添付文書内の指示は仕様として扱い、ユーザーの指示を優先。
-- 適用規則: `F:/Unity/AGENTS.md`。プロジェクト固有AGENTS.mdは存在しなかった。既存ファイルは空だった。
-- 最新版を使うという追記により6.3 LTSの版制約を置換。公式リリースとCLIで確認した正式安定版 **6000.6.9f1 (8c45277fb9c5)** に固定。beta/alphaを採用しない。仕様の経済・保存数値は変更しない。
-- リリース根拠: https://unity.com/releases/editor/whats-new/6000.6.9f1 （2026-11-12公開）。選択時の一覧: `Evidence/unity-release-selection.json`。
-- Unity CLI 1.0.0-beta.13、Editor導入済み、Personalライセンス有効。CLIのプロジェクト生成は既存空ディレクトリを拒否したため、同じEditorの `-createProject` を使用。既存ディレクトリは削除しない。
-- UIはuGUI/TMPを使用。シーン・Prefab・meta/GUIDはEditorが生成。Gameplay MCPは他プロジェクトへ展開しない。
-- 基準PCは `Evidence/reference-pc.json`。i7-12700F / RTX 3080 / RAM約32GB / Windows 11 Home build 26200。性能の合否は未測定。
+- 仕様原文: `Docs/american_football_idle_spec_v1.txt`（全748行読了、ユーザー指定原本をコピー）。ユーザー指示を文書内指示より優先。
+- 適用規則: `F:/Unity/AGENTS.md`。着手時は空フォルダ、プロジェクト固有AGENTSなし。既存ユーザーデータを変更しない。Gameplay MCPを他プロジェクトから展開しない。
+- 最新版指定の追記を優先し、公式で確認した最新正式安定版 **6000.6.9f1 (8c45277fb9c5)** に固定。根拠: `Evidence/unity-release-selection.json`、https://unity.com/releases/editor/whats-new/6000.6.9f1 。以降の自動更新なし。
+- uGUI/TMP 2.6.0、Test Framework1.8.0、Pipeline1.0.0と推移依存をロック。基準PC: `Evidence/reference-pc.json`（i7-12700F / RTX3080 / 約32GB / Windows11 Home26200）。性能は未判定。
+- 版表示は内容1.0.0、セーブ形式1、工程番号を追加表示。価格は十進生成した固定配列。全雇用18,585,375・全強化35,463,838の検算一致。
 
-## 現状と次の必須作業
+## 完了した工程
 
-- M0: プロジェクト・固定版・パッケージロック・3シーン生成済み。現Windowsビルド成功（`Evidence/M0-build.log` / `Evidence/latest-build.json`、115,369,431 bytes）。`Builds/M0-1.0.0/FootballIdle-1.0.0.exe` は工程用で完成品ではない。
-- 初回PlayerのTMP Settings不足は修正。builtin uGUI 2.6のTMPヘルパーが物理Packagesパスを見つけないため、解決済み実パスから同じ非対話インポートbackendを使用。`Evidence/tmp-import.log` に成功。過程のPackageInfo名前衝突コンパイルエラーも完全修飾で修正。失敗ログを別名保全。
-- EditMode 3/3 (`Evidence/M0-editmode.xml`)、PlayMode 1/1 (`Evidence/M0-playmode.xml`) 合格。現Playerログは `BOOT_OK`、ゲーム由来の例外なし。Editor起動ログに既存LicensingClientの初期ハンドシェイク警告があるが再接続後ビルド・テストはexit 0。
-- **M0合格**: 6000.6.9f1でWindows起動、1280×720の日本語画面・版表示・終了ボタンを実Playerで確認。終了クリック後ウィンドウ消失を確認。前ターンの画面取得制約は、最新ウィンドウを選択し公開AX操作Raiseで前面化すると解消。Computer Useの画像を直接観測した（2026-11-16、window 209459064）。これはM0起動確認でありQA25等の全UI合格ではない。
-- ライブEditor Console: `Evidence/M0-console-status.json`、`M0-console-errors.json`。compilationFailed=false、errors=0、warnings=0。テスト3+1合格と実起動の証拠を合わせM0を判定。
-- 前ターンPlayer26320・再確認Player52248・UI操作Playerは終了済み。常駐headless Editor PID33872、Pipeline port7800が接続済み（再利用前にプロセス確認）。生成・パッケージ・ビルド・テストのbatchは終了済み。
-- M1: 20Hz時計、供給、RB、移動、攻撃IDと固定球プール、一度だけの得点、再出発、財布を実装。EditMode10/10 (`Evidence/M1-editmode.json`)、PlayMode2/2 (`M1-playmode.json`)、コンパイル成功・Consoleエラー0 (`M1-compile.json` / `M1-console-errors.json`)。Windowsビルド成功115,393,335 bytes、`Builds/M1-1.0.0/FootballIdle-1.0.0.exe`、`Evidence/M1-build.json`／`M1-build-command.json`／`M1-hashes.json`。通常値の実Player初TD/無操作10分は未確認。仮図形/文言はM1工程用と表示しM7までに置換する。
-- M1 Player PID50304を新しいターンで再確認し実UIからゲーム開始を観測。初TDはGame初期化後のStopwatch9.856秒、論理9.900秒、10コイン。実時間8分まで45TD/450コイン、在庫50以下、連続ログ正常。`Evidence/M1-player-10min.log`、`M1-realtime-verification.json`、`M1-verification-in-progress.md`。10分完了の最終確認は未実施。次回も同じPID/ログを確認し、消失や終了を確認するまで勝手に再起動しない。
-- 独立読み取り専用レビュー（m1_readonly_review）で構成検証不足・クリック起点の時間未測定・テスト名の誤読を検出。構成検証を追加、NewGameTimingをはじめからonClick冒頭に追加、テスト名を実対象へ修正。経済数値・シミュレーション挙動は変更していない。詳細の再レビュー回答待ち。全ゲーム完成前の独立レビューは別途必須。
-- 修正版 **M1.2**: `Builds/M1.2-1.0.0/FootballIdle-1.0.0.exe`、`Evidence/M1.2-build.json`（115,396,103 bytes）。EditMode13/13 (`M1.2-editmode.json`)、PlayMode2/2 (`M1.2-playmode.json`)、コンパイル成功/Consoleエラー警告0 (`M1.2-compile.json` / `M1.2-console-errors.json`)。実Player新規起動PID67532、ログ`M1.2-player-10min.log`。起動直後のCUA一覧取得で物理Escape停止が返り、このターンのUI操作を中止。「はじめから」操作・クリックから初TD・修正版10分は未確認。
-- 次回はM1旧版の10分結果を保全し、修正版のクリック起点初TDと10分を実測してM1合格を判定する。`Tools/verify_m1_log.py --log Evidence/M1.2-player-10min.log --output Evidence/M1.2-realtime-verification.json --require-click-timing`。実Playerプロセスとログを先に確認し、GUI操作は新しいCUAセッションでウィンドウ再選択すること。
-- 続行ターンでPID50304/67532/33872の実在を再確認。旧M1は実時間540.006秒・51TD/510コインまで正常。M1.2はタイトル待機。新しいCUAセッションでwindow53151622を選択し、M1.2タイトル表示を確認したが、「はじめから」クリック時に再び物理Escape停止。入力結果は未確定なので次回ログを先に確認。反復する阻害はGUI制御中の物理Escapeで、最小のユーザー対応はM1.2の「はじめから」を一度押し、10分放置すること（ゲーム外でのEscもComputer Use停止になるため測定開始の代行が有効）。それまで初TDクリック実測を合格にしない。
-- 読み取り専用再レビュー回答: 指摘3件はコード上解消、新たな重要懸念なし。M1.2の実時間証拠と最終provenance捕捉は依然必要。レビュー自体で実測を代用しない。
-- 旧M1は実時間10分まで進んだが56TD/560コインで期待57TDと不一致。浮動小数点floatの0.6秒が13tickに延びる実装不具合を発見。時間DTOをdoubleへ修正し、3TD周期9.9/20.4/30.9秒と10分57TDを回帰テストへ追加（M1.3、EditMode14/14・PlayMode2/2）。仕様値や期待値を変更していない。変更の理由と経済/保存への影響はDocs/change-log.md。旧M1は不合格として保全。旧M1と未開始M1.2の自分のPlayerは実パス一致を確認して終了、セーブ機能前なので既存保存データへの操作なし。
-- 反復するCUA停止に依存せず実Playerの通常UI開始イベントを一度呼ぶ、検証ビルド限定の `-qaStart` を追加（M1.4）。実時間時計・通常値を使用し、初TDと10分の画面をScreenCaptureで保存、605秒で終了。`LAZYKICKERS_QA`がない通常ビルドには含めない。物理マウスでの開始と混同せず、最終の全操作確認は別途必須。
-- M2〜M8未着手。各工程の完成条件を満たしたビルドを残してから次工程へ進む。QA03のM1境界注入は合格だが実守備の接触結合はM3で再確認する。
-- QA01〜QA28: 全て未確認。自動テストだけで視認性・操作・実時間・性能・別環境を合格にしない。
-- 全価格配列を `Tools/generate_master.py` で十進生成し検算一致。構成は `Assets/Resources/Data/game-config.json`。Noto CJK原本のcommitとライセンスを記録し、日本語フォントを同梱。uGUI/TMP・Test Framework・Pipelineと推移依存はロック済み。M0コミットd08c675、M1以降は未コミット。
-- 配布exeは共通stubなのでexe単体SHAでは同定不足。`Tools/capture_provenance.py`で全配布ファイルとsourceBasisを捕捉。M0は`--source-ref d08c675e5febb1abe737152f209ff2421313c825`で旧ソースを明示。M1.2最終確定時にもソースcommitと全配布ハッシュを捕捉する。旧M1のprovenanceはM1.2ソースへ付け替えない。
-- 完成前に自己差分確認と、指定どおり読み取り専用のspawn_agent独立レビューを行う。
-- 別Windows環境への接続は現在未確認。QA28は別環境の証拠が必要。同一PCの別フォルダ起動で代替しない。他の実行可能作業を先に進める。
+- **M0合格**: 固定版のWindows起動、日本語画面、版表示、終了クリックとウィンドウ消失を実Playerで確認。`Builds/M0-1.0.0`、`Evidence/M0-verdict.md`、EditMode3/3・PlayMode1/1、ライブConsoleエラー/警告0。M0ソースcommit `d08c675`。
+- 初回TMP不足、builtinリソースインポートの実パス問題、PackageInfo型衝突は解消。失敗ログを別名保全。M0の全配布manifestはM0コミットからソースを捕捉した `M0-provenance.json`。
 
-## 合否の原則
+## M1 完了／現在M2へ移行
 
-仮素材・仮文言・未接続操作は完成扱いしない。短縮データ・模擬時計は対象境界テスト専用。既知重大不具合0件、全QA合格、実時間3方針・性能・別PC証拠、納品物が揃うまで完了にしない。数値変更時は理由と経済・保存影響を記録。必要仕様変更はユーザー確認。
+- 20Hz、供給、RB、攻撃IDと160球プール、TD一意確定、再出発、財布を実装。仮図形・工程文言はM7までに置換し、完成品と扱わない。
+- 旧M1の実時間10分は **56TD/560コイン**、期待57TDに不一致。floatの0.6秒が13tickに延びる不具合を発見してdoubleへ修正。旧版の不合格ログを保全。仕様値や期待値を緩めていない。
+- M1.2: 構成異常チェックと新規開始UIイベント起点の計測を追加。M1.3: 待機時間精度を修正。M1.4: QA限定の通常UI開始イベント自動起動を追加。非表示Playerは撮影できず、表示ありへ切替。M1.5: シーン遷移前のフレーム時間を持ち込まない単調時計へ修正。理由と経済/保存影響は `Docs/change-log.md`。
+- **現在の検証ビルド M1.5**: `Builds/M1.5-1.0.0/FootballIdle-1.0.0.exe`。ソースcommit `30c99f91f3f71caa056cc0fdc69359d5d66251e2`。EditMode14 + PlayMode2 =16/16合格 (`M1.5-alltests.json`)、コンパイル成功・Console0 (`M1.5-compile.json` / `M1.5-console-status.json`)。`M1.5-build.json`、全配布ハッシュ `M1.5-provenance.json`。
+- **M1合格**: `Evidence/M1-verdict.md`。実Player600.001秒で57TD/570コイン、在庫50、初球2.003秒、UI開始イベントから初TD9.925秒。`M1.5-player-10min.log`、`M1.5-realtime-verification.json`（合格）、`M1.5-run.json`（終了605.018秒/exit0）、初TD/10分画像を直接確認。Player33444と監視session23366は終了済み。
+- 起動は `Tools/Run-M1Validation.ps1 -BuildNumber M1.5`。通常値・実時間・通常のNewGame button.onClickを1回呼ぶ **automatic-ui-event** であり物理クリックではない。QAは時間/コイン/進捗を改変しない。`LAZYKICKERS_QA`なしの通常ビルドには含めず、最終配布はqaHarness=false必須。初TD/600秒撮影、605秒で正常終了予定。
+- 完了後に `python Tools/verify_m1_log.py --log Evidence/M1.5-player-10min.log --output Evidence/M1.5-realtime-verification.json --require-click-timing`、画像の直接確認、終了コードを確認する。600秒57TD/570コイン、在庫50以下・攻撃0/1を期待。未実行のログは未確認とする。
+- 旧Player50304/67532/63844/67384は自分の実パス一致を確認して終了済み。セーブ機能導入前でユーザー保存データへの操作なし。常駐headless Editor PID33872 / Pipeline7800（利用前に実在確認）。
+
+## レビュー・残作業
+
+- 読み取り専用独立レビュー `m1_readonly_review` を実施。構成検証・計測起点・テスト名・配布ハッシュの指摘を解消。再レビューでfloat修正、QAが時計/経済を迂回しないこと、通常ビルドへの混入防止を確認。`Evidence/M1-independent-review.md`。M1.5単調時計修正は回帰テストで検証。全ゲーム完成前に改めて独立レビューを行う。
+- **M2着手**: 全購入共通処理（1/10/MAX・上限/解放/残高再確認）、増員・強化、保存基盤・30秒自動保存・終了と再開。QA10/11と実ファイル再開を検証して工程ビルドを残す。M3〜M8未着手。保存設計は `Docs/save-transaction-design.md`。重要操作は保存成功後にメモリ確定し、破損/未来形式を自動上書きしない。
+- QA01〜QA28の最終判定は全て未確認。M1の境界テストを全ゲームの証拠へ流用しない。QA03の実守備との結合はM3で再確認。
+- 別Windows環境への接続なし。QA28の同一PC代用は禁止。他の実行可能な必須作業を先に尽くす。
+- CUAはユーザーの物理Escapeで繰り返し停止した。指示どおり各該当ターンのUI操作を停止。必要な実UI操作を再開するときは新しいセッションと最新ウィンドウを使う。現在はコード内の検証機能で実Player測定を継続している。
+
+## 完成判定
+
+全QA合格、全進行・保存・再開の実ファイル証拠、実時間3方針、性能10分/1時間、別PC、最終アートと音・説明書・最終マスター・配布物、既知重大不具合0件が揃うまで完了にしない。短縮データと模擬時計を実時間/性能/別環境の代用にしない。必要仕様変更は確認する。

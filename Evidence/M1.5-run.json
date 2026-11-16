@@ -1,0 +1,10 @@
+{
+  "build": "M1.5",
+  "runId": "M1.5",
+  "pid": 33444,
+  "startedUtc": "2026-11-16T14:45:23.0100890Z",
+  "mode": "real visible Player, automatic normal UI event, no clock acceleration",
+  "log": "F:\\Unity\\american_football_Lazy_Kickers\\Evidence\\M1.5-player-10min.log",
+  "finishedUtc": "2026-11-16T14:55:39.4138632Z",
+  "exitCode": 0
+}

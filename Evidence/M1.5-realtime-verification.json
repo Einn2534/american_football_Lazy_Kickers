@@ -1,0 +1,29 @@
+{
+  "build": "1.0.0/M1.5",
+  "log": "Evidence\\M1.5-player-10min.log",
+  "normalValues": true,
+  "randomDraws": false,
+  "verdict": "合格",
+  "scope": "M1の初TDと通常値・無操作10分。全QA/性能/保存の合格を意味しない",
+  "firstTD": {
+    "event": "M1_FIRST_TD",
+    "wall": 9.903,
+    "simulation": 9.9,
+    "td": 1,
+    "coins": 10,
+    "stock": 3,
+    "active": 0
+  },
+  "clickToFirstTDSeconds": 9.925,
+  "latest": {
+    "event": "M1_EXIT",
+    "wall": 605.018,
+    "simulation": 605.0,
+    "td": 57,
+    "coins": 570,
+    "stock": 50,
+    "active": 1
+  },
+  "minutesRecorded": 10,
+  "failures": []
+}
