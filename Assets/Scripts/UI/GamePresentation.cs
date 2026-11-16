@@ -158,8 +158,9 @@ namespace LazyKickers.UI
             var card=ui.FlowCard("Role"+role,parent,460);
             roleLabels.Add(ui.Label(card,"",28,new Vector2(.18f,.52f),new Vector2(.98f,.98f)));
             ui.Icon(card,role,new Vector2(.02f,.80f),new Vector2(.16f,.96f));
-            void Open(){if(Blocked)return;roleExpanded[role]=true;card.GetComponent<UnityEngine.UI.LayoutElement>().preferredHeight=920;Refresh();}
+            void Open(){if(Blocked)return;roleExpanded[role]=true;card.GetComponent<UnityEngine.UI.LayoutElement>().preferredHeight=920;Refresh();UiNavigation.Reveal(roleLabels[role].transform);}
             var info=MainButton(card,"RoleInfo"+role,"説明",new Vector2(.02f,.54f),new Vector2(.16f,.74f),Open);
+            info.GetComponentInChildren<TextMeshProUGUI>().textWrappingMode=TextWrappingModes.NoWrap;
             info.gameObject.AddComponent<FocusExplanation>().Open=Open;
             PurchaseButton(card,"Hire"+role,PurchaseKind.Hire,role,new Vector2(.03f,.27f),new Vector2(.97f,.50f));
             PurchaseButton(card,"Upgrade"+role,PurchaseKind.Upgrade,role,new Vector2(.03f,.02f),new Vector2(.97f,.25f));
