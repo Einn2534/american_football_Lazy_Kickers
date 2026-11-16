@@ -58,5 +58,19 @@ namespace LazyKickers.Tests
             }
             yield return null;
         }
+        [UnityTest] public IEnumerator CancellingPointerDiscardsAStaleDragWithoutChangingSettings()
+        {
+            var state=new GameSettings();int writes=0;
+            Create(()=>state,edit=>{writes++;edit(state);return true;},()=>{});yield return null;
+            var module=EventSystem.current.GetComponent<ForegroundInputModule>();
+            var slider=GameObject.Find("VolumeSlider0").GetComponent<UnityEngine.UI.Slider>();
+            var pointer=new PointerEventData(EventSystem.current){pointerId=-1,pointerPress=slider.gameObject,pointerDrag=slider.gameObject,dragging=true,eligibleForClick=true,position=new Vector2(100,100),delta=new Vector2(30,0)};
+            var flags=System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Instance;
+            var pointers=(System.Collections.Generic.Dictionary<int,PointerEventData>)typeof(PointerInputModule).GetField("m_PointerData",flags).GetValue(module);pointers[-1]=pointer;
+            module.CancelInteraction();
+            Assert.That(pointers.Count,Is.Zero);Assert.That(pointer.dragging,Is.False);Assert.That(pointer.eligibleForClick,Is.False);Assert.That(pointer.pointerDrag,Is.Null);Assert.That(pointer.pointerPress,Is.Null);
+            typeof(PointerInputModule).GetMethod("ProcessDrag",flags).Invoke(module,new object[]{pointer});
+            Assert.That(writes,Is.Zero);Assert.That(state.masterVolume,Is.EqualTo(.8f));
+        }
     }
 }

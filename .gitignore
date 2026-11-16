@@ -12,3 +12,6 @@
 *.booproj
 /Builds/
 /Evidence/editor-live.log
+/.qa-venv/
+/.qa-venv311/
+__pycache__/
