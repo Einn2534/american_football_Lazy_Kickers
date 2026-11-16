@@ -1,5 +1,6 @@
 {
   "contentVersion": "1.0.0",
+  "buildNumber": "M1.4",
   "schemaVersion": 1,
   "roles": [
     {
@@ -699,6 +700,7 @@
     "offlineCap": 28800,
     "offlineEfficiency": 0.5,
     "maxPrestige": 3,
-    "moneyCap": 9000000000000000
+    "moneyCap": 9000000000000000,
+    "rbSpeedPerLevel": 0.04
   }
 }

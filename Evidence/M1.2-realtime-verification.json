@@ -1,0 +1,15 @@
+{
+  "build": "1.0.0/M1",
+  "log": "Evidence\\M1.2-player-10min.log",
+  "normalValues": true,
+  "randomDraws": false,
+  "verdict": "不合格",
+  "scope": "M1の初TDと通常値・無操作10分。全QA/性能/保存の合格を意味しない",
+  "firstTD": null,
+  "clickToFirstTDSeconds": null,
+  "latest": null,
+  "minutesRecorded": 0,
+  "failures": [
+    "実測セッション数が1ではありません"
+  ]
+}

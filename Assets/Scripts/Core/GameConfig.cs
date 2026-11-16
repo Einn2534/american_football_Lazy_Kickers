@@ -34,14 +34,15 @@ namespace LazyKickers.Core
         public int maxCatchUp, fieldWidth, fieldHeight, startX, olStartX, baseWRWaitX;
         public int inventoryCap, ballPoolCap, allyCap, defenseCap, maxPrestige;
         public float[] lanes;
-        public float baseSupply, supplyGrowth, celebrationSeconds, recoverySeconds, passPrepareSeconds, passSpeed;
+        public float baseSupply, supplyGrowth, passSpeed;
+        public double celebrationSeconds, recoverySeconds, passPrepareSeconds;
         public int baseReward, saveInterval, suspendThreshold, offlineCap;
-        public double offlineEfficiency;
+        public double offlineEfficiency, rbSpeedPerLevel;
         public long moneyCap;
     }
     [Serializable] public sealed class GameConfig
     {
-        public string contentVersion;
+        public string contentVersion, buildNumber;
         public int schemaVersion;
         public RoleDefinition[] roles;
         public UpgradeDefinition[] upgrades;
@@ -61,6 +62,22 @@ namespace LazyKickers.Core
         {
             Require(contentVersion == "1.0.0" && schemaVersion == 1, "構成の版が一致しません。");
             Require(roles?.Length == 4 && upgrades?.Length == 6 && leagues?.Length == 8 && achievements?.Length == 15, "定義数が一致しません。");
+            Require(rules != null && rules.lanes?.Length == 3, "3レーンの定義が必要です。");
+            Require(rules.lanes[0] == 10 && rules.lanes[1] == 30 && rules.lanes[2] == 50, "レーン座標が不正です。");
+            Require(rules.fieldWidth == 100 && rules.fieldHeight == 60 && rules.startX == 5, "フィールド座標が不正です。");
+            Require(rules.inventoryCap == 50 && rules.ballPoolCap == 160 && rules.allyCap == 200 && rules.defenseCap == 30, "構成上限が不正です。");
+            Require(rules.maxCatchUp == 5 && rules.saveInterval > 0 && rules.suspendThreshold == 10, "更新と保存の間隔が不正です。");
+            Require(rules.moneyCap == 9000000000000000 && rules.maxPrestige == 3 && rules.offlineCap == 28800 && rules.offlineEfficiency == .5, "経済と不在上限が不正です。");
+            Require(rules.celebrationSeconds > 0 && rules.recoverySeconds > 0 && rules.supplyGrowth > 1 && !float.IsInfinity(rules.supplyGrowth), "待機・供給設定が不正です。");
+            string[] roleIds = { "rb", "ol", "qb", "wr" };
+            string[] upgradeIds = { "rb_level", "ol_level", "qb_level", "wr_level", "supply_level", "reward_level" };
+            for (int i = 0; i < roles.Length; i++)
+            {
+                Require(roles[i] != null && roles[i].id == roleIds[i], "役割IDの順序が不正です。");
+                Require(roles[i].freeCount == (i == 0 ? 1 : 0), "無料人数が不正です。");
+                Require(i == 2 || (roles[i].baseSpeed > 0 && !float.IsInfinity(roles[i].baseSpeed)), "移動速度は正の有限数が必要です。");
+            }
+            for (int i = 0; i < upgrades.Length; i++) Require(upgrades[i] != null && upgrades[i].id == upgradeIds[i], "強化IDの順序が不正です。");
             var ids = new System.Collections.Generic.HashSet<string>();
             foreach (var r in roles)
             {
@@ -81,7 +98,8 @@ namespace LazyKickers.Core
                 Require(total <= rules.defenseCap && (i != 0 || total == 0), "守備数が不正です。");
             }
             foreach (var a in achievements) Require(ids.Add(a.id) && a.target > 0, "実績の定義が不正です。");
-            Require(roles[0].id == "rb" && roles[0].freeCount == 1 && rules.baseSupply == .5f && rules.tickSeconds == .05, "初期循環が不正です。");
+            Require(roles[0].unlockLeague == 1 && roles[0].baseSpeed == 12 && rules.baseSupply == .5f && rules.tickSeconds == .05, "初期循環が不正です。");
+            Require(upgrades[0].unlockLeague == 1 && upgrades[4].unlockLeague == 1 && upgrades[5].unlockLeague == 1, "初期成長の解放が循環しています。");
         }
         static void ValidatePrices(long[] values, int length)
         {

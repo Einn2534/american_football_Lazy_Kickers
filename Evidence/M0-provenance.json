@@ -1,0 +1,1603 @@
+{
+  "milestone": "M0",
+  "contentVersion": "1.0.0",
+  "capturedUtc": "2026-11-16T14:27:40.722883+00:00",
+  "gitHead": "d08c675e5febb1abe737152f209ff2421313c825",
+  "sourceBasis": "Git commit d08c675e5febb1abe737152f209ff2421313c825 (normalized blobs)",
+  "sourceTreeSha256": "55c4cdc49526e133eca389de4bc3dee6afd656c89a119ef15a65ef45b407807b",
+  "artifacts": [
+    {
+      "path": "build-info.txt",
+      "bytes": 79,
+      "sha256": "452f16fd62d6b7d9035f913613af200aedbdac145e918eb2c5b8c5e1a57839d4"
+    },
+    {
+      "path": "D3D12/D3D12Core.dll",
+      "bytes": 4725304,
+      "sha256": "625bd40005b1c3708695d5256ecf230d278e6b8edba5a88af70f3d91324f3052"
+    },
+    {
+      "path": "dstorage.dll",
+      "bytes": 206904,
+      "sha256": "cae65787f61514bec6f012f44546e68b19e39d8854a9ab52af813370d44b272a"
+    },
+    {
+      "path": "dstoragecore.dll",
+      "bytes": 1482784,
+      "sha256": "cf85b19a92a8276f8baca0db9bbcd60735bad50768deb303d310e84d5f4fdd11"
+    },
+    {
+      "path": "FootballIdle-1.0.0.exe",
+      "bytes": 667136,
+      "sha256": "64c123d06925c94979acc4c1a2500d8448b78fce47c290600ba8217c9785e9a7"
+    },
+    {
+      "path": "FootballIdle-1.0.0.provenance.json",
+      "bytes": 2697,
+      "sha256": "f9599f48830702c1ea945a5f38ddf7836fa1126aece6d96635d4aeff10173543"
+    },
+    {
+      "path": "FootballIdle-1.0.0_Data/app.info",
+      "bytes": 46,
+      "sha256": "e03f54c2bdfa0bbb996d1f19e32176ff2a658a47f9cdeb90cdb28e11045185de"
+    },
+    {
+      "path": "FootballIdle-1.0.0_Data/boot.config",
+      "bytes": 156,
+      "sha256": "918afad678f17e316d7eb1be7d3a6f420ac8b8b1a105316b70bd6484f867d89c"
+    },
+    {
+      "path": "FootballIdle-1.0.0_Data/globalgamemanagers",
+      "bytes": 40132,
+      "sha256": "5e98eef98f26f7e77e105b23c52ca9f367bc8ca8d1eb80bff9f2cf0897d8b4b2"
+    },
+    {
+      "path": "FootballIdle-1.0.0_Data/globalgamemanagers.assets",
+      "bytes": 22544,
+      "sha256": "760d59b24bfa1a04ea8626ebe45a6a89b0c1e555047ee1580eede8d61ec4beef"
+    },
+    {
+      "path": "FootballIdle-1.0.0_Data/globalgamemanagers.assets.resS",
+      "bytes": 2796240,
+      "sha256": "39dd38fcd8dd95d41d6d55fe16a448d29fe2c31d9a162c825c24c6d99a893d7a"
+    },
+    {
+      "path": "FootballIdle-1.0.0_Data/level0",
+      "bytes": 1568,
+      "sha256": "2a22b3b34149632afba072eeb8e7318dd1e43925a18a83dd2eb99ccf46a72a3a"
+    },
+    {
+      "path": "FootballIdle-1.0.0_Data/level1",
+      "bytes": 1568,
+      "sha256": "2a22b3b34149632afba072eeb8e7318dd1e43925a18a83dd2eb99ccf46a72a3a"
+    },
+    {
+      "path": "FootballIdle-1.0.0_Data/level2",
+      "bytes": 1568,
+      "sha256": "2a22b3b34149632afba072eeb8e7318dd1e43925a18a83dd2eb99ccf46a72a3a"
+    },
+    {
+      "path": "FootballIdle-1.0.0_Data/Managed/LazyKickers.Core.dll",
+      "bytes": 6144,
+      "sha256": "27c25b3572c0636bf0e5882607e67b9b6bd7e9d11c5612047bb6409c20af4f65"
+    },
+    {
+      "path": "FootballIdle-1.0.0_Data/Managed/LazyKickers.UI.dll",
+      "bytes": 7168,
+      "sha256": "d1909622f9e92709bad9bbab385311016b5748d6dbeaa8325b79a137bcc58a42"
+    },
+    {
+      "path": "FootballIdle-1.0.0_Data/Managed/Mono.Security.dll",
+      "bytes": 241152,
+      "sha256": "92c374092ab38e2e5fe9750376d1499addc4d5369e2aad650f52d4cf7c80c3c6"
+    },
+    {
+      "path": "FootballIdle-1.0.0_Data/Managed/mscorlib.dll",
+      "bytes": 4632064,
+      "sha256": "325180384a6768deb93a947fdfd727f934f157cda18588406d9a23a058b3f27a"
+    },
+    {
+      "path": "FootballIdle-1.0.0_Data/Managed/netstandard.dll",
+      "bytes": 90112,
+      "sha256": "6ae62e082dc494a2433984177f60ca4db5fae69b1f360a8b33754172b310b8c5"
+    },
+    {
+      "path": "FootballIdle-1.0.0_Data/Managed/Newtonsoft.Json.dll",
+      "bytes": 691712,
+      "sha256": "a56146202232958f46bd6a28b5a7da166aea123ee0d646735a46e5c341dfbf1f"
+    },
+    {
+      "path": "FootballIdle-1.0.0_Data/Managed/System.Buffers.dll",
+      "bytes": 4608,
+      "sha256": "762f8fdbe975e05b76be5fe996c53ce7c75e4a2830f2f50b02a5948ef6ba0aeb"
+    },
+    {
+      "path": "FootballIdle-1.0.0_Data/Managed/System.Collections.Immutable.dll",
+      "bytes": 252680,
+      "sha256": "5b1b1c83ba3d135c2fdfe425842fbe9c7432878b7e468623acb554c69b4c130f"
+    },
+    {
+      "path": "FootballIdle-1.0.0_Data/Managed/System.ComponentModel.Composition.dll",
+      "bytes": 257024,
+      "sha256": "2d74ee9d7669ef1213b654ffab8dbc832760f326f9545878dd042ce2446bff7d"
+    },
+    {
+      "path": "FootballIdle-1.0.0_Data/Managed/System.Configuration.dll",
+      "bytes": 124928,
+      "sha256": "e543172cfccd9c54b4bcddecfb15c5f79f51420decbf02ec2bcf7c9262da1493"
+    },
+    {
+      "path": "FootballIdle-1.0.0_Data/Managed/System.Core.dll",
+      "bytes": 1113088,
+      "sha256": "72d82316cfdf563cdf863846ad02235f4f3ef4d683c64960ec7e91ab791a80fe"
+    },
+    {
+      "path": "FootballIdle-1.0.0_Data/Managed/System.Data.DataSetExtensions.dll",
+      "bytes": 29696,
+      "sha256": "662991a396c5ef34874a625bb9728faff34a678c05d57044ecaadb7dfb409ba9"
+    },
+    {
+      "path": "FootballIdle-1.0.0_Data/Managed/System.Data.dll",
+      "bytes": 2125312,
+      "sha256": "c325bf447f31eac54388abaa7125bd1319382fe6f530131a5bfbacf0656dc219"
+    },
+    {
+      "path": "FootballIdle-1.0.0_Data/Managed/System.dll",
+      "bytes": 2641920,
+      "sha256": "8f5b998fc54e48f4a82b7b497437cfe57d0a68777b78b236815043be623da5ae"
+    },
+    {
+      "path": "FootballIdle-1.0.0_Data/Managed/System.Drawing.dll",
+      "bytes": 489984,
+      "sha256": "2bdb3e7bc59fa58b476b8b2f0d12d77f6b022a09880cd075df350a9f9bb67e56"
+    },
+    {
+      "path": "FootballIdle-1.0.0_Data/Managed/System.EnterpriseServices.dll",
+      "bytes": 44544,
+      "sha256": "b0fa8638f05eff3139afb460a0faa05b86d789aa5c1eda2178ee4ba789d6b11e"
+    },
+    {
+      "path": "FootballIdle-1.0.0_Data/Managed/System.IO.Compression.dll",
+      "bytes": 114688,
+      "sha256": "50e8a3bc9002e1c9a242dfee0942e2be8fc50e298f6ea54341a60068c8a69d68"
+    },
+    {
+      "path": "FootballIdle-1.0.0_Data/Managed/System.IO.Compression.FileSystem.dll",
+      "bytes": 18432,
+      "sha256": "deb882185d8c4905ac5c4e8d9206a4203c9e4dc99cb42412d014f68eb452e4e4"
+    },
+    {
+      "path": "FootballIdle-1.0.0_Data/Managed/System.Memory.dll",
+      "bytes": 4608,
+      "sha256": "c4f030a2cba7da7cdcf493257c24560e203d355904aee490d645a935842f834a"
+    },
+    {
+      "path": "FootballIdle-1.0.0_Data/Managed/System.Net.Http.dll",
+      "bytes": 122880,
+      "sha256": "14628b8397b7071829712a1d1ddbdb9feda28eae2277d7bdc3965139a6ffa4ec"
+    },
+    {
+      "path": "FootballIdle-1.0.0_Data/Managed/System.Numerics.dll",
+      "bytes": 119296,
+      "sha256": "4dd78336c15b233ba88d6962db2afe02b3691799124d2e4d629a2043537ceffa"
+    },
+    {
+      "path": "FootballIdle-1.0.0_Data/Managed/System.Reflection.Metadata.dll",
+      "bytes": 487584,
+      "sha256": "afcfd6c166fe0d59f45cc6363082806f6a7ea8ceed9dc6c75eec9fd79ccb5717"
+    },
+    {
+      "path": "FootballIdle-1.0.0_Data/Managed/System.Runtime.CompilerServices.Unsafe.dll",
+      "bytes": 19256,
+      "sha256": "fd67abc4c4af10affbcd42fd68a2a7bc361b26714afe6965d4d0d139459d8297"
+    },
+    {
+      "path": "FootballIdle-1.0.0_Data/Managed/System.Runtime.Serialization.dll",
+      "bytes": 934400,
+      "sha256": "1b6d47c7d985f037d094b7b1b535273a3c6d7daa77f4ecf922b85591a8571bfa"
+    },
+    {
+      "path": "FootballIdle-1.0.0_Data/Managed/System.Security.dll",
+      "bytes": 320000,
+      "sha256": "84b101003180436cbc7467a0a1f19bf065dffce7e4fc06b454ae5ab1fce4ee29"
+    },
+    {
+      "path": "FootballIdle-1.0.0_Data/Managed/System.ServiceModel.Internals.dll",
+      "bytes": 215040,
+      "sha256": "65df19b2b50f6c9788e110c28524bde92b2f6bbb9a7fc30d16387b9c1b5d0455"
+    },
+    {
+      "path": "FootballIdle-1.0.0_Data/Managed/System.Transactions.dll",
+      "bytes": 35328,
+      "sha256": "01ac01859cbe2dfd53ce32f78ac203e0870afcaf05f109e97b90f28779340dda"
+    },
+    {
+      "path": "FootballIdle-1.0.0_Data/Managed/System.Xml.dll",
+      "bytes": 3160064,
+      "sha256": "674d7f02ed0e975ac7be7b4a6908ac182ae2f4eb7de10e79b9b54181917c40c9"
+    },
+    {
+      "path": "FootballIdle-1.0.0_Data/Managed/System.Xml.Linq.dll",
+      "bytes": 136704,
+      "sha256": "75452bc7ee9ddee6e4a85cdec83570e06ee8cb6e1d5a07652d85cb65dedd2fca"
+    },
+    {
+      "path": "FootballIdle-1.0.0_Data/Managed/Unity.InternalAPIEngineBridge.004.dll",
+      "bytes": 4096,
+      "sha256": "c53baea1cde45b5bbbd56980844e815fd27df32fa76c24852d5629b641ce1555"
+    },
+    {
+      "path": "FootballIdle-1.0.0_Data/Managed/Unity.Pipeline.Attributes.dll",
+      "bytes": 10240,
+      "sha256": "69441571685006e71eec2e19974d010213f7419df434b1a61d099c87365eb19e"
+    },
+    {
+      "path": "FootballIdle-1.0.0_Data/Managed/Unity.Scripting.dll",
+      "bytes": 70576,
+      "sha256": "675d22e947e4217f010100bc44b28cbab7d018378ea0f6629a11e62441dea907"
+    },
+    {
+      "path": "FootballIdle-1.0.0_Data/Managed/Unity.TextMeshPro.dll",
+      "bytes": 440832,
+      "sha256": "a90198553ed283a292b5b782aabfcde725b48f0cdcb74ab1fd6d601af58a1619"
+    },
+    {
+      "path": "FootballIdle-1.0.0_Data/Managed/UnityEngine.AccessibilityModule.dll",
+      "bytes": 49584,
+      "sha256": "a067093f40a73d2bd973a722198146cdd8b4183bef1e83ebdc41b786b1d7273b"
+    },
+    {
+      "path": "FootballIdle-1.0.0_Data/Managed/UnityEngine.AdaptivePerformanceModule.dll",
+      "bytes": 122280,
+      "sha256": "ed3c20a45c4a7711e4448dc24fb02c2cf8ad4822f412c8c2eb18c668a868b547"
+    },
+    {
+      "path": "FootballIdle-1.0.0_Data/Managed/UnityEngine.AIModule.dll",
+      "bytes": 87976,
+      "sha256": "9d97127ff9a6f6a898cdb40faa2092d350b4db06e09b752b5ebe08daf38b4dee"
+    },
+    {
+      "path": "FootballIdle-1.0.0_Data/Managed/UnityEngine.AMDModule.dll",
+      "bytes": 21936,
+      "sha256": "a388e28e90a72c053bc735e23e467c39a392c62174ca125e9309c87b44af0019"
+    },
+    {
+      "path": "FootballIdle-1.0.0_Data/Managed/UnityEngine.AndroidJNIModule.dll",
+      "bytes": 121256,
+      "sha256": "f3bd40a7ff8cde390fa0c985cedb6eeeabf803f29fcf31d7a9f85d150fda5e60"
+    },
+    {
+      "path": "FootballIdle-1.0.0_Data/Managed/UnityEngine.AnimationModule.dll",
+      "bytes": 218024,
+      "sha256": "191b796aef03bd615f292f70f41d2e45e83c7077c3ca9fb7485e073e570d624a"
+    },
+    {
+      "path": "FootballIdle-1.0.0_Data/Managed/UnityEngine.ARModule.dll",
+      "bytes": 27568,
+      "sha256": "32f7a5af6981c5557b185a05b742d34b0a40d7a7e08a79c92839b8221a925181"
+    },
+    {
+      "path": "FootballIdle-1.0.0_Data/Managed/UnityEngine.AssetBundleModule.dll",
+      "bytes": 42928,
+      "sha256": "2bae2067f6a547efa7dfa76a15764709f4f5a85faaf32faa37738db055e23804"
+    },
+    {
+      "path": "FootballIdle-1.0.0_Data/Managed/UnityEngine.AudioModule.dll",
+      "bytes": 142256,
+      "sha256": "ff21d35db415cc9fd563b5e7d718520f49d38bc380d9a9225a16beb8c8b6d298"
+    },
+    {
+      "path": "FootballIdle-1.0.0_Data/Managed/UnityEngine.BurstModule.dll",
+      "bytes": 337832,
+      "sha256": "69333895f5ceea55dd684e02ebc79af63e6f550c50fe14c3436864545de0f6d5"
+    },
+    {
+      "path": "FootballIdle-1.0.0_Data/Managed/UnityEngine.ClothModule.dll",
+      "bytes": 38320,
+      "sha256": "9b1097a5cd75e0042d3e92d06f66969ad6397ff58279ab91fb6fa2af36b0f410"
+    },
+    {
+      "path": "FootballIdle-1.0.0_Data/Managed/UnityEngine.ClusterInputModule.dll",
+      "bytes": 30120,
+      "sha256": "d79a2b9ecf4c515b9227546530033d4ff07025e6041bef8146d2587c5d5c5bfe"
+    },
+    {
+      "path": "FootballIdle-1.0.0_Data/Managed/UnityEngine.ClusterRendererModule.dll",
+      "bytes": 28584,
+      "sha256": "570d3db46ea8f1b2ce4457ff1589874adb022fa5ea2c46049fe2ac51570e1196"
+    },
+    {
+      "path": "FootballIdle-1.0.0_Data/Managed/UnityEngine.ContentLoadModule.dll",
+      "bytes": 56240,
+      "sha256": "42556c51636bad0428b86adc04c9fedf9772535cc1749a1ecb0c1fe527fe4dfe"
+    },
+    {
+      "path": "FootballIdle-1.0.0_Data/Managed/UnityEngine.CoreModule.dll",
+      "bytes": 2031528,
+      "sha256": "a4ff43651825f1d04f3ac964bd4488e74f901095c022f2c85b1fb7b6f87ac14d"
+    },
+    {
+      "path": "FootballIdle-1.0.0_Data/Managed/UnityEngine.CrashReportingModule.dll",
+      "bytes": 28592,
+      "sha256": "18b32e46bd77397b19545abb785fd43f1d56cc275813f09eb2600d8ef84aaa2d"
+    },
+    {
+      "path": "FootballIdle-1.0.0_Data/Managed/UnityEngine.DirectorModule.dll",
+      "bytes": 42920,
+      "sha256": "965be8aaef08713993a8b4cb6d2e45c80d3e5f2462df33f6bce55e1982902938"
+    },
+    {
+      "path": "FootballIdle-1.0.0_Data/Managed/UnityEngine.dll",
+      "bytes": 226216,
+      "sha256": "8f2aecd47f8d3a5bae0ba8939f644a20daa07b11dafe10edafce2d033ee137c4"
+    },
+    {
+      "path": "FootballIdle-1.0.0_Data/Managed/UnityEngine.DSPGraphModule.dll",
+      "bytes": 33704,
+      "sha256": "dde4ce6c1a3fa83340b60e9945d5741457a92e4d500a7c5f2b655ac26312b25d"
+    },
+    {
+      "path": "FootballIdle-1.0.0_Data/Managed/UnityEngine.GameCenterModule.dll",
+      "bytes": 46512,
+      "sha256": "0949155eb445098098bac10d5671c63d864d323d024d3e12cd0cdfbd550abd82"
+    },
+    {
+      "path": "FootballIdle-1.0.0_Data/Managed/UnityEngine.GIModule.dll",
+      "bytes": 26032,
+      "sha256": "d6f92f4eb9552077e554613877d0c179dcb2e7999f956fd41823a39b3cf5d871"
+    },
+    {
+      "path": "FootballIdle-1.0.0_Data/Managed/UnityEngine.GraphicsStateCollectionSerializerModule.dll",
+      "bytes": 14248,
+      "sha256": "74ebfb36fbba0395511e7e513e8a542aace9f2c3020d6a1fbc9c0603bdad35bd"
+    },
+    {
+      "path": "FootballIdle-1.0.0_Data/Managed/UnityEngine.GridModule.dll",
+      "bytes": 32680,
+      "sha256": "ff8696ba5613df9b3750585d323661bb13f20ae6af446928f8a4a0b76569c7b1"
+    },
+    {
+      "path": "FootballIdle-1.0.0_Data/Managed/UnityEngine.HierarchyCoreModule.dll",
+      "bytes": 114608,
+      "sha256": "ace11e33999bede2870037e1f68a551573d44820b67116bc3b04d629c9f0e285"
+    },
+    {
+      "path": "FootballIdle-1.0.0_Data/Managed/UnityEngine.HierarchyModule.dll",
+      "bytes": 117160,
+      "sha256": "8719d253dcf46d4a11d546ac9d526ced75a9943073290c2e61da9e5a8672bfb8"
+    },
+    {
+      "path": "FootballIdle-1.0.0_Data/Managed/UnityEngine.HotReloadModule.dll",
+      "bytes": 26032,
+      "sha256": "35d3671048774af1a3a2b6024ce6ac0bf739aef0003ca395715a04d92f7c2ff7"
+    },
+    {
+      "path": "FootballIdle-1.0.0_Data/Managed/UnityEngine.IdentifiersModule.dll",
+      "bytes": 16808,
+      "sha256": "ec33256d8bd00fd7de875268018a23b76b98e02d1fb706fdfd9d83ac9cdfff99"
+    },
+    {
+      "path": "FootballIdle-1.0.0_Data/Managed/UnityEngine.ImageConversionModule.dll",
+      "bytes": 34216,
+      "sha256": "b83611ccb2b6c64e9f430bc00e06bab2d51fcaa9d4a5d5f50ceedd94e66342b0"
+    },
+    {
+      "path": "FootballIdle-1.0.0_Data/Managed/UnityEngine.IMGUIModule.dll",
+      "bytes": 192432,
+      "sha256": "6183ca7abd6a80a9ec65c49509a1e6bdf1277fa4c1f86bd13e727bdedb63fd7d"
+    },
+    {
+      "path": "FootballIdle-1.0.0_Data/Managed/UnityEngine.InputForUIModule.dll",
+      "bytes": 56744,
+      "sha256": "0293a202bc982a05fb86e683d99d0ce1fd90700b0ebdcb8a9ee423010304bd8f"
+    },
+    {
+      "path": "FootballIdle-1.0.0_Data/Managed/UnityEngine.InputLegacyModule.dll",
+      "bytes": 42920,
+      "sha256": "7ad1edbbe199940a67b77476fade59162d6d8f33fea32db6e09a26d1390debeb"
+    },
+    {
+      "path": "FootballIdle-1.0.0_Data/Managed/UnityEngine.InputModule.dll",
+      "bytes": 32688,
+      "sha256": "27694a3c2db0a3293b192c2e84531fb84b7e77377aa7d834a900c3cde76c2a03"
+    },
+    {
+      "path": "FootballIdle-1.0.0_Data/Managed/UnityEngine.InsightsModule.dll",
+      "bytes": 15784,
+      "sha256": "f7053a003a6c1c8f45b3e87b6022402762aaecd369d34adb441930874790b310"
+    },
+    {
+      "path": "FootballIdle-1.0.0_Data/Managed/UnityEngine.JSONSerializeModule.dll",
+      "bytes": 29104,
+      "sha256": "c9edcc787b93dfcba880a23210914cd50ff4188c8ccb45f364ac7094a55e9260"
+    },
+    {
+      "path": "FootballIdle-1.0.0_Data/Managed/UnityEngine.LocalizationModule.dll",
+      "bytes": 29104,
+      "sha256": "7c870065eb6065a113e858c6187ea4b3a24b30ad4857a07829454e9690adfa79"
+    },
+    {
+      "path": "FootballIdle-1.0.0_Data/Managed/UnityEngine.ManagedKernelModule.dll",
+      "bytes": 14248,
+      "sha256": "643594a8294fadaaa30cae8af6b914c91ba2c8a5ede9e6ed220853929529b5eb"
+    },
+    {
+      "path": "FootballIdle-1.0.0_Data/Managed/UnityEngine.MarshallingModule.dll",
+      "bytes": 100784,
+      "sha256": "4e470085dbd249d7fedb407fb4703d8ae3972dc3aba8be14aea03d1ec0c22e77"
+    },
+    {
+      "path": "FootballIdle-1.0.0_Data/Managed/UnityEngine.MathematicsModule.dll",
+      "bytes": 740776,
+      "sha256": "7f30e09cc76496cef3eef2e49ac27be710f79e692abd3a6008cbe49ffd275ab0"
+    },
+    {
+      "path": "FootballIdle-1.0.0_Data/Managed/UnityEngine.MultiplayerModule.dll",
+      "bytes": 18352,
+      "sha256": "0a941156abe57651ee2de82e54cc41e8f9a0d8dc1e118c4d374e271ffede0467"
+    },
+    {
+      "path": "FootballIdle-1.0.0_Data/Managed/UnityEngine.NVIDIAModule.dll",
+      "bytes": 41384,
+      "sha256": "31d2727117c6d7ac19cb973bc650798bf2bf6d5ba2d5c215edac9a726a8221ae"
+    },
+    {
+      "path": "FootballIdle-1.0.0_Data/Managed/UnityEngine.ParticleSystemModule.dll",
+      "bytes": 170928,
+      "sha256": "f451e58b4df6bfd0b4031ea5d706179c87a8db403893cb9457354f28396dacac"
+    },
+    {
+      "path": "FootballIdle-1.0.0_Data/Managed/UnityEngine.PerformanceReportingModule.dll",
+      "bytes": 27056,
+      "sha256": "bf0a3ec099f0891d23b97c6ae77e0399ddf94a46938370c7034025edf8a10fee"
+    },
+    {
+      "path": "FootballIdle-1.0.0_Data/Managed/UnityEngine.Physics2DModule.dll",
+      "bytes": 222640,
+      "sha256": "8146982c509b58677baf72605bed85904278026660578cfc426296e86e7b4124"
+    },
+    {
+      "path": "FootballIdle-1.0.0_Data/Managed/UnityEngine.PhysicsBackendPhysXModule.dll",
+      "bytes": 14256,
+      "sha256": "542ef1ca9a1e3c71131d158bfcc90e1de15c33b79e53e267529b0510ce0e56f1"
+    },
+    {
+      "path": "FootballIdle-1.0.0_Data/Managed/UnityEngine.PhysicsCore2DModule.dll",
+      "bytes": 482216,
+      "sha256": "7634aea1ecffe57c2cf60f941b36beb1d15630df646424e404ae57ec64ad93bc"
+    },
+    {
+      "path": "FootballIdle-1.0.0_Data/Managed/UnityEngine.PhysicsModule.dll",
+      "bytes": 181672,
+      "sha256": "966c2f14a9d11a75d8faa9ed24ef70bfdf7ba4dee932742941404c2716cf6978"
+    },
+    {
+      "path": "FootballIdle-1.0.0_Data/Managed/UnityEngine.PropertiesModule.dll",
+      "bytes": 124848,
+      "sha256": "8253b8b7ffb181f3e64708625767c980a79526cea7f0c7b9dceba6d138a55c3d"
+    },
+    {
+      "path": "FootballIdle-1.0.0_Data/Managed/UnityEngine.RenderAs2DModule.dll",
+      "bytes": 27560,
+      "sha256": "bc35b711ac92b359c17fea9156a03d7b6193c0c77d59ca5b77afc62acdcbdd48"
+    },
+    {
+      "path": "FootballIdle-1.0.0_Data/Managed/UnityEngine.RuntimeInitializeOnLoadManagerInitializerModule.dll",
+      "bytes": 26024,
+      "sha256": "9a8e1eb0ee6bb074abafb4841c7299331d900d3e2ba2471c8a5d9d2eb5d821c9"
+    },
+    {
+      "path": "FootballIdle-1.0.0_Data/Managed/UnityEngine.ScreenCaptureModule.dll",
+      "bytes": 28080,
+      "sha256": "c9ec75b533384226824565b956097e02db890fd27539b6947bb73c58227f6a42"
+    },
+    {
+      "path": "FootballIdle-1.0.0_Data/Managed/UnityEngine.ScriptingModule.dll",
+      "bytes": 65960,
+      "sha256": "2a5a04a965b99197b26e0b0b51a583d05e40666e3eb7e0180b79f520dc714fd0"
+    },
+    {
+      "path": "FootballIdle-1.0.0_Data/Managed/UnityEngine.ShaderVariantAnalyticsModule.dll",
+      "bytes": 26024,
+      "sha256": "c0fb89d00f7dbfc8130fe24d0f2b393411ccf163ba62d9bcdb7d50a27b3e43b9"
+    },
+    {
+      "path": "FootballIdle-1.0.0_Data/Managed/UnityEngine.SpriteMaskModule.dll",
+      "bytes": 30632,
+      "sha256": "49b525268f1cda9ebdd984d1e7a724ef982b7f835fa40c6d9c1eac79c03f29dd"
+    },
+    {
+      "path": "FootballIdle-1.0.0_Data/Managed/UnityEngine.SpriteShapeModule.dll",
+      "bytes": 34224,
+      "sha256": "5082cfab7a3896c65d6b920a2604cb820401c28261e885bff87b72639b497e6e"
+    },
+    {
+      "path": "FootballIdle-1.0.0_Data/Managed/UnityEngine.StreamingModule.dll",
+      "bytes": 28080,
+      "sha256": "52263d3dc0795edd1dabc6393417fc6d15e7f144edd32e22d5b2c39ec4d76648"
+    },
+    {
+      "path": "FootballIdle-1.0.0_Data/Managed/UnityEngine.SubstanceModule.dll",
+      "bytes": 31144,
+      "sha256": "2ed8d3bd82eb1e40385b4d577c1b4d461173cd0445056c1ff2180fe553bf4ab2"
+    },
+    {
+      "path": "FootballIdle-1.0.0_Data/Managed/UnityEngine.SubsystemsModule.dll",
+      "bytes": 43432,
+      "sha256": "51eead22327f6f46cf11d760e7a3f5a34341d4089f0f5681bc2e3482883eaf4d"
+    },
+    {
+      "path": "FootballIdle-1.0.0_Data/Managed/UnityEngine.TerrainModule.dll",
+      "bytes": 132520,
+      "sha256": "d4442901d43aee9d289564cee59fa28d7b616e522b6dfc8b1c3df914381d3e9a"
+    },
+    {
+      "path": "FootballIdle-1.0.0_Data/Managed/UnityEngine.TerrainPhysicsModule.dll",
+      "bytes": 27568,
+      "sha256": "62e7aeaf29594249fd9f572a3991f65cfb399e301b64b0497aa13a026726dd1d"
+    },
+    {
+      "path": "FootballIdle-1.0.0_Data/Managed/UnityEngine.TetgenModule.dll",
+      "bytes": 26024,
+      "sha256": "d8c129be2396cb2d1e63a5d356f79adadfb82b7376906172957e71b07028e141"
+    },
+    {
+      "path": "FootballIdle-1.0.0_Data/Managed/UnityEngine.TextCoreFontEngineModule.dll",
+      "bytes": 86448,
+      "sha256": "d53877f277aaed9731c8b9f955aa1ad98f2b4d4de6a4a21f90e6483ee3f7c6be"
+    },
+    {
+      "path": "FootballIdle-1.0.0_Data/Managed/UnityEngine.TextCoreTextEngineModule.dll",
+      "bytes": 315312,
+      "sha256": "662a57aaf638c27a228f1e75fbd4309afcd997e736dc6b3d3ecb581eac6a491a"
+    },
+    {
+      "path": "FootballIdle-1.0.0_Data/Managed/UnityEngine.TextRenderingModule.dll",
+      "bytes": 39344,
+      "sha256": "2e154abda11d93bd18028fae316b3b26b4dba954f9b6d4b2bf3c8393384ece1b"
+    },
+    {
+      "path": "FootballIdle-1.0.0_Data/Managed/UnityEngine.TilemapModule.dll",
+      "bytes": 76208,
+      "sha256": "208ae0b88a1cdeeb116234778f415de2f330f85300c121df9ffe521f74202a93"
+    },
+    {
+      "path": "FootballIdle-1.0.0_Data/Managed/UnityEngine.TimelineFoundationModule.dll",
+      "bytes": 167336,
+      "sha256": "a0e1dbb79e658387fefc47c057947319f1951f56bc78fd0a9472cd32850b115f"
+    },
+    {
+      "path": "FootballIdle-1.0.0_Data/Managed/UnityEngine.TLSModule.dll",
+      "bytes": 34224,
+      "sha256": "4599e0202cf2597a3266e8a31a1b8c961b32f588347b8422c618bde7b26e4d41"
+    },
+    {
+      "path": "FootballIdle-1.0.0_Data/Managed/UnityEngine.U2DRuntimeModule.dll",
+      "bytes": 73648,
+      "sha256": "5682773b5dda194f667f64e5de20ad9fa287555c9e9f3d2e4bc0b6a1f1dccf50"
+    },
+    {
+      "path": "FootballIdle-1.0.0_Data/Managed/UnityEngine.UI.dll",
+      "bytes": 271360,
+      "sha256": "4eba2a2dca3a0d4aa2f5a802554e0dfa04902f02f84f6dde9a28a6ffe4569a6e"
+    },
+    {
+      "path": "FootballIdle-1.0.0_Data/Managed/UnityEngine.UIElementsModule.dll",
+      "bytes": 2557872,
+      "sha256": "40279037984e1ded918080be35928e6d1ba420e4194d25bf5c654d13efd1c9d2"
+    },
+    {
+      "path": "FootballIdle-1.0.0_Data/Managed/UnityEngine.UIModule.dll",
+      "bytes": 57264,
+      "sha256": "46d7f82d84ca37efef674e03d3a202232ff2f0eff1306abfee035c823f28107a"
+    },
+    {
+      "path": "FootballIdle-1.0.0_Data/Managed/UnityEngine.UmbraModule.dll",
+      "bytes": 26024,
+      "sha256": "0f26c41a5a2b69301e6106e95d2d1d1ef8d65455a1d2d0fdf3e706e027ca0b59"
+    },
+    {
+      "path": "FootballIdle-1.0.0_Data/Managed/UnityEngine.UnityAnalyticsCommonModule.dll",
+      "bytes": 36776,
+      "sha256": "0ce6ca47d5732812a039682819eddc0ef36dc0ddb7afc97e8bf3b32a60f78177"
+    },
+    {
+      "path": "FootballIdle-1.0.0_Data/Managed/UnityEngine.UnityAnalyticsModule.dll",
+      "bytes": 61872,
+      "sha256": "28073904d6a8a845ad872b0a8075a63c0a404d35917b19254e92302656149934"
+    },
+    {
+      "path": "FootballIdle-1.0.0_Data/Managed/UnityEngine.UnityConnectModule.dll",
+      "bytes": 29616,
+      "sha256": "4903e04c1640b933e1700204cdf99ca3881ff46c96111ee3010d42e64f9f61d4"
+    },
+    {
+      "path": "FootballIdle-1.0.0_Data/Managed/UnityEngine.UnityConsentModule.dll",
+      "bytes": 16304,
+      "sha256": "d7a3f6ad6ae96f93c02568de1cac3dc6f0c9d0fc34fd4ef311d6d60615d78cdc"
+    },
+    {
+      "path": "FootballIdle-1.0.0_Data/Managed/UnityEngine.UnityCurlModule.dll",
+      "bytes": 28072,
+      "sha256": "bafbe96717984c13cbbfaff86d2bcbbf6b34f2db9dd4ec682b9a5875490822c6"
+    },
+    {
+      "path": "FootballIdle-1.0.0_Data/Managed/UnityEngine.UnityWebRequestAssetBundleModule.dll",
+      "bytes": 30640,
+      "sha256": "e50f3cf1bd19431fb49cb8d450d7180dcb0ac68c97f0eeaae5556cd50e207317"
+    },
+    {
+      "path": "FootballIdle-1.0.0_Data/Managed/UnityEngine.UnityWebRequestAudioModule.dll",
+      "bytes": 30632,
+      "sha256": "1640aac7dcaddcabed3844a8d25f5fb367d79d19a7a56fc0f63d7816c2727d9e"
+    },
+    {
+      "path": "FootballIdle-1.0.0_Data/Managed/UnityEngine.UnityWebRequestModule.dll",
+      "bytes": 81328,
+      "sha256": "112a76e6896ebbb4f0893bf8e22ea2196a58b7bce130893098d74696f69f0d53"
+    },
+    {
+      "path": "FootballIdle-1.0.0_Data/Managed/UnityEngine.UnityWebRequestTextureModule.dll",
+      "bytes": 29616,
+      "sha256": "86a0c51e45b8fb4358555e3d2a01ef7b61a1d8ebd145082227696c1b87054f81"
+    },
+    {
+      "path": "FootballIdle-1.0.0_Data/Managed/UnityEngine.UnityWebRequestWWWModule.dll",
+      "bytes": 35240,
+      "sha256": "f73aa2d71c5e86b6d077878684ecdb47e205462107e8de4e60f96e7cb6fb14d9"
+    },
+    {
+      "path": "FootballIdle-1.0.0_Data/Managed/UnityEngine.VectorGraphicsModule.dll",
+      "bytes": 235432,
+      "sha256": "7c74885585ad47743fd890d3cf58b7b4a0589099c3ba31b4f1753a63f13e3242"
+    },
+    {
+      "path": "FootballIdle-1.0.0_Data/Managed/UnityEngine.VehiclesModule.dll",
+      "bytes": 33192,
+      "sha256": "c8de629232415cc082e47a19f4039a067cad2ed1ebad66295aa3d57538b533ea"
+    },
+    {
+      "path": "FootballIdle-1.0.0_Data/Managed/UnityEngine.VFXModule.dll",
+      "bytes": 82344,
+      "sha256": "da67d6324a603664762d30b989bc979ddbda9265a2ce0eb5fd7c72c737c6c8e0"
+    },
+    {
+      "path": "FootballIdle-1.0.0_Data/Managed/UnityEngine.VideoModule.dll",
+      "bytes": 48560,
+      "sha256": "80869ae973a0544eb8fe011f4cf0b83f217ffce6683ce30ad67ddb8b59830f74"
+    },
+    {
+      "path": "FootballIdle-1.0.0_Data/Managed/UnityEngine.VirtualTexturingModule.dll",
+      "bytes": 43952,
+      "sha256": "db4978a4c478c120058b4ef96fe062c9d67f4bf05dcc05a2f5eaad80b61ef3e7"
+    },
+    {
+      "path": "FootballIdle-1.0.0_Data/Managed/UnityEngine.WindModule.dll",
+      "bytes": 28592,
+      "sha256": "2741052c816b376624c1388ace8eea044ff8f639a402ebc5b1b6c31e9e055e7e"
+    },
+    {
+      "path": "FootballIdle-1.0.0_Data/Managed/UnityEngine.XRModule.dll",
+      "bytes": 96176,
+      "sha256": "23e640e27c5a0c73d6aa030704bc44469a6856101afb59c4d51a0280477eb770"
+    },
+    {
+      "path": "FootballIdle-1.0.0_Data/Resources/unity default resources",
+      "bytes": 5919584,
+      "sha256": "696b9afaee02b5d45978634f1450ef18423c19177933b997fd8ee364d70cdd61"
+    },
+    {
+      "path": "FootballIdle-1.0.0_Data/Resources/unity_builtin_extra",
+      "bytes": 533860,
+      "sha256": "ecb2f5e539cc3c17c5d0d021d3c4bb2c9c180af5323fad80d9887f2b17e42611"
+    },
+    {
+      "path": "FootballIdle-1.0.0_Data/resources.assets",
+      "bytes": 16889996,
+      "sha256": "7d9b1be52c4fb36adec7954da416f2b50bc285357d0455d6ec0869090dfdc44d"
+    },
+    {
+      "path": "FootballIdle-1.0.0_Data/resources.assets.resS",
+      "bytes": 1048576,
+      "sha256": "340051f4f506bff5616e93d52c58f37ca04c1495c3b6a057018bac1ae1d0b232"
+    },
+    {
+      "path": "FootballIdle-1.0.0_Data/RuntimeInitializeOnLoads.json",
+      "bytes": 13,
+      "sha256": "6a33c1efd5944feb0cb1e012e26b30c3f43fec918e5643e72ab945a9c504ff13"
+    },
+    {
+      "path": "FootballIdle-1.0.0_Data/ScriptingAssemblies.json",
+      "bytes": 3556,
+      "sha256": "089b06ab76ac0f9a36ec87a0d355255a3ad9c0d481c4d7edf53ddf92d2543a45"
+    },
+    {
+      "path": "FootballIdle-1.0.0_Data/sharedassets0.assets",
+      "bytes": 11168,
+      "sha256": "612fa15429f671838a42c8f87c4c4c18bc892e5c8ed57d2896d849996de4a375"
+    },
+    {
+      "path": "FootballIdle-1.0.0_Data/sharedassets0.assets.resS",
+      "bytes": 524288,
+      "sha256": "87a4847eade1de49f6aac782a74b9929acbdb3c0f8b36d7750474215f1880479"
+    },
+    {
+      "path": "FootballIdle-1.0.0_Data/sharedassets1.assets",
+      "bytes": 361,
+      "sha256": "5e9a3d70a1b03dfcaf1be5414ec96e970ca8e22cfe7240956867f5e66c9e0eba"
+    },
+    {
+      "path": "FootballIdle-1.0.0_Data/sharedassets2.assets",
+      "bytes": 361,
+      "sha256": "5e9a3d70a1b03dfcaf1be5414ec96e970ca8e22cfe7240956867f5e66c9e0eba"
+    },
+    {
+      "path": "Licenses/NotoSansCJK-LICENSE.txt",
+      "bytes": 4301,
+      "sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2"
+    },
+    {
+      "path": "MonoBleedingEdge/EmbedRuntime/mono-2.0-bdwgc.dll",
+      "bytes": 7835568,
+      "sha256": "e7a5e2082ec83ae357327a85fbc66228db527a013f0550d12027cccd96aa6192"
+    },
+    {
+      "path": "MonoBleedingEdge/EmbedRuntime/MonoPosixHelper.dll",
+      "bytes": 611240,
+      "sha256": "11055e1101c73f4a7dc9d9f964a7dfa15e8c453c3154ec27aeb939ac29da6db0"
+    },
+    {
+      "path": "MonoBleedingEdge/etc/mono/2.0/Browsers/Compat.browser",
+      "bytes": 1605,
+      "sha256": "8a1082057ac5681dcd4e9c227ed7fb8eb42ac1618963b5de3b65739dd77e2741"
+    },
+    {
+      "path": "MonoBleedingEdge/etc/mono/2.0/DefaultWsdlHelpGenerator.aspx",
+      "bytes": 60575,
+      "sha256": "751861040b69ea63a3827507b7c8da9c7f549dc181c1c8af4b7ca78cc97d710a"
+    },
+    {
+      "path": "MonoBleedingEdge/etc/mono/2.0/machine.config",
+      "bytes": 29066,
+      "sha256": "e91782a27fa39fc6c1d6ee8b08529f5d35052310d0006034b878eb04b8f2af30"
+    },
+    {
+      "path": "MonoBleedingEdge/etc/mono/2.0/settings.map",
+      "bytes": 2622,
+      "sha256": "49c6160f9d54af4270a3b4e997fc4a8301f79b9e2070118fa46ddbcbbc44f9a2"
+    },
+    {
+      "path": "MonoBleedingEdge/etc/mono/2.0/web.config",
+      "bytes": 11635,
+      "sha256": "cf2b54339e069b9e42f7d6795eecbf562c50c1011f4ca8f65f578fe52d97ff92"
+    },
+    {
+      "path": "MonoBleedingEdge/etc/mono/4.0/Browsers/Compat.browser",
+      "bytes": 1605,
+      "sha256": "8a1082057ac5681dcd4e9c227ed7fb8eb42ac1618963b5de3b65739dd77e2741"
+    },
+    {
+      "path": "MonoBleedingEdge/etc/mono/4.0/DefaultWsdlHelpGenerator.aspx",
+      "bytes": 60575,
+      "sha256": "751861040b69ea63a3827507b7c8da9c7f549dc181c1c8af4b7ca78cc97d710a"
+    },
+    {
+      "path": "MonoBleedingEdge/etc/mono/4.0/machine.config",
+      "bytes": 33598,
+      "sha256": "e60aec2c5115d65b3acb3c55ea21576dbd770f579166c017125571e46ae560ed"
+    },
+    {
+      "path": "MonoBleedingEdge/etc/mono/4.0/settings.map",
+      "bytes": 2622,
+      "sha256": "ce1db1ad8a9512073164e3eccdc193f7eda036e1a9733caec4635de21b2865c8"
+    },
+    {
+      "path": "MonoBleedingEdge/etc/mono/4.0/web.config",
+      "bytes": 18802,
+      "sha256": "e38bb8cc68fe5b4edecdfd288d094b9e8ced7629039b2a347682aba0d8bd7492"
+    },
+    {
+      "path": "MonoBleedingEdge/etc/mono/4.5/Browsers/Compat.browser",
+      "bytes": 1605,
+      "sha256": "8a1082057ac5681dcd4e9c227ed7fb8eb42ac1618963b5de3b65739dd77e2741"
+    },
+    {
+      "path": "MonoBleedingEdge/etc/mono/4.5/DefaultWsdlHelpGenerator.aspx",
+      "bytes": 60575,
+      "sha256": "751861040b69ea63a3827507b7c8da9c7f549dc181c1c8af4b7ca78cc97d710a"
+    },
+    {
+      "path": "MonoBleedingEdge/etc/mono/4.5/machine.config",
+      "bytes": 34056,
+      "sha256": "ee950004b576fb28dc85f4b0435ed04bf96612de2e8b53be84d07afe85a0de6c"
+    },
+    {
+      "path": "MonoBleedingEdge/etc/mono/4.5/settings.map",
+      "bytes": 2622,
+      "sha256": "ce1db1ad8a9512073164e3eccdc193f7eda036e1a9733caec4635de21b2865c8"
+    },
+    {
+      "path": "MonoBleedingEdge/etc/mono/4.5/web.config",
+      "bytes": 18811,
+      "sha256": "c4cbddd4fd9347b58cc5a72b36dc4ba1ad2bb699e65869d05cd3fb9865f0d824"
+    },
+    {
+      "path": "MonoBleedingEdge/etc/mono/browscap.ini",
+      "bytes": 311984,
+      "sha256": "4ddd50f31fb968f30bedefc253a46dc3f2890192d05cdaa9e0a64a056eee807e"
+    },
+    {
+      "path": "MonoBleedingEdge/etc/mono/config",
+      "bytes": 3815,
+      "sha256": "5776169973a26a387b8b3e5c0f2301a7ab9a6dd7c7d3efa22a96abc47fbf8662"
+    },
+    {
+      "path": "MonoBleedingEdge/etc/mono/mconfig/config.xml",
+      "bytes": 25817,
+      "sha256": "0c56e34c69124510fa8c19e7b4c2ca6c1c4ff460ae19f798dd0ca035809e396d"
+    },
+    {
+      "path": "UnityCrashHandler64.exe",
+      "bytes": 1773992,
+      "sha256": "64ddabcb2bc77022bf3766cc4ba7d6398a98f181efac120c746bc74387b70604"
+    },
+    {
+      "path": "UnityPlayer.dll",
+      "bytes": 38788016,
+      "sha256": "778d96b90e735c2b31ece3c2716a252197bdb8ddd4d71521a507a1a75f365a8d"
+    }
+  ],
+  "sources": [
+    {
+      "path": "Assets/Editor.meta",
+      "bytes": 180,
+      "sha256": "65c4ad73abe3b372ab1e303403c3173df5c6284ab144f2640cfaab28ea597191"
+    },
+    {
+      "path": "Assets/Editor/BuildProject.cs",
+      "bytes": 4409,
+      "sha256": "7827011e0da521da788eb27461250aac38f26fc7fcbed7043ba4653309a7824a"
+    },
+    {
+      "path": "Assets/Editor/BuildProject.cs.meta",
+      "bytes": 60,
+      "sha256": "7d92c96fea84e5e3265fd7bd8cb62c00ca63e151177cab2a6d04752b2eb76761"
+    },
+    {
+      "path": "Assets/Editor/ProjectBootstrap.meta",
+      "bytes": 180,
+      "sha256": "64c62843ce27d5d86c118df2fc7b96df07522768e84f8dca47709adb7f7789b6"
+    },
+    {
+      "path": "Assets/Editor/ProjectBootstrap/PackageInstaller.cs",
+      "bytes": 1413,
+      "sha256": "d64fdd88c5f628bf35e672ee102f2ad939c647bb96f0eec4c83ee7f8864c0d81"
+    },
+    {
+      "path": "Assets/Editor/ProjectBootstrap/PackageInstaller.cs.meta",
+      "bytes": 60,
+      "sha256": "fa52c701d19ec290f410cd029d4ef418627571d4785cda880e2b9f5f36bcd38e"
+    },
+    {
+      "path": "Assets/Editor/ProjectBootstrap/TmpResourceInstaller.cs",
+      "bytes": 1670,
+      "sha256": "58103c85fc96992ecae8c2c32966ded684bd4c5822184f46a3993552dba0d463"
+    },
+    {
+      "path": "Assets/Editor/ProjectBootstrap/TmpResourceInstaller.cs.meta",
+      "bytes": 60,
+      "sha256": "100704e45c63736a5e2fd8acbd876ea551b951a03181b0a7d903733998b32f96"
+    },
+    {
+      "path": "Assets/Resources.meta",
+      "bytes": 180,
+      "sha256": "09f2c19f9fbd16ba53971dc21b26999b9193621df42289e35cca60ab72a85dcc"
+    },
+    {
+      "path": "Assets/Resources/Data.meta",
+      "bytes": 180,
+      "sha256": "709b14cf54db9330e0a03f01f0ae1d6a4bcf2d25ca02a07b91bdd30bd4ffc480"
+    },
+    {
+      "path": "Assets/Resources/Data/game-config.json",
+      "bytes": 12201,
+      "sha256": "b052e0a99126c1f2b139fc274582dddc195fefaa8143980254c9e760d8f5f760"
+    },
+    {
+      "path": "Assets/Resources/Data/game-config.json.meta",
+      "bytes": 165,
+      "sha256": "9d73775788911ec5212db98fabbe10d7425e7bc9b463febc656e4c01a8dea144"
+    },
+    {
+      "path": "Assets/Resources/Fonts.meta",
+      "bytes": 180,
+      "sha256": "9186fa586a5b00bc9eafc2bf83268b86be6624244a8740724f48d900354884f0"
+    },
+    {
+      "path": "Assets/Resources/Fonts/NotoSansCJKjp-Regular.otf",
+      "bytes": 16467736,
+      "sha256": "68a3fc98800b2a27b371f2fb79991daf3633bd89309d4ffaa6946fd587f375b5"
+    },
+    {
+      "path": "Assets/Resources/Fonts/NotoSansCJKjp-Regular.otf.meta",
+      "bytes": 523,
+      "sha256": "cd4c4b657c7fd0c4c275a8b32f8bfb408dc2e7e4ca8573f2c98993145842524f"
+    },
+    {
+      "path": "Assets/Scenes.meta",
+      "bytes": 180,
+      "sha256": "85c894488334eac17f72403a12b7cf192facef53b67172adad18be6977e2831b"
+    },
+    {
+      "path": "Assets/Scenes/Bootstrap.unity",
+      "bytes": 7105,
+      "sha256": "789eb1c9aa925127c3ddd4a388b09b351e6c0a29d79cee557ae308d6c93153b2"
+    },
+    {
+      "path": "Assets/Scenes/Bootstrap.unity.meta",
+      "bytes": 162,
+      "sha256": "eb8924857b9e069782ef3e6d78dff9367ae0869875a7c761925a52f97d47686f"
+    },
+    {
+      "path": "Assets/Scenes/Game.unity",
+      "bytes": 7105,
+      "sha256": "789eb1c9aa925127c3ddd4a388b09b351e6c0a29d79cee557ae308d6c93153b2"
+    },
+    {
+      "path": "Assets/Scenes/Game.unity.meta",
+      "bytes": 162,
+      "sha256": "406feb7090a4b83e92a3c9cf96be091945d729d0fe5a0fe37c420bb5dfefa40b"
+    },
+    {
+      "path": "Assets/Scenes/Title.unity",
+      "bytes": 7105,
+      "sha256": "789eb1c9aa925127c3ddd4a388b09b351e6c0a29d79cee557ae308d6c93153b2"
+    },
+    {
+      "path": "Assets/Scenes/Title.unity.meta",
+      "bytes": 162,
+      "sha256": "99b1ba86c7ea8fac7b2c87991d0c39d07752307715864e1c682b560660807d8d"
+    },
+    {
+      "path": "Assets/Scripts.meta",
+      "bytes": 180,
+      "sha256": "ab4ca35043dd349c9fe93935a69fa31e3700a7dfd2e6c58ed7dd2f6bca2489b9"
+    },
+    {
+      "path": "Assets/Scripts/Core.meta",
+      "bytes": 180,
+      "sha256": "80934ba8b9365bce3267b128808c75648464fc57f6f5dd8e7c7005ef5624bdd6"
+    },
+    {
+      "path": "Assets/Scripts/Core/GameConfig.cs",
+      "bytes": 4404,
+      "sha256": "67124756293f717778cab2c54d675b7e94c63a039298f83084db2b6c593276e8"
+    },
+    {
+      "path": "Assets/Scripts/Core/GameConfig.cs.meta",
+      "bytes": 60,
+      "sha256": "050b06f3004021bfc1968b3e84e33ad74ea2ecb0f15995f48880e3e864b84971"
+    },
+    {
+      "path": "Assets/Scripts/Core/LazyKickers.Core.asmdef",
+      "bytes": 119,
+      "sha256": "6dad868d810ab75f10c3014e0f8813e8c45858bab69360b0bac316c2200a8997"
+    },
+    {
+      "path": "Assets/Scripts/Core/LazyKickers.Core.asmdef.meta",
+      "bytes": 173,
+      "sha256": "ca7b25df418509f3f1b09d86659636d0a2182011c108bf294e7f7cf8d0b9c517"
+    },
+    {
+      "path": "Assets/Scripts/Tests.meta",
+      "bytes": 180,
+      "sha256": "3bd48b5fa8ff19b27703b2d0340c104b3fcafbfd230c3315a2a2ec3b46739c75"
+    },
+    {
+      "path": "Assets/Scripts/Tests/EditMode.meta",
+      "bytes": 180,
+      "sha256": "a67bfbcec5099e0744175cfaf2ad81c2bd12706c54dc14b55b26b59b9aff12a2"
+    },
+    {
+      "path": "Assets/Scripts/Tests/EditMode/ConfigTests.cs",
+      "bytes": 1059,
+      "sha256": "8510347727de8fd6e4adf379897bb17aed8aa2a9e2da5326149f1ddce931954f"
+    },
+    {
+      "path": "Assets/Scripts/Tests/EditMode/ConfigTests.cs.meta",
+      "bytes": 60,
+      "sha256": "5c4e1ec581e7335c8d0ba4948487342f528cda3cd97af65ba8211dc53eeb8fc1"
+    },
+    {
+      "path": "Assets/Scripts/Tests/EditMode/LazyKickers.EditMode.asmdef",
+      "bytes": 164,
+      "sha256": "b2ac48aedd8671d3f1b525b0ad29041c72bd27fb539be4f91ee1b69f27beaa8d"
+    },
+    {
+      "path": "Assets/Scripts/Tests/EditMode/LazyKickers.EditMode.asmdef.meta",
+      "bytes": 173,
+      "sha256": "8f59f66d046f67bdff50f7bf34d745aa5905d7ada24dff11a385c0905dce37c6"
+    },
+    {
+      "path": "Assets/Scripts/Tests/PlayMode.meta",
+      "bytes": 180,
+      "sha256": "2233c617e209a5684737af505d60bcf132318114c2cbf8f4a38ffc9375e09a64"
+    },
+    {
+      "path": "Assets/Scripts/Tests/PlayMode/BootstrapTests.cs",
+      "bytes": 1029,
+      "sha256": "b1bb2b801f37ef082e7327dfab0ce7be13954de13c2e5417a6b72c5fa265a955"
+    },
+    {
+      "path": "Assets/Scripts/Tests/PlayMode/BootstrapTests.cs.meta",
+      "bytes": 60,
+      "sha256": "0a8d5f845006e9c44681257f61d95d87c2d465569f5221666d1d42863a77bb1e"
+    },
+    {
+      "path": "Assets/Scripts/Tests/PlayMode/LazyKickers.PlayMode.asmdef",
+      "bytes": 161,
+      "sha256": "df0e48ad531bee752765f8bd5f0457f36e795ce35cdc7f6ae0fe91adb8183047"
+    },
+    {
+      "path": "Assets/Scripts/Tests/PlayMode/LazyKickers.PlayMode.asmdef.meta",
+      "bytes": 173,
+      "sha256": "605f4584b1af2fd911d3b14341e5ddf24c8f1fadb57b08dbf8ca40161a33feb1"
+    },
+    {
+      "path": "Assets/Scripts/UI.meta",
+      "bytes": 180,
+      "sha256": "3ca460095f74b44c77a9e5eb3aa8ff2bc67a4adbbc4499fb9c3f5e3e4b3d7534"
+    },
+    {
+      "path": "Assets/Scripts/UI/Bootstrap.cs",
+      "bytes": 4011,
+      "sha256": "8383716e36dddb6cf8f5741f848eb0768d918f4ab5a3c15e067f840131fe35b6"
+    },
+    {
+      "path": "Assets/Scripts/UI/Bootstrap.cs.meta",
+      "bytes": 60,
+      "sha256": "78cbd2483b9751836dcb459b69511b4222f6d5e1f582c067766b13be6db8d83f"
+    },
+    {
+      "path": "Assets/Scripts/UI/LazyKickers.UI.asmdef",
+      "bytes": 135,
+      "sha256": "bf38d479d7dbfe879654572205190b6acc5fd4ee0550da2bd6c0bc5896ffa3a7"
+    },
+    {
+      "path": "Assets/Scripts/UI/LazyKickers.UI.asmdef.meta",
+      "bytes": 173,
+      "sha256": "fc2459738a0cc9bd9ab35876328b3fc8e4a5cdd79e19063e4f7ce171c45b2bc1"
+    },
+    {
+      "path": "Assets/TextMesh Pro.meta",
+      "bytes": 180,
+      "sha256": "01c98712be33191460d4eba7720f3b157d163deba149053aade1400d8197d8f9"
+    },
+    {
+      "path": "Assets/TextMesh Pro/Fonts.meta",
+      "bytes": 180,
+      "sha256": "8c596298d518c27d3f42a08e9849e679a66d62b8e79823a6d3b48525290ed647"
+    },
+    {
+      "path": "Assets/TextMesh Pro/Fonts/LiberationSans - OFL.txt",
+      "bytes": 4514,
+      "sha256": "a130e89b7b2326b599c4b2bbd873eaae63feda407541a2899cb8acb306723de6"
+    },
+    {
+      "path": "Assets/TextMesh Pro/Fonts/LiberationSans - OFL.txt.meta",
+      "bytes": 185,
+      "sha256": "1b8062370a3bb2be74a46b0ae08688c87cd207cad602fcc77a750cafb106c9af"
+    },
+    {
+      "path": "Assets/TextMesh Pro/Fonts/LiberationSans.ttf",
+      "bytes": 350200,
+      "sha256": "e5b0af421ea2bfbc1ac8d251d647268087ae82786234c57f757d1f0b90fa8b49"
+    },
+    {
+      "path": "Assets/TextMesh Pro/Fonts/LiberationSans.ttf.meta",
+      "bytes": 433,
+      "sha256": "58603424f5d1f468af3f0c031c288cc9eaa96cb3fb82a0429b16a204a18a5012"
+    },
+    {
+      "path": "Assets/TextMesh Pro/Resources.meta",
+      "bytes": 180,
+      "sha256": "4bc87da5a85b45fb3252482a603b56e3d34b2174973c527940b225e0b6d9f062"
+    },
+    {
+      "path": "Assets/TextMesh Pro/Resources/Fonts & Materials.meta",
+      "bytes": 200,
+      "sha256": "124f26d6401f350502d4ea38e1b27353dfbd9905ebf50a1b813cd695c2c4eefe"
+    },
+    {
+      "path": "Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF - Drop Shadow.mat",
+      "bytes": 3081,
+      "sha256": "73f941d7702c761483bb184fad6e262648032969f0f310344155758b8fad764f"
+    },
+    {
+      "path": "Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF - Drop Shadow.mat.meta",
+      "bytes": 187,
+      "sha256": "fa0b8ba96378d1fed663d2206054a5e48139892e3d1c6a6ece97808a6869d70d"
+    },
+    {
+      "path": "Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF - Fallback.asset",
+      "bytes": 9713,
+      "sha256": "6cd2faa131f346f601036104691f0223744c5806a51ceec454e6d4ff3bb6831d"
+    },
+    {
+      "path": "Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF - Fallback.asset.meta",
+      "bytes": 187,
+      "sha256": "0a7cce8a8d21c28bc719e5842c3fb8a3de8eac864a577160d7413d1df08d79d1"
+    },
+    {
+      "path": "Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF - Outline.mat",
+      "bytes": 2993,
+      "sha256": "4a07f16fcfa697f984d78b7acc005985fe45a256b4bf8b7907faea08075b4961"
+    },
+    {
+      "path": "Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF - Outline.mat.meta",
+      "bytes": 187,
+      "sha256": "cb8f2abe533ef11a46ab112cf8dbefb44cb01fa4b7262060a3c480862824d1fb"
+    },
+    {
+      "path": "Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF.asset",
+      "bytes": 2264683,
+      "sha256": "3e255bf16c9d35f6019c541174813b6f9e2dbfa5b0b458311cac63fea66a0357"
+    },
+    {
+      "path": "Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF.asset.meta",
+      "bytes": 187,
+      "sha256": "eef709d8a9d8b4c781c532712a61aa28f3ef123b902f6b5a8903f0ea61845b50"
+    },
+    {
+      "path": "Assets/TextMesh Pro/Resources/LineBreaking Following Characters.txt",
+      "bytes": 269,
+      "sha256": "3a73e5ffe2510756dd3c2e982fdc1218b4be82c6e21abde88070d6860e1bc8e6"
+    },
+    {
+      "path": "Assets/TextMesh Pro/Resources/LineBreaking Following Characters.txt.meta",
+      "bytes": 187,
+      "sha256": "64ef1da1e73f25ba842200e26d43908685c4b9be66856d47103a26c1cae94fa9"
+    },
+    {
+      "path": "Assets/TextMesh Pro/Resources/LineBreaking Leading Characters.txt",
+      "bytes": 95,
+      "sha256": "62d3f4d5f64aaf885692d2d13a8313f6918e6e4c5aeb3990a43f614652bfd89c"
+    },
+    {
+      "path": "Assets/TextMesh Pro/Resources/LineBreaking Leading Characters.txt.meta",
+      "bytes": 187,
+      "sha256": "92a36fb59ae49c6974d4ef75b41ffe4c1612110c4b49ed7af5539dcb35e86e8f"
+    },
+    {
+      "path": "Assets/TextMesh Pro/Resources/Style Sheets.meta",
+      "bytes": 200,
+      "sha256": "9029980ffd3af688190a28cb7f0397a82efe9bd3a8861ed40dfc9018e76d5933"
+    },
+    {
+      "path": "Assets/TextMesh Pro/Resources/Style Sheets/Default Style Sheet.asset",
+      "bytes": 5620,
+      "sha256": "49c813b42ff25580e3934554e3550e7bdb78bcfb2c3562bf1191f0d42f4da141"
+    },
+    {
+      "path": "Assets/TextMesh Pro/Resources/Style Sheets/Default Style Sheet.asset.meta",
+      "bytes": 189,
+      "sha256": "b652bfc488ebea2ac241cc440ad73c4a9af993c265c800fe0f7cc4917286d0b0"
+    },
+    {
+      "path": "Assets/TextMesh Pro/Resources/TMP Settings.asset",
+      "bytes": 1904,
+      "sha256": "dafd957b416fdad34f611c30ee60d5f603497099f847b83fd688f883a56a3e72"
+    },
+    {
+      "path": "Assets/TextMesh Pro/Resources/TMP Settings.asset.meta",
+      "bytes": 187,
+      "sha256": "7e88f07fd05c1c4f829c55d8d7660d7ac572e906a5d7152857ef12a574d13375"
+    },
+    {
+      "path": "Assets/TextMesh Pro/Shaders.meta",
+      "bytes": 180,
+      "sha256": "6fc503950579b274e6745f9f18698f6b23d61ae9e3b8f208f023586c609d9d98"
+    },
+    {
+      "path": "Assets/TextMesh Pro/Shaders/SDFFunctions.hlsl",
+      "bytes": 6199,
+      "sha256": "8b19e7b8a811f10d2cc8e725928a950e72074ba7b9ac7873830049b54a2c7385"
+    },
+    {
+      "path": "Assets/TextMesh Pro/Shaders/SDFFunctions.hlsl.meta",
+      "bytes": 240,
+      "sha256": "b35c24e7cc242687d24e1b99a0e921259defd305f2c73873173871b62f4c748f"
+    },
+    {
+      "path": "Assets/TextMesh Pro/Shaders/TMP_Bitmap-Custom-Atlas.shader",
+      "bytes": 3981,
+      "sha256": "4fde41f9b01df2f31d54c5ddfa7703ca63ec89bba6615ea439c63e76f84f7b4b"
+    },
+    {
+      "path": "Assets/TextMesh Pro/Shaders/TMP_Bitmap-Custom-Atlas.shader.meta",
+      "bytes": 213,
+      "sha256": "41009354edccdb35431e595694e97cda8592094bebf607896161c769b66b3591"
+    },
+    {
+      "path": "Assets/TextMesh Pro/Shaders/TMP_Bitmap-Mobile.shader",
+      "bytes": 4226,
+      "sha256": "d90e395a82303e7c048fe708f8cc76d2c4b304d723c942e8c1c85c30a28acdff"
+    },
+    {
+      "path": "Assets/TextMesh Pro/Shaders/TMP_Bitmap-Mobile.shader.meta",
+      "bytes": 213,
+      "sha256": "162e6113de4ff13e40bb6bc51f46542f5fc338c65facf395264db261e5d59847"
+    },
+    {
+      "path": "Assets/TextMesh Pro/Shaders/TMP_Bitmap.shader",
+      "bytes": 3984,
+      "sha256": "1d88cbc0fd9f6d1189e6883b6a41433397a8d7fa2c6c267664af89f87687f050"
+    },
+    {
+      "path": "Assets/TextMesh Pro/Shaders/TMP_Bitmap.shader.meta",
+      "bytes": 213,
+      "sha256": "5278837021cc26fc254d06fdd87012bcc7d1e0521bfe068fbf24ef5481c9eff7"
+    },
+    {
+      "path": "Assets/TextMesh Pro/Shaders/TMP_SDF Overlay.shader",
+      "bytes": 11380,
+      "sha256": "09602d3dd3834e7495fa233ee09a32c0af2e072db6f832b882c2b72014c56d6d"
+    },
+    {
+      "path": "Assets/TextMesh Pro/Shaders/TMP_SDF Overlay.shader.meta",
+      "bytes": 213,
+      "sha256": "1288285d5a6a95bb5405cc789d7f44139772e3ab9c8ec5fe9a919b3878055682"
+    },
+    {
+      "path": "Assets/TextMesh Pro/Shaders/TMP_SDF SSD SpaceWarp.shader",
+      "bytes": 19430,
+      "sha256": "3819a806df61e6edd0835d26f4915c78726a7d563ff5b453e0af4c15302856ad"
+    },
+    {
+      "path": "Assets/TextMesh Pro/Shaders/TMP_SDF SSD SpaceWarp.shader.meta",
+      "bytes": 213,
+      "sha256": "7dbcf714e8b6525bc79d53b8393f58e6bd7919e4ecadf5ca70f484c85a9bc7a8"
+    },
+    {
+      "path": "Assets/TextMesh Pro/Shaders/TMP_SDF SSD.shader",
+      "bytes": 12759,
+      "sha256": "02651d722125000a33ef3eedb32773038f878f6d8563b3e2b45af1e38859cdf4"
+    },
+    {
+      "path": "Assets/TextMesh Pro/Shaders/TMP_SDF SSD.shader.meta",
+      "bytes": 213,
+      "sha256": "12bfe855479eca270552d907ee15b8ce54f2276f15af3127bfc592706d4075a7"
+    },
+    {
+      "path": "Assets/TextMesh Pro/Shaders/TMP_SDF SpaceWarp.shader",
+      "bytes": 18137,
+      "sha256": "f6156e7c6ed7146efdb49728a44474f3fad1ea1a848ada09858c7f761a182a86"
+    },
+    {
+      "path": "Assets/TextMesh Pro/Shaders/TMP_SDF SpaceWarp.shader.meta",
+      "bytes": 213,
+      "sha256": "ab64b44ebbacf053b1de937c83f78c593306988e3e9b77c84d54fff1ed86d4fb"
+    },
+    {
+      "path": "Assets/TextMesh Pro/Shaders/TMP_SDF-HDRP LIT.shadergraph",
+      "bytes": 299501,
+      "sha256": "5d6bc7a7e8c31cf498e54c9828435815f18e044b898139eb9b491f08461f80a1"
+    },
+    {
+      "path": "Assets/TextMesh Pro/Shaders/TMP_SDF-HDRP LIT.shadergraph.meta",
+      "bytes": 295,
+      "sha256": "a8b46dd48416668b865839947e4f9079b3677e9da00befc5f7fc9fb7fd4b0306"
+    },
+    {
+      "path": "Assets/TextMesh Pro/Shaders/TMP_SDF-HDRP UNLIT.shadergraph",
+      "bytes": 291668,
+      "sha256": "2506122540a83f3fbd7fecc073ca4eb6ed43a58a9d8b59caa135e66580b0c956"
+    },
+    {
+      "path": "Assets/TextMesh Pro/Shaders/TMP_SDF-HDRP UNLIT.shadergraph.meta",
+      "bytes": 295,
+      "sha256": "a1e19eef571b0f72337600d9758b51749b68a91ce3b25ede90a679c56e73dc7b"
+    },
+    {
+      "path": "Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile Masking.shader",
+      "bytes": 8531,
+      "sha256": "b3eae5be517f376299ed9152d78fbd6879e2c9a8f35a4b9a133b65bb9254ce18"
+    },
+    {
+      "path": "Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile Masking.shader.meta",
+      "bytes": 213,
+      "sha256": "c4adca1c50f7380adf32fddcf1f37614d0c7829500e42c6247021a391f3d595c"
+    },
+    {
+      "path": "Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile Overlay.shader",
+      "bytes": 8333,
+      "sha256": "2ab40b8067e36d4b6f262bb3485203788b6b0e9c7521bae69cc47b2a05fb2b0a"
+    },
+    {
+      "path": "Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile Overlay.shader.meta",
+      "bytes": 213,
+      "sha256": "2a3232392e8d038fd478b3f1704b66362b5e763afb50b3f16ac899c888de73ed"
+    },
+    {
+      "path": "Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile SSD SpaceWarp.shader",
+      "bytes": 15952,
+      "sha256": "a32152240e638bd72b16f15ea61d02d852e203bcb78ae2099dff49441f04a768"
+    },
+    {
+      "path": "Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile SSD SpaceWarp.shader.meta",
+      "bytes": 213,
+      "sha256": "7392dad6b3a53b4847ee463883b44ed0f03865f582297f43c86a9b3006d299bd"
+    },
+    {
+      "path": "Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile SSD.shader",
+      "bytes": 3170,
+      "sha256": "c8de13a7886eddfc4f6994ea40b4042721f1238eee89a0ff4c29e32d33faefa2"
+    },
+    {
+      "path": "Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile SSD.shader.meta",
+      "bytes": 213,
+      "sha256": "3e5f543ae95f82c5ed5738585d6dbf54008a98ae9a627d39b0dce9eb3ddb8374"
+    },
+    {
+      "path": "Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile SpaceWarp.shader",
+      "bytes": 15816,
+      "sha256": "fbbbc2317b558715d38078406ba28f769028fd7f150af0d5d4a85d0abe05e671"
+    },
+    {
+      "path": "Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile SpaceWarp.shader.meta",
+      "bytes": 213,
+      "sha256": "0cb8e3a86972bb1b099be459bd72c00631936ff733a27d7d98737339d6d3face"
+    },
+    {
+      "path": "Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile-2-Pass.shader",
+      "bytes": 12182,
+      "sha256": "e8cb1c858b51ef6e304e0d5b6b3197ea1ff8cfcc70c3ab89ee7d0d7bd499404f"
+    },
+    {
+      "path": "Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile-2-Pass.shader.meta",
+      "bytes": 213,
+      "sha256": "80f392cea8fca4c1f5d50a334a40f87afc5cacbf1f2ff432a8992a601b39c007"
+    },
+    {
+      "path": "Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile.shader",
+      "bytes": 8286,
+      "sha256": "09d089321114e37ccce4e221df9dd63def8dd192bdaa84b93b1e132fb5bafa3a"
+    },
+    {
+      "path": "Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile.shader.meta",
+      "bytes": 213,
+      "sha256": "58eff2947dcabefbe4161ed7496b9be052221801758589fa4af452e09632b71c"
+    },
+    {
+      "path": "Assets/TextMesh Pro/Shaders/TMP_SDF-Surface-Mobile.shader",
+      "bytes": 3662,
+      "sha256": "0c2db2ea36e79e533e52ab847bc39bebab06285246955a4b2ff6ea546ee7a1b3"
+    },
+    {
+      "path": "Assets/TextMesh Pro/Shaders/TMP_SDF-Surface-Mobile.shader.meta",
+      "bytes": 213,
+      "sha256": "507add334f0f385e78c2760b73b8cbb4d1bd60347d8bba1dcb38911302924b49"
+    },
+    {
+      "path": "Assets/TextMesh Pro/Shaders/TMP_SDF-Surface.shader",
+      "bytes": 4512,
+      "sha256": "f10ece0fce4433a45f601fd84b79b74ae82b275910be8d9aa7c09390aa58a668"
+    },
+    {
+      "path": "Assets/TextMesh Pro/Shaders/TMP_SDF-Surface.shader.meta",
+      "bytes": 213,
+      "sha256": "d849ca253d0f8e0124e5a192f921eef2ea411e78c1bf5bac71c28bb7fec59604"
+    },
+    {
+      "path": "Assets/TextMesh Pro/Shaders/TMP_SDF-URP Lit.shadergraph",
+      "bytes": 295798,
+      "sha256": "d7816ac9c8e4c6bfb579b3101c1826c46f333279c96f69f5734160fc8f68e80a"
+    },
+    {
+      "path": "Assets/TextMesh Pro/Shaders/TMP_SDF-URP Lit.shadergraph.meta",
+      "bytes": 295,
+      "sha256": "3ae03e3081c0353a098954d842ddd5760dfffa17af6bc8963ce3b60801e6b249"
+    },
+    {
+      "path": "Assets/TextMesh Pro/Shaders/TMP_SDF-URP Unlit.shadergraph",
+      "bytes": 288641,
+      "sha256": "73c1cc198de82cb5b7522618d29ffc47a307f0dfb5cb34ab9c86bf9a84d26e4d"
+    },
+    {
+      "path": "Assets/TextMesh Pro/Shaders/TMP_SDF-URP Unlit.shadergraph.meta",
+      "bytes": 295,
+      "sha256": "6bfd35c29cd78389fb93663f4bc1bb9b1402e0a0d35b67a86094671c72d796af"
+    },
+    {
+      "path": "Assets/TextMesh Pro/Shaders/TMP_SDF.shader",
+      "bytes": 11353,
+      "sha256": "142c6e313f6731976cad18cfb5b283b3942cce97dd6345ac4fe5a7cf572e7fd5"
+    },
+    {
+      "path": "Assets/TextMesh Pro/Shaders/TMP_SDF.shader.meta",
+      "bytes": 213,
+      "sha256": "e77b8946de1f5eb76f2e1dd47ccaadc84ff67d30904b8f5bcb998203cdd61396"
+    },
+    {
+      "path": "Assets/TextMesh Pro/Shaders/TMP_Sprite.shader",
+      "bytes": 3577,
+      "sha256": "b8606378647fc693029a0ad8ea7c3d162e1bfe1ff54f2f53f4ab158c9ddb6199"
+    },
+    {
+      "path": "Assets/TextMesh Pro/Shaders/TMP_Sprite.shader.meta",
+      "bytes": 213,
+      "sha256": "16f167e5dcf135fea9c31def18a5f639f9614bcf15d9f3a48986475858c9d7c0"
+    },
+    {
+      "path": "Assets/TextMesh Pro/Shaders/TMPro.cginc",
+      "bytes": 2361,
+      "sha256": "7b5e42e957e80ddac2c42cd49d15dc48c50b97a0e263248be8a074d1b3c79543"
+    },
+    {
+      "path": "Assets/TextMesh Pro/Shaders/TMPro.cginc.meta",
+      "bytes": 224,
+      "sha256": "eb95df25958b25d82e30b5a6c543d368209b4a9af73105282537323f132c9cb8"
+    },
+    {
+      "path": "Assets/TextMesh Pro/Shaders/TMPro_Mobile.cginc",
+      "bytes": 5618,
+      "sha256": "e3d42e5e7c32dad5b41ffb4f03d4e7d9382924aff35d470f46e31d291230385a"
+    },
+    {
+      "path": "Assets/TextMesh Pro/Shaders/TMPro_Mobile.cginc.meta",
+      "bytes": 213,
+      "sha256": "71adfbbc6aa5e2b27d3ab1317d6ef31b9cb4353dec581490d70de4eebe34db7c"
+    },
+    {
+      "path": "Assets/TextMesh Pro/Shaders/TMPro_Properties.cginc",
+      "bytes": 2787,
+      "sha256": "18d4fa11c9b205459b6bc217b703c5fdea9875d7a022f6394a0dd18ac3cd0be4"
+    },
+    {
+      "path": "Assets/TextMesh Pro/Shaders/TMPro_Properties.cginc.meta",
+      "bytes": 213,
+      "sha256": "4a35e4e340b3fcf0d84abc3635db52dd4c34bead8e5cd547255ec39f09c9cbf5"
+    },
+    {
+      "path": "Assets/TextMesh Pro/Shaders/TMPro_Surface.cginc",
+      "bytes": 3614,
+      "sha256": "3441f62bfb1f6f186118296f5cfd73e84f84776d0551b5195f18542e459b8f4b"
+    },
+    {
+      "path": "Assets/TextMesh Pro/Shaders/TMPro_Surface.cginc.meta",
+      "bytes": 213,
+      "sha256": "f155b9d0f2c80151af8c99b9c32835f178b71d150e208af7d1716648e4ca10d9"
+    },
+    {
+      "path": "Packages/manifest.json",
+      "bytes": 1825,
+      "sha256": "3f3d36c62f1bbf3481385ca00db5e24d99fdbd714581af4cc663ed0247a87813"
+    },
+    {
+      "path": "Packages/packages-lock.json",
+      "bytes": 9598,
+      "sha256": "97625881d6e006d5f75cd05f2116e06038cea7292800a9ddaf474083d9206c27"
+    },
+    {
+      "path": "ProjectSettings/AudioManager.asset",
+      "bytes": 546,
+      "sha256": "2e46c3310c149875bed869aa2d8cc26f01e9b052a6220ddd75a71c4c373444e4"
+    },
+    {
+      "path": "ProjectSettings/ClusterInputManager.asset",
+      "bytes": 120,
+      "sha256": "06a192320121e445dcff1ae8ddad2a948ff671ca134603c043d9f4e920427ea9"
+    },
+    {
+      "path": "ProjectSettings/DynamicsManager.asset",
+      "bytes": 1621,
+      "sha256": "3bc01a3e6c626498e00236e4b922f4d7b22f2416e260151238de8dff9c16d0bd"
+    },
+    {
+      "path": "ProjectSettings/EditorBuildSettings.asset",
+      "bytes": 459,
+      "sha256": "b6f348f1dc1fe1b55229ec625cc303a05247b625ecb95a30c74f786dfe90b384"
+    },
+    {
+      "path": "ProjectSettings/EditorSettings.asset",
+      "bytes": 1744,
+      "sha256": "2fc74de1a8bf2a18e01b863f1dd543219060c9dd673fba780e0e768526001cfe"
+    },
+    {
+      "path": "ProjectSettings/GraphicsSettings.asset",
+      "bytes": 2906,
+      "sha256": "66fb3991e67271cc0bba44f2d3ef4695d6181b7d45bc7b2a64ec8bec816608f5"
+    },
+    {
+      "path": "ProjectSettings/InputManager.asset",
+      "bytes": 6112,
+      "sha256": "14afacff3668da089908b16c02642e0b388e3ca7831bad469ac6aeba18f7263e"
+    },
+    {
+      "path": "ProjectSettings/MemorySettings.asset",
+      "bytes": 1302,
+      "sha256": "c334700330be79faecadc65177d341eb62a6d344882e00551ac8b5382935e351"
+    },
+    {
+      "path": "ProjectSettings/MultiplayerManager.asset",
+      "bytes": 164,
+      "sha256": "83ded116ca3ed35a6acac9b0fed830f04dfe5c008c185be50b1c132c88aea505"
+    },
+    {
+      "path": "ProjectSettings/NavMeshAreas.asset",
+      "bytes": 1454,
+      "sha256": "75da067e99628dc5c30d90492887cdaff68171e7b33d1217a1311b182aa47b50"
+    },
+    {
+      "path": "ProjectSettings/Physics2DSettings.asset",
+      "bytes": 1920,
+      "sha256": "24ebcd0d4f5f5b3946a96da6b71668023a98e3f6f49dd52891ba136abc647c5c"
+    },
+    {
+      "path": "ProjectSettings/PhysicsCoreProjectSettings2D.asset",
+      "bytes": 157,
+      "sha256": "6356ff823cf80282a698fe03796ea05f52ea16d948027399a638082e07469558"
+    },
+    {
+      "path": "ProjectSettings/PresetManager.asset",
+      "bytes": 153,
+      "sha256": "6ba879310e2be2e5ba18702578cda93b26b030ecd88e883fef22ab456a9f9697"
+    },
+    {
+      "path": "ProjectSettings/ProjectAuditorSettings.asset",
+      "bytes": 1072,
+      "sha256": "39a74ea865f35df7ed249ba314db783e60d812c04e4959e464bdfd691c2cec94"
+    },
+    {
+      "path": "ProjectSettings/ProjectSettings.asset",
+      "bytes": 22157,
+      "sha256": "4ff307dff436a075d41aca6ea62124190648228e53539652660a79980ce74372"
+    },
+    {
+      "path": "ProjectSettings/ProjectVersion.txt",
+      "bytes": 85,
+      "sha256": "9121410ecc17860268a76a834220424fc5ed2e00dced93c2f17e00b6e97f3574"
+    },
+    {
+      "path": "ProjectSettings/QualitySettings.asset",
+      "bytes": 10149,
+      "sha256": "3ffeffae0c0d6984a8db7774c8f2c7cdc46f0e8b3dc6160190291276bcc3f02e"
+    },
+    {
+      "path": "ProjectSettings/SceneTemplateSettings.json",
+      "bytes": 3655,
+      "sha256": "e0cbb98bd0aa9449840ce663a4b81751ab0828f5d8d2bd37923644fee7095e62"
+    },
+    {
+      "path": "ProjectSettings/TagManager.asset",
+      "bytes": 489,
+      "sha256": "bd51bb00d350e430a891b9adfc3ca95867334cf0642409e9de53e18378449535"
+    },
+    {
+      "path": "ProjectSettings/TimeManager.asset",
+      "bytes": 319,
+      "sha256": "04c070e2f9716503b8014933b8603d21edbf3784afb00e32a2633a0ecee075f2"
+    },
+    {
+      "path": "ProjectSettings/UnityConnectSettings.asset",
+      "bytes": 1233,
+      "sha256": "9a196518d730b25f38d2b88dc0cecd68724151f345690f7f007d739ee5eb363d"
+    },
+    {
+      "path": "ProjectSettings/VFXManager.asset",
+      "bytes": 579,
+      "sha256": "1df078962fbd58bc7cb8629c63252137ab096217af58526f65aa3739749be1e3"
+    },
+    {
+      "path": "ProjectSettings/VersionControlSettings.asset",
+      "bytes": 179,
+      "sha256": "3fe15395f872b9cfe908a111a1e87be2055c6ee367e2876e7e83a408c2b89d57"
+    },
+    {
+      "path": "Tools/generate_master.py",
+      "bytes": 3808,
+      "sha256": "4009b36f57c769c2f02dc874776755b02312feff42dcaa68d15070650693af5f"
+    }
+  ],
+  "note": "配布物とソースの捕捉根拠をsourceBasisへ明記。将来の変更へこの証拠を流用しない。"
+}

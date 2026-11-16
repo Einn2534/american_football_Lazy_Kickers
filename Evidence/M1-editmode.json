@@ -1,0 +1,89 @@
+{
+  "success": true,
+  "command": "command test run",
+  "data": {
+    "command": "test run",
+    "parameters": {
+      "mode": "editor"
+    },
+    "result": [
+      {
+        "fullName": "LazyKickers.Tests.ConfigTests.DuplicateRoleIdIsRejected",
+        "status": "Passed",
+        "duration": 0.0162833,
+        "message": null,
+        "stackTrace": null
+      },
+      {
+        "fullName": "LazyKickers.Tests.ConfigTests.MasterHasExactContentCountsAndPriceTotals",
+        "status": "Passed",
+        "duration": 0.0046551,
+        "message": null,
+        "stackTrace": null
+      },
+      {
+        "fullName": "LazyKickers.Tests.ConfigTests.UnevenDefenseIsRejected",
+        "status": "Passed",
+        "duration": 0.0004357,
+        "message": null,
+        "stackTrace": null
+      },
+      {
+        "fullName": "LazyKickers.Tests.SimulationTests.CancelAtGoalPaysNothing",
+        "status": "Passed",
+        "duration": 0.0019702,
+        "message": null,
+        "stackTrace": null
+      },
+      {
+        "fullName": "LazyKickers.Tests.SimulationTests.ClockCarriesRemainderButDiscardsPausedTime",
+        "status": "Passed",
+        "duration": 0.0013586,
+        "message": null,
+        "stackTrace": null
+      },
+      {
+        "fullName": "LazyKickers.Tests.SimulationTests.CurrencySaturatesWithoutOverflow",
+        "status": "Passed",
+        "duration": 0.0004722,
+        "message": null,
+        "stackTrace": null
+      },
+      {
+        "fullName": "LazyKickers.Tests.SimulationTests.QA01_FirstTDWithinTwelveSecondsAndContinuesForTenSimulatedMinutes",
+        "status": "Passed",
+        "duration": 0.003098,
+        "message": null,
+        "stackTrace": null
+      },
+      {
+        "fullName": "LazyKickers.Tests.SimulationTests.QA02_DuplicateScoreAndOldGenerationCannotCredit",
+        "status": "Passed",
+        "duration": 0.0009303,
+        "message": null,
+        "stackTrace": null
+      },
+      {
+        "fullName": "LazyKickers.Tests.SimulationTests.QA03_GoalWinsEvenWhenFailureNotificationArrivesFirstAtBoundary",
+        "status": "Passed",
+        "duration": 0.000572,
+        "message": null,
+        "stackTrace": null
+      },
+      {
+        "fullName": "LazyKickers.Tests.SimulationTests.QA04_FullStockCannotAccumulateBacklog",
+        "status": "Passed",
+        "duration": 0.0019786,
+        "message": null,
+        "stackTrace": null
+      }
+    ],
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "F:\\Unity\\american_football_Lazy_Kickers"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

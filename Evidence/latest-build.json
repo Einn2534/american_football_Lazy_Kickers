@@ -1,8 +1,9 @@
 {
-    "output": "F:\\Unity\\american_football_Lazy_Kickers\\Builds\\M0-1.0.0\\FootballIdle-1.0.0.exe",
+    "output": "Builds/M1.3-1.0.0/FootballIdle-1.0.0.exe",
     "result": "Succeeded",
     "unityVersion": "6000.6.9f1",
     "contentVersion": "1.0.0",
-    "size": "115369431",
-    "seconds": 5.7616463
+    "buildNumber": "M1.3",
+    "size": "115396103",
+    "seconds": 7.4119009
 }

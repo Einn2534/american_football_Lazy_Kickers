@@ -1,6 +1,6 @@
 {
   "name": "LazyKickers.EditMode",
-  "references": ["LazyKickers.Core"],
+  "references": ["LazyKickers.Core", "LazyKickers.Simulation"],
   "includePlatforms": ["Editor"],
   "optionalUnityReferences": ["TestAssemblies"]
 }

@@ -11,3 +11,4 @@
 *.pidb
 *.booproj
 /Builds/
+/Evidence/editor-live.log

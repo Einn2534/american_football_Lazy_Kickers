@@ -24,5 +24,14 @@ namespace LazyKickers.Tests
             var c = GameConfig.Load(); c.leagues[1].defenseCounts[0] = 4;
             Assert.Throws<System.InvalidOperationException>(c.Validate);
         }
+        [TestCase("lanes")] [TestCase("inventory")] [TestCase("rbSpeed")]
+        public void InvalidInitialLoopIsRejected(string field)
+        {
+            var c=GameConfig.Load();
+            if (field=="lanes") c.rules.lanes=new float[0];
+            if (field=="inventory") c.rules.inventoryCap=0;
+            if (field=="rbSpeed") c.roles[0].baseSpeed=0;
+            Assert.Throws<System.InvalidOperationException>(c.Validate);
+        }
     }
 }

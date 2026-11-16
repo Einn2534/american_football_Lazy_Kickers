@@ -1,0 +1,17 @@
+[
+  {
+    "Algorithm": "SHA256",
+    "Hash": "F8A1F93F6CFE177577065D1A1F588A4E30BA5796C396AF46A1550CDBABD45BED",
+    "Path": "F:\\Unity\\american_football_Lazy_Kickers\\Assets\\Resources\\Data\\game-config.json"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "36501977A675AD32B7D0DB9F8B396D1C9B1468670E9A96321BF964B6EF46718D",
+    "Path": "F:\\Unity\\american_football_Lazy_Kickers\\Packages\\packages-lock.json"
+  },
+  {
+    "Algorithm": "SHA256",
+    "Hash": "64C123D06925C94979ACC4C1A2500D8448B78FCE47C290600BA8217C9785E9A7",
+    "Path": "F:\\Unity\\american_football_Lazy_Kickers\\Builds\\M1-1.0.0\\FootballIdle-1.0.0.exe"
+  }
+]
