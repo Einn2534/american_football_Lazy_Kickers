@@ -77,10 +77,24 @@ namespace LazyKickers.UI
         }
         IEnumerator Run()
         {
-            while(game.Simulation.Seconds<17.8)yield return null;yield return Press("Cheer");
-            while(game.Simulation.Seconds<31.3)yield return null;yield return Press("Hire0");
-            Check(game.Session.State.paidHires[0]==1,"Paid hire did not commit");
-            Check(game.Session.State.lifetimeIncome==32&&game.Session.State.coins==2,"Live cheer/hire accounting differs from 3TD +2 bonus -30 cost");
+            bool maximum=Array.IndexOf(Environment.GetCommandLineArgs(),"-qaM7MaxUi")>=0;
+            if(maximum)
+            {
+                while(game.Session.OfflineActive)
+                {
+                    if(game.Session.OfflineResultReady)yield return Press("CloseOffline");else yield return null;
+                }
+                Check(game.Simulation.AgentCount==200&&game.Simulation.DefenseCount==30,"Expected maximum roster/defense UI fixture");
+                Check(game.Session.State.coins>8_000_000_000_000_000,"Expected near-cap money UI fixture");
+                yield return Capture("maximum-playing");
+            }
+            else
+            {
+                while(game.Simulation.Seconds<17.8)yield return null;yield return Press("Cheer");
+                while(game.Simulation.Seconds<31.3)yield return null;yield return Press("Hire0");
+                Check(game.Session.State.paidHires[0]==1,"Paid hire did not commit");
+                Check(game.Session.State.lifetimeIncome==32&&game.Session.State.coins==2,"Live cheer/hire accounting differs from 3TD +2 bonus -30 cost");
+            }
             yield return Press("Pause");yield return Capture("pause");yield return Traverse();
             yield return Press("OpenSettings");yield return Press("CycleResolution");yield return Press("CycleResolution");
             yield return Press("CycleUiScale");yield return Press("CycleUiScale");
@@ -99,7 +113,7 @@ namespace LazyKickers.UI
             yield return Press("LeagueTab");yield return Capture("league-150");yield return Traverse();
             yield return Press("Pause");
             var s=game.Session.State;var saved=ProfileHost.Instance.Store.ReadCommittedState();
-            Check(s.coins==s.lifetimeIncome-30&&s.lifetimeIncome==s.lifetimeTD*10+2&&s.lifetimeOfflineIncome==0,"Final online accounting mismatch");
+            if(!maximum)Check(s.coins==s.lifetimeIncome-30&&s.lifetimeIncome==s.lifetimeTD*10+2&&s.lifetimeOfflineIncome==0,"Final online accounting mismatch");
             Check(saved.coins==s.coins&&saved.lifetimeIncome==s.lifetimeIncome&&saved.lifetimeTD==s.lifetimeTD,"Pause save differs from memory");
             yield return Capture("final-pause");
             yield return Press("ReturnToTitle");yield return new WaitForSecondsRealtime(.5f);

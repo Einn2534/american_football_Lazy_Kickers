@@ -22,6 +22,12 @@ namespace LazyKickers.Editor
                 font=TMP_FontAsset.CreateFontAsset(source,42,5,UnityEngine.TextCore.LowLevel.GlyphRenderMode.SDFAA,2048,2048,AtlasPopulationMode.Dynamic,true);
                 font.name="UI-Japanese";AssetDatabase.CreateAsset(font,path);
             }
+            // TMP otherwise clears the prewarmed atlas when entering tests or building a Player.
+            var serialized=new SerializedObject(font);
+            var clearOnBuild=serialized.FindProperty("m_ClearDynamicDataOnBuild");
+            if(clearOnBuild==null)throw new InvalidOperationException("TMP dynamic font build policy is unavailable");
+            clearOnBuild.boolValue=false;serialized.ApplyModifiedPropertiesWithoutUndo();
+            font.ClearFontAssetData();
             var chars=new HashSet<char>();
             foreach(var file in Directory.GetFiles("Assets/Scripts/UI","*.cs").Concat(Directory.GetFiles("Assets/Resources/Data","*.json")))
                 foreach(char c in File.ReadAllText(file))if(c>=' '&&!char.IsSurrogate(c)&&c!='\uFEFF'&&c!='\r'&&c!='\n'&&c!='\t')chars.Add(c);

@@ -224,7 +224,11 @@ namespace LazyKickers.UI
         }
         bool ModalReady(string key,string capture)
         {
-            if(modalKey!=key){modalKey=key;modalReadyAt=game.WallSeconds+1;StartCoroutine(CaptureAfterUiRefresh(capture));}
+            if(modalKey!=key)
+            {
+                bool ending=key.EndsWith(":ending",StringComparison.Ordinal);
+                modalKey=key;modalReadyAt=game.WallSeconds+(ending?1.75:1);StartCoroutine(CaptureAfterUiRefresh(capture,ending?1.35f:.3f));
+            }
             return game.WallSeconds>=modalReadyAt;
         }
         void UpdateM4()
@@ -326,9 +330,9 @@ namespace LazyKickers.UI
             if(button==null || !button.IsInteractable())return false;
             Debug.Log("QA_INPUT source=automatic-ui-event action="+name);button.onClick.Invoke();return true;
         }
-        IEnumerator CaptureAfterUiRefresh(string name)
+        IEnumerator CaptureAfterUiRefresh(string name,float delay=.3f)
         {
-            yield return new WaitForSecondsRealtime(.3f);
+            yield return new WaitForSecondsRealtime(delay);
             ScreenCapture.CaptureScreenshot(Path.Combine(directory,name));Debug.Log("QA_SCREENSHOT path="+Path.Combine(directory,name));
         }
         void OnDestroy(){if(game!=null && ModeM5){game.Session.PrestigeChanged-=SnapshotPrestige;game.Session.ResultConfirmed-=SnapshotResult;}if(game!=null && ModeM6)game.Session.OfflineSettled-=OnM6Settlement;}

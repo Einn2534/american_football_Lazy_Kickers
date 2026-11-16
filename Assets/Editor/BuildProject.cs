@@ -16,6 +16,7 @@ namespace LazyKickers.Editor
         {
             if (TMPro.TMP_Settings.instance == null) throw new InvalidOperationException("先にTMP必須リソースを導入してください。");
             GameConfig.Load();
+            JapaneseFontSetup.Generate();
             Directory.CreateDirectory("Assets/Scenes");
             foreach (string name in new[] { "Bootstrap", "Title", "Game" })
             {
