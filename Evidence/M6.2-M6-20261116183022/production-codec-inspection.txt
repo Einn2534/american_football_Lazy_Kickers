@@ -1,0 +1,39 @@
+PROTECTED_OR_INVALID Evidence/M6.2-M6-20261116183022\both-corrupt\final-save.json JsonReaderException
+PASS Evidence/M6.2-M6-20261116183022\both-corrupt\initial-fixture-valid-save.json revision=2 wallet=1095 income=1200
+PROTECTED_OR_INVALID Evidence/M6.2-M6-20261116183022\both-corrupt\initial-save.json JsonReaderException
+PASS Evidence/M6.2-M6-20261116183022\cap\final-save.json revision=6 wallet=58725 income=58830
+PASS Evidence/M6.2-M6-20261116183022\cap\initial-fixture-valid-save.json revision=2 wallet=1095 income=1200
+PASS Evidence/M6.2-M6-20261116183022\cap\initial-save.json revision=2 wallet=1095 income=1200
+PASS Evidence/M6.2-M6-20261116183022\corrupt\final-save.json revision=5 wallet=58725 income=58830
+PASS Evidence/M6.2-M6-20261116183022\corrupt\initial-fixture-valid-save.json revision=2 wallet=1095 income=1200
+PROTECTED_OR_INVALID Evidence/M6.2-M6-20261116183022\corrupt\initial-save.json JsonReaderException
+PASS Evidence/M6.2-M6-20261116183022\duplicate\final-save.json revision=4 wallet=58695 income=58800
+PASS Evidence/M6.2-M6-20261116183022\duplicate\initial-fixture-valid-save.json revision=2 wallet=1095 income=1200
+PASS Evidence/M6.2-M6-20261116183022\duplicate\initial-save.json revision=3 wallet=58695 income=58800
+PROTECTED_OR_INVALID Evidence/M6.2-M6-20261116183022\future\final-save.json FutureSaveException
+PASS Evidence/M6.2-M6-20261116183022\future\initial-fixture-valid-save.json revision=2 wallet=1095 income=1200
+PROTECTED_OR_INVALID Evidence/M6.2-M6-20261116183022\future\initial-save.json FutureSaveException
+PASS Evidence/M6.2-M6-20261116183022\repeat\final-save.json revision=10 wallet=58764 income=58869
+PASS Evidence/M6.2-M6-20261116183022\repeat\initial-fixture-valid-save.json revision=2 wallet=1095 income=1200
+PASS Evidence/M6.2-M6-20261116183022\repeat\initial-save.json revision=6 wallet=58725 income=58830
+PASS Evidence/M6.2-M6-20261116183022\reset-future\final-save.json revision=3 wallet=10 income=10
+PASS Evidence/M6.2-M6-20261116183022\reset-future\initial-fixture-valid-save.json revision=2 wallet=1095 income=1200
+PROTECTED_OR_INVALID Evidence/M6.2-M6-20261116183022\reset-future\initial-save.json FutureSaveException
+PASS Evidence/M6.2-M6-20261116183022\retry\final-save.json revision=6 wallet=2334 income=2439
+PASS Evidence/M6.2-M6-20261116183022\retry\initial-fixture-valid-save.json revision=2 wallet=1095 income=1200
+PASS Evidence/M6.2-M6-20261116183022\retry\initial-save.json revision=2 wallet=1095 income=1200
+PASS Evidence/M6.2-M6-20261116183022\rollback\final-save.json revision=6 wallet=1125 income=1230
+PASS Evidence/M6.2-M6-20261116183022\rollback\initial-fixture-valid-save.json revision=2 wallet=1095 income=1200
+PASS Evidence/M6.2-M6-20261116183022\rollback\initial-save.json revision=2 wallet=1095 income=1200
+PASS Evidence/M6.2-M6-20261116183022\wake-quit\final-save.json revision=6 wallet=58717 income=58822
+PASS Evidence/M6.2-M6-20261116183022\wake-quit\initial-fixture-valid-save.json revision=2 wallet=1095 income=1200
+PASS Evidence/M6.2-M6-20261116183022\wake-quit\initial-save.json revision=2 wallet=1095 income=1200
+PASS Evidence/M6.2-M6-20261116183022\cap\screens\offline-claim-1-save.json revision=3 wallet=58695 income=58800
+PASS Evidence/M6.2-M6-20261116183022\corrupt\screens\offline-claim-1-save.json revision=2 wallet=58695 income=58800
+PASS Evidence/M6.2-M6-20261116183022\repeat\screens\offline-claim-2-save.json revision=7 wallet=58734 income=58839
+PASS Evidence/M6.2-M6-20261116183022\retry\screens\before-offline-retry-save.json revision=2 wallet=1095 income=1200
+PASS Evidence/M6.2-M6-20261116183022\retry\screens\offline-claim-1-save.json revision=3 wallet=2304 income=2409
+PASS Evidence/M6.2-M6-20261116183022\rollback\screens\offline-claim-1-save.json revision=3 wallet=1095 income=1200
+PASS Evidence/M6.2-M6-20261116183022\wake-quit\screens\offline-claim-1-save.json revision=3 wallet=58695 income=58800
+PASS Evidence/M6.2-M6-20261116183022\wake-quit\screens\offline-claim-2-save.json revision=5 wallet=58717 income=58822
+decoded=32

@@ -1,0 +1,1 @@
+Original art imported through Sprite Editor Data Provider. Slices=63; point/uncompressed/no mipmaps; stable existing identifiers preserved.

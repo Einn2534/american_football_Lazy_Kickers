@@ -1,10 +1,10 @@
 {
-    "output": "Builds/M5.2-1.0.0/FootballIdle-1.0.0.exe",
+    "output": "Builds/M6.3-1.0.0/FootballIdle-1.0.0.exe",
     "result": "Succeeded",
     "unityVersion": "6000.6.9f1",
     "contentVersion": "1.0.0",
-    "buildNumber": "M5.2",
-    "size": "115483439",
-    "seconds": 10.1600348,
+    "buildNumber": "M6.3",
+    "size": "129999391",
+    "seconds": 13.714474,
     "qaHarness": true
 }

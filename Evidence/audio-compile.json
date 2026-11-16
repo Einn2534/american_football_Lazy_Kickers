@@ -1,0 +1,23 @@
+{
+  "success": true,
+  "command": "command script recompile_status",
+  "data": {
+    "command": "script recompile_status",
+    "parameters": {},
+    "result": {
+      "status": "completed",
+      "failed": true,
+      "errors": [
+        "Assets\\Editor\\AudioImporterSetup.cs(16,75): error CS0619: 'AudioImporter.preloadAudioData' is obsolete: 'Preload audio data has been moved to AudioImporter.SampleSettings as a per platform local setting'"
+      ],
+      "compilationFailed": true
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "F:\\Unity\\american_football_Lazy_Kickers"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

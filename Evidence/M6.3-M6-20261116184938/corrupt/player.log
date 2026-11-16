@@ -1,0 +1,77 @@
+Mono path[0] = 'F:/Unity/american_football_Lazy_Kickers/Builds/M6.3-1.0.0/FootballIdle-1.0.0_Data/Managed'
+Mono config path = 'F:/Unity/american_football_Lazy_Kickers/Builds/M6.3-1.0.0/MonoBleedingEdge/etc'
+CodeReloadManager initialized
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.6.9f1 (8c45277fb9c5)
+[EntityIdStore] init: VM path (explicit commit), pageSize=4096, blockCount=262144, entitiesPerBlock=1024, blocksPerSlotPage=0, slots reserved=4294967296 bytes
+[Subsystems] Discovering subsystems at path F:/Unity/american_football_Lazy_Kickers/Builds/M6.3-1.0.0/FootballIdle-1.0.0_Data/UnitySubsystems
+[D3D12 Device Filter] Vendor Name: NVIDIA
+[D3D12 Device Filter] Device Name: NVIDIA GeForce RTX 3080
+[D3D12 Device Filter] Driver Version: 32.0.16.1088
+[D3D12 Device Filter] Feature Level: 12.2
+[D3D12 Device Filter] Graphics Memory: 10051 MB
+[D3D12 Device Filter] Processor Count: 20
+[D3D12 Device Filter] Device Type: Discrete
+GfxDevice: creating device client; kGfxThreadingModeSplitJobs
+d3d12: failed to query info queue interface (0x80004002).
+Direct3D:
+    Version:         Direct3D 12 [level 12.2]
+    Renderer:        NVIDIA GeForce RTX 3080 (ID=0x2216)
+    Vendor:          NVIDIA
+    VRAM:            10051 MB
+    App VRAM Budget: 9283 MB
+    Driver:          32.0.16.1088
+Begin MonoManager ReloadAssembly
+- Finished resetting the current domain, in  0.010 seconds
+[Physics::Module] Selected backend (deferred post-plugins).
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+<RI> Input initialized.
+UnloadTime: 2.288200 ms
+PROFILE_PATH C:\Users\einn\AppData\LocalLow\LazyKickersProject\アメフト放置ゲーム\Verification\M6-20261116185109
+BOOT_OK content=1.0.0 build=M6.3 editor=6000.6.9f1
+Unloading 6 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 0.716300 ms
+Unloading 4 unused Assets to reduce memory usage. Loaded Objects now: 284.
+Total: 0.802900 ms (FindLiveObjects: 0.025800 ms CreateObjectMapping: 0.003400 ms MarkObjects: 0.713600 ms  DeleteObjects: 0.007400 ms)
+
+BOOT_OK content=1.0.0 build=M6.3 editor=6000.6.9f1
+QA_TITLE_STATE status=Recovered duplicate=False canContinue=True
+QA_INPUT source=automatic-ui-event action=Continue
+Unloading 5 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 2.991500 ms
+Unloading 2 unused Assets to reduce memory usage. Loaded Objects now: 308.
+Total: 1.353200 ms (FindLiveObjects: 0.048500 ms CreateObjectMapping: 0.004500 ms MarkObjects: 1.266300 ms  DeleteObjects: 0.013300 ms)
+
+BOOT_OK content=1.0.0 build=M6.3 editor=6000.6.9f1
+OFFLINE_PANEL origin=2026-11-16T08:51:10.0488912Z end=2026-11-16T18:51:16.1803638Z coins=57600 committed=True
+GAME_SESSION build=M6.3 coins=58695 paidRB=3 supply=0
+QA_INITIAL_STATE mode=continue coins=58695 paidRB=3 supply=0 td=120 runtimeStock=0
+QA_M6_QUOTE seq=1 coins=57600 seconds=28800 committed=True
+QA_CHECKPOINT_COPY kind=offline-claim-1 season=c8b9a54ced30448a8806662b614df435 coins=58695
+QA_SCREENSHOT path=F:\Unity\american_football_Lazy_Kickers\Evidence\M6.3-M6-20261116184938\corrupt\screens\resumed-initial.png
+QA_SCREENSHOT path=F:\Unity\american_football_Lazy_Kickers\Evidence\M6.3-M6-20261116184938\corrupt\screens\offline-claim-1.png
+QA_INPUT source=automatic-ui-event action=CloseOffline
+SAVE_SUCCESS revision=3 session=running coins=58695 paidRB=3 supply=0
+QA_FIRST_BALL wall=3.108 sim=2.000
+GAME_FIRST_TD wall=10.994 sim=9.900 td=121 coins=58705 roster=4
+FIRST_TD_FROM_UI_ACTION seconds=11.101 build=M6.3
+QA_SCREENSHOT path=F:\Unity\american_football_Lazy_Kickers\Evidence\M6.3-M6-20261116184938\corrupt\screens\first-td.png
+QA_INPUT source=automatic-ui-event action=Pause
+SAVE_SUCCESS revision=4 session=paused coins=58725 paidRB=3 supply=0
+QA_INPUT source=automatic-ui-event action=QuitGame
+QA_SCREENSHOT path=F:\Unity\american_football_Lazy_Kickers\Evidence\M6.3-M6-20261116184938\corrupt\screens\m6-before-exit.png
+SAVE_SUCCESS revision=5 session=exited coins=58725 paidRB=3 supply=0
+GAME_EXIT wall=16.441 sim=14.950 td=123 coins=58725 roster=4
+[Physics::Module] Cleanup current backend.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input Polling Thread exited.
+Input System module state changed to: Shutdown.
+CodeReloadManager destroyed

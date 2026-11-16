@@ -1,0 +1,12 @@
+﻿{
+  "success": false,
+  "command": "unity command script eval",
+  "data": null,
+  "errors": [
+    {
+      "code": "COMMAND_FAILED",
+      "message": "Pipeline server returned 400 Bad Request: Command Execution Failed. COMPILATION_ERROR: Compilation Failed: 2 error(s)\nline 1, col 51: error CS0103: The name 'M6' does not exist in the current context\nline 1, col 69: error CS0103: The name 'cap' does not exist in the current context"
+    }
+  ],
+  "warnings": []
+}

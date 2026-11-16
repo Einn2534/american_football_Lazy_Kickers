@@ -1,0 +1,116 @@
+{
+    "m_PackageId": "com.unity.2d.sprite@1.0.0",
+    "m_IsDirectDependency": false,
+    "m_IsInstalled": false,
+    "m_ProjectDependenciesEntry": "",
+    "m_Version": "1.0.0",
+    "m_Source": 2,
+    "m_ResolvedPath": "",
+    "m_AssetPath": "Packages/com.unity.2d.sprite",
+    "m_Name": "com.unity.2d.sprite",
+    "m_DisplayName": "2D Sprite",
+    "m_Category": "2D",
+    "m_Type": "",
+    "m_Description": "Use Unity Sprite Editor Window to create and edit Sprite asset properties like pivot, borders and Physics shape",
+    "m_Errors": [],
+    "m_Versions": {
+        "m_All": [
+            "1.0.0"
+        ],
+        "m_Compatible": [
+            "1.0.0"
+        ],
+        "m_Recommended": "1.0.0",
+        "m_Deprecated": []
+    },
+    "m_Dependencies": [],
+    "m_ResolvedDependencies": [],
+    "m_Keywords": [
+        "2d",
+        "sprite",
+        "sprite editor window"
+    ],
+    "m_Author": {
+        "m_Name": "",
+        "m_Email": "",
+        "m_Url": ""
+    },
+    "m_Registry": {
+        "m_Id": "main",
+        "m_Name": "",
+        "m_Url": "https://packages.unity.com",
+        "m_Scopes": [],
+        "m_IsDefault": true,
+        "m_IsUnityRegistry": true,
+        "m_Capabilities": 7,
+        "m_ConfigSource": 0,
+        "m_Compliance": {
+            "m_Status": 0,
+            "m_Violations": []
+        }
+    },
+    "m_HideInEditor": true,
+    "m_Entitlements": {
+        "m_IsAllowed": true,
+        "m_LicensingModel": 0
+    },
+    "m_DatePublishedTicks": 0,
+    "m_Git": {
+        "m_Hash": "",
+        "m_Revision": ""
+    },
+    "m_IsAssetStorePackage": false,
+    "m_DocumentationUrl": "",
+    "m_ChangelogUrl": "",
+    "m_LicensesUrl": "",
+    "m_HasRepository": false,
+    "m_Repository": {
+        "m_Type": "",
+        "m_Url": "",
+        "m_Revision": "",
+        "m_Path": ""
+    },
+    "m_UnityLifecycle": {
+        "m_Version": "1.0.0",
+        "m_NextVersion": "",
+        "m_RecommendedVersion": "",
+        "m_IsDeprecated": false,
+        "m_DeprecationMessage": "",
+        "m_IsDiscoverable": true
+    },
+    "m_UpmReserved": "",
+    "m_Signature": {
+        "m_Status": 0,
+        "m_Reason": "",
+        "m_IsLegacy": false,
+        "m_ErrorCode": "",
+        "m_Attestation": {
+            "m_Format": "",
+            "m_PublishingChannel": "",
+            "m_EntitlementKeys": [],
+            "m_OwnerOrgId": "",
+            "m_OwnerOrgName": "",
+            "m_PublisherName": "",
+            "m_ArtifactType": 0
+        }
+    },
+    "m_IsDeprecated": false,
+    "m_DeprecationMessage": "",
+    "m_AssetStore": {
+        "m_ProductId": ""
+    },
+    "m_EditorCompatibility": {
+        "m_CompatibilityLevel": 0,
+        "m_MinimumPackageVersion": "1.0.0",
+        "m_MinimumUnityVersion": ""
+    },
+    "m_TrustLevel": 0,
+    "m_Compliance": {
+        "m_Status": 0,
+        "m_Violation": {
+            "m_ScopePatternExpression": "",
+            "m_Message": "",
+            "m_ReadMoreLink": ""
+        }
+    }
+}

@@ -1,0 +1,18 @@
+{
+  "success": true,
+  "command": "command script eval",
+  "data": {
+    "command": "script eval",
+    "parameters": {
+      "code": "var c=LazyKickers.Core.GameConfig.Load();var files=System.IO.Directory.GetFiles(\"Evidence/M6.2-M6-20261116183022\",\"*.json\",System.IO.SearchOption.AllDirectories);var report=new System.Text.StringBuilder();int decoded=0;foreach(var p in files){if(!(p.EndsWith(\"save.json\")||p.EndsWith(\"save.bak\")))continue;try{var e=LazyKickers.Save.SaveCodec.Decode(System.IO.File.ReadAllText(p),c);report.AppendLine(\"PASS \"+p+\" revision=\"+e.saveRevision+\" wallet=\"+e.payload.coins+\" income=\"+e.payload.lifetimeIncome);decoded++;}catch(System.Exception ex){report.AppendLine(\"PROTECTED_OR_INVALID \"+p+\" \"+ex.GetType().Name);}}report.AppendLine(\"decoded=\"+decoded);System.IO.File.WriteAllText(\"Evidence/M6.2-M6-20261116183022/production-codec-inspection.txt\",report.ToString());UnityEngine.Debug.Log(\"M6_CODEC_FILES \"+decoded);"
+    },
+    "result": null,
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "F:\\Unity\\american_football_Lazy_Kickers"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}
