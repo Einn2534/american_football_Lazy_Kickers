@@ -1,0 +1,28 @@
+{
+  "build": "M2.1",
+  "profileTag": "M2-20261116155909",
+  "phases": [
+    {
+      "mode": "new",
+      "pid": 46120,
+      "startedUtc": "2026-11-16T15:59:10.0189726Z",
+      "input": "automatic normal UI events",
+      "log": "F:\\Unity\\american_football_Lazy_Kickers\\Evidence\\M2.1-M2-20261116155909\\new-player.log",
+      "finishedUtc": "2026-11-16T16:00:38.7022071Z",
+      "exitCode": 0,
+      "profile": "C:\\Users\\einn\\AppData\\LocalLow\\LazyKickersProject\\アメフト放置ゲーム\\Verification\\M2-20261116155909",
+      "saveSha256": "B2DFF1DB0B583BC922915B8BA7DC705AD3B35E7E479F00CA02EA8D86E1E906A6"
+    },
+    {
+      "mode": "continue",
+      "pid": 72496,
+      "startedUtc": "2026-11-16T16:00:38.8040219Z",
+      "input": "automatic normal UI events",
+      "log": "F:\\Unity\\american_football_Lazy_Kickers\\Evidence\\M2.1-M2-20261116155909\\continue-player.log",
+      "finishedUtc": "2026-11-16T16:01:04.9900364Z",
+      "exitCode": 0,
+      "profile": "C:\\Users\\einn\\AppData\\LocalLow\\LazyKickersProject\\アメフト放置ゲーム\\Verification\\M2-20261116155909",
+      "saveSha256": "EEDD1934A30600492A279AE3524B3051F5CF4AE696EBE809E021E6CC1728B2F6"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "success": true,
+  "command": "command script eval",
+  "data": {
+    "command": "script eval",
+    "parameters": {
+      "code": "var c=LazyKickers.Core.GameConfig.Load(); foreach(var name in new[]{\"new-save.json\",\"continue-save.json\"}) { var e=LazyKickers.Save.SaveCodec.Decode(System.IO.File.ReadAllText(\"Evidence/M2.1-M2-20261116155909/\"+name),c); UnityEngine.Debug.Log(\"M2_ACTUAL_SAVE_VALID name=\"+name+\" revision=\"+e.saveRevision+\" coins=\"+e.payload.coins+\" td=\"+e.payload.lifetimeTD); }"
+    },
+    "result": null,
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "F:\\Unity\\american_football_Lazy_Kickers"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

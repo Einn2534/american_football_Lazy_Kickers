@@ -1,0 +1,22 @@
+{
+  "build": "M2.1",
+  "profileTag": "M2-20261116155909",
+  "verdict": "合格",
+  "new": {
+    "coins": 50,
+    "lifetimeTD": 11,
+    "lifetimeIncome": 110
+  },
+  "continue": {
+    "coins": 70,
+    "lifetimeTD": 13,
+    "lifetimeIncome": 130
+  },
+  "spent": 60,
+  "revision": [
+    5,
+    8
+  ],
+  "input": "automatic normal UI events; real time; normal economy; no state injection",
+  "limits": "Boundary price/cap evidence in Unity tests; checksums/ranges separately decoded with production SaveCodec."
+}
