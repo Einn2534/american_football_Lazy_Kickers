@@ -16,6 +16,7 @@ namespace LazyKickers.UI
         public static bool Enabled=>Flag("-qaStart") || ContinueRequested;
         static bool ModeM2=>Flag("-qaM2");
         static bool ModeM3=>Flag("-qaM3");
+        static bool ModeM4=>Flag("-qaM4");
         public static string ProfileDirectory
         {
             get
@@ -33,6 +34,8 @@ namespace LazyKickers.UI
         double quitAt;
         bool visitedL2,returnedL1,blockCaptured;
         double enteredL2At;
+        long initialRbTD,initialWrTD;
+        bool flightCaptured,mixedCaptured,flightMoveRequested;
         public static IEnumerator StartNewGame(UnityEngine.UI.Button button)=>Activate(button,"NewGame");
         public static IEnumerator Activate(UnityEngine.UI.Button button,string action)
         {
@@ -42,6 +45,7 @@ namespace LazyKickers.UI
         public void Initialize(GamePresentation presentation)
         {
             game=presentation; initialTD=game.Session.State.lifetimeTD;
+            initialRbTD=game.Session.State.roleTD[0];initialWrTD=game.Session.State.roleTD[3];
             var args=Environment.GetCommandLineArgs(); int index=Array.IndexOf(args,"-qaEvidenceDirectory");
             directory=index>=0 && index+1<args.Length?args[index+1]:Path.Combine(Application.persistentDataPath,"qa-evidence");
             Directory.CreateDirectory(directory);
@@ -59,8 +63,34 @@ namespace LazyKickers.UI
             {capturedFirst=true;StartCoroutine(CaptureAfterUiRefresh("first-td.png"));}
             if(ModeM2){UpdateM2();return;}
             if(ModeM3){UpdateM3();return;}
+            if(ModeM4){UpdateM4();return;}
             if(!capturedEnd && game.WallSeconds>=600){capturedEnd=true;StartCoroutine(CaptureAfterUiRefresh("ten-minutes.png"));}
             if(game.WallSeconds>=605)Application.Quit();
+        }
+        void UpdateM4()
+        {
+            var state=game.Session.State;bool flying=false;
+            foreach(var ball in game.Simulation.Balls)if(ball.active && ball.state==LazyKickers.Simulation.BallState.Flying){flying=true;break;}
+            if(!flightCaptured && flying){flightCaptured=true;StartCoroutine(CaptureAfterUiRefresh("pass-flight.png"));}
+            if(!mixedCaptured && state.roleTD[0]>initialRbTD && state.roleTD[3]>initialWrTD)
+            {
+                mixedCaptured=true;Debug.Log("QA_M4_MIXED rbTD="+(state.roleTD[0]-initialRbTD)+" wrTD="+(state.roleTD[3]-initialWrTD)+" catches="+state.catches+" attempts="+state.passAttempts);
+                StartCoroutine(CaptureAfterUiRefresh("mixed-scoring.png"));
+            }
+            if(!flightMoveRequested && mixedCaptured && game.WallSeconds>=60 && flying)
+            {TryInvoke("LeagueTab");flightMoveRequested=TryInvoke("MoveLeague1");if(flightMoveRequested)Debug.Log("QA_M4_MOVE_REQUESTED_WHILE_FLYING");}
+            if(flightMoveRequested && state.currentLeague==1 && !returnedL1)
+            {
+                returnedL1=true;quitAt=game.WallSeconds+10;
+                Debug.Log("QA_M4_RETURNED activeAttacks="+game.Simulation.ActiveAttackCount+" catches="+state.catches+" rbTD="+state.roleTD[0]+" wrTD="+state.roleTD[3]);
+                StartCoroutine(CaptureAfterUiRefresh("after-flight-move.png"));
+            }
+            if(!pauseRequested && ((returnedL1 && game.WallSeconds>=quitAt) || game.WallSeconds>=180))
+            {
+                if(!returnedL1 || !mixedCaptured)Debug.LogError("QA_FAILURE: M4の両役割得点と飛行中移動が完了しません。");
+                pauseRequested=true;quitAt=game.WallSeconds+.3;Invoke("Pause");
+            }
+            if(pauseRequested && !quitRequested && game.WallSeconds>=quitAt && game.Clock.Paused){quitRequested=true;Invoke("QuitGame");}
         }
         void UpdateM3()
         {

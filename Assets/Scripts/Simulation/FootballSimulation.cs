@@ -3,8 +3,9 @@ using LazyKickers.Core;
 
 namespace LazyKickers.Simulation
 {
-    public enum AgentState { Waiting, Carrying, Celebrating, Recovering, Seeking, Blocking }
-    public enum AttackResult { Failed, Touchdown, Cancelled }
+    public enum AgentState { Waiting, Carrying, Celebrating, Recovering, Seeking, Blocking, RouteToWait, AwaitPass, Preparing, QbCooldown, Missed }
+    public enum AttackResult { Failed, Touchdown, Cancelled, CatchMiss, Intercepted }
+    public enum BallState { Held, Preparing, Flying }
     public readonly struct AttackId : IEquatable<AttackId>
     {
         public readonly Guid generation;
@@ -23,6 +24,9 @@ namespace LazyKickers.Simulation
         public int ballSlot;
         public int targetDefense;
         public double reservationSeconds, immunitySeconds;
+        public int reservedBallSlot;
+        public AttackId linkedAttack;
+        public bool inBallQueue;
     }
     public struct BallRuntime
     {
@@ -31,6 +35,11 @@ namespace LazyKickers.Simulation
         public AttackId attackId;
         public int ownerIndex;
         public uint tackledDefenses;
+        public BallState state;
+        public int sourceQBIndex, targetWRIndex, lane;
+        public double x, previousX, destinationX, flightSeconds, flightElapsed;
+        public bool interceptRolled;
+        public uint contactedGuards;
     }
     public sealed class SupplyAccumulator
     {
@@ -79,6 +88,7 @@ namespace LazyKickers.Simulation
         }
         public void RebuildField()
         {
+            for(int slot=0;slot<Balls.Length;slot++)if(Balls[slot].active)ResolveAttack(Balls[slot].attackId,Balls[slot].ballId,AttackResult.Cancelled);
             generation = Guid.NewGuid(); attackSequence = 0;
             Array.Clear(Balls, 0, Balls.Length); ActiveAttackCount = 0;
             Array.Clear(Agents, 0, Agents.Length);
@@ -103,13 +113,14 @@ namespace LazyKickers.Simulation
                     {
                         if (a.state == AgentState.Celebrating) { a.state = AgentState.Recovering; a.stateRemaining = Config.rules.recoverySeconds; }
                         else if(a.role==1) {a.state=AgentState.Seeking; a.targetDefense=-1;}
-                        else { a.state = AgentState.Waiting; a.x = a.previousX = Config.rules.startX; a.waitingSince = Tick; }
+                        else { a.state = a.role==3?AgentState.RouteToWait:AgentState.Waiting; a.x = a.previousX = Config.rules.startX; a.waitingSince = Tick; }
                     }
                 }
             }
+            UpdatePassTimers(dt);
             UpdateDefenseTimers(dt);
             Supply.Step(dt, Config.rules.baseSupply * Math.Pow(Config.rules.supplyGrowth, State.levels[4]));
-            AssignBalls();
+            MoveReceivers(dt);AssignBalls();
             for (int i = 0; i < AgentCount; i++)
             {
                 ref var a = ref Agents[i];
@@ -125,26 +136,32 @@ namespace LazyKickers.Simulation
                     var ball = Balls[a.ballSlot]; ResolveAttack(ball.attackId, ball.ballId, AttackResult.Touchdown);
                 }
             }
-            BeginBlocks(); ResolveTackles();
+            BeginBlocks();ResolveFlyingPasses(dt);ResolveTackles();
         }
         void AssignBalls()
         {
+            UpdateBallQueue();
             while (Supply.Inventory > 0 && ActiveAttackCount < Balls.Length)
             {
                 int candidate = -1;
                 for (int i = 0; i < AgentCount; i++)
                 {
                     ref var a = ref Agents[i];
-                    if (a.state != AgentState.Waiting || a.role!=0) continue;
+                    if(!a.inBallQueue)continue;
+                    if(a.role==2 && FindReceiver(i)<0){a.inBallQueue=false;continue;}
                     if (candidate < 0 || a.waitingSince < Agents[candidate].waitingSince ||
                         (a.waitingSince == Agents[candidate].waitingSince && a.id < Agents[candidate].id)) candidate = i;
                 }
                 if (candidate < 0) return;
                 int slot = 0; while (Balls[slot].active) slot++;
+                int receiver=Agents[candidate].role==2?FindReceiver(candidate):-1;
+                if(Agents[candidate].role==2 && receiver<0){Agents[candidate].inBallQueue=false;continue;}
                 if (!Supply.TryTake()) return;
                 Balls[slot] = new BallRuntime { active = true, ballId = ++ballSequence,
-                    attackId = new AttackId(generation, ++attackSequence), ownerIndex = candidate };
-                Agents[candidate].ballSlot = slot; Agents[candidate].state = AgentState.Carrying;
+                    attackId = new AttackId(generation, ++attackSequence), ownerIndex = candidate,
+                    state=BallState.Held,sourceQBIndex=-1,targetWRIndex=-1,lane=Agents[candidate].lane };
+                Agents[candidate].ballSlot = slot;Agents[candidate].linkedAttack=Balls[slot].attackId;Agents[candidate].inBallQueue=false;
+                if(receiver>=0)PreparePass(candidate,receiver,slot);else Agents[candidate].state = AgentState.Carrying;
                 ActiveAttackCount++;
             }
         }
@@ -154,14 +171,19 @@ namespace LazyKickers.Simulation
             for (int i = 0; i < Balls.Length; i++) if (Balls[i].active && Balls[i].ballId == ballId && Balls[i].attackId.Equals(attackId)) { slot = i; break; }
             if (slot < 0) return false;
             ref var ball = ref Balls[slot];
-            ref var owner = ref Agents[ball.ownerIndex];
-            if (owner.ballSlot != slot || owner.state != AgentState.Carrying) return false;
-            bool atGoal = owner.x + 1e-9 >= Config.rules.fieldWidth;
+            int ownerIndex=ball.ownerIndex;
+            bool hasOwner=ownerIndex>=0 && ownerIndex<AgentCount && Agents[ownerIndex].ballSlot==slot && Agents[ownerIndex].state==AgentState.Carrying;
+            bool atGoal = hasOwner && Agents[ownerIndex].x + 1e-9 >= Config.rules.fieldWidth;
             if (result == AttackResult.Touchdown && !atGoal) return false;
             // 同一更新の境界上ではTDが優先。ただし場の消去は無報酬。
             bool scored = result != AttackResult.Cancelled && atGoal;
-            ball.active = false; ActiveAttackCount--; owner.ballSlot = -1;
-            owner.state = AgentState.Celebrating; owner.stateRemaining = Config.rules.celebrationSeconds;
+            ReleasePassLinks(slot,result==AttackResult.CatchMiss);
+            ball.active = false; ActiveAttackCount--;
+            if(hasOwner)
+            {
+                Agents[ownerIndex].ballSlot=-1;Agents[ownerIndex].inBallQueue=false;
+                Agents[ownerIndex].state=AgentState.Celebrating;Agents[ownerIndex].stateRemaining=Config.rules.celebrationSeconds;
+            }
             if (scored)
             {
                 var league = Config.leagues[State.currentLeague - 1];
@@ -171,7 +193,8 @@ namespace LazyKickers.Simulation
                 State.coins = Amount.Add(State.coins, reward, cap);
                 State.lifetimeTD = Amount.Add(State.lifetimeTD, 1, cap);
                 State.lifetimeIncome = Amount.Add(State.lifetimeIncome, reward, cap);
-                State.roleTD[owner.role] = Amount.Add(State.roleTD[owner.role], 1, cap);
+                int role=Agents[ownerIndex].role;
+                State.roleTD[role] = Amount.Add(State.roleTD[role], 1, cap);
                 State.seasonTD = Amount.Add(State.seasonTD, 1, cap);
                 State.seasonIncome = Amount.Add(State.seasonIncome, reward, cap);
                 var progress = State.leagues[State.currentLeague - 1];
@@ -192,7 +215,7 @@ namespace LazyKickers.Simulation
                 {
                     int i=AgentCount++; double x=role==1?Config.rules.olStartX:Config.rules.startX;
                     Agents[i]=new AgentRuntime { id=role*1000+ordinal+1,role=role,lane=ordinal%Config.rules.lanes.Length,x=x,previousX=x,
-                        state=role==1?AgentState.Seeking:AgentState.Waiting,waitingSince=Tick,ballSlot=-1,targetDefense=-1 };
+                        state=role==1?AgentState.Seeking:role==3?AgentState.RouteToWait:AgentState.Waiting,waitingSince=Tick,ballSlot=-1,targetDefense=-1,reservedBallSlot=-1 };
                 }
             }
         }

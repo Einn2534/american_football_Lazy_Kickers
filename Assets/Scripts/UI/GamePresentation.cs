@@ -140,7 +140,7 @@ namespace LazyKickers.UI
             if(Session==null)return;
             var state=Session.State; var config=Simulation.Config;
             var league=config.leagues[state.currentLeague-1];var progress=state.leagues[state.currentLeague-1];
-            stageInfo.text=$"L{state.currentLeague}目標 TD {progress.td:N0}/{league.requiredTD:N0}　累計 {progress.earnedCoins:N0}/{league.requiredCoins:N0}\n"+(state.highestLeague>state.currentLeague?"次のリーグを解放しました。リーグタブから進むか、このまま稼げます。":"M3検証段階：守備とOL・L1〜2。パスと最終素材は後工程です。");
+            stageInfo.text=$"L{state.currentLeague}目標 TD {progress.td:N0}/{league.requiredTD:N0}　累計 {progress.earnedCoins:N0}/{league.requiredCoins:N0}\n"+(state.roleUnlocked[2] && (state.paidHires[2]==0 || state.paidHires[3]==0)?"QBとWRを各1人以上雇うとパス開始":state.highestLeague>state.currentLeague?"次のリーグを解放しました。リーグタブから進むか、このまま稼げます。":"M4検証段階：パスと守備。最終素材と全進行は後工程です。");
             leagueInfo.text=$"L{state.currentLeague} {league.name}\n倍率{league.multiplier} / 守備{Simulation.DefenseCount}人\nTD {progress.td:N0}/{league.requiredTD:N0}\n累計 {progress.earnedCoins:N0}/{league.requiredCoins:N0}\n"+(progress.cleared?"クリア済み":"両方の目標でクリア")+"\n移動は無料。進捗を保持します。";
             header.text=$"アメフト放置ゲーム 1.0.0 / {config.buildNumber}    L{state.currentLeague}    {state.coins:N0} コイン    TD {state.lifetimeTD:N0}";
             for(int i=0;i<4;i++)roleLabels[i].text=$"{config.roles[i].name}  {config.roles[i].freeCount+state.paidHires[i]} / {config.roles[i].maxCount}人\n能力Lv{state.levels[i]}";

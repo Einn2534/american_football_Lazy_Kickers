@@ -43,6 +43,8 @@ namespace LazyKickers.Core
         public double blockRadius, blockTimeout, blockBase, blockPerLevel, blockPerDefense, blockMin, blockMax;
         public double olRest, blockResistance, tackleRadius, tackleCooldown, tackleImmunity;
         public double breakthroughBase, breakthroughPerLevel, breakthroughPerDefense, breakthroughMin, breakthroughMax;
+        public double qbBaseRange, qbCooldown, qbCooldownPerLevel, maxWRWaitX, catchBase, catchPerLevel, catchMissSeconds;
+        public double interceptBase, interceptPerDefense, interceptPerWRLevel, interceptMin, interceptMax, interceptRadius, interceptCooldown;
     }
     [Serializable] public sealed class DefenseDefinition { public string id; public double speed, detection; }
     [Serializable] public sealed class GameConfig

@@ -32,6 +32,21 @@ namespace LazyKickers.Tests
         }
         GameState Funded(long coins=100) => new GameState {coins=coins,lifetimeIncome=100};
         void Reopen() { store.Dispose(); store=new SaveStore(directory,config,files); }
+        [Test] public void QA07_LeagueMoveDuringFlightClearsOldBallAndReservationWithoutReward()
+        {
+            var state=Funded();state.currentLeague=state.highestLeague=3;state.roleUnlocked=new[]{true,true,true,true};state.paidHires[2]=state.paidHires[3]=1;
+            store.NewProfile(state);var session=new GameSession(config,store.ReadCommittedState(),store);
+            BallRuntime flight=default;bool found=false;
+            for(int n=0;n<500 && !found;n++)
+            {session.Step();foreach(var b in session.Simulation.Balls)if(b.active && b.state==BallState.Flying){flight=b;found=true;break;}}
+            Assert.That(found,Is.True);long coins=session.State.coins,td=session.State.lifetimeTD;
+            Assert.That(session.EnqueueLeague(1),Is.True);session.Step();
+            Assert.That(session.State.coins,Is.EqualTo(coins));Assert.That(session.State.lifetimeTD,Is.EqualTo(td));
+            Assert.That(session.Simulation.ActiveAttackCount,Is.Zero);
+            foreach(var agent in session.Simulation.Agents)if(agent.id>0){Assert.That(agent.ballSlot,Is.EqualTo(-1));Assert.That(agent.reservedBallSlot,Is.EqualTo(-1));}
+            Assert.That(session.Simulation.ResolveAttack(flight.attackId,flight.ballId,AttackResult.Touchdown),Is.False);
+            var saved=SaveCodec.Decode(File.ReadAllText(Main),config).payload;Assert.That(saved.currentLeague,Is.EqualTo(1));Assert.That(saved.coins,Is.EqualTo(coins));
+        }
         [Test] public void LaterStageReconcilesNextLeagueFromExistingClearsWhileInLowerLeague()
         {
             var state=Funded();state.highestLeague=2;state.leagues[0].cleared=state.leagues[1].cleared=true;

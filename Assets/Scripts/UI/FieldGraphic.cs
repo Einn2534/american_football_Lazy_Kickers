@@ -31,8 +31,18 @@ namespace LazyKickers.UI
                 float y = area.yMin + (Simulation.Config.rules.lanes[a.lane]+offset)/60*area.height;
                 bool holding = a.state == AgentState.Carrying;
                 if (holding) AddRect(mesh,x-13,y-13,26,26,new Color(1,.85f,.35f));
-                AddRect(mesh,x-10,y-10,20,20,a.state == AgentState.Celebrating ? Color.white : a.role==1?new Color(.45f,.95f,.6f):new Color(.2f,.7f,1));
+                Color roleColor=a.role==0?new Color(.2f,.7f,1):a.role==1?new Color(.45f,.95f,.6f):a.role==2?new Color(1,.78f,.25f):new Color(.9f,.6f,1);
+                AddRect(mesh,x-10,y-10,20,20,a.state == AgentState.Celebrating ? Color.white : roleColor);
                 if (holding) AddRect(mesh,x+7,y-4,12,8,new Color(.75f,.35f,.12f));
+                if(a.reservedBallSlot>=0)AddRect(mesh,x-12,y+14,24,3,new Color(1,.85f,.3f));
+            }
+            for(int slot=0;slot<Simulation.Balls.Length;slot++)
+            {
+                var ball=Simulation.Balls[slot];if(!ball.active || ball.state!=BallState.Flying)continue;
+                float x=area.xMin+(float)(ball.previousX+(ball.x-ball.previousX)*Interpolation)/100*area.width;
+                float arc=12*Mathf.Sin((float)(ball.flightElapsed/ball.flightSeconds)*Mathf.PI);
+                float y=area.yMin+Simulation.Config.rules.lanes[ball.lane]/60*area.height+arc;
+                AddRect(mesh,x-7,y-5,14,10,new Color(.95f,.65f,.25f));
             }
         }
         static void AddRect(UnityEngine.UI.VertexHelper mesh, float x, float y, float width, float height, Color color)

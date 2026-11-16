@@ -1,9 +1,9 @@
 {
   "contentVersion": "1.0.0",
-  "buildNumber": "M3.2",
+  "buildNumber": "M4.1",
   "schemaVersion": 1,
-  "saveReaderLevel": 3,
-  "availableLeagues": 2,
+  "saveReaderLevel": 4,
+  "availableLeagues": 3,
   "roles": [
     {
       "id": "rb",
@@ -743,6 +743,20 @@
     "breakthroughPerLevel": 0.02,
     "breakthroughPerDefense": 0.03,
     "breakthroughMin": 0.05,
-    "breakthroughMax": 0.85
+    "breakthroughMax": 0.85,
+    "qbBaseRange": 45,
+    "qbCooldown": 2,
+    "qbCooldownPerLevel": 0.1,
+    "maxWRWaitX": 75,
+    "catchBase": 0.9,
+    "catchPerLevel": 0.0025,
+    "catchMissSeconds": 0.4,
+    "interceptBase": 0.12,
+    "interceptPerDefense": 0.01,
+    "interceptPerWRLevel": 0.003,
+    "interceptMin": 0.02,
+    "interceptMax": 0.25,
+    "interceptRadius": 4,
+    "interceptCooldown": 1.5
   }
 }
