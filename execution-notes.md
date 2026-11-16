@@ -1,58 +1,38 @@
 # 制作・検証状態
 
-更新: 2026-11-17（日本時間）。目標は仕様1.0の全条件を満たす完成版1.0.0。**未完成／目標継続中**。
+更新: 2026-11-17 日本時間。仕様1.0の完成版1.0.0を制作中。**未完成、目標継続**。詳細はDocs/change-log.mdとEvidence/M*-verdict.md。
 
 ## 正本・固定環境
 
-- 仕様原文: `Docs/american_football_idle_spec_v1.txt`（全748行読了、ユーザー指定原本をコピー）。ユーザー指示を文書内指示より優先。
-- 適用規則: `F:/Unity/AGENTS.md`。着手時は空フォルダ、プロジェクト固有AGENTSなし。既存ユーザーデータを変更しない。Gameplay MCPを他プロジェクトから展開しない。
-- 最新版指定の追記を優先し、公式で確認した最新正式安定版 **6000.6.9f1 (8c45277fb9c5)** に固定。根拠: `Evidence/unity-release-selection.json`、https://unity.com/releases/editor/whats-new/6000.6.9f1 。以降の自動更新なし。
-- uGUI/TMP 2.6.0、Test Framework1.8.0、Pipeline1.0.0と推移依存をロック。基準PC: `Evidence/reference-pc.json`（i7-12700F / RTX3080 / 約32GB / Windows11 Home26200）。性能は未判定。
-- 版表示は内容1.0.0、セーブ形式1、工程番号を追加表示。価格は十進生成した固定配列。全雇用18,585,375・全強化35,463,838の検算一致。
+- 正本Docs/american_football_idle_spec_v1.txt（指定原本コピー、全748行読了）。適用F:/Unity/AGENTS.md。空フォルダから制作、既存ユーザー保存を保全。Gameplay MCPを他プロジェクトから導入しない。
+- 最新版指定を優先し、着手時の最新正式安定版6000.6.9f1 (8c45277fb9c5)、ugui/TMP2.6.0・test-framework1.8.0・Pipeline1.0.0と推移依存を固定。Evidence/unity-release-selection.json。自動更新なし。内容1.0.0/セーブ形式1、minimumReaderLevel現在5（後工程6..8へ）。十進固定価格の雇用18,585,375/強化35,463,838を検算。基準PCはEvidence/reference-pc.json。
+- 常駐headless Editor PID33872 / Pipeline7800（利用前に実在確認）。検証Playerは全て終了。過去CUAは物理Escapeで停止し指示通り終了した。必要なら新規CUAセッションで再開。
 
-## 完了した工程
+## 保存した工程配布物
 
-- **M0合格**: 固定版のWindows起動、日本語画面、版表示、終了クリックとウィンドウ消失を実Playerで確認。`Builds/M0-1.0.0`、`Evidence/M0-verdict.md`、EditMode3/3・PlayMode1/1、ライブConsoleエラー/警告0。M0ソースcommit `d08c675`。
-- 初回TMP不足、builtinリソースインポートの実パス問題、PackageInfo型衝突は解消。失敗ログを別名保全。M0の全配布manifestはM0コミットからソースを捕捉した `M0-provenance.json`。
+| 工程 | 採用ビルド | 結果 |
+|---|---|---|
+| M0 | Builds/M0-1.0.0 | 日本語起動・物理終了クリック、4件合格 |
+| M1 | Builds/M1.5-1.0.0 | 実600.001秒57TD/570コイン、初球2.003秒、UI開始から初TD9.925秒、16件合格 |
+| M2 | Builds/M2.1-1.0.0 | 通常値で購入60/入金110/残50→別process再開→入金130/残70、48件合格 |
+| M3 | Builds/M3.2-1.0.0 | 通常値L2入場167.479秒→OL3人/51block/10TD→L1帰還、入金630/消費382/残248、60件合格 |
+| M4 | Builds/M4.1-1.0.0 | 構成fixtureでRB16TD/WR15TD追加、飛行中移動直後attack0、入金7210/購入済4150/残3060、75件合格 |
+| M5 | Builds/M5.2-1.0.0 | 短縮境界4シーズン/3更新/4回目禁止、32TD/入金4176/最終1328、85件合格 |
 
-## M1・M2 完了／現在M3へ移行
+- 各Evidence/M*-verdict.mdにcompile/Console/Build/全配布・ソース指紋/実Playerログ・実保存・PNG。M5.2採用ソース3f54afe4a4e8c7197eb0335b477982d661ee5059。最新EditMode79+PlayMode6=85/85、Consoleエラー/警告0。
+- QA専用の通常Button.onClick自動入力を使用。通常値M1〜3とfixture M4/短縮M5を区別し、物理マウス証拠とは呼ばない。最終配布qaHarness=false必須。
+- M5.2短縮は専用Verificationの目標1TD/1coin・守備0。通常マスター不変。実Player324.921秒、7中間＋最終保存を製品SaveCodecで検証、初回結果/確認/更新後/上限PNGを直接確認。初回79.2秒は通常優勝時間へ流用しない。Evidence/M5.2-M5-20261116165455/verification.json。
+- 各工程のspawn_agent読み取り独立レビュー済み。M5.1の残コマンドによる結果画面停止不能と背面keyboard再開はM5.2で修正。M5.1は82件/ビルド成功でも未採用・工程不合格と保全。詳細M5-independent-review.md。完成前に改めて全体を独立レビュー。
 
-- 20Hz、供給、RB、攻撃IDと160球プール、TD一意確定、再出発、財布を実装。仮図形・工程文言はM7までに置換し、完成品と扱わない。
-- 旧M1の実時間10分は **56TD/560コイン**、期待57TDに不一致。floatの0.6秒が13tickに延びる不具合を発見してdoubleへ修正。旧版の不合格ログを保全。仕様値や期待値を緩めていない。
-- M1.2: 構成異常チェックと新規開始UIイベント起点の計測を追加。M1.3: 待機時間精度を修正。M1.4: QA限定の通常UI開始イベント自動起動を追加。非表示Playerは撮影できず、表示ありへ切替。M1.5: シーン遷移前のフレーム時間を持ち込まない単調時計へ修正。理由と経済/保存影響は `Docs/change-log.md`。
-- **現在の検証ビルド M1.5**: `Builds/M1.5-1.0.0/FootballIdle-1.0.0.exe`。ソースcommit `30c99f91f3f71caa056cc0fdc69359d5d66251e2`。EditMode14 + PlayMode2 =16/16合格 (`M1.5-alltests.json`)、コンパイル成功・Console0 (`M1.5-compile.json` / `M1.5-console-status.json`)。`M1.5-build.json`、全配布ハッシュ `M1.5-provenance.json`。
-- **M1合格**: `Evidence/M1-verdict.md`。実Player600.001秒で57TD/570コイン、在庫50、初球2.003秒、UI開始イベントから初TD9.925秒。`M1.5-player-10min.log`、`M1.5-realtime-verification.json`（合格）、`M1.5-run.json`（終了605.018秒/exit0）、初TD/10分画像を直接確認。Player33444と監視session23366は終了済み。
-- 起動は `Tools/Run-M1Validation.ps1 -BuildNumber M1.5`。通常値・実時間・通常のNewGame button.onClickを1回呼ぶ **automatic-ui-event** であり物理クリックではない。QAは時間/コイン/進捗を改変しない。`LAZYKICKERS_QA`なしの通常ビルドには含めず、最終配布はqaHarness=false必須。初TD/600秒撮影、605秒で正常終了予定。
-- 完了後に `python Tools/verify_m1_log.py --log Evidence/M1.5-player-10min.log --output Evidence/M1.5-realtime-verification.json --require-click-timing`、画像の直接確認、終了コードを確認する。600秒57TD/570コイン、在庫50以下・攻撃0/1を期待。未実行のログは未確認とする。
-- 旧Player50304/67532/63844/67384は自分の実パス一致を確認して終了済み。セーブ機能導入前でユーザー保存データへの操作なし。常駐headless Editor PID33872 / Pipeline7800（利用前に実在確認）。
+## 現在M6: 不在・保存復旧
 
-## レビュー・残作業
+- 最初にSaveStore.ResolvePendingのHashFile/Read別呼出しを修正する。間の差替えで別データをSavedと誤認するP1（M6設計レビュー確認）。ReadSnapshotの同一hash/textへ統一し、確定後読取不能/差替え回帰を追加する。最終安全性の未解消指摘であり、M5を完成品・既知重大0と扱わない。
+- M6要件: 直近300/60秒の基準収益、固定候補の最大8h/50%精算、保存成功後の結果、失敗中は購入/進行/他保存を停止。起動精算はContinueGameの事前running保存より先。同processは毎更新lastProcessedUtcで29秒＋600秒sleepを600秒だけ精算。paused異常終了/手動停止sleepは0、exitedは対象。通常値60分を実測する。
+- ユーザー確認中（request_user_input_async送信済み、回答待ち）: 仕様18「accountedThroughUtcを実際の確定時刻まで進める」。JSONへReplace後UTCを事前に書けないため、保存直前UTCを記録し、精算結果中をpausedで永続化してI/O待ちを再精算しない案を提示。許容差/基準の指定も可能。ユーザーの「必要仕様変更は確認」に従い、回答まで時刻基準を独断確定しない。他のM6作業は進める。
+- 設計レビュー担当/root/m1_readonly_reviewは終了。固定claim候補をStore.HasPendingとは別に保持し、Failedでも再計算や通常SaveSnapshotで旧財布を上書きしない。上限に実入金した額だけをwallet/lifetimeIncome/lifetimeOfflineIncomeへ加算し、TD/league/seasonIncome/onlineSeconds等を進めない。
 
-- 読み取り専用独立レビュー `m1_readonly_review` を実施。構成検証・計測起点・テスト名・配布ハッシュの指摘を解消。再レビューでfloat修正、QAが時計/経済を迂回しないこと、通常ビルドへの混入防止を確認。`Evidence/M1-independent-review.md`。M1.5単調時計修正は回帰テストで検証。全ゲーム完成前に改めて独立レビューを行う。
-- **M2合格**: 全購入共通処理（1/10/MAX・上限/解放/残高再確認）、増員・強化、保存基盤・30秒自動保存・終了と再開。QA10/11と実ファイル再開を検証して工程ビルドを残す。M4合格、M5へ移行。M6〜M8は未着手。保存設計は `Docs/save-transaction-design.md`。重要操作は保存成功後にメモリ確定し、破損/未来形式を自動上書きしない。
-- M2.1実装済み部分: EconomyService・GameSession入力列、追加RBが既存の球を消さず増える処理、全保存DTO、SaveCodec/SaveStore、プロフィール排他、Titleの新規確認/続き/保存場所、購入画面・設備・保存して終了。M2.1配布ビルドを保存済み。実Playerの新規75秒で11TD・110入金・60消費・残50、別プロセス再開初期値一致、20秒後13TD・130入金・残70。両保存のSaveCodec検証合格。`Evidence/M2-verdict.md`と`M2.1-M2-20261116155909`。
-- M2テスト: EditMode46 + PlayMode2 =48/48合格 (`Evidence/M2-alltests.json`)、コンパイル成功・Consoleエラー警告0 (`M2-ui-compile.json` / `M2-console-status.json`)。価格比較全10品目、残高/上限、実ファイル書込/置換/退避失敗、確定後エラー、確定不明凍結、未来/未知形式、2MB/深さ上限、Read直後差替え、バックアップ復旧、二重所有を含む。
-- M2独立レビューでP1分類不能本体の誤復旧、P2壊れたbackupで正常mainの再開不能、P1読取と分類Hashの競合を発見し回帰ケース付きで修正。再レビューで解消確認済み (`M2-independent-review.md`)。後工程保存はminimumReaderLevelを3..8へ上げて旧工程から保護すること。値/版の意味はDocs/change-log.md。
-- QA01〜QA28の最終判定は全て未確認。M1の境界テストを全ゲームの証拠へ流用しない。QA03はM3で実タックル経路への境界注入を検証（守備x100を置くfixtureであり通常配置の実時間接触ではない）。
-- 別Windows環境への接続なし。QA28の同一PC代用は禁止。他の実行可能な必須作業を先に尽くす。
-- CUAはユーザーの物理Escapeで繰り返し停止した。指示どおり各該当ターンのUI操作を停止。必要な実UI操作を再開するときは新しいセッションと最新ウィンドウを使う。現在はコード内の検証機能で実Player測定を継続している。
+## 残り・完成条件
 
-## M3 合格／現在M4へ移行
-
-- 守備3種の配置/追跡、OL予約/拘束/休憩/耐性、突破乱数と1攻撃最大30守備履歴、L1クリア→L2解放、保存成功後の無料移動とOL永続解放を実装。パス妨害はM4。仮図形と工程説明はM7までに置換。
-- 採用候補M3.2ソース `20fc36f8a0a7b96c27b8870b47d4c1293721974e`。`Builds/M3.2-1.0.0`、全配布/ソース指紋 `Evidence/M3.2-provenance.json`。EditMode58+PlayMode2=60/60、コンパイル成功、Console0 (`M3.2-alltests.json` / `M3.2-compile.json` / `M3.2-console-status.json`)。
-- 独立レビューの既クリアリーグから後工程の次リーグを解放できない反例、8秒の予約期限丸めを修正し回帰済み。財布上限時に実入金以上を収益に入れる自己指摘も修正。通常値は不変。再レビューで解消確認済み (`Evidence/M3-independent-review.md`)。履歴はDocs/change-log.md。
-- seed12345・1200シミュ秒でOLなし269TD、OL3人364TD/ブロック1453。実時間性能の代用にしない。
-- M3.1通常値Player完走: L2入場167.481秒、OL3人購入、ブロック51/L2TD10、L1帰還、保存終了exit0。最終53TD/総入金630/消費382/残248。`Evidence/M3.1-M3-20261116161224/verification.json`。修正前の補助証拠として保全。初回ビルドはコンパイル中の発行で失敗し、待機後成功。失敗ログも保全。
-- **M3.2合格**: `Evidence/M3-verdict.md`。通常値/実時間/通常UIイベントのPlayerは227.859秒で正常終了exit0、L2入場167.479秒、ブロック51/L2TD10、帰還後3TD追加、最終53TD/総入金630/消費382/残248。`Evidence/M3.2-M3-20261116161703/verification.json`、実保存のSaveCodec検証・画像直接確認も合格。Player11140/監視session11684は終了済み。QA08のパス妨害分はM4で追加する。
-- M6保存監査で、ResolvePendingの指紋/内容読取もReadSnapshotでまとめられるか確認する（分類読取は同一バイト対応済み）。現段階のcooperativeな二重起動はprofile.lockで拒否。
-## M4 合格／現在M5へ移行
-
-- QB/WRの共有FIFO・一意予約・準備・飛行・捕球、guardの区間/状態判定、古い球とリンクのID照合を実装。L3まで利用可、readerLevel4、価格/報酬/確率は仕様値。ソース `048e5b2bf6aed4a656b1ff401865522d1a5aee64`、`Builds/M4.1-1.0.0`、`Evidence/M4.1-provenance.json`。
-- コンパイル成功、EditMode73+PlayMode2=75/75、Console0 (`M4-alltests.json`, `M4-compile.json`, `M4-console-status.json`)。L3守備が混ざってRB供給テスト1件失敗した履歴を保全し、合法なL1帰還へfixtureを分離して同じ期待値で合格。独立レビューで重大反例なし (`M4-independent-review.md`)。
-- seed12345・600シミュ秒: RB75TD/WR86TD/catches183/attempts208。実時間・新規通し・性能の代用にしない。
-- 実Player67640/監視session73943は完了・exit0。`Evidence/M4.1-M4-20261116163259/verification.json`。72.185秒で追加RB16TD/WR15TD/catch21/pass23、飛行中L1移動直後attack0。最終371TD/総入金7210/購入済4150/残3060・revision7、初期/最終保存のSaveCodec検証と画像確認合格。Editor専用の境界fixtureで、新規通常値実時間通しとは区別。
-- **M4合格**: `Evidence/M4-verdict.md`。工程配布物を保存した。M5は全8リーグ・優勝・初回終了・シーズン3回と4回目禁止を実装する。
-## 完成判定
-
-全QA合格、全進行・保存・再開の実ファイル証拠、実時間3方針、性能10分/1時間、別PC、最終アートと音・説明書・最終マスター・配布物、既知重大不具合0件が揃うまで完了にしない。短縮データと模擬時計を実時間/性能/別環境の代用にしない。必要仕様変更は確認する。
+- M6後、M7で全画面/Tab・keyboard/150%レイアウト、チュートリアル、実績15、応援、最終アートと音。現在の図形・工程文言・結果画面は仮段階で完成扱いしない。
+- M8で通常値/不在なしのラン・パス・均等3方針の実時間通し、中央値4〜6h調整、1920x1080標準/味方200守備30の10分p95≤20msと最大構成1h非増大を実測。別Windows/EditorなしQA28の接続手段は未取得。同PC/fixture代替は禁止。他の実行可能必須作業を先に尽くす。
+- Evidence/acceptance.csvの最終QA01〜28は全て未確認、Stage列の限定合格と区別。全条件/全QA/説明書・最終仕様・マスター・履歴・配布物/自己確認・最終独立レビュー/重大既知0が揃うまで完了にしない。公開ストア登録/販売は範囲外。

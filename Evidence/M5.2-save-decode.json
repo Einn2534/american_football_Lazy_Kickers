@@ -1,0 +1,18 @@
+{
+  "success": true,
+  "command": "command script eval",
+  "data": {
+    "command": "script eval",
+    "parameters": {
+      "code": "var c=LazyKickers.Core.GameConfig.Load();var root=\"Evidence/M5.2-M5-20261116165455/\";var paths=System.IO.Directory.GetFiles(root+\"screens\",\"*-save.json\");foreach(var path in paths){var e=LazyKickers.Save.SaveCodec.Decode(System.IO.File.ReadAllText(path),c);UnityEngine.Debug.Log(\"M5_ACTUAL_SAVE_VALID name=\"+System.IO.Path.GetFileName(path)+\" revision=\"+e.saveRevision+\" p=\"+e.payload.prestigeCount+\" coins=\"+e.payload.coins+\" season=\"+e.payload.seasonId);}var last=LazyKickers.Save.SaveCodec.Decode(System.IO.File.ReadAllText(root+\"save.json\"),c);UnityEngine.Debug.Log(\"M5_ACTUAL_FINAL_VALID revision=\"+last.saveRevision+\" p=\"+last.payload.prestigeCount+\" income=\"+last.payload.lifetimeIncome+\" coins=\"+last.payload.coins);"
+    },
+    "result": null,
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "F:\\Unity\\american_football_Lazy_Kickers"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}
