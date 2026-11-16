@@ -71,6 +71,7 @@ namespace LazyKickers.Simulation
         void PublishOfflineSettlement()
         {
             State=store.ReadCommittedState();Simulation.ReplaceState(State);offlineWork.committed=true;SaveError=null;Paused=true;
+            if(!offlineWork.quote.paused)Simulation.EndCheer();
             if(offlineWork.discardSamples)State.offline.ResetSamples();
             Saved?.Invoke(store.Revision,"paused");OfflineSettled?.Invoke(offlineWork.quote);
         }

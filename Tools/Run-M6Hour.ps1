@@ -1,4 +1,4 @@
-param([string]$BuildNumber='M6.2',[string]$ProfileTag=('M6H-'+[DateTime]::UtcNow.ToString('yyyyMMddHHmmss')))
+param([string]$BuildNumber='M6.3',[string]$ProfileTag=('M6H-'+[DateTime]::UtcNow.ToString('yyyyMMddHHmmss')),[ValidateSet('Normal','Minimized')][string]$WindowStyle='Normal')
 $ErrorActionPreference='Stop'
 if($BuildNumber -notmatch '^M6\.\d+$' -or $ProfileTag -notmatch '^M6H-[0-9]{14}$'){throw 'Invalid validation identifier'}
 $taskRoot=Split-Path -Parent $PSScriptRoot
@@ -9,7 +9,7 @@ New-Item -ItemType Directory -Path $evidence | Out-Null
 $screens=Join-Path $evidence 'screens';New-Item -ItemType Directory -Path $screens | Out-Null
 $log=Join-Path $evidence 'player.log'
 $arguments=@('-screen-width','1920','-screen-height','1080','-screen-fullscreen','0','-qaStart','-qaHour','-qaProfile',$ProfileTag,'-qaEvidenceDirectory',$screens,'-logFile',$log)
-$process=Start-Process -FilePath $executable -ArgumentList $arguments -WindowStyle Normal -PassThru
+$process=Start-Process -FilePath $executable -ArgumentList $arguments -WindowStyle $WindowStyle -PassThru
 $record=[ordered]@{build=$BuildNumber;profileTag=$ProfileTag;pid=$process.Id;startedUtc=[DateTime]::UtcNow.ToString('o');input='automatic new-game UI event, real time, normal values, no purchases';log=$log}
 $record|ConvertTo-Json|Set-Content -LiteralPath (Join-Path $evidence 'run-start.json') -Encoding utf8
 Write-Output ('HOUR_PLAYER_STARTED pid='+$process.Id+' evidence='+$evidence)
@@ -24,6 +24,7 @@ $record|ConvertTo-Json|Set-Content -LiteralPath (Join-Path $evidence 'run.json')
 if($record.exitCode -ne 0){throw 'Player failed'}
 $content=Get-Content -LiteralPath $log -Raw
 if($content -match 'QA_FAILURE|QA_SETUP_FAILED|Exception:'){throw 'Hour validation failed; evidence retained'}
+if($content -notmatch 'QA_HOUR_REACHED' -or -not (Test-Path -LiteralPath (Join-Path $screens 'hour-reached.json'))){throw 'Player exited before completing the actual hour; evidence retained, not passed'}
 $match=[regex]::Match($content,'(?m)^PROFILE_PATH (.+)$');if(-not $match.Success){throw 'Missing profile path'}
 $qaProfilePath=[IO.Path]::GetFullPath($match.Groups[1].Value.Trim())
 $allowed=[IO.Path]::GetFullPath((Join-Path $env:USERPROFILE 'AppData\LocalLow\LazyKickersProject\アメフト放置ゲーム\Verification'))+[IO.Path]::DirectorySeparatorChar

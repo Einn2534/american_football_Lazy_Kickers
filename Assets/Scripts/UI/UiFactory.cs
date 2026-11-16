@@ -8,6 +8,7 @@ namespace LazyKickers.UI
     public sealed class UiFactory : IDisposable
     {
         public readonly Canvas Canvas;
+        public readonly UiNavigation Navigation;
         readonly TMP_FontAsset font;
         public Transform Root => Canvas.transform;
         public UiFactory()
@@ -20,7 +21,14 @@ namespace LazyKickers.UI
             var scale = go.GetComponent<UnityEngine.UI.CanvasScaler>();
             scale.uiScaleMode = UnityEngine.UI.CanvasScaler.ScaleMode.ScaleWithScreenSize;
             scale.referenceResolution = new Vector2(1920, 1080); scale.matchWidthOrHeight = .5f;
-            new GameObject("EventSystem", typeof(EventSystem), typeof(StandaloneInputModule));
+            if(EventSystem.current==null)new GameObject("EventSystem", typeof(EventSystem), typeof(StandaloneInputModule));
+            EventSystem.current.sendNavigationEvents=false;
+            Navigation=go.AddComponent<UiNavigation>();
+        }
+        public void ApplyScale(int percent)
+        {
+            float factor=percent/100f;
+            Canvas.GetComponent<UnityEngine.UI.CanvasScaler>().referenceResolution=new Vector2(1920/factor,1080/factor);
         }
         public RectTransform Panel(string name, Transform parent, Color color, Vector2 min, Vector2 max)
         {
@@ -44,7 +52,10 @@ namespace LazyKickers.UI
             var rect = Panel(name, parent, new Color(.09f,.40f,.50f), min, max);
             var image = rect.GetComponent<UnityEngine.UI.Image>(); image.raycastTarget = true;
             var button = rect.gameObject.AddComponent<UnityEngine.UI.Button>(); button.targetGraphic = image;
-            button.onClick.AddListener(() => action()); Label(rect, value, 30, Vector2.zero, Vector2.one); return button;
+            button.navigation=new UnityEngine.UI.Navigation {mode=UnityEngine.UI.Navigation.Mode.None};
+            var colors=button.colors;colors.highlightedColor=new Color(.65f,.9f,1);colors.selectedColor=new Color(.65f,.9f,1);colors.disabledColor=new Color(.56f,.64f,.7f,.7f);button.colors=colors;
+            rect.gameObject.AddComponent<UiFocusOutline>().Initialize();
+            button.onClick.AddListener(() => action());Label(rect,value,30,Vector2.zero,Vector2.one);return button;
         }
         public void Dispose()
         {

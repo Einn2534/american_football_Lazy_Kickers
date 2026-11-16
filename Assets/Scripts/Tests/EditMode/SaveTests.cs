@@ -147,6 +147,8 @@ namespace LazyKickers.Tests
             var before=Champion();store.NewProfile(before);var session=new GameSession(config,store.ReadCommittedState(),store);session.SetPaused(true);
             Assert.That(session.ConfirmPrestige(before.seasonId),Is.EqualTo(WriteStatus.Saved));var after=session.State;
             Assert.That(after.prestigeCount,Is.EqualTo(1));Assert.That(after.seasonId,Is.Not.EqualTo(before.seasonId));
+            Assert.That(after.achievements[13],Is.True,"First prestige badge is part of the same committed candidate");
+            Assert.That(SaveCodec.Decode(File.ReadAllText(Main),config).payload.achievements[13],Is.True);
             Assert.That(after.coins,Is.Zero);Assert.That(after.paidHires,Is.EqualTo(new int[4]));Assert.That(after.levels,Is.EqualTo(new int[6]));
             Assert.That(after.currentLeague,Is.EqualTo(1));Assert.That(after.highestLeague,Is.EqualTo(1));Assert.That(after.champion,Is.False);
             Assert.That(after.seasonTD,Is.Zero);Assert.That(after.seasonIncome,Is.Zero);Assert.That(after.seasonRoleTD,Is.EqualTo(new long[4]));
@@ -164,11 +166,14 @@ namespace LazyKickers.Tests
             string original=File.ReadAllText(Main);files.failWrite=true;
             Assert.That(session.ConfirmPrestige(before.seasonId),Is.EqualTo(WriteStatus.Failed));Assert.That(session.State.coins,Is.EqualTo(123));
             Assert.That(session.State.seasonId,Is.EqualTo(before.seasonId));Assert.That(File.ReadAllText(Main),Is.EqualTo(original));
+            Assert.That(session.State.achievements[13],Is.False);
             files.failWrite=false;files.failReplaceAfterOnce=true;files.blockProbe=true;
             Assert.That(session.ConfirmPrestige(before.seasonId),Is.EqualTo(WriteStatus.Uncertain));Assert.That(session.State.prestigeCount,Is.Zero);Assert.That(session.Frozen,Is.True);
+            Assert.That(session.State.achievements[13],Is.False);
             Assert.That(session.ConfirmPrestige(before.seasonId),Is.EqualTo(WriteStatus.Failed));
             files.blockProbe=false;Assert.That(session.SaveSnapshot("paused"),Is.EqualTo(WriteStatus.Saved));
             Assert.That(session.State.prestigeCount,Is.EqualTo(1));Assert.That(session.State.coins,Is.Zero);
+            Assert.That(session.State.achievements[13],Is.True);
             Assert.That(session.ConfirmPrestige(before.seasonId),Is.EqualTo(WriteStatus.Failed));
             Assert.That(SaveCodec.Decode(File.ReadAllText(Main),config).payload.seasonId,Is.EqualTo(session.State.seasonId));
         }

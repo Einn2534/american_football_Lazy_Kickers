@@ -74,6 +74,15 @@ namespace LazyKickers.Simulation
         public double Seconds => Tick * Config.rules.tickSeconds;
         public double FirstTDSeconds { get; private set; } = -1;
         public event Action<long> Touchdown;
+        public event Action<SimulationFeedback> Feedback;
+        public double CheerRemaining { get; private set; }
+        internal bool TryStartCheer()
+        {
+            if(State.cheerCooldownRemaining>1e-9)return false;
+            State.cheerCooldownRemaining=20;CheerRemaining=3;
+            Feedback?.Invoke(new SimulationFeedback(FeedbackKind.Cheer,1,50));return true;
+        }
+        public void EndCheer()=>CheerRemaining=0;
         Guid generation;
         long attackSequence, ballSequence;
 
@@ -100,6 +109,8 @@ namespace LazyKickers.Simulation
         {
             Tick++;
             double dt = Config.rules.tickSeconds;
+            CheerRemaining=Math.Max(0,CheerRemaining-dt);
+            State.cheerCooldownRemaining=Math.Max(0,State.cheerCooldownRemaining-dt);
             State.onlineSeconds += dt;
             State.seasonSeconds += dt;
             IncomeSamples.AdvanceTick(State.offline);
@@ -137,7 +148,20 @@ namespace LazyKickers.Simulation
                     var ball = Balls[a.ballSlot]; ResolveAttack(ball.attackId, ball.ballId, AttackResult.Touchdown);
                 }
             }
-            BeginBlocks();ResolveFlyingPasses(dt);ResolveTackles();
+            BeginBlocks();ObserveBlockPassage();ResolveFlyingPasses(dt);ResolveTackles();
+        }
+        void ObserveBlockPassage()
+        {
+            if(State.tutorial[5].completed)return;
+            for(int i=0;i<AgentCount;i++)
+            {
+                var a=Agents[i];if(a.role!=0 || a.state!=AgentState.Carrying)continue;
+                for(int j=0;j<DefenseCount;j++)
+                {
+                    var d=Defenders[j];
+                    if(d.lane==a.lane&&d.blockRemaining>0&&a.previousX<d.x&&a.x>=d.x){State.tutorial[5].completed=true;return;}
+                }
+            }
         }
         void AssignBalls()
         {
@@ -190,6 +214,7 @@ namespace LazyKickers.Simulation
                 var league = Config.leagues[State.currentLeague - 1];
                 long reward = league.multiplier * (long)(Config.rules.baseReward + State.levels[5]) * (4 + State.prestigeCount) / 4;
                 IncomeSamples.RecordBaseReward(State.offline,reward,Config.rules.moneyCap);
+                if(CheerRemaining>1e-9)reward+=reward/4;
                 long cap = Config.rules.moneyCap;
                 reward=Math.Min(reward,cap-State.coins);
                 State.coins = Amount.Add(State.coins, reward, cap);

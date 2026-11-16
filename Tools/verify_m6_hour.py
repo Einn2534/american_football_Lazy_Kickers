@@ -13,7 +13,9 @@ run=read(d/'run.json')
 hour=read(d/'screens/hour-reached.json')
 assert run['exitCode']==0
 assert hashlib.sha256((d/'save.json').read_bytes()).hexdigest().upper()==run['saveSha256']
-assert hour['wallSeconds']>=3600 and 3600<=hour['simulationSeconds']<3600.1
+# The observation happens after a complete frame: at most five 50ms updates.
+# This bound comes from the fixed catch-up limit, not the measured result.
+assert hour['wallSeconds']>=3600 and 3600<=hour['simulationSeconds']<=3600.25
 assert hour['touchdowns']==342 and hour['coins']==3420
 assert hour['offlineIncome']==hour['claimSequence']==0
 assert hour['inventory']<=50 and hour['activeAttacks']<=160

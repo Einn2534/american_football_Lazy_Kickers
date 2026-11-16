@@ -33,11 +33,18 @@ namespace LazyKickers.Simulation
         public event Action<int> PrestigeChanged;
         public event Action ResultConfirmed;
         public event Action SaveAttemptFinished;
+        public event Action<int> AchievementUnlocked;
         public Func<bool> BeforeExternalCommand;
         public bool PrepareExternalCommand()=>BeforeExternalCommand?.Invoke()??true;
+        public bool TryCheer()
+        {
+            if(!PrepareExternalCommand() || Paused || Frozen || saving || transitionQueued || OfflineActive)return false;
+            return Simulation.TryStartCheer();
+        }
         public GameSession(GameConfig config,GameState state,SaveStore store=null,Func<DateTime> utcNow=null)
         {
             this.config=config; State=state; this.store=store;this.utcNow=utcNow??(()=>DateTime.UtcNow);
+            MilestoneTracker.Evaluate(config,State);
             Economy=new EconomyService(config); Simulation=new FootballSimulation(config,state);
         }
         public bool EnqueuePurchase(PurchaseKind kind,int index,PurchaseAmount amount)
@@ -59,6 +66,7 @@ namespace LazyKickers.Simulation
             if(Frozen)return;
             Simulation.Step();
             if(ProgressionService.Evaluate(config,State))LeagueCleared?.Invoke(State.currentLeague);
+            EvaluateMilestones();
         }
         void ProcessCommands()
         {
@@ -73,7 +81,7 @@ namespace LazyKickers.Simulation
                 }
                 bool purchased=Economy.TryPurchase(State,command.kind,command.index,command.amount,out var receipt);
                 LastPurchase=receipt;
-                if(purchased) { Simulation.SyncRoster(); Purchased?.Invoke(command.kind,command.index,receipt); }
+                if(purchased) { Simulation.SyncRoster();EvaluateMilestones();Purchased?.Invoke(command.kind,command.index,receipt); }
             }
         }
         void MoveLeague(int target)
@@ -100,6 +108,7 @@ namespace LazyKickers.Simulation
         }
         WriteStatus CommitImportant(GameState candidate,TransitionKind kind)
         {
+            MilestoneTracker.Evaluate(config,candidate);
             candidate.savedAtUtc=candidate.accountedThroughUtc=UtcNow().ToString("O");
             candidate.lastSessionState=Paused?"paused":"running";
             saving=true;
@@ -115,16 +124,21 @@ namespace LazyKickers.Simulation
         void PublishTransition(TransitionKind kind)
         {
             var committed=store.ReadCommittedState();
+            int newly=0;for(int i=0;i<15;i++)if(committed.achievements[i]&&!State.achievements[i])newly|=1<<i;
             if(kind==TransitionKind.Result)
             {
                 State.firstEndingSeen=committed.firstEndingSeen;State.seasonResultSeen=committed.seasonResultSeen;ApplySaveMetadata();
+                State.achievements=committed.achievements;State.tutorial=committed.tutorial;
             }
             else {State=committed;Simulation.ReplaceState(State);head=count=0;transitionQueued=false;}
             pendingTransition=null;SaveError=null;Saved?.Invoke(store.Revision,State.lastSessionState);
+            AnnounceAchievements(newly);
             if(kind==TransitionKind.League)LeagueChanged?.Invoke(State.currentLeague);
             else if(kind==TransitionKind.Prestige)PrestigeChanged?.Invoke(State.prestigeCount);
             else ResultConfirmed?.Invoke();
         }
+        void EvaluateMilestones()=>AnnounceAchievements(MilestoneTracker.Evaluate(config,State));
+        void AnnounceAchievements(int bits){for(int i=0;i<15;i++)if((bits&(1<<i))!=0)AchievementUnlocked?.Invoke(i);}
         public void SetPaused(bool value)
         {
             if(!value && OfflineActive)return;

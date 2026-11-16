@@ -1,8 +1,8 @@
 {
   "contentVersion": "1.0.0",
-  "buildNumber": "M6.3",
+  "buildNumber": "M7.1",
   "schemaVersion": 1,
-  "saveReaderLevel": 6,
+  "saveReaderLevel": 7,
   "availableLeagues": 8,
   "roles": [
     {
