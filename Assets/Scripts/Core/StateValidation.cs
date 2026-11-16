@@ -15,12 +15,12 @@ namespace LazyKickers.Core
             Require(s.currentLeague >= 1 && s.currentLeague <= 8 && s.highestLeague >= s.currentLeague && s.highestLeague <= 8, "リーグ範囲が不正です。");
             Require(s.prestigeCount >= 0 && s.prestigeCount <= c.rules.maxPrestige && Guid.TryParse(s.seasonId,out _), "シーズン情報が不正です。");
             Length(s.paidHires,4); Length(s.levels,6); Length(s.leagues,8); Length(s.roleUnlocked,4);
-            Length(s.achievements,15); Length(s.tutorial,8); Length(s.roleTD,4);
+            Length(s.achievements,15); Length(s.tutorial,8); Length(s.roleTD,4);Length(s.seasonRoleTD,4);
             Require(s.roleUnlocked[0], "無料RBの解放がありません。");
             for (int i=0;i<4;i++)
             {
                 Require(s.paidHires[i]>=0 && s.paidHires[i] <= c.roles[i].prices.Length, "雇用人数が不正です。");
-                Require(s.paidHires[i]==0 || s.roleUnlocked[i], "未解放役割を雇用しています。"); Money(s.roleTD[i],c);
+                Require(s.paidHires[i]==0 || s.roleUnlocked[i], "未解放役割を雇用しています。"); Money(s.roleTD[i],c);Money(s.seasonRoleTD[i],c);
             }
             for (int i=0;i<6;i++) Require(s.levels[i]>=0 && s.levels[i]<=c.upgrades[i].maxLevel && (i>=4 || s.levels[i]==0 || s.roleUnlocked[i]), "強化レベルが不正です。");
             foreach (var p in s.leagues) { Require(p!=null,"リーグ記録がありません。"); Money(p.td,c); Money(p.earnedCoins,c); }

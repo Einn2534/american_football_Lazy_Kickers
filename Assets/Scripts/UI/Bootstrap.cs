@@ -17,7 +17,11 @@ namespace LazyKickers.UI
         void Start()
         {
             Application.runInBackground=true; Application.targetFrameRate=60;
-            var config=GameConfig.Load(); host=ProfileHost.Ensure(config);
+            var config=GameConfig.Load();
+#if UNITY_EDITOR || LAZYKICKERS_QA
+            QaStartup.ApplyFixture(config);
+#endif
+            host=ProfileHost.Ensure(config);
             Debug.Log("BOOT_OK content="+config.contentVersion+" build="+config.buildNumber+" editor="+Application.unityVersion);
             var scene=SceneManager.GetActiveScene().name;
             if(scene=="Bootstrap") { SceneManager.LoadScene("Title"); return; }

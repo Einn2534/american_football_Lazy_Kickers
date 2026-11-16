@@ -32,6 +32,100 @@ namespace LazyKickers.Tests
         }
         GameState Funded(long coins=100) => new GameState {coins=coins,lifetimeIncome=100};
         void Reopen() { store.Dispose(); store=new SaveStore(directory,config,files); }
+        GameState Champion()
+        {
+            var s=new GameState {coins=123,lifetimeIncome=60000000,lifetimeTD=60000,currentLeague=8,highestLeague=8,champion=true,firstClearSeconds=18000,
+                roleUnlocked=new[]{true,true,true,true},paidHires=new[]{5,3,2,4},levels=new[]{2,3,4,5,6,7},seasonTD=50000,seasonIncome=50000000};
+            s.leagues[7]=new LeagueProgress {td=50000,earnedCoins=50000000,cleared=true};s.roleTD[3]=60000;s.seasonRoleTD[3]=50000;
+            s.achievements[0]=true;s.tutorial[0].skipped=true;s.settings.masterVolume=.3f;s.cheerCooldownRemaining=12;
+            return s;
+        }
+        [Test] public void QA23_PrestigeRetainsLifetimeAndUnlocksButResetsOnlySeasonAndRejectsSameId()
+        {
+            var before=Champion();store.NewProfile(before);var session=new GameSession(config,store.ReadCommittedState(),store);session.SetPaused(true);
+            Assert.That(session.ConfirmPrestige(before.seasonId),Is.EqualTo(WriteStatus.Saved));var after=session.State;
+            Assert.That(after.prestigeCount,Is.EqualTo(1));Assert.That(after.seasonId,Is.Not.EqualTo(before.seasonId));
+            Assert.That(after.coins,Is.Zero);Assert.That(after.paidHires,Is.EqualTo(new int[4]));Assert.That(after.levels,Is.EqualTo(new int[6]));
+            Assert.That(after.currentLeague,Is.EqualTo(1));Assert.That(after.highestLeague,Is.EqualTo(1));Assert.That(after.champion,Is.False);
+            Assert.That(after.seasonTD,Is.Zero);Assert.That(after.seasonIncome,Is.Zero);Assert.That(after.seasonRoleTD,Is.EqualTo(new long[4]));
+            Assert.That(after.lifetimeIncome,Is.EqualTo(before.lifetimeIncome));Assert.That(after.lifetimeTD,Is.EqualTo(before.lifetimeTD));
+            Assert.That(after.roleTD,Is.EqualTo(before.roleTD));Assert.That(after.roleUnlocked,Is.EqualTo(before.roleUnlocked));
+            Assert.That(after.achievements[0],Is.True);Assert.That(after.tutorial[0].skipped,Is.True);Assert.That(after.firstEndingSeen,Is.True);
+            Assert.That(after.firstClearSeconds,Is.EqualTo(18000));Assert.That(after.settings.masterVolume,Is.EqualTo(.3f));Assert.That(after.cheerCooldownRemaining,Is.EqualTo(12));
+            long revision=store.Revision;Assert.That(session.ConfirmPrestige(before.seasonId),Is.EqualTo(WriteStatus.Failed));Assert.That(store.Revision,Is.EqualTo(revision));
+            Assert.That(session.Simulation.AgentCount,Is.EqualTo(1));Assert.That(session.Simulation.Supply.Inventory,Is.Zero);
+            var saved=SaveCodec.Decode(File.ReadAllText(Main),config).payload;Assert.That(saved.seasonId,Is.EqualTo(after.seasonId));Assert.That(saved.prestigeCount,Is.EqualTo(1));
+        }
+        [Test] public void PrestigeWriteFailureAndUncertainCommitNeverPublishPartialResetOrRepeat()
+        {
+            var before=Champion();store.NewProfile(before);var session=new GameSession(config,store.ReadCommittedState(),store);
+            string original=File.ReadAllText(Main);files.failWrite=true;
+            Assert.That(session.ConfirmPrestige(before.seasonId),Is.EqualTo(WriteStatus.Failed));Assert.That(session.State.coins,Is.EqualTo(123));
+            Assert.That(session.State.seasonId,Is.EqualTo(before.seasonId));Assert.That(File.ReadAllText(Main),Is.EqualTo(original));
+            files.failWrite=false;files.failReplaceAfterOnce=true;files.blockProbe=true;
+            Assert.That(session.ConfirmPrestige(before.seasonId),Is.EqualTo(WriteStatus.Uncertain));Assert.That(session.State.prestigeCount,Is.Zero);Assert.That(session.Frozen,Is.True);
+            Assert.That(session.ConfirmPrestige(before.seasonId),Is.EqualTo(WriteStatus.Failed));
+            files.blockProbe=false;Assert.That(session.SaveSnapshot("paused"),Is.EqualTo(WriteStatus.Saved));
+            Assert.That(session.State.prestigeCount,Is.EqualTo(1));Assert.That(session.State.coins,Is.Zero);
+            Assert.That(session.ConfirmPrestige(before.seasonId),Is.EqualTo(WriteStatus.Failed));
+            Assert.That(SaveCodec.Decode(File.ReadAllText(Main),config).payload.seasonId,Is.EqualTo(session.State.seasonId));
+        }
+        [Test] public void EndingConfirmationOnlyPublishesAfterSaveAndDoesNotRebuildField()
+        {
+            var before=Champion();store.NewProfile(before);var session=new GameSession(config,store.ReadCommittedState(),store);
+            for(int n=0;n<40;n++)session.Step();int slot=session.Simulation.Agents[0].ballSlot;var ball=session.Simulation.Balls[slot];
+            session.SetPaused(true);files.failWrite=true;
+            Assert.That(session.ConfirmResult(before.seasonId),Is.EqualTo(WriteStatus.Failed));Assert.That(session.State.firstEndingSeen,Is.False);
+            files.failWrite=false;Assert.That(session.ConfirmResult(before.seasonId),Is.EqualTo(WriteStatus.Saved));
+            Assert.That(session.State.firstEndingSeen,Is.True);Assert.That(session.State.seasonResultSeen,Is.True);
+            Assert.That(session.Simulation.Balls[slot].attackId,Is.EqualTo(ball.attackId));Assert.That(session.Simulation.Balls[slot].active,Is.True);
+            long revision=store.Revision;Assert.That(session.ConfirmResult(before.seasonId),Is.EqualTo(WriteStatus.Saved));Assert.That(store.Revision,Is.EqualTo(revision));
+        }
+        [Test] public void QA12_SpendingWalletCannotRevokeLifetimeLeagueIncomeOrUnlock()
+        {
+            var s=new GameState {coins=30,lifetimeIncome=400,lifetimeTD=40};s.leagues[0].td=40;s.leagues[0].earnedCoins=400;
+            store.NewProfile(s);var session=new GameSession(config,store.ReadCommittedState(),store);
+            session.EnqueuePurchase(LazyKickers.Economy.PurchaseKind.Hire,0,LazyKickers.Economy.PurchaseAmount.One);session.Step();
+            Assert.That(session.State.coins,Is.Zero);Assert.That(session.State.leagues[0].earnedCoins,Is.EqualTo(400));
+            Assert.That(session.State.leagues[0].cleared,Is.True);Assert.That(session.State.highestLeague,Is.EqualTo(2));
+        }
+        [Test] public void QA14_QA23_AllEightLeaguesAcrossFourSeasonsAndFourthPrestigeForbidden()
+        {
+            foreach(var l in config.leagues){l.requiredTD=l.requiredCoins=1;l.defenseCounts=new int[3];}
+            var s=new GameState {tutorialAllSkipped=true};foreach(var t in s.tutorial)t.skipped=true;
+            store.NewProfile(s);var session=new GameSession(config,store.ReadCommittedState(),store);string firstSeason=s.seasonId;
+            var ids=new System.Collections.Generic.HashSet<string>{firstSeason};double firstClear=-1;
+            for(int season=0;season<4;season++)
+            {
+                session.SetPaused(false);
+                for(int league=1;league<=8;league++)
+                {
+                    Assert.That(session.State.currentLeague,Is.EqualTo(league));
+                    for(int n=0;n<500 && !session.State.leagues[league-1].cleared;n++)session.Step();
+                    Assert.That(session.State.leagues[league-1].cleared,Is.True);Assert.That(session.State.currentLeague,Is.EqualTo(league),"No automatic move");
+                    if(league<8){Assert.That(session.EnqueueLeague(league+1),Is.True);session.Step();}
+                }
+                Assert.That(session.State.champion,Is.True);Assert.That(session.State.roleUnlocked,Is.EqualTo(new[]{true,true,true,true}));
+                session.SetPaused(true);Assert.That(session.ConfirmResult(session.State.seasonId),Is.EqualTo(WriteStatus.Saved));
+                if(firstClear<0)firstClear=session.State.firstClearSeconds;
+                Assert.That(session.State.firstClearSeconds,Is.EqualTo(firstClear));string old=session.State.seasonId;
+                if(season<3)
+                {
+                    Assert.That(session.ConfirmPrestige(old),Is.EqualTo(WriteStatus.Saved));Assert.That(ids.Add(session.State.seasonId),Is.True);
+                    Assert.That(session.ConfirmPrestige(old),Is.EqualTo(WriteStatus.Failed));
+                }
+                else
+                {
+                    long revision=store.Revision;Assert.That(session.CanPrestige(old),Is.False);
+                    Assert.That(session.ConfirmPrestige(old),Is.EqualTo(WriteStatus.Failed));Assert.That(store.Revision,Is.EqualTo(revision));
+                    session.SetPaused(false);session.Step();Assert.That(session.State.currentLeague,Is.EqualTo(8));
+                }
+            }
+            Assert.That(session.State.prestigeCount,Is.EqualTo(3));Assert.That(ids.Count,Is.EqualTo(4));
+            Assert.That(session.SaveSnapshot("exited"),Is.EqualTo(WriteStatus.Saved));Reopen();var loaded=store.Load().state;
+            Assert.That(loaded.prestigeCount,Is.EqualTo(3));Assert.That(loaded.firstEndingSeen,Is.True);Assert.That(loaded.champion,Is.True);
+            UnityEngine.Debug.Log($"M5_SHORT_PROGRESS seasons=4 prestige=3 TD={loaded.lifetimeTD} income={loaded.lifetimeIncome} firstClearSeconds={loaded.firstClearSeconds:F3}");
+        }
         [Test] public void QA07_LeagueMoveDuringFlightClearsOldBallAndReservationWithoutReward()
         {
             var state=Funded();state.currentLeague=state.highestLeague=3;state.roleUnlocked=new[]{true,true,true,true};state.paidHires[2]=state.paidHires[3]=1;

@@ -1,9 +1,9 @@
 {
   "contentVersion": "1.0.0",
-  "buildNumber": "M4.1",
+  "buildNumber": "M5.1",
   "schemaVersion": 1,
-  "saveReaderLevel": 4,
-  "availableLeagues": 3,
+  "saveReaderLevel": 5,
+  "availableLeagues": 8,
   "roles": [
     {
       "id": "rb",

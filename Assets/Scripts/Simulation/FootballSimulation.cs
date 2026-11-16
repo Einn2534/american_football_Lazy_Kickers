@@ -195,6 +195,7 @@ namespace LazyKickers.Simulation
                 State.lifetimeIncome = Amount.Add(State.lifetimeIncome, reward, cap);
                 int role=Agents[ownerIndex].role;
                 State.roleTD[role] = Amount.Add(State.roleTD[role], 1, cap);
+                State.seasonRoleTD[role] = Amount.Add(State.seasonRoleTD[role], 1, cap);
                 State.seasonTD = Amount.Add(State.seasonTD, 1, cap);
                 State.seasonIncome = Amount.Add(State.seasonIncome, reward, cap);
                 var progress = State.leagues[State.currentLeague - 1];

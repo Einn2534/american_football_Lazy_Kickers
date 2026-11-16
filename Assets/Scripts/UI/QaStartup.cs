@@ -17,6 +17,16 @@ namespace LazyKickers.UI
         static bool ModeM2=>Flag("-qaM2");
         static bool ModeM3=>Flag("-qaM3");
         static bool ModeM4=>Flag("-qaM4");
+        static bool ModeM5=>Flag("-qaM5");
+        public static void ApplyFixture(LazyKickers.Core.GameConfig config)
+        {
+            if(!Flag("-qaShortLeagues"))return;
+            var args=Environment.GetCommandLineArgs();int index=Array.IndexOf(args,"-qaProfile");
+            if(!ModeM5 || !Enabled || index<0 || index+1>=args.Length || !System.Text.RegularExpressions.Regex.IsMatch(args[index+1],"^M5-[0-9]{14}$"))throw new ArgumentException("短縮境界検証には専用M5プロフィールが必要です。");
+            foreach(var league in config.leagues){league.requiredTD=league.requiredCoins=1;league.defenseCounts=new int[3];}
+            config.verificationLabel="短縮境界検証（目標1TD/1コイン・守備0）";
+            config.Validate();Debug.Log("QA_CONFIG_BOUNDARY requiredTD=1 requiredCoins=1 defenses=0 productionMasterUnchanged=true");
+        }
         public static string ProfileDirectory
         {
             get
@@ -36,6 +46,7 @@ namespace LazyKickers.UI
         double enteredL2At;
         long initialRbTD,initialWrTD;
         bool flightCaptured,mixedCaptured,flightMoveRequested;
+        bool finalSeasonDone;
         public static IEnumerator StartNewGame(UnityEngine.UI.Button button)=>Activate(button,"NewGame");
         public static IEnumerator Activate(UnityEngine.UI.Button button,string action)
         {
@@ -51,6 +62,7 @@ namespace LazyKickers.UI
             Directory.CreateDirectory(directory);
             Debug.Log("QA_INITIAL_STATE mode="+(ContinueRequested?"continue":"new")+" coins="+game.Session.State.coins+" paidRB="+game.Session.State.paidHires[0]+" supply="+game.Session.State.levels[4]+" td="+initialTD+" runtimeStock="+game.Simulation.Supply.Inventory);
             if(ContinueRequested)StartCoroutine(CaptureAfterUiRefresh("resumed-initial.png"));
+            if(ModeM5){game.Session.PrestigeChanged+=SnapshotPrestige;game.Session.ResultConfirmed+=SnapshotResult;}
         }
         void Update()
         {
@@ -64,8 +76,46 @@ namespace LazyKickers.UI
             if(ModeM2){UpdateM2();return;}
             if(ModeM3){UpdateM3();return;}
             if(ModeM4){UpdateM4();return;}
+            if(ModeM5){UpdateM5();return;}
             if(!capturedEnd && game.WallSeconds>=600){capturedEnd=true;StartCoroutine(CaptureAfterUiRefresh("ten-minutes.png"));}
             if(game.WallSeconds>=605)Application.Quit();
+        }
+        void SnapshotPrestige(int count)=>CopyCheckpoint("prestige-"+count);
+        void SnapshotResult()=>CopyCheckpoint("result-"+game.Session.State.prestigeCount);
+        void CopyCheckpoint(string name)
+        {
+            string profile=ProfileHost.Instance.Store.DirectoryPath;
+            File.Copy(Path.Combine(profile,"save.json"),Path.Combine(directory,name+"-save.json"));
+            if(File.Exists(Path.Combine(profile,"save.bak")))File.Copy(Path.Combine(profile,"save.bak"),Path.Combine(directory,name+"-save.bak"));
+            Debug.Log("QA_CHECKPOINT_COPY kind="+name+" season="+game.Session.State.seasonId+" coins="+game.Session.State.coins);
+            StartCoroutine(CaptureAfterUiRefresh(name+".png"));
+        }
+        void UpdateM5()
+        {
+            if(finalSeasonDone)
+            {
+                if(!pauseRequested && game.WallSeconds>=quitAt){pauseRequested=true;quitAt=game.WallSeconds+.3;Invoke("Pause");}
+                if(pauseRequested && !quitRequested && game.WallSeconds>=quitAt && game.Clock.Paused){quitRequested=true;Invoke("QuitGame");}
+                return;
+            }
+            if(game.Session.Frozen)return;
+            var state=game.Session.State;
+            if(GameObject.Find("PrestigePanel")!=null){TryInvoke("ConfirmPrestige");return;}
+            if(GameObject.Find("ResultPanel")!=null)
+            {
+                if(state.prestigeCount<3)TryInvoke("EndingNextSeason");
+                else
+                {
+                    var next=GameObject.Find("EndingNextSeason").GetComponent<UnityEngine.UI.Button>();
+                    if(next.IsInteractable() || game.Session.CanPrestige(state.seasonId))Debug.LogError("QA_FAILURE: 4回目の更新が可能です。");
+                    else Debug.Log("QA_M5_FOURTH_PROHIBITED uiDisabled=true backendCanPrestige=false p="+state.prestigeCount);
+                    if(TryInvoke("EndingContinue")){finalSeasonDone=true;quitAt=game.WallSeconds+.3;}
+                }
+                return;
+            }
+            if(state.highestLeague>state.currentLeague && !game.Clock.Paused)
+            {TryInvoke("LeagueTab");TryInvoke("MoveLeague"+(state.currentLeague+1));}
+            if(game.WallSeconds>=480){Debug.LogError("QA_FAILURE: M5の4シーズン通しが完了しません。");finalSeasonDone=true;quitAt=game.WallSeconds;}
         }
         void UpdateM4()
         {
@@ -171,6 +221,7 @@ namespace LazyKickers.UI
             yield return new WaitForSecondsRealtime(.3f);
             ScreenCapture.CaptureScreenshot(Path.Combine(directory,name));Debug.Log("QA_SCREENSHOT path="+Path.Combine(directory,name));
         }
+        void OnDestroy(){if(game!=null && ModeM5){game.Session.PrestigeChanged-=SnapshotPrestige;game.Session.ResultConfirmed-=SnapshotResult;}}
     }
 }
 #endif

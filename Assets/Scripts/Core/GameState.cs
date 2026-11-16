@@ -13,13 +13,14 @@ namespace LazyKickers.Core
         public long coins, lifetimeTD, lifetimeIncome;
         public long lifetimeOfflineIncome, blocks, catches, passAttempts, seasonTD, seasonIncome;
         public long[] roleTD = new long[4];
+        public long[] seasonRoleTD = new long[4];
         public int currentLeague = 1, highestLeague = 1, prestigeCount;
         public int[] paidHires = new int[4];
         public int[] levels = new int[6];
         public bool[] roleUnlocked = { true, false, false, false };
         public bool[] achievements = new bool[15];
         public TutorialFlag[] tutorial = new TutorialFlag[8];
-        public bool tutorialAllSkipped, champion, firstEndingSeen;
+        public bool tutorialAllSkipped, champion, firstEndingSeen, seasonResultSeen;
         public string seasonId = Guid.NewGuid().ToString("N");
         public string savedAtUtc = DateTime.UtcNow.ToString("O"), accountedThroughUtc = DateTime.UtcNow.ToString("O");
         public string lastSessionState = "running";

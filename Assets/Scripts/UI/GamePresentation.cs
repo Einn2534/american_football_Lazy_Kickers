@@ -12,7 +12,7 @@ using UnityEngine.EventSystems;
 
 namespace LazyKickers.UI
 {
-    public sealed class GamePresentation : MonoBehaviour
+    public sealed partial class GamePresentation : MonoBehaviour
     {
         sealed class PurchaseView
         {
@@ -55,11 +55,11 @@ namespace LazyKickers.UI
             teamPage=ui.Panel("TeamPage",bg,Color.clear,new Vector2(.70f,.19f),new Vector2(.98f,.85f)).gameObject;
             equipmentPage=ui.Panel("EquipmentPage",bg,Color.clear,new Vector2(.70f,.19f),new Vector2(.98f,.85f)).gameObject;
             leaguePage=ui.Panel("LeaguePage",bg,new Color(.065f,.12f,.17f),new Vector2(.70f,.19f),new Vector2(.98f,.85f)).gameObject;
-            leagueInfo=ui.Label(leaguePage.transform,"",27,new Vector2(.04f,.48f),new Vector2(.96f,.97f));
+            leagueInfo=ui.Label(leaguePage.transform,"",23,new Vector2(.04f,.72f),new Vector2(.96f,.98f));
             for(int n=1;n<=config.availableLeagues;n++)
             {
-                int target=n;float bottom=.44f-(n-1)*.17f;
-                leagueButtons.Add(MainButton(leaguePage.transform,"MoveLeague"+n,"",new Vector2(.04f,bottom),new Vector2(.96f,bottom+.13f),()=>Session.EnqueueLeague(target)));
+                int target=n;float bottom=.62f-(n-1)*.08f;
+                leagueButtons.Add(MainButton(leaguePage.transform,"MoveLeague"+n,"",new Vector2(.04f,bottom),new Vector2(.96f,bottom+.07f),()=>Session.EnqueueLeague(target)));
             }
             for(int i=0;i<4;i++) BuildRoleCard(teamPage.transform,i,config);
             BuildEquipmentCard(equipmentPage.transform,4,.51f,config);
@@ -81,9 +81,11 @@ namespace LazyKickers.UI
             ui.Button(overlay,"ReturnToTitle","保存してタイトルへ",new Vector2(.30f,.30f),new Vector2(.70f,.41f),()=>ProfileHost.Instance?.ReturnToTitle());
             ui.Button(overlay,"QuitGame","保存して終了",new Vector2(.30f,.15f),new Vector2(.70f,.26f),Application.Quit);
             pausePanel=overlay.gameObject; pausePanel.SetActive(false);
+            BuildProgressionPanels(bg,config);
             Simulation.Touchdown+=OnTouchdown;
             Session.Purchased+=OnPurchased;Session.Saved+=OnSaved;
             Session.LeagueChanged+=OnLeagueChanged;
+            Session.PrestigeChanged+=OnPrestigeChanged;
             lastSaveAttempt=Session.State.onlineSeconds; nextReport=60; wall.Start(); Refresh();
             UnityEngine.Debug.Log("GAME_SESSION build="+config.buildNumber+" coins="+Session.State.coins+" paidRB="+Session.State.paidHires[0]+" supply="+Session.State.levels[4]);
 #if UNITY_EDITOR || LAZYKICKERS_QA
@@ -121,9 +123,10 @@ namespace LazyKickers.UI
             if(Session==null)return;
             double now=wall.Elapsed.TotalSeconds;
             if(Session.Paused!=Clock.Paused) {Clock.SetPaused(Session.Paused);lastUpdateWall=now;}
-            if(Input.GetKeyDown(KeyCode.Escape) && !Session.Frozen)SetPaused(!Clock.Paused);
+            if(Input.GetKeyDown(KeyCode.Escape) && !Session.Frozen){if(ProgressionModalOpen)ProgressionBack();else SetPaused(!Clock.Paused);}
             double elapsed=now-lastUpdateWall; lastUpdateWall=now;
             if(!Session.Frozen)Clock.Advance(Math.Max(0,elapsed),step);
+            UpdateProgressionPanels();
             field.Interpolation=Mathf.Clamp01((float)(Clock.Remainder/Simulation.Config.rules.tickSeconds)); field.SetVerticesDirty();
             if(!Clock.Paused && !Session.Frozen && Session.State.onlineSeconds-lastSaveAttempt>=Simulation.Config.rules.saveInterval)
             {lastSaveAttempt=Session.State.onlineSeconds;Session.SaveSnapshot("running");}
@@ -140,9 +143,9 @@ namespace LazyKickers.UI
             if(Session==null)return;
             var state=Session.State; var config=Simulation.Config;
             var league=config.leagues[state.currentLeague-1];var progress=state.leagues[state.currentLeague-1];
-            stageInfo.text=$"L{state.currentLeague}目標 TD {progress.td:N0}/{league.requiredTD:N0}　累計 {progress.earnedCoins:N0}/{league.requiredCoins:N0}\n"+(state.roleUnlocked[2] && (state.paidHires[2]==0 || state.paidHires[3]==0)?"QBとWRを各1人以上雇うとパス開始":state.highestLeague>state.currentLeague?"次のリーグを解放しました。リーグタブから進むか、このまま稼げます。":"M4検証段階：パスと守備。最終素材と全進行は後工程です。");
+            stageInfo.text=$"L{state.currentLeague}目標 TD {progress.td:N0}/{league.requiredTD:N0}　累計 {progress.earnedCoins:N0}/{league.requiredCoins:N0}\n"+(state.roleUnlocked[2] && (state.paidHires[2]==0 || state.paidHires[3]==0)?"QBとWRを各1人以上雇うとパス開始":state.highestLeague>state.currentLeague?"次のリーグを解放しました。リーグタブから進むか、このまま稼げます。":"M5検証段階：全進行。最終素材・案内・不在精算は後工程です。");
             leagueInfo.text=$"L{state.currentLeague} {league.name}\n倍率{league.multiplier} / 守備{Simulation.DefenseCount}人\nTD {progress.td:N0}/{league.requiredTD:N0}\n累計 {progress.earnedCoins:N0}/{league.requiredCoins:N0}\n"+(progress.cleared?"クリア済み":"両方の目標でクリア")+"\n移動は無料。進捗を保持します。";
-            header.text=$"アメフト放置ゲーム 1.0.0 / {config.buildNumber}    L{state.currentLeague}    {state.coins:N0} コイン    TD {state.lifetimeTD:N0}";
+            header.text=$"アメフト放置ゲーム 1.0.0 / {config.buildNumber}    L{state.currentLeague}    {state.coins:N0} コイン    TD {state.lifetimeTD:N0}  更新{state.prestigeCount}/3"+(config.verificationLabel==null?"":"\n"+config.verificationLabel);
             for(int i=0;i<4;i++)roleLabels[i].text=$"{config.roles[i].name}  {config.roles[i].freeCount+state.paidHires[i]} / {config.roles[i].maxCount}人\n能力Lv{state.levels[i]}";
             supplyLabel.text=$"ボール供給 Lv{state.levels[4]}\n{config.rules.baseSupply*Math.Pow(config.rules.supplyGrowth,state.levels[4]):F2} 球 / 秒\n在庫 {Simulation.Supply.Inventory} / {config.rules.inventoryCap}";
             long reward=config.leagues[state.currentLeague-1].multiplier*(long)(config.rules.baseReward+state.levels[5])*(4+state.prestigeCount)/4;
@@ -167,6 +170,7 @@ namespace LazyKickers.UI
             }
             saveStatus.text=Session.SaveError ?? (Session.LastSuccessUtc==null?"保存を開始していません。":"保存成功: "+StateValidation.ParseUtc(Session.LastSuccessUtc).ToLocalTime().ToString("HH:mm:ss")+"  30秒ごとに自動保存");
             saveStatus.color=Session.SaveError==null?Color.white:new Color(1,.65f,.50f);
+            RefreshProgressionPanels();
         }
         public void SetPaused(bool paused)
         {
@@ -188,6 +192,6 @@ namespace LazyKickers.UI
         void OnSaved(long revision,string state)=>UnityEngine.Debug.Log("SAVE_SUCCESS revision="+revision+" session="+state+" coins="+Session.State.coins+" paidRB="+Session.State.paidHires[0]+" supply="+Session.State.levels[4]);
         void OnLeagueChanged(int target){UnityEngine.Debug.Log("LEAGUE_MOVED target="+target+" coins="+Session.State.coins+" defenses="+Simulation.DefenseCount);Refresh();}
         void OnApplicationQuit(){if(Session!=null)Report("GAME_EXIT");}
-        void OnDestroy(){if(Session!=null){Simulation.Touchdown-=OnTouchdown;Session.Purchased-=OnPurchased;Session.Saved-=OnSaved;Session.LeagueChanged-=OnLeagueChanged;}ui?.Dispose();}
+        void OnDestroy(){if(Session!=null){Simulation.Touchdown-=OnTouchdown;Session.Purchased-=OnPurchased;Session.Saved-=OnSaved;Session.LeagueChanged-=OnLeagueChanged;Session.PrestigeChanged-=OnPrestigeChanged;}ui?.Dispose();}
     }
 }

@@ -15,6 +15,8 @@ namespace LazyKickers.Simulation
         int head,count;
         bool saving,transitionQueued;
         GameState pendingTransition;
+        enum TransitionKind { League, Prestige, Result }
+        TransitionKind pendingKind;
         public GameState State { get; private set; }
         public readonly FootballSimulation Simulation;
         public readonly EconomyService Economy;
@@ -27,6 +29,8 @@ namespace LazyKickers.Simulation
         public event Action<long,string> Saved;
         public event Action<int> LeagueChanged;
         public event Action<int> LeagueCleared;
+        public event Action<int> PrestigeChanged;
+        public event Action ResultConfirmed;
         public GameSession(GameConfig config,GameState state,SaveStore store=null)
         {
             this.config=config; State=state; this.store=store;
@@ -65,21 +69,48 @@ namespace LazyKickers.Simulation
         {
             if(store==null || !ProgressionService.CanMove(config,State,target))return;
             var candidate=SaveCodec.Clone(State);ProgressionService.ApplyMove(config,candidate,target);
+            CommitImportant(candidate,TransitionKind.League);
+        }
+        public bool CanPrestige(string seasonId)=>ProgressionService.CanPrestige(config,State,seasonId);
+        public WriteStatus ConfirmPrestige(string seasonId)
+        {
+            if(store==null || saving || Frozen || transitionQueued || count>0 || !CanPrestige(seasonId))return WriteStatus.Failed;
+            var candidate=SaveCodec.Clone(State);ProgressionService.ApplyPrestige(candidate);
+            return CommitImportant(candidate,TransitionKind.Prestige);
+        }
+        public WriteStatus ConfirmResult(string seasonId)
+        {
+            if(store==null || saving || Frozen || transitionQueued || count>0 || seasonId!=State.seasonId || !State.champion)return WriteStatus.Failed;
+            if(State.seasonResultSeen)return WriteStatus.Saved;
+            var candidate=SaveCodec.Clone(State);candidate.firstEndingSeen=candidate.seasonResultSeen=true;
+            return CommitImportant(candidate,TransitionKind.Result);
+        }
+        WriteStatus CommitImportant(GameState candidate,TransitionKind kind)
+        {
             candidate.savedAtUtc=candidate.accountedThroughUtc=DateTime.UtcNow.ToString("O");
-            candidate.lastSessionState="running";
+            candidate.lastSessionState=Paused?"paused":"running";
             saving=true;
             try
             {
                 var result=store.Save(candidate);
-                if(result==WriteStatus.Saved)PublishTransition();
-                else {SaveError=store.Error;if(result==WriteStatus.Uncertain)pendingTransition=candidate;}
+                if(result==WriteStatus.Saved)PublishTransition(kind);
+                else {SaveError=store.Error;if(result==WriteStatus.Uncertain){pendingTransition=candidate;pendingKind=kind;}}
+                return result;
             }
             finally {saving=false;}
         }
-        void PublishTransition()
+        void PublishTransition(TransitionKind kind)
         {
-            State=store.ReadCommittedState();Simulation.ReplaceState(State);pendingTransition=null;SaveError=null;
-            Saved?.Invoke(store.Revision,State.lastSessionState);LeagueChanged?.Invoke(State.currentLeague);
+            var committed=store.ReadCommittedState();
+            if(kind==TransitionKind.Result)
+            {
+                State.firstEndingSeen=committed.firstEndingSeen;State.seasonResultSeen=committed.seasonResultSeen;ApplySaveMetadata();
+            }
+            else {State=committed;Simulation.ReplaceState(State);head=count=0;transitionQueued=false;}
+            pendingTransition=null;SaveError=null;Saved?.Invoke(store.Revision,State.lastSessionState);
+            if(kind==TransitionKind.League)LeagueChanged?.Invoke(State.currentLeague);
+            else if(kind==TransitionKind.Prestige)PrestigeChanged?.Invoke(State.prestigeCount);
+            else ResultConfirmed?.Invoke();
         }
         public void SetPaused(bool value) { Paused=value; }
         public WriteStatus SaveSnapshot(string sessionState)
@@ -94,7 +125,7 @@ namespace LazyKickers.Simulation
                 {
                     result=store.ResolvePending();
                     if(result!=WriteStatus.Saved) {if(result==WriteStatus.Failed)pendingTransition=null; SaveError=store.Error; return result; }
-                    if(pendingTransition!=null)PublishTransition();else ApplySaveMetadata();
+                    if(pendingTransition!=null)PublishTransition(pendingKind);else ApplySaveMetadata();
                 }
                 var snapshot=SaveCodec.Clone(State);
                 snapshot.lastSessionState=sessionState;

@@ -49,7 +49,7 @@ namespace LazyKickers.Core
     [Serializable] public sealed class DefenseDefinition { public string id; public double speed, detection; }
     [Serializable] public sealed class GameConfig
     {
-        public string contentVersion, buildNumber;
+        public string contentVersion, buildNumber, verificationLabel;
         public int schemaVersion, saveReaderLevel, availableLeagues;
         public RoleDefinition[] roles;
         public UpgradeDefinition[] upgrades;
