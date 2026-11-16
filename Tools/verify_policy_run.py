@@ -37,6 +37,7 @@ assert i['firstClearSeconds']==-1 and i['offline']['claimSequence']==0 and not i
 assert all(l==dict(td=0,earnedCoins=0,cleared=False) for l in i['leagues'])
 log=(d/'player.log').read_text(encoding='utf-8-sig')
 assert 'QA_INPUT source=automatic-ui-event action=NewGame' in log
+assert 'QA_POLICY_BACKGROUND iconic=True focused=False' in log
 assert not re.search(r'QA_FAILURE|Exception:|QA_SETUP_FAILED',log)
 counts=[0]*4;levels=[0]*6;spent=0;rows=list(csv.DictReader((d/'screens/purchases.csv').open(encoding='utf-8-sig',newline='')))
 for row in rows:

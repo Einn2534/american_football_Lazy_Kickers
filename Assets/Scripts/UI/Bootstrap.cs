@@ -83,7 +83,7 @@ namespace LazyKickers.UI
             openFolder.interactable=quit.interactable=!modal;
             titleSettingsButton.interactable=titleCreditsButton.interactable=!modal&&!host.Duplicate;
             message.text=host.SettingsError??host.Error??host.Loaded?.message;
-            if(Input.GetKeyDown(KeyCode.Escape))
+            if(Application.isFocused && Input.GetKeyDown(KeyCode.Escape))
             {if(confirmation.activeSelf){confirmation.SetActive(false);EventSystem.current.SetSelectedGameObject(start.gameObject);}else if(TitleUtilityOpen)CloseTitleUtility();}
         }
         IEnumerator ExitDuplicate() { yield return new WaitForSecondsRealtime(2); Application.Quit(); }

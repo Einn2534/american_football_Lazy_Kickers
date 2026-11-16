@@ -179,12 +179,12 @@ namespace LazyKickers.UI
             if(!DetectInterruption(elapsed,utc))
             {
                 if(!Session.OfflineActive)lastProcessedUtc=utc;
-                if(Input.GetKeyDown(KeyCode.Escape) && !Session.Frozen)
+                if(Application.isFocused && Input.GetKeyDown(KeyCode.Escape) && !Session.Frozen)
                 {
                     if(OfflineModalOpen)CloseOffline();else if(ProgressionModalOpen)ProgressionBack();else if(UtilityOpen)CloseUtility();else SetPaused(!Clock.Paused);
                     elapsed=0;
                 }
-                if(!Blocked)
+                if(Application.isFocused && !Blocked)
                 {
                     if(Input.GetKeyDown(KeyCode.Alpha1))ShowTab(0);if(Input.GetKeyDown(KeyCode.Alpha2))ShowTab(1);if(Input.GetKeyDown(KeyCode.Alpha3))ShowTab(2);
                     if(Input.GetKeyDown(KeyCode.Space)&&!Session.TryCheer())audio?.Play(GameSound.Denied);

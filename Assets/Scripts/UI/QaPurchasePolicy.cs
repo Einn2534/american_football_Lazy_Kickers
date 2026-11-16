@@ -32,7 +32,11 @@ namespace LazyKickers.UI
             }
             return selected;
         }
-        GamePresentation game;string directory,policy;long spent;int purchases,failures,unscriptedInputs;bool finished;
+        GamePresentation game;string directory,policy;long spent;int purchases,failures,unscriptedInputs,ignoredBackgroundInputs;bool finished;
+#if UNITY_STANDALONE_WIN
+        [System.Runtime.InteropServices.DllImport("user32.dll")] static extern bool ShowWindow(IntPtr window,int command);
+        [System.Runtime.InteropServices.DllImport("user32.dll")] static extern bool IsIconic(IntPtr window);
+#endif
         bool Smoke=>Array.IndexOf(Environment.GetCommandLineArgs(),"-qaPolicySmoke")>=0;
         public void Initialize(GamePresentation view)
         {
@@ -52,7 +56,11 @@ namespace LazyKickers.UI
         void Update()
         {
             if(finished)return;
-            if(Input.anyKeyDown){unscriptedInputs++;Fail("Unscripted input during policy measurement");}
+            if(Input.anyKeyDown)
+            {
+                if(Application.isFocused){unscriptedInputs++;Debug.Log("QA_POLICY_UNSCRIPTED_INPUT focused=true mouse="+(Input.GetMouseButtonDown(0)||Input.GetMouseButtonDown(1)));Fail("Unscripted focused input during policy measurement");}
+                else ignoredBackgroundInputs++;
+            }
             if(game.Session.State.offline.claimSequence!=0)Fail("Interruption/offline settlement invalidates normal online measurement");
             if(game.Session.OfflineActive||game.Session.Frozen||game.Session.SaveError!=null)Fail("Unsettled offline/save failure invalidates policy measurement");
             if(game.Simulation.CheerRemaining>0||game.Session.State.cheerCooldownRemaining>0)Fail("Cheer was used during the no-cheer policy measurement");
@@ -87,6 +95,14 @@ namespace LazyKickers.UI
             yield return Press("Pause");yield return Press("OpenSettings");
             var slider=GameObject.Find("VolumeSlider0").GetComponent<UnityEngine.UI.Slider>();slider.value=0;
             yield return Press("CloseSettings");yield return Press("Resume");
+#if UNITY_STANDALONE_WIN
+            if(Array.IndexOf(Environment.GetCommandLineArgs(),"-qaBackground")>=0)
+            {
+                var window=System.Diagnostics.Process.GetCurrentProcess().MainWindowHandle;
+                if(window==IntPtr.Zero)Fail("Owned policy window was not found");
+                else {ShowWindow(window,6);yield return new WaitForSecondsRealtime(.3f);Debug.Log("QA_POLICY_BACKGROUND iconic="+IsIconic(window)+" focused="+Application.isFocused);if(!IsIconic(window)||Application.isFocused)Fail("Owned policy window did not minimize");}
+            }
+#endif
             double nextDecision=30,nextHeartbeat=60;
             while(!game.Session.State.champion&&failures==0&&(!Smoke||game.Session.State.onlineSeconds<95))
             {
@@ -117,7 +133,7 @@ namespace LazyKickers.UI
             var s=game.Session.State;
             if(s.coins!=s.lifetimeIncome-spent||s.lifetimeOfflineIncome!=0||s.offline.claimSequence!=0||!s.tutorialAllSkipped)Fail("Final policy ledger/skip/offline mismatch");
             File.WriteAllText(Path.Combine(directory,"final-state.json"),JsonUtility.ToJson(s,true));
-            File.WriteAllText(Path.Combine(directory,"policy-result.json"),Newtonsoft.Json.JsonConvert.SerializeObject(new{build=game.Simulation.Config.buildNumber,policy,seed=1,smokeOnly=Smoke,kind="Actual elapsed native Player with normal values and ordinary UI events",wallSeconds=game.WallSeconds,onlineSeconds=s.onlineSeconds,firstClearSeconds=s.firstClearSeconds,champion=s.champion,endingSeen=s.firstEndingSeen,spent,purchases,failures,unscriptedInputs,coins=s.coins,income=s.lifetimeIncome,td=s.lifetimeTD},Newtonsoft.Json.Formatting.Indented));
+            File.WriteAllText(Path.Combine(directory,"policy-result.json"),Newtonsoft.Json.JsonConvert.SerializeObject(new{build=game.Simulation.Config.buildNumber,policy,seed=1,smokeOnly=Smoke,kind="Actual elapsed native Player with normal values and ordinary UI events",wallSeconds=game.WallSeconds,onlineSeconds=s.onlineSeconds,firstClearSeconds=s.firstClearSeconds,champion=s.champion,endingSeen=s.firstEndingSeen,spent,purchases,failures,unscriptedInputs,ignoredBackgroundInputs,coins=s.coins,income=s.lifetimeIncome,td=s.lifetimeTD},Newtonsoft.Json.Formatting.Indented));
             Debug.Log("QA_POLICY_COMPLETE policy="+policy+" failures="+failures+" unscriptedInputs="+unscriptedInputs+" champion="+s.champion+" firstClear="+s.firstClearSeconds);
             finished=true;
             if(GameObject.Find("QuitGame")?.GetComponent<UnityEngine.UI.Button>().IsInteractable()==true)yield return Press("QuitGame");

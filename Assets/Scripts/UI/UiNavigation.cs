@@ -39,6 +39,7 @@ namespace LazyKickers.UI
         {
             if(EventSystem.current==null)return;
             EventSystem.current.sendNavigationEvents=false;
+            if(!Application.isFocused)return;
             if(Input.GetKeyDown(KeyCode.Tab)){MoveFocus(Input.GetKey(KeyCode.LeftShift)||Input.GetKey(KeyCode.RightShift)?-1:1);return;}
             var selected=EventSystem.current.currentSelectedGameObject;
             if(selected!=null && (!selected.activeInHierarchy || !selected.transform.IsChildOf(Scope)))

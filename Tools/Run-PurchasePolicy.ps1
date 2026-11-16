@@ -1,4 +1,4 @@
-param([string]$BuildNumber='M7.6',[ValidateSet('run','pass','balanced')][string]$Policy='balanced',[switch]$SmokeOnly)
+param([string]$BuildNumber='M7.7',[ValidateSet('run','pass','balanced')][string]$Policy='balanced',[switch]$SmokeOnly)
 $ErrorActionPreference='Stop'
 if($BuildNumber -notmatch '^M[78]\.\d+$'){throw 'Invalid build identifier'}
 $taskRoot=Split-Path -Parent $PSScriptRoot
@@ -8,7 +8,7 @@ if(Test-Path -LiteralPath $taskEvidence){throw 'Existing evidence must be preser
 $taskScreens=Join-Path $taskEvidence 'screens';New-Item -ItemType Directory -Path $taskScreens|Out-Null
 $taskExe=Join-Path $taskRoot ('Builds/'+$BuildNumber+'-1.0.0/FootballIdle-1.0.0.exe')
 $taskLog=Join-Path $taskEvidence 'player.log'
-$taskArgs=@('-qaStart','-qaPolicy',$Policy,'-qaProfile',$taskTag,'-qaEvidenceDirectory',$taskScreens,'-logFile',$taskLog)
+$taskArgs=@('-qaStart','-qaPolicy',$Policy,'-qaBackground','-qaProfile',$taskTag,'-qaEvidenceDirectory',$taskScreens,'-logFile',$taskLog)
 if($SmokeOnly){$taskArgs+='-qaPolicySmoke'}
 Copy-Item -LiteralPath (Join-Path $taskRoot 'Assets/Resources/Data/game-config.json') -Destination (Join-Path $taskEvidence 'production-master.json')
 $taskTimer=[Diagnostics.Stopwatch]::StartNew()
