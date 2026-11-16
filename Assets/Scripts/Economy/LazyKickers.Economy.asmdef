@@ -1,0 +1,1 @@
+{ "name": "LazyKickers.Economy", "references": ["LazyKickers.Core"], "autoReferenced": true }

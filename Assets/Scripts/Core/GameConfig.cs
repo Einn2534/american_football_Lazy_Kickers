@@ -43,7 +43,7 @@ namespace LazyKickers.Core
     [Serializable] public sealed class GameConfig
     {
         public string contentVersion, buildNumber;
-        public int schemaVersion;
+        public int schemaVersion, saveReaderLevel;
         public RoleDefinition[] roles;
         public UpgradeDefinition[] upgrades;
         public LeagueDefinition[] leagues;
@@ -61,6 +61,7 @@ namespace LazyKickers.Core
         public void Validate()
         {
             Require(contentVersion == "1.0.0" && schemaVersion == 1, "構成の版が一致しません。");
+            Require(saveReaderLevel>=1 && saveReaderLevel<=8,"保存互換レベルが不正です。");
             Require(roles?.Length == 4 && upgrades?.Length == 6 && leagues?.Length == 8 && achievements?.Length == 15, "定義数が一致しません。");
             Require(rules != null && rules.lanes?.Length == 3, "3レーンの定義が必要です。");
             Require(rules.lanes[0] == 10 && rules.lanes[1] == 30 && rules.lanes[2] == 50, "レーン座標が不正です。");

@@ -9,6 +9,22 @@ namespace LazyKickers.Tests
 {
     public sealed class BootstrapTests
     {
+        string directory;
+        [SetUp] public void IsolateProfile()
+        {
+            directory=System.IO.Path.Combine(System.IO.Path.GetTempPath(),"LazyKickersTests",System.Guid.NewGuid().ToString("N"));
+            ProfileHost.TestDirectory=directory;
+        }
+        [UnityTearDown] public IEnumerator CleanupProfile()
+        {
+            if(ProfileHost.Instance!=null)Object.Destroy(ProfileHost.Instance.gameObject);
+            yield return null;
+            ProfileHost.TestDirectory=null;
+            string root=System.IO.Path.GetFullPath(System.IO.Path.Combine(System.IO.Path.GetTempPath(),"LazyKickersTests"))+System.IO.Path.DirectorySeparatorChar;
+            string full=System.IO.Path.GetFullPath(directory);
+            if(!full.StartsWith(root,System.StringComparison.OrdinalIgnoreCase) || !System.Guid.TryParse(System.IO.Path.GetFileName(full),out _))throw new System.InvalidOperationException("Unsafe test cleanup");
+            if(System.IO.Directory.Exists(full))System.IO.Directory.Delete(full,true);
+        }
         [UnityTest] public IEnumerator TitleHasOneEventSystemAndFocusableNewGameButton()
         {
             var bootstrap = new GameObject("TestBootstrap", typeof(Bootstrap));

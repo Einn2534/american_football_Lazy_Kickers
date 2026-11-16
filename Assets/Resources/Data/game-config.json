@@ -1,7 +1,8 @@
 {
   "contentVersion": "1.0.0",
-  "buildNumber": "M1.5",
+  "buildNumber": "M2.1",
   "schemaVersion": 1,
+  "saveReaderLevel": 2,
   "roles": [
     {
       "id": "rb",

@@ -1,0 +1,1 @@
+{ "name": "LazyKickers.Save", "references": ["LazyKickers.Core"], "autoReferenced": true }

@@ -13,7 +13,8 @@ namespace LazyKickers.Tests
         [UnityTest] public IEnumerator PauseAndResumeButtonsStopAndResumeTheRealUpdateClock()
         {
             var go = new GameObject("TestGame", typeof(GamePresentation));
-            var game = go.GetComponent<GamePresentation>(); game.Initialize(GameConfig.Load());
+            var game = go.GetComponent<GamePresentation>(); var config=GameConfig.Load();
+            game.Initialize(config,new LazyKickers.Simulation.GameSession(config,new GameState()));
             yield return new WaitForSecondsRealtime(.3f);
             Assert.That(game.Simulation.Tick, Is.GreaterThan(0));
             Assert.That(System.Math.Abs(game.WallSeconds-game.Simulation.Seconds), Is.LessThan(.075), "初期化前のフレーム時間を持ち込まない");

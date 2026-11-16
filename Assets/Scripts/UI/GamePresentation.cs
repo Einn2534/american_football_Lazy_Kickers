@@ -1,78 +1,172 @@
+using System;
+using System.Collections.Generic;
 using System.Diagnostics;
 using System.Globalization;
 using LazyKickers.Core;
+using LazyKickers.Economy;
+using LazyKickers.Save;
 using LazyKickers.Simulation;
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
 
 namespace LazyKickers.UI
 {
     public sealed class GamePresentation : MonoBehaviour
     {
-        public FootballSimulation Simulation { get; private set; }
-        public SimulationClock Clock { get; private set; }
-        UiFactory ui; TextMeshProUGUI status; FieldGraphic field; GameObject pausePanel;
-        double nextStatus, nextReport, lastUpdateWall;
-        readonly Stopwatch wall = new Stopwatch(); bool firstReported;
-        public double WallSeconds => wall.Elapsed.TotalSeconds;
-        System.Action step;
-        public void Initialize(GameConfig config)
+        sealed class PurchaseView
         {
-            Simulation = new FootballSimulation(config, new GameState()); Clock = new SimulationClock(config.rules); step=Simulation.Step;
-            ui = new UiFactory();
-            var bg = ui.Panel("Background",ui.Root,new Color(.035f,.065f,.10f),Vector2.zero,Vector2.one);
-            ui.Label(bg,"アメフト放置ゲーム  1.0.0 / "+config.buildNumber,38,new Vector2(.02f,.88f),new Vector2(.72f,.98f));
-            status = ui.Label(bg,"",34,new Vector2(.72f,.4f),new Vector2(.98f,.88f));
-            ui.Label(bg,"RBは自動でボールを運びます。\n右端に到達すると10コイン。",28,new Vector2(.02f,.02f),new Vector2(.72f,.12f));
-            ui.Label(bg,"工程用の図形表示です。\n保存・購入は次工程で実装します。",25,new Vector2(.72f,.15f),new Vector2(.98f,.4f));
-            var frame = ui.Panel("FieldArea",bg,Color.clear,new Vector2(.03f,.15f),new Vector2(.70f,.86f));
-            var fieldGo = new GameObject("Field",typeof(RectTransform),typeof(CanvasRenderer),typeof(FieldGraphic),typeof(UnityEngine.UI.AspectRatioFitter));
+            public PurchaseKind kind; public int index;
+            public UnityEngine.UI.Button button; public TextMeshProUGUI text;
+        }
+        public GameSession Session { get; private set; }
+        public FootballSimulation Simulation => Session?.Simulation;
+        public SimulationClock Clock { get; private set; }
+        public double WallSeconds => wall.Elapsed.TotalSeconds;
+        UiFactory ui;
+        TextMeshProUGUI header,saveStatus,pauseHeading;
+        FieldGraphic field;
+        GameObject teamPage,equipmentPage,pausePanel;
+        UnityEngine.UI.Button resume,retrySave;
+        readonly List<UnityEngine.UI.Button> controls=new List<UnityEngine.UI.Button>();
+        readonly List<PurchaseView> purchases=new List<PurchaseView>();
+        readonly List<TextMeshProUGUI> roleLabels=new List<TextMeshProUGUI>();
+        TextMeshProUGUI supplyLabel,rewardLabel;
+        PurchaseAmount amount=PurchaseAmount.One;
+        double nextStatus,nextReport,lastUpdateWall,lastSaveAttempt;
+        readonly Stopwatch wall=new Stopwatch();
+        bool firstReported;
+        Action step;
+        bool Blocked => Clock.Paused || Session.Frozen;
+        public void Initialize(GameConfig config,GameSession session)
+        {
+            Session=session ?? throw new ArgumentNullException(nameof(session));
+            Clock=new SimulationClock(config.rules); step=Session.Step; ui=new UiFactory();
+            var bg=ui.Panel("Background",ui.Root,new Color(.035f,.065f,.10f),Vector2.zero,Vector2.one);
+            header=ui.Label(bg,"",34,new Vector2(.02f,.90f),new Vector2(.98f,.99f));
+            var frame=ui.Panel("FieldArea",bg,Color.clear,new Vector2(.03f,.22f),new Vector2(.67f,.87f));
+            var fieldGo=new GameObject("Field",typeof(RectTransform),typeof(CanvasRenderer),typeof(FieldGraphic),typeof(UnityEngine.UI.AspectRatioFitter));
             fieldGo.transform.SetParent(frame,false);
-            var aspect = fieldGo.GetComponent<UnityEngine.UI.AspectRatioFitter>(); aspect.aspectMode=UnityEngine.UI.AspectRatioFitter.AspectMode.FitInParent; aspect.aspectRatio=100f/60;
+            var aspect=fieldGo.GetComponent<UnityEngine.UI.AspectRatioFitter>(); aspect.aspectMode=UnityEngine.UI.AspectRatioFitter.AspectMode.FitInParent; aspect.aspectRatio=100f/60;
             field=fieldGo.GetComponent<FieldGraphic>(); field.raycastTarget=false; field.Simulation=Simulation;
-            ui.Button(bg,"Pause","一時停止",new Vector2(.75f,.03f),new Vector2(.97f,.12f),()=>SetPaused(true));
-            var pause = ui.Panel("PausePanel",bg,new Color(.02f,.04f,.07f,.98f),new Vector2(.2f,.2f),new Vector2(.8f,.8f));
-            pause.GetComponent<UnityEngine.UI.Image>().raycastTarget=true;
-            ui.Label(pause,"一時停止中",44,new Vector2(.1f,.65f),new Vector2(.9f,.87f));
-            ui.Button(pause,"Resume","再開",new Vector2(.2f,.36f),new Vector2(.8f,.56f),()=>SetPaused(false));
-            ui.Button(pause,"QuitGame","終了（この工程は未保存）",new Vector2(.2f,.08f),new Vector2(.8f,.28f),Application.Quit);
-            pausePanel=pause.gameObject; pausePanel.SetActive(false);
-            Simulation.Touchdown += OnTouchdown; nextReport=60; wall.Start();
-            UnityEngine.Debug.Log("M1_NEW_GAME build="+config.buildNumber+" normalValues=true seed=1947 (no random draws in M1)");
+            ui.Label(bg,"RBが自動でボールを運びます。増員と強化で流れを改善。\nM2検証段階：守備・パス・不在精算・最終アートは後工程です。",27,new Vector2(.02f,.12f),new Vector2(.68f,.21f));
+            saveStatus=ui.Label(bg,"",27,new Vector2(.02f,.01f),new Vector2(.68f,.11f));
+            teamPage=ui.Panel("TeamPage",bg,Color.clear,new Vector2(.70f,.19f),new Vector2(.98f,.85f)).gameObject;
+            equipmentPage=ui.Panel("EquipmentPage",bg,Color.clear,new Vector2(.70f,.19f),new Vector2(.98f,.85f)).gameObject;
+            for(int i=0;i<4;i++) BuildRoleCard(teamPage.transform,i,config);
+            BuildEquipmentCard(equipmentPage.transform,4,.51f,config);
+            BuildEquipmentCard(equipmentPage.transform,5,.02f,config);
+            equipmentPage.SetActive(false);
+            MainButton(bg,"TeamTab","チーム",new Vector2(.70f,.86f),new Vector2(.835f,.90f),()=>ShowTab(true));
+            MainButton(bg,"EquipmentTab","設備",new Vector2(.845f,.86f),new Vector2(.98f,.90f),()=>ShowTab(false));
+            MainButton(bg,"BuyOne","1",new Vector2(.70f,.13f),new Vector2(.79f,.18f),()=>SetAmount(PurchaseAmount.One));
+            MainButton(bg,"BuyTen","10",new Vector2(.795f,.13f),new Vector2(.885f,.18f),()=>SetAmount(PurchaseAmount.Ten));
+            MainButton(bg,"BuyMax","MAX",new Vector2(.89f,.13f),new Vector2(.98f,.18f),()=>SetAmount(PurchaseAmount.Max));
+            MainButton(bg,"Pause","メニュー",new Vector2(.70f,.03f),new Vector2(.98f,.11f),()=>SetPaused(true));
+            var overlay=ui.Panel("PausePanel",bg,new Color(.015f,.035f,.06f,.97f),Vector2.zero,Vector2.one);
+            overlay.GetComponent<UnityEngine.UI.Image>().raycastTarget=true;
+            pauseHeading=ui.Label(overlay,"一時停止中",42,new Vector2(.10f,.76f),new Vector2(.90f,.90f));
+            resume=ui.Button(overlay,"Resume","再開",new Vector2(.30f,.60f),new Vector2(.70f,.71f),()=>SetPaused(false));
+            retrySave=ui.Button(overlay,"RetrySaveInPause","保存を再試行",new Vector2(.30f,.45f),new Vector2(.70f,.56f),RetrySave);
+            ui.Button(overlay,"ReturnToTitle","保存してタイトルへ",new Vector2(.30f,.30f),new Vector2(.70f,.41f),()=>ProfileHost.Instance?.ReturnToTitle());
+            ui.Button(overlay,"QuitGame","保存して終了",new Vector2(.30f,.15f),new Vector2(.70f,.26f),Application.Quit);
+            pausePanel=overlay.gameObject; pausePanel.SetActive(false);
+            Simulation.Touchdown+=OnTouchdown;
+            Session.Purchased+=OnPurchased;Session.Saved+=OnSaved;
+            lastSaveAttempt=Session.State.onlineSeconds; nextReport=60; wall.Start(); Refresh();
+            UnityEngine.Debug.Log("GAME_SESSION build="+config.buildNumber+" coins="+Session.State.coins+" paidRB="+Session.State.paidHires[0]+" supply="+Session.State.levels[4]);
 #if UNITY_EDITOR || LAZYKICKERS_QA
-            if (QaStartup.Enabled) gameObject.AddComponent<QaStartup>().Initialize(this);
+            if(QaStartup.Enabled) gameObject.AddComponent<QaStartup>().Initialize(this);
 #endif
         }
+        UnityEngine.UI.Button MainButton(Transform parent,string name,string text,Vector2 min,Vector2 max,Action action)
+        {
+            var button=ui.Button(parent,name,text,min,max,()=>{if(!Blocked)action();}); controls.Add(button); return button;
+        }
+        void BuildRoleCard(Transform parent,int role,GameConfig config)
+        {
+            float bottom=1-(role+1)*.25f;
+            var card=ui.Panel("Role"+role,parent,new Color(.065f,.12f,.17f),new Vector2(0,bottom+.01f),new Vector2(1,bottom+.245f));
+            roleLabels.Add(ui.Label(card,"",28,new Vector2(.02f,.58f),new Vector2(.98f,.98f)));
+            PurchaseButton(card,"Hire"+role,PurchaseKind.Hire,role,new Vector2(.03f,.30f),new Vector2(.97f,.56f));
+            PurchaseButton(card,"Upgrade"+role,PurchaseKind.Upgrade,role,new Vector2(.03f,.02f),new Vector2(.97f,.28f));
+        }
+        void BuildEquipmentCard(Transform parent,int upgrade,float bottom,GameConfig config)
+        {
+            var card=ui.Panel("Equipment"+upgrade,parent,new Color(.065f,.12f,.17f),new Vector2(0,bottom),new Vector2(1,bottom+.46f));
+            var label=ui.Label(card,"",30,new Vector2(.04f,.37f),new Vector2(.96f,.96f));
+            if(upgrade==4)supplyLabel=label; else rewardLabel=label;
+            PurchaseButton(card,"Upgrade"+upgrade,PurchaseKind.Upgrade,upgrade,new Vector2(.03f,.05f),new Vector2(.97f,.31f));
+        }
+        void PurchaseButton(Transform parent,string name,PurchaseKind kind,int index,Vector2 min,Vector2 max)
+        {
+            var button=MainButton(parent,name,"",min,max,()=>Session.EnqueuePurchase(kind,index,amount));
+            purchases.Add(new PurchaseView {kind=kind,index=index,button=button,text=button.GetComponentInChildren<TextMeshProUGUI>()});
+        }
+        void ShowTab(bool team) { teamPage.SetActive(team); equipmentPage.SetActive(!team); }
+        void SetAmount(PurchaseAmount value) { amount=value; Refresh(); }
         void Update()
         {
-            if (Simulation == null) return;
-            if (Input.GetKeyDown(KeyCode.Escape)) SetPaused(!Clock.Paused);
+            if(Session==null)return;
             double now=wall.Elapsed.TotalSeconds;
+            if(Session.Paused!=Clock.Paused) {Clock.SetPaused(Session.Paused);lastUpdateWall=now;}
+            if(Input.GetKeyDown(KeyCode.Escape) && !Session.Frozen)SetPaused(!Clock.Paused);
             double elapsed=now-lastUpdateWall; lastUpdateWall=now;
-            Clock.Advance(elapsed,step);
+            if(!Session.Frozen)Clock.Advance(Math.Max(0,elapsed),step);
             field.Interpolation=Mathf.Clamp01((float)(Clock.Remainder/Simulation.Config.rules.tickSeconds)); field.SetVerticesDirty();
-            if (wall.Elapsed.TotalSeconds >= nextStatus)
-            {
-                nextStatus=wall.Elapsed.TotalSeconds+.2;
-                status.text=$"L1 練習場\n\n{Simulation.State.coins:N0} コイン\nTD {Simulation.State.lifetimeTD:N0}\n\nRB 1人\n在庫 {Simulation.Supply.Inventory} / 50\n供給 0.5球 / 秒\n\n経過 {Simulation.Seconds:F1}秒";
-            }
-            if (wall.Elapsed.TotalSeconds >= nextReport) { Report("M1_HEARTBEAT"); nextReport+=60; }
+            if(!Clock.Paused && !Session.Frozen && Session.State.onlineSeconds-lastSaveAttempt>=Simulation.Config.rules.saveInterval)
+            {lastSaveAttempt=Session.State.onlineSeconds;Session.SaveSnapshot("running");}
+            pausePanel.SetActive(Clock.Paused || Session.Frozen);
+            resume.interactable=!Session.Frozen;
+            retrySave.interactable=Session.SaveError!=null || Session.Frozen;
+            if(Session.Frozen)pauseHeading.text="保存の確定を確認できません。再試行してください。";
+            else pauseHeading.text=Session.SaveError==null?"一時停止中":Session.SaveError;
+            if(now>=nextStatus){nextStatus=now+.2;Refresh();}
+            if(now>=nextReport){Report("GAME_HEARTBEAT");nextReport+=60;}
         }
+        void Refresh()
+        {
+            if(Session==null)return;
+            var state=Session.State; var config=Simulation.Config;
+            header.text=$"アメフト放置ゲーム 1.0.0 / {config.buildNumber}    L{state.currentLeague}    {state.coins:N0} コイン    TD {state.lifetimeTD:N0}";
+            for(int i=0;i<4;i++)roleLabels[i].text=$"{config.roles[i].name}  {config.roles[i].freeCount+state.paidHires[i]} / {config.roles[i].maxCount}人\n能力Lv{state.levels[i]}";
+            supplyLabel.text=$"ボール供給 Lv{state.levels[4]}\n{config.rules.baseSupply*Math.Pow(config.rules.supplyGrowth,state.levels[4]):F2} 球 / 秒\n在庫 {Simulation.Supply.Inventory} / {config.rules.inventoryCap}";
+            long reward=config.leagues[state.currentLeague-1].multiplier*(long)(config.rules.baseReward+state.levels[5])*(4+state.prestigeCount)/4;
+            rewardLabel.text=$"TD報酬 Lv{state.levels[5]}\n1TD {reward:N0}コイン";
+            foreach(var control in controls)control.interactable=!Blocked;
+            foreach(var view in purchases)
+            {
+                var quote=Session.Economy.Quote(state,view.kind,view.index,amount);
+                string verb=view.kind==PurchaseKind.Hire?"増員":"強化";
+                if(quote.reason==PurchaseReason.Available)view.text.text=$"{verb} {quote.count}件 / {quote.cost:N0}コイン";
+                else if(quote.reason==PurchaseReason.Limit)view.text.text="MAX（上限）";
+                else if(quote.reason==PurchaseReason.Locked)view.text.text=$"L{config.roles[view.index].unlockLeague}に入ると解放";
+                else if(quote.reason==PurchaseReason.Insufficient)view.text.text=$"必要 {quote.nextCost:N0} / 不足 {quote.nextCost-state.coins:N0}";
+                else view.text.text="購入できません";
+                view.button.interactable=!Blocked && quote.reason==PurchaseReason.Available;
+            }
+            saveStatus.text=Session.SaveError ?? (Session.LastSuccessUtc==null?"保存を開始していません。":"保存成功: "+StateValidation.ParseUtc(Session.LastSuccessUtc).ToLocalTime().ToString("HH:mm:ss")+"  30秒ごとに自動保存");
+            saveStatus.color=Session.SaveError==null?Color.white:new Color(1,.65f,.50f);
+        }
+        public void SetPaused(bool paused)
+        {
+            if(Session.Frozen)return;
+            Session.SetPaused(paused);Clock.SetPaused(paused);
+            Session.SaveSnapshot(paused?"paused":"running");lastUpdateWall=wall.Elapsed.TotalSeconds;
+            pausePanel.SetActive(paused);Refresh();
+            if(paused)EventSystem.current.SetSelectedGameObject(resume.gameObject);
+        }
+        void RetrySave(){Session.SaveSnapshot(Clock.Paused?"paused":"running");lastUpdateWall=wall.Elapsed.TotalSeconds;Refresh();}
         void OnTouchdown(long reward)
         {
-            if (firstReported) return;
-            firstReported=true; Report("M1_FIRST_TD");
-            UnityEngine.Debug.Log("FIRST_TD_FROM_NEW_GAME_CLICK seconds="+NewGameTiming.ElapsedSeconds.ToString("F3",CultureInfo.InvariantCulture)+" build="+Simulation.Config.buildNumber);
+            if(firstReported)return;firstReported=true;Report("GAME_FIRST_TD");
+            UnityEngine.Debug.Log("FIRST_TD_FROM_UI_ACTION seconds="+NewGameTiming.ElapsedSeconds.ToString("F3",CultureInfo.InvariantCulture)+" build="+Simulation.Config.buildNumber);
             NewGameTiming.Clear();
         }
-        void Report(string tag)
-        {
-            UnityEngine.Debug.Log(tag+" wall="+wall.Elapsed.TotalSeconds.ToString("F3",CultureInfo.InvariantCulture)+
-                " sim="+Simulation.Seconds.ToString("F3",CultureInfo.InvariantCulture)+" td="+Simulation.State.lifetimeTD+
-                " coins="+Simulation.State.coins+" stock="+Simulation.Supply.Inventory+" active="+Simulation.ActiveAttackCount);
-        }
-        public void SetPaused(bool paused) { Clock.SetPaused(paused); lastUpdateWall=wall.Elapsed.TotalSeconds; pausePanel.SetActive(paused); }
-        void OnApplicationQuit() { if (Simulation != null) Report("M1_EXIT"); }
-        void OnDestroy() { if (Simulation != null) Simulation.Touchdown -= OnTouchdown; ui?.Dispose(); }
+        void Report(string tag)=>UnityEngine.Debug.Log(tag+" wall="+WallSeconds.ToString("F3",CultureInfo.InvariantCulture)+" sim="+Simulation.Seconds.ToString("F3",CultureInfo.InvariantCulture)+" td="+Session.State.lifetimeTD+" coins="+Session.State.coins+" roster="+Simulation.AgentCount);
+        void OnPurchased(PurchaseKind kind,int index,PurchaseQuote quote)=>UnityEngine.Debug.Log("PURCHASE kind="+kind+" index="+index+" count="+quote.count+" cost="+quote.cost+" coins="+Session.State.coins);
+        void OnSaved(long revision,string state)=>UnityEngine.Debug.Log("SAVE_SUCCESS revision="+revision+" session="+state+" coins="+Session.State.coins+" paidRB="+Session.State.paidHires[0]+" supply="+Session.State.levels[4]);
+        void OnApplicationQuit(){if(Session!=null)Report("GAME_EXIT");}
+        void OnDestroy(){if(Session!=null){Simulation.Touchdown-=OnTouchdown;Session.Purchased-=OnPurchased;Session.Saved-=OnSaved;}ui?.Dispose();}
     }
 }

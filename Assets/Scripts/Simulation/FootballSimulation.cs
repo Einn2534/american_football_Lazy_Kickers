@@ -90,6 +90,7 @@ namespace LazyKickers.Simulation
             Tick++;
             double dt = Config.rules.tickSeconds;
             State.onlineSeconds += dt;
+            State.seasonSeconds += dt;
             for (int i = 0; i < AgentCount; i++)
             {
                 ref var a = ref Agents[i]; a.previousX = a.x;
@@ -163,6 +164,9 @@ namespace LazyKickers.Simulation
                 State.coins = Amount.Add(State.coins, reward, cap);
                 State.lifetimeTD = Amount.Add(State.lifetimeTD, 1, cap);
                 State.lifetimeIncome = Amount.Add(State.lifetimeIncome, reward, cap);
+                State.roleTD[owner.role] = Amount.Add(State.roleTD[owner.role], 1, cap);
+                State.seasonTD = Amount.Add(State.seasonTD, 1, cap);
+                State.seasonIncome = Amount.Add(State.seasonIncome, reward, cap);
                 var progress = State.leagues[State.currentLeague - 1];
                 progress.td = Amount.Add(progress.td, 1, cap);
                 progress.earnedCoins = Amount.Add(progress.earnedCoins, reward, cap);
@@ -170,6 +174,16 @@ namespace LazyKickers.Simulation
                 Touchdown?.Invoke(reward);
             }
             return true;
+        }
+        public void SyncRoster()
+        {
+            int wanted=Config.roles[0].freeCount+State.paidHires[0];
+            while(AgentCount<wanted)
+            {
+                int i=AgentCount++;
+                Agents[i]=new AgentRuntime { id=i+1,role=0,lane=i%Config.rules.lanes.Length,x=Config.rules.startX,previousX=Config.rules.startX,
+                    state=AgentState.Waiting,waitingSince=Tick,ballSlot=-1 };
+            }
         }
     }
 }

@@ -1,6 +1,8 @@
 {
   "name": "LazyKickers.EditMode",
-  "references": ["LazyKickers.Core", "LazyKickers.Simulation"],
+  "references": ["LazyKickers.Core", "LazyKickers.Simulation", "LazyKickers.Economy", "LazyKickers.Save"],
   "includePlatforms": ["Editor"],
+  "overrideReferences": true,
+  "precompiledReferences": ["nunit.framework.dll", "Newtonsoft.Json.dll"],
   "optionalUnityReferences": ["TestAssemblies"]
 }
