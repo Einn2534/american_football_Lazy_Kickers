@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="3" result="Passed" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-11-16 14:04:51Z" end-time="2026-11-16 14:04:51Z" duration="0.0438604">
+  <test-suite type="TestSuite" id="1000" name="アメフト放置ゲーム" fullname="アメフト放置ゲーム" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-11-16 14:04:51Z" end-time="2026-11-16 14:04:51Z" duration="0.043860" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1005" name="LazyKickers.EditMode.dll" fullname="F:/Unity/american_football_Lazy_Kickers/Library/ScriptAssemblies/LazyKickers.EditMode.dll" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-11-16 14:04:51Z" end-time="2026-11-16 14:04:51Z" duration="0.034926" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="41336" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1006" name="LazyKickers" fullname="LazyKickers" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-11-16 14:04:51Z" end-time="2026-11-16 14:04:51Z" duration="0.034569" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1007" name="Tests" fullname="LazyKickers.Tests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-11-16 14:04:51Z" end-time="2026-11-16 14:04:51Z" duration="0.034444" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1001" name="ConfigTests" fullname="LazyKickers.Tests.ConfigTests" classname="LazyKickers.Tests.ConfigTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-11-16 14:04:51Z" end-time="2026-11-16 14:04:51Z" duration="0.033577" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1003" name="DuplicateRoleIdIsRejected" fullname="LazyKickers.Tests.ConfigTests.DuplicateRoleIdIsRejected" methodname="DuplicateRoleIdIsRejected" classname="LazyKickers.Tests.ConfigTests" runstate="Runnable" seed="203761225" result="Passed" start-time="2026-11-16 14:04:51Z" end-time="2026-11-16 14:04:51Z" duration="0.018151" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1002" name="MasterHasExactContentCountsAndPriceTotals" fullname="LazyKickers.Tests.ConfigTests.MasterHasExactContentCountsAndPriceTotals" methodname="MasterHasExactContentCountsAndPriceTotals" classname="LazyKickers.Tests.ConfigTests" runstate="Runnable" seed="1186763571" result="Passed" start-time="2026-11-16 14:04:51Z" end-time="2026-11-16 14:04:51Z" duration="0.004192" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1004" name="UnevenDefenseIsRejected" fullname="LazyKickers.Tests.ConfigTests.UnevenDefenseIsRejected" methodname="UnevenDefenseIsRejected" classname="LazyKickers.Tests.ConfigTests" runstate="Runnable" seed="1827246054" result="Passed" start-time="2026-11-16 14:04:51Z" end-time="2026-11-16 14:04:51Z" duration="0.000349" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Saving results to: F:\Unity\american_football_Lazy_Kickers\Evidence\M0-editmode.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

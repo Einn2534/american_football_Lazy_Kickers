@@ -1,0 +1,74 @@
+{
+  "success": true,
+  "command": "releases",
+  "data": [
+    {
+      "version": "6000.0.86f1",
+      "architecture": "x86_64",
+      "stream": "LTS",
+      "lts": true,
+      "installed": false,
+      "revisionHash": null
+    },
+    {
+      "version": "6000.6.9f1",
+      "architecture": "x86_64",
+      "stream": "SUPPORTED",
+      "lts": false,
+      "installed": true,
+      "revisionHash": null
+    },
+    {
+      "version": "6000.7.0b9",
+      "architecture": "x86_64",
+      "stream": "BETA",
+      "lts": false,
+      "installed": false,
+      "revisionHash": null
+    },
+    {
+      "version": "6000.7.0b8",
+      "architecture": "x86_64",
+      "stream": "BETA",
+      "lts": false,
+      "installed": false,
+      "revisionHash": null
+    },
+    {
+      "version": "7000.0.0a16",
+      "architecture": "x86_64",
+      "stream": "ALPHA",
+      "lts": false,
+      "installed": false,
+      "revisionHash": null
+    },
+    {
+      "version": "6000.0.85f2",
+      "architecture": "x86_64",
+      "stream": "LTS",
+      "lts": true,
+      "installed": false,
+      "revisionHash": null
+    },
+    {
+      "version": "6000.6.8f1",
+      "architecture": "x86_64",
+      "stream": "SUPPORTED",
+      "lts": false,
+      "installed": false,
+      "revisionHash": null
+    },
+    {
+      "version": "6000.3.28f1",
+      "architecture": "x86_64",
+      "stream": "LTS",
+      "lts": true,
+      "installed": true,
+      "revisionHash": null
+    }
+  ],
+  "errors": [],
+  "warnings": [
+    "── 8 件を表示 ─── --skip 8 でさらに表示 ──"
+  ]
+}

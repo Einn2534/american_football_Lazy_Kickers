@@ -1,0 +1,5 @@
+{
+  "name": "LazyKickers.UI",
+  "references": ["LazyKickers.Core", "Unity.ugui", "Unity.TextMeshPro"],
+  "autoReferenced": true
+}

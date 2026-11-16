@@ -1,0 +1,479 @@
+VBCSCompilerPreWarmer: watching VBCSCompiler (PID 61352)
+VBCSCompilerPreWarmer: pre-warm launched (dotnet PID 38780)
+VBCSCompiler prewarm took 66.31 ms
+[Licensing::Module] Trying to connect to existing licensing client channel...
+Built from '6000.6/staging' branch; Version is '6000.6.9f1 (8c45277fb9c5) revision 9192743'; Using compiler version '194234433'; Build Type 'Release'
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-einn" at "2026-11-16T14:04:41.5615711Z"
+OS: 'Windows 11  (10.0.26200) Core' Language: 'ja' Physical Memory: 32604 MB
+BatchMode: 1, IsHumanControllingUs: 0, StartBugReporterOnCrash: 0, Is64bit: 1
+System  architecture: x64
+Process architecture: x64
+Date: 2026-11-16T14:04:41Z
+[Licensing::Client] Code 10 while verifying Licensing Client signature (process Id: 44396, path: "F:/fail/Unity Hub/UnityLicensingClient_V1/Unity.Licensing.Client.exe")
+[Licensing::Module] LicensingClient has failed validation; ignoring
+[Licensing::Client] Error: HandshakeResponse reported an error:
+	ResponseCode: 505
+	ResponseStatus: Unsupported protocol version '1.19.0'.
+[Licensing::Module] Error: Failed to handshake to channel: "LicenseClient-einn"
+[Licensing::IpcConnector] LicenseClient-einn channel disconnected successfully.
+[Licensing::IpcConnector] Channel LicenseClient-einn-1.19.0 doesn't exist
+[Licensing::Module] Successfully launched the LicensingClient (PId: 53112)
+Starting IPC server.
+Waiting for clients to connect on \\.\pipe\Unity-LicenseClient-einn-1.19.0, press Ctrl-C to exit.
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-einn-1.19.0" at "2026-11-16T14:04:41.899522Z"
+[Licensing::Client] Code 10 while verifying Licensing Client signature (process Id: 53112, path: "F:/Unity/Editors/6000.6.9f1/Editor/Data/Resources/Licensing/Client/Unity.Licensing.Client.exe")
+[Licensing::Module] LicensingClient has failed validation; ignoring
+
+COMMAND LINE ARGUMENTS:
+F:\Unity\Editors\6000.6.9f1\Editor\Unity.exe
+-batchmode
+-runTests
+-projectPath
+F:\Unity\american_football_Lazy_Kickers
+-testResults
+F:\Unity\american_football_Lazy_Kickers\Evidence\M0-editmode.xml
+-testPlatform
+EditMode
+-nographics
+-logFile
+F:\Unity\american_football_Lazy_Kickers\Evidence\M0-editmode.log
+-hubSessionId
+970fca93-4a06-4b27-9686-6ab09a610b2f
+-accessToken
+hUp7b-UT4eB1BEuEimU3ixuu2h8wfnm_ZtXJeCN252800ef
+Successfully changed project path to: F:\Unity\american_football_Lazy_Kickers
+F:/Unity/american_football_Lazy_Kickers
+[UnityMemory] Configuration Parameters - Can be set up in boot.config
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-nav-mesh-worker=65536"
+    "memorysetup-temp-allocator-size-audio-worker=65536"
+    "memorysetup-temp-allocator-size-cloud-worker=32768"
+    "memorysetup-temp-allocator-size-gfx=262144"
+    "memorysetup-remapper-allocator-initial-capacity=32768"
+    "memorysetup-temp-allocator-size-preload-manager=33554432"
+    "memorysetup-allocator-temp-initial-block-size-main=262144"
+    "memorysetup-allocator-temp-initial-block-size-worker=262144"
+    "memorysetup-temp-allocator-size-job-worker=262144"
+    "memorysetup-temp-allocator-size-background-worker=32768"
+    "memorysetup-bucket-allocator-granularity=16"
+    "memorysetup-bucket-allocator-bucket-count=8"
+    "memorysetup-bucket-allocator-block-size=33554432"
+    "memorysetup-bucket-allocator-block-count=8"
+    "memorysetup-main-allocator-block-size=16777216"
+    "memorysetup-thread-allocator-block-size=16777216"
+    "memorysetup-main-allocator-mimalloc-enabled=1"
+    "memorysetup-gfx-main-allocator-block-size=16777216"
+    "memorysetup-gfx-thread-allocator-block-size=16777216"
+    "memorysetup-cache-allocator-block-size=4194304"
+    "memorysetup-typetree-allocator-block-size=2097152"
+    "memorysetup-profiler-bucket-allocator-granularity=16"
+    "memorysetup-profiler-bucket-allocator-bucket-count=8"
+    "memorysetup-profiler-bucket-allocator-block-size=33554432"
+    "memorysetup-profiler-bucket-allocator-block-count=8"
+    "memorysetup-profiler-allocator-block-size=16777216"
+    "memorysetup-profiler-editor-allocator-block-size=1048576"
+    "memorysetup-temp-allocator-size-main=16777216"
+    "memorysetup-job-temp-allocator-block-size=2097152"
+    "memorysetup-job-temp-allocator-block-size-background=1048576"
+    "memorysetup-job-temp-allocator-reduction-small-platforms=262144"
+Logging is directed to a specific file, skipping project log.
+Player connection [9772]  Target information:
+
+Player connection [9772]  * "[IP] 192.168.0.140 [Port] 55504 [Flags] 2 [Guid] 338729839 [EditorId] 338729839 [Version] 1048832 [Id] WindowsEditor(7,DESKTOP-A8MOEB4) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [9772] Host joined multi-casting on [225.0.0.222:54997]...
+Player connection [9772] Host joined alternative multi-casting on [225.0.0.222:34997]...
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+[Licensing::Client] Handshaking with LicensingClient:
+  Version:                 1.19.0+4cc3dda
+  Session Id:              f58dc6c0600a470ea7df9657e3451ac3
+  Correlation Id:          a812e23d2e5e88612e4c477352c7784c
+  External correlation Id: 6893194594471489478
+  Machine Id:              SS9lQkYozmz2IV50bJ1sZbRvjig=
+[Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-einn-1.19.0" (connect: 0.25s, validation: 0.12s, handshake: 0.03s)
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-einn-1.19.0-notifications" at "2026-11-16T14:04:42.0554561Z"
+[Licensing::Module] Connected to LicensingClient (PId: 53112, launch time: 0.01, total connection time: 0.40s)
+[Licensing::Client] Successfully updated the access token
+[Licensing::Module] Successfully updated the access token hUp7b-UT4e...
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] License group:
+  Id: 15669765522138-UnityPersXXXX
+  Product: Unity Personal
+  Type: Assigned
+  Expiration: Unlimited
+[Licensing::Client] Successfully updated license, isAsync: True, time: 0.00
+[Licensing::Module] Licensing Background thread has ended after 0.50s
+[Package Manager] Connected to IPC stream "Upm-41336" after 0.3 seconds.
+[Licensing::Client] Successfully resolved entitlement details
+Library Redirect Path: Library/
+Initialising UDS system complete:
+  - System type: Client
+  - Resource namespace: f11366bd6fb818382317062222f10a9b
+  - Shared memory size: 1073741824
+  - Command buffer id: 1052576
+  - Command buffer size: 8192
+  - Hashmap size: 4194304
+  - Service connected: false
+Launching Unity Data Store - F:/Unity/Editors/6000.6.9f1/Editor/Data/Tools/Unity.DataStore.exe 
+Unity Data Store artifact dir = Library/DataStore, working dir = F:/Unity/american_football_Lazy_KickersUnity Data Store running and initialised
+[Physics::Module] Selected backend (deferred post-plugins).
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+Initialize engine version: 6000.6.9f1 (8c45277fb9c5)
+[EntityIdStore] init: VM path (explicit commit), pageSize=4096, blockCount=262144, entitiesPerBlock=1024, blocksPerSlotPage=0, slots reserved=4294967296 bytes
+[Subsystems] Discovering subsystems at path F:/Unity/Editors/6000.6.9f1/Editor/Data/Resources/UnitySubsystems
+[Subsystems] Discovering subsystems at path F:/Unity/american_football_Lazy_Kickers/Assets
+Forcing GfxDevice: Null
+GfxDevice: creating device client; kGfxThreadingModeNonThreaded
+NullGfxDevice:
+    Version:  NULL 1.0 [1.0]
+    Renderer: Null Device
+    Vendor:   Unity Technologies
+Initialize mono
+Mono path[0] = 'F:/Unity/Editors/6000.6.9f1/Editor/Data/Managed'
+Mono path[1] = 'F:/Unity/Editors/6000.6.9f1/Editor/Data/BCLExtensions/runtime/netstandard2.1'
+Mono path[2] = 'F:/Unity/Editors/6000.6.9f1/Editor/Data/MonoBleedingEdge/lib/mono/unityjit-win32'
+Mono config path = 'F:/Unity/Editors/6000.6.9f1/Editor/Data/MonoBleedingEdge/etc'
+Using monoOptions --debugger-agent=transport=dt_socket,embedding=1,server=y,suspend=n,address=127.0.0.1:56336
+CodeReloadManager initialized
+ImportWorker Server TCP listen port: 0
+AcceleratorClientConnectionCallback - disconnected - :0
+Begin MonoManager ReloadAssembly
+Registering precompiled unity dll's ...
+Register platform support module: F:/Unity/Editors/6000.6.9f1/Editor/Data/PlaybackEngines/WindowsStandaloneSupport/UnityEditor.WindowsStandalone.Extensions.dll
+[Licensing::Client] Successfully resolved entitlement details
+Register platform support module: F:/Unity/Editors/6000.6.9f1/Editor/Data/PlaybackEngines/AndroidPlayer/UnityEditor.Android.Extensions.dll
+Registered in 0.003618 seconds.
+Native extension for Android target not found
+Native extension for WindowsStandalone target not found
+Package Manager log level set to [2]
+ScheduleIndexationOnStartup MainProcess:False IndexOnStartup:True
+Scripting: successfully reloaded assembly
+- Finished resetting the current domain, in  0.731 seconds
+Domain Reload Profiling: 1402ms
+	BeginReloadAssembly (163ms)
+		CreateAndSetChildDomain (3ms)
+	RebuildCommonClasses (6ms)
+	RebuildNativeTypeToScriptingClass (18ms)
+	initialDomainReloadingComplete (75ms)
+	LoadAllAssembliesAndSetupDomain (408ms)
+		LoadAssemblies (160ms)
+		TypeCache.Refresh (288ms)
+			TypeCache.ScanAssembly (271ms)
+		AnalyzeDomain (1ms)
+	FinalizeReload (732ms)
+		SetupLoadedEditorAssemblies (0ms)
+			InitializePlatformSupportModulesInManaged (12ms)
+			BeforeProcessingInitializeOnLoad (112ms)
+			ProcessInitializeOnLoadAttributes (110ms)
+			ProcessInitializeOnLoadMethodAttributes (245ms)
+[Licensing::Client] Successfully resolved entitlement details
+Application.AssetDatabase Initial Refresh Start
+[Package Manager] Restoring resolved packages state from cache
+[Licensing::Client] Successfully resolved entitlement details
+[Package Manager] Registered 44 packages:
+  Packages from [https://packages.unity.com]:
+    com.unity.pipeline@1.0.0 (location: F:\Unity\american_football_Lazy_Kickers\Library\PackageCache\com.unity.pipeline@178b93997022)
+    com.unity.nuget.mono-cecil@1.11.6 (location: F:\Unity\american_football_Lazy_Kickers\Library\PackageCache\com.unity.nuget.mono-cecil@ecb9724e46ff)
+    com.unity.nuget.newtonsoft-json@3.2.2 (location: F:\Unity\american_football_Lazy_Kickers\Library\PackageCache\com.unity.nuget.newtonsoft-json@4dfd81071c64)
+  Built-in packages:
+    com.unity.test-framework@1.8.0 (location: F:\Unity\american_football_Lazy_Kickers\Library\PackageCache\com.unity.test-framework@01a8b42f9cf6)
+    com.unity.ugui@2.6.0 (location: F:\Unity\american_football_Lazy_Kickers\Library\PackageCache\com.unity.ugui@ff4f88904a57)
+    com.unity.modules.accessibility@1.0.0 (location: F:\Unity\american_football_Lazy_Kickers\Library\PackageCache\com.unity.modules.accessibility)
+    com.unity.modules.adaptiveperformance@1.0.0 (location: F:\Unity\american_football_Lazy_Kickers\Library\PackageCache\com.unity.modules.adaptiveperformance)
+    com.unity.modules.ai@1.0.0 (location: F:\Unity\american_football_Lazy_Kickers\Library\PackageCache\com.unity.modules.ai)
+    com.unity.modules.androidjni@1.0.0 (location: F:\Unity\american_football_Lazy_Kickers\Library\PackageCache\com.unity.modules.androidjni)
+    com.unity.modules.animation@1.0.0 (location: F:\Unity\american_football_Lazy_Kickers\Library\PackageCache\com.unity.modules.animation)
+    com.unity.modules.assetbundle@1.0.0 (location: F:\Unity\american_football_Lazy_Kickers\Library\PackageCache\com.unity.modules.assetbundle)
+    com.unity.modules.audio@1.0.0 (location: F:\Unity\american_football_Lazy_Kickers\Library\PackageCache\com.unity.modules.audio)
+    com.unity.modules.cloth@1.0.0 (location: F:\Unity\american_football_Lazy_Kickers\Library\PackageCache\com.unity.modules.cloth)
+    com.unity.modules.director@1.0.0 (location: F:\Unity\american_football_Lazy_Kickers\Library\PackageCache\com.unity.modules.director)
+    com.unity.modules.imageconversion@1.0.0 (location: F:\Unity\american_football_Lazy_Kickers\Library\PackageCache\com.unity.modules.imageconversion)
+    com.unity.modules.imgui@1.0.0 (location: F:\Unity\american_football_Lazy_Kickers\Library\PackageCache\com.unity.modules.imgui)
+    com.unity.modules.jsonserialize@1.0.0 (location: F:\Unity\american_football_Lazy_Kickers\Library\PackageCache\com.unity.modules.jsonserialize)
+    com.unity.modules.particlesystem@1.0.0 (location: F:\Unity\american_football_Lazy_Kickers\Library\PackageCache\com.unity.modules.particlesystem)
+    com.unity.modules.physics@1.0.0 (location: F:\Unity\american_football_Lazy_Kickers\Library\PackageCache\com.unity.modules.physics)
+    com.unity.modules.physics2d@1.0.0 (location: F:\Unity\american_football_Lazy_Kickers\Library\PackageCache\com.unity.modules.physics2d)
+    com.unity.modules.physicscore2d@1.0.0 (location: F:\Unity\american_football_Lazy_Kickers\Library\PackageCache\com.unity.modules.physicscore2d)
+    com.unity.modules.screencapture@1.0.0 (location: F:\Unity\american_football_Lazy_Kickers\Library\PackageCache\com.unity.modules.screencapture)
+    com.unity.modules.terrain@1.0.0 (location: F:\Unity\american_football_Lazy_Kickers\Library\PackageCache\com.unity.modules.terrain)
+    com.unity.modules.terrainphysics@1.0.0 (location: F:\Unity\american_football_Lazy_Kickers\Library\PackageCache\com.unity.modules.terrainphysics)
+    com.unity.modules.tetgen@1.0.0 (location: F:\Unity\american_football_Lazy_Kickers\Library\PackageCache\com.unity.modules.tetgen)
+    com.unity.modules.tilemap@1.0.0 (location: F:\Unity\american_football_Lazy_Kickers\Library\PackageCache\com.unity.modules.tilemap)
+    com.unity.modules.timelinefoundation@1.0.0 (location: F:\Unity\american_football_Lazy_Kickers\Library\PackageCache\com.unity.modules.timelinefoundation)
+    com.unity.modules.ui@1.0.0 (location: F:\Unity\american_football_Lazy_Kickers\Library\PackageCache\com.unity.modules.ui)
+    com.unity.modules.uielements@1.0.0 (location: F:\Unity\american_football_Lazy_Kickers\Library\PackageCache\com.unity.modules.uielements)
+    com.unity.modules.umbra@1.0.0 (location: F:\Unity\american_football_Lazy_Kickers\Library\PackageCache\com.unity.modules.umbra)
+    com.unity.modules.unityanalytics@1.0.0 (location: F:\Unity\american_football_Lazy_Kickers\Library\PackageCache\com.unity.modules.unityanalytics)
+    com.unity.modules.unitywebrequest@1.0.0 (location: F:\Unity\american_football_Lazy_Kickers\Library\PackageCache\com.unity.modules.unitywebrequest)
+    com.unity.modules.unitywebrequestassetbundle@1.0.0 (location: F:\Unity\american_football_Lazy_Kickers\Library\PackageCache\com.unity.modules.unitywebrequestassetbundle)
+    com.unity.modules.unitywebrequestaudio@1.0.0 (location: F:\Unity\american_football_Lazy_Kickers\Library\PackageCache\com.unity.modules.unitywebrequestaudio)
+    com.unity.modules.unitywebrequesttexture@1.0.0 (location: F:\Unity\american_football_Lazy_Kickers\Library\PackageCache\com.unity.modules.unitywebrequesttexture)
+    com.unity.modules.unitywebrequestwww@1.0.0 (location: F:\Unity\american_football_Lazy_Kickers\Library\PackageCache\com.unity.modules.unitywebrequestwww)
+    com.unity.modules.vectorgraphics@1.0.0 (location: F:\Unity\american_football_Lazy_Kickers\Library\PackageCache\com.unity.modules.vectorgraphics)
+    com.unity.modules.vehicles@1.0.0 (location: F:\Unity\american_football_Lazy_Kickers\Library\PackageCache\com.unity.modules.vehicles)
+    com.unity.modules.video@1.0.0 (location: F:\Unity\american_football_Lazy_Kickers\Library\PackageCache\com.unity.modules.video)
+    com.unity.modules.wind@1.0.0 (location: F:\Unity\american_football_Lazy_Kickers\Library\PackageCache\com.unity.modules.wind)
+    com.unity.modules.xr@1.0.0 (location: F:\Unity\american_football_Lazy_Kickers\Library\PackageCache\com.unity.modules.xr)
+    com.unity.modules.subsystems@1.0.0 (location: F:\Unity\american_football_Lazy_Kickers\Library\PackageCache\com.unity.modules.subsystems)
+    com.unity.modules.hierarchycore@1.0.0 (location: F:\Unity\american_football_Lazy_Kickers\Library\PackageCache\com.unity.modules.hierarchycore)
+    com.unity.ext.nunit@2.1.0 (location: F:\Unity\american_football_Lazy_Kickers\Library\PackageCache\com.unity.ext.nunit@0198eae3b53e)
+[Subsystems] No new subsystems found in resolved package list.
+[Package Manager] Done registering packages in 0.01 seconds
+[ScriptCompilation] Requested script compilation because: Assembly Definition File(s) changed
+[ScriptCompilation] Requested script compilation because: AssetDatabase observed changes in script compilation related files
+Starting: F:\Unity\Editors\6000.6.9f1\Editor\Data\Tools\BuildPipeline\bee_backend.exe --ipc --defer-dag-verification --dagfile="Library/Bee/1900b0aE.dag" --continue-on-failure --profile="Library/Bee/backend1.traceevents" ScriptAssemblies
+WorkingDir: F:/Unity/american_football_Lazy_Kickers
+DisplayProgressbar: Compiling Scripts
+ExitCode: 4 Duration: 0s212ms
+[261/362    0s] WriteResponseFile Library/Bee/artifacts/rsp/4747638433968585886.rsp
+Rebuilding DAG because FileSignature timestamp changed: Library/Bee/1900b0aE-inputdata.json
+[310/362    0s] ILPP-Configuration Library/ilpp-configuration.nevergeneratedoutput
+*** Tundra requires additional run (0.17 seconds), 2 items updated, 309 evaluated
+Starting: F:\Unity\Editors\6000.6.9f1\Editor\Data\DotNetSdk\dotnet.exe "F:\Unity\Editors\6000.6.9f1\Editor\Data\Tools\BuildPipeline\ScriptCompilationBuildProgram.exe" "Library/Bee/1900b0aE.dag.json" "Library/Bee/1900b0aE-inputdata.json" "Library\Bee\buildprogram0.traceevents"
+WorkingDir: F:/Unity/american_football_Lazy_Kickers
+ExitCode: 0 Duration: 0s414ms
+Starting: F:\Unity\Editors\6000.6.9f1\Editor\Data\Tools\BuildPipeline\bee_backend.exe --ipc --defer-dag-verification --dagfile="Library/Bee/1900b0aE.dag" --continue-on-failure --dagfilejson="Library\Bee\1900b0aE.dag.json" --profile="Library/Bee/backend2.traceevents" ScriptAssemblies
+WorkingDir: F:/Unity/american_football_Lazy_Kickers
+ExitCode: 0 Duration: 0s955ms
+Finished compiling graph: 375 nodes, 4411 flattened edges (3989 ToBuild, 38 ToUse), maximum node priority 209
+[252/372    0s] WriteText Library/Bee/artifacts/1900b0aE.dag/LazyKickers.PlayMode.UnityAdditionalFile.txt
+[262/372    0s] WriteText Library/Bee/artifacts/1900b0aE.dag/LazyKickers.PlayMode.rsp2
+[263/372    0s] WriteText Library/Bee/artifacts/1900b0aE.dag/LazyKickers.PlayMode.dll.mvfrm.rsp
+[265/372    0s] WriteText Library/Bee/artifacts/1900b0aE.dag/LazyKickers.PlayMode.rsp
+[312/372    0s] WriteResponseFile Library/Bee/artifacts/rsp/8413883053191997303.rsp
+[315/372    0s] ILPP-Configuration Library/ilpp-configuration.nevergeneratedoutput
+[367/372    0s] MovedFromExtractor-Combine Library/Bee/artifacts/1900b0aE.dag/LazyKickers.PlayMode.dll.mvfrm
+[368/372    0s] Csc Library/Bee/artifacts/1900b0aE.dag/LazyKickers.PlayMode.dll (+2 others)
+Assets\Scripts\Tests\PlayMode\BootstrapTests.cs(17,63): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+
+Assets\Scripts\Tests\PlayMode\BootstrapTests.cs(17,25): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+[369/372    0s] ILPostProcess Library/Bee/artifacts/1900b0aE.dag/post-processed/LazyKickers.PlayMode.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aE.dag/LazyKickers.PlayMode.dll, with 148 defines and 295 references
+
+processors: Unity.Pipeline.CodeGen.MethodReloadInPlaceILPostProcessor, zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+1 processor(s) skipped this assembly
+
+running Unity.Pipeline.CodeGen.MethodReloadInPlaceILPostProcessor
+[370/372    0s] CopyFiles Library/ScriptAssemblies/LazyKickers.PlayMode.pdb
+[371/372    0s] CopyFiles Library/ScriptAssemblies/LazyKickers.PlayMode.dll
+*** Tundra build success (0.91 seconds), 11 items updated, 372 evaluated
+Assets\Scripts\Tests\PlayMode\BootstrapTests.cs(17,63): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'
+Assets\Scripts\Tests\PlayMode\BootstrapTests.cs(17,25): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'
+AssetDatabase: script compilation time: 2.301002s
+Begin MonoManager ReloadAssembly
+Symbol file LoadedFromMemory is not a mono symbol file
+Importing 'GUID: 9a060cd186a843649a13572e67c1a44f - Path: Assets/Scripts/Tests/PlayMode' with importer (DefaultImporter)
+Imported 'GUID: 9a060cd186a843649a13572e67c1a44f' -> (Import Result ID: 'b4a4a97a198f8a6c0d0ad0effcf0523c') in 0.016 seconds [static dependencies only]. Details - ImportResultOutputID=c9d3d113684bcbfd0c1e268105b53bd5 DependenciesID=71369eadfd668ae128f50ba753792c91 StaticDependenciesID=9e2363839d5969d73e10ecaf0df9dfe7 
+Importing 'GUID: b82ebc03b26e65e409d79993ac601249 - Path: Assets/Scripts/Tests/PlayMode/LazyKickers.PlayMode.asmdef' with importer (AssemblyDefinitionImporter)
+Imported 'GUID: b82ebc03b26e65e409d79993ac601249' -> (Import Result ID: '1051fd22bb1a22bbb2a146e43ce283f5') in 0.012 seconds [static dependencies only]. Details - ImportResultOutputID=9951398b7cff61b40941f19819912a84 DependenciesID=c23d55791f8d677ca0559c7775f21199 StaticDependenciesID=b1aa5d5030cd526735e6e097ff6e0936 
+Native extension for Android target not found
+Native extension for WindowsStandalone target not found
+Start HTTP server: port:7800
+Pipeline: Descriptor written to F:\Unity\american_football_Lazy_Kickers\Library\Pipeline\.unity-pipeline-port
+ScheduleIndexationOnStartup MainProcess:True IndexOnStartup:True
+Scripting: successfully reloaded assembly
+- Finished resetting the current domain, in  0.959 seconds
+Domain Reload Profiling: 1997ms
+	BeginReloadAssembly (451ms)
+		DisableScriptedObjects (34ms)
+		CreateAndSetChildDomain (164ms)
+	RebuildCommonClasses (9ms)
+	RebuildNativeTypeToScriptingClass (23ms)
+	initialDomainReloadingComplete (93ms)
+	LoadAllAssembliesAndSetupDomain (462ms)
+		LoadAssemblies (352ms)
+		TypeCache.Refresh (138ms)
+			TypeCache.ScanAssembly (122ms)
+		AnalyzeDomain (23ms)
+			BuildScriptInfoCaches (19ms)
+	FinalizeReload (960ms)
+		SetupLoadedEditorAssemblies (0ms)
+			InitializePlatformSupportModulesInManaged (7ms)
+			BeforeProcessingInitializeOnLoad (122ms)
+			ProcessInitializeOnLoadAttributes (417ms)
+			ProcessInitializeOnLoadMethodAttributes (64ms)
+		AwakeInstancesAfterBackupRestoration (31ms)
+Starting new worker id: 0 with log in F:/Unity/american_football_Lazy_Kickers/Logs/AssetImportWorkerHW0.log
+
+Asset Pipeline Refresh (id=ca721d48eb2458b46a03b2585a891bd0): Total: 4.859 seconds - Initiated by InitialRefreshV2(ForceSynchronousImport)
+	(Values over 0.05ms)
+	Summary:
+		Imports: total=2 (actual=2, local cache=0, cache server=0)
+		Asset DB Process Time: managed=2 ms, native=1345 ms
+		Asset DB Callback time: managed=77 ms, native=31 ms
+		Scripting: domain reloads=1, domain reload time=1085 ms, compile time=2304 ms, other=13 ms
+		Project Asset Count: scripts=326, non-scripts=119
+		Asset File Changes: new=3, changed=3, moved=0, deleted=0
+		Scan Filter Count: 0
+	InvokePackagesCallback: 27.950ms
+	ApplyChangesToAssetFolders: 0.636ms
+	Scan: 83.914ms
+	Collect global state as custom dependencies: 15.714ms
+	OnSourceAssetsModified: 0.714ms
+	CategorizeScriptCompilationAssets: 9.734ms
+	ProcessAssetsWithTransientArtifactChanges: 19.532ms
+	CategorizeAssets: 3.932ms
+	CompileScripts: 2304.422ms
+	ImportOutOfDateAssets: 1070.283ms (961.188ms without children)
+		ImportManagerImport: 30.593ms (1.499ms without children)
+		UnloadImportedAssets: 1.509ms
+		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 0.284ms
+		ImportSchedulerStart: 76.702ms
+	PostProcessAllAssets: 80.462ms
+		AssemblyValidation.PostprocessAllAssets 2.210ms
+		VCAutoAddAssetPostprocess 1.313ms
+		VersionControlSettings.HiddenFilePostprocess 0.094ms
+		MonoPostProcessAllAssets: 75.704ms
+			AssetPostprocessor.OnPostprocessAllAssets 26.088ms
+			StyleCatalogPostProcessor.OnPostprocessAllAssets 14.841ms
+			BuilderAssetPostprocessor.OnPostprocessAllAssets 5.644ms
+			SyncVS.PostprocessSyncProject 2.882ms
+			WindowAssetPostprocessingWatcher.OnPostprocessAllAssets 2.702ms
+			AssetChangedListener.OnPostprocessAllAssets 2.379ms
+			RetainedModeAssetPostprocessor.OnPostprocessAllAssets 1.496ms
+			SpeedTree9Postprocessor.OnPostprocessAllAssets 1.238ms
+			EditModeScopePostprocessor.OnPostprocessAllAssets 1.067ms
+			ArtifactBrowserPostProcessor.OnPostprocessAllAssets 0.702ms
+			TextAssetPostProcessor.OnPostprocessAllAssets 0.674ms
+			AudioMixerPostprocessor.OnPostprocessAllAssets 0.612ms
+			SpeedTreePostProcessor.OnPostprocessAllAssets 0.328ms
+			TMPro_TexturePostProcessor.OnPostprocessAllAssets 0.322ms
+			ReferencedClipsPostProcessor.OnPostprocessAllAssets 0.311ms
+			TerrainToolbarOverlayPostProcessor.OnPostprocessAllAssets 0.310ms
+			AssetEvents.OnPostprocessAllAssets 0.237ms
+			AssetDatabaseCallbacks.OnPostprocessAllAssets 0.206ms
+			ConfigAssetsTracker.OnPostprocessAllAssets 0.172ms
+			ThemePostprocessor.OnPostprocessAllAssets 0.167ms
+			ScenarioDriftAssetsTracker.OnPostprocessAllAssets 0.141ms
+			AudioContainerPostProcessor.OnPostprocessAllAssets 0.140ms
+			RenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 0.131ms
+	PostAssetChangesProfiler: 1.269ms
+	UnloadStreamsBegin: 1.304ms
+	PersistCurrentRevisions: 0.098ms
+	Untracked: 1205.876ms
+
+Application.AssetDatabase Initial Refresh End
+Scanning for USB devices : 9.156ms
+Initializing Unity extensions:
+[MODES] ModeService[none].Initialize
+[MODES] ModeService[none].LoadModes
+[MODES] Loading mode Default (0) for mode-current-id-アメフト放置ゲーム
+Unloading 4 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 1129 unused Assets / (0.9 MB). Loaded Objects now: 1840.
+Memory consumption went from 256.4 MB to 255.5 MB.
+Total: 6.102700 ms (FindLiveObjects: 0.215800 ms CreateObjectMapping: 0.049100 ms MarkObjects: 5.378400 ms  DeleteObjects: 0.334600 ms)
+
+Microsoft Media Foundation video decoding to texture disabled: graphics device is Null, only Direct3D 11 and Direct3D 12 (only on desktop) are supported for hardware-accelerated video decoding.
+[Project] Loading completed in 9.074 seconds
+	Project init time: 				7.150 seconds
+		Template init time: 		0.000 seconds
+		Package Manager init time: 		0.302 seconds
+		Asset Database init time: 		0.293 seconds
+		Global illumination init time: 	0.003 seconds
+		Assemblies load time: 			1.445 seconds
+		Unity extensions init time: 	0.003 seconds
+		Asset Database refresh time: 	4.860 seconds
+	Scene opening time: 			1.118 seconds
+##utp:{"type":"ProjectInfo","version":2,"phase":"Immediate","time":1794837890557,"processId":41336,"projectLoad":9.0741882,"projectInit":7.1498226,"templateInit":0.0,"packageManagerInit":0.3019323,"assetDatabaseInit":0.2931446,"globalIlluminationInit":0.003132,"assembliesLoad":1.4448449,"unityExtensionsInit":0.0031335,"assetDatabaseRefresh":4.8599668,"sceneOpening":1.1178529}
+##utp:{"type":"EditorInfo","version":2,"phase":"Immediate","time":1794837890568,"processId":41336,"editorVersion":"6000.6.9f1 (8c45277fb9c5)","branch":"6000.6/staging","buildType":"Release","platform":"Windows"}
+[Licensing::Client] Successfully resolved entitlement details
+Running tests for ExecutionSettings with details:
+targetPlatform = 
+playerHeartbeatTimeout = 600
+filters[0] = 
+   Filter with settings:
+   testMode = EditMode
+   targetPlatform = 
+   testNames = null
+   groupNames = null
+   categoryNames = null
+   assemblyNames = null
+ignoreTests = {}
+featureFlags = null
+
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityEditor.TestTools.TestRunner.CommandLineTest.Executer:InitializeAndExecuteRun (string[]) (at ./Library/PackageCache/com.unity.test-framework@01a8b42f9cf6/UnityEditor.TestRunner/CommandLineTest/Executer.cs:53)
+UnityEditor.TestTools.TestRunner.CommandLineTest.TestStarter:InitializeAndExecuteRun () (at ./Library/PackageCache/com.unity.test-framework@01a8b42f9cf6/UnityEditor.TestRunner/CommandLineTest/TestStarter.cs:64)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+(Filename: ./Library/PackageCache/com.unity.test-framework@01a8b42f9cf6/UnityEditor.TestRunner/CommandLineTest/Executer.cs Line: 53)
+
+Worker ready: AssetImportWorkerHW0 0
+Start Indexing on Editor startup
+[Indexing] Starting Initial Indexing for Assets
+[UnityConnectServicesConfig] config is NOT valid, switching to default
+Created GICache directory at C:/Users/einn/AppData/LocalLow/Unity/Caches/GiCache. Took: 0.027s, timestamps: [9.148 - 9.176]
+Unloading 2 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 0 unused Assets / (Unknown). Loaded Objects now: 1994.
+Memory consumption went from 266.6 MB to 266.6 MB.
+Total: 5.441200 ms (FindLiveObjects: 0.175000 ms CreateObjectMapping: 0.022800 ms MarkObjects: 5.114300 ms  DeleteObjects: 0.006900 ms)
+
+Saving results to: F:\Unity\american_football_Lazy_Kickers\Evidence\M0-editmode.xml
+Unloading 1 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 1 unused Assets / (13.1 KB). Loaded Objects now: 1994.
+Memory consumption went from 269.1 MB to 269.1 MB.
+Total: 5.762400 ms (FindLiveObjects: 0.156300 ms CreateObjectMapping: 0.019200 ms MarkObjects: 5.447000 ms  DeleteObjects: 0.023000 ms)
+
+DisplayProgressbar: Undo
+Test run completed. Exiting with code 0 (Ok). Run completed.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityEditor.TestTools.TestRunner.CommandLineTest.Executer:ExitApplication (UnityEditor.TestTools.TestRunner.CommandLineTest.Executer/ReturnCodes,string) (at ./Library/PackageCache/com.unity.test-framework@01a8b42f9cf6/UnityEditor.TestRunner/CommandLineTest/Executer.cs:81)
+UnityEditor.TestTools.TestRunner.CommandLineTest.Executer:ExitIfRunIsCompleted () (at ./Library/PackageCache/com.unity.test-framework@01a8b42f9cf6/UnityEditor.TestRunner/CommandLineTest/Executer.cs:74)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+(Filename: ./Library/PackageCache/com.unity.test-framework@01a8b42f9cf6/UnityEditor.TestRunner/CommandLineTest/Executer.cs Line: 81)
+
+MonoPathRemapper: Attempts to remap: 7100; Successful remaps: 1076
+Serialized file version minimum: 23, current 23
+Pipeline Server stopped
+Killing ADB server in 2.0809495 seconds.
+[Physics::Module] Cleanup current backend.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input Polling Thread exited.
+Input System module state changed to: Shutdown.
+[Licensing::IpcConnector] LicenseClient-einn-1.19.0-notifications channel disconnected successfully.
+[Licensing::IpcConnector] LicenseClient-einn-1.19.0 channel disconnected successfully.
+Shut down.
+Lingering sessions upon destruction of worker manager
+Unity Data Store service was successfully shut down
+UDS shutting down local client system
+Shut down UDS service system complete
+AcceleratorClientConnectionCallback - disconnected - :0
+Cleanup mono
+CodeReloadManager destroyed
+abort_threads: Failed aborting id: 00000000000100BC, mono_thread_manage will ignore it
+
+abort_threads: Failed aborting id: 00000000000096C0, mono_thread_manage will ignore it
+
+abort_threads: Failed aborting id: 00000000000100BC, mono_thread_manage will ignore it
+
+abort_threads: Failed aborting id: 00000000000096C0, mono_thread_manage will ignore it
+
+debugger-agent: Unable to listen on 3624
+VBCSCompilerPreWarmer: requested VBCSCompiler shutdown
+Checking for leaked weakptr:
+  Found no leaked weakptrs.
+[Package Manager] Server process was shutdown
+##utp:{"type":"MemoryLeaks","version":2,"phase":"Immediate","time":1794837895362,"processId":41336,"allocatedMemory":11700293,"memoryLabels":[{"Default":167920},{"Permanent":15516},{"NewDelete":68959},{"Thread":4197944},{"Manager":35261},{"VertexData":8},{"Geometry":824},{"Texture":24},{"Shader":847301},{"Material":132},{"GfxDevice":55968},{"Animation":952},{"Audio":696},{"FreeType":8},{"FontEngine":736},{"Physics":1970},{"Physics2D":16},{"Serialization":16768},{"Input":42840},{"JobScheduler":264},{"TextLib":280},{"Mono":48},{"ScriptingNativeRuntime":1307568},{"BaseObject":49360},{"Resource":1444},{"Renderer":2504},{"Transform":4781},{"File":4424},{"WebCam":616},{"Culling":32},{"Terrain":11442},{"Wind":24},{"STL":40},{"String":843560},{"StaticString":3808},{"Utility":2675350},{"Curl":2559},{"PoolAlloc":2168},{"AI":80},{"TypeTree":18701},{"ScriptManager":12688},{"CodeReload":448},{"RuntimeInitializeOnLoadManager":64},{"Sprites":102},{"SpriteAtlas":120},{"GI":7816},{"Director":8296},{"CloudService":288},{"WebRequest":552},{"VR":49650},{"SceneManager":608},{"Video":64},{"LazyScriptCache":32},{"Camera":729},{"Secure":2377},{"SerializationCache":9256},{"APIUpdating":10320},{"Subsystems":336},{"VirtualTexturing":57888},{"StaticSafetyDebugInfo":278528},{"Analytics":464},{"Hierarchy":1188},{"UIElements":40},{"CoreStats":14536},{"Identifiers":7152},{"EntityIdStore":33088},{"Gui":128},{"EditorUtility":103644},{"VersionControl":8},{"Undo":931},{"AssetDatabase":657956},{"AssetImporter":40},{"EditorGi":328},{"UnityConnect":40513},{"Upm":1912},{"UpmDiagnostics":8},{"AssetCompliance":96},{"DrivenProperties":72},{"LocalIPC":217},{"ProfilerEditor":9746},{"CoreBusinessMetrics":3224},{"Windowing":456},{"Licensing":1424},{"AssetReference":32},{"IPCStream":32}]}

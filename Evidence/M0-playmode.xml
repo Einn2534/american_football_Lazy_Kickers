@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="1" result="Passed" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-11-16 14:08:56Z" end-time="2026-11-16 14:08:56Z" duration="0.407066">
+  <test-suite type="TestSuite" id="1007" name="アメフト放置ゲーム" fullname="アメフト放置ゲーム" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-11-16 14:08:56Z" end-time="2026-11-16 14:08:56Z" duration="0.407066" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1003" name="LazyKickers.PlayMode.dll" fullname="F:/Unity/american_football_Lazy_Kickers/Library/ScriptAssemblies/LazyKickers.PlayMode.dll" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-11-16 14:08:56Z" end-time="2026-11-16 14:08:56Z" duration="0.399927" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="27336" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="1004" name="LazyKickers" fullname="LazyKickers" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-11-16 14:08:56Z" end-time="2026-11-16 14:08:56Z" duration="0.399400" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1005" name="Tests" fullname="LazyKickers.Tests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-11-16 14:08:56Z" end-time="2026-11-16 14:08:56Z" duration="0.399122" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1001" name="BootstrapTests" fullname="LazyKickers.Tests.BootstrapTests" classname="LazyKickers.Tests.BootstrapTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-11-16 14:08:56Z" end-time="2026-11-16 14:08:56Z" duration="0.398195" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1002" name="TitleHasOneEventSystemAndFocusableQuitButton" fullname="LazyKickers.Tests.BootstrapTests.TitleHasOneEventSystemAndFocusableQuitButton" methodname="TitleHasOneEventSystemAndFocusableQuitButton" classname="LazyKickers.Tests.BootstrapTests" runstate="Runnable" seed="2106353558" result="Passed" start-time="2026-11-16 14:08:56Z" end-time="2026-11-16 14:08:56Z" duration="0.386318" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[BOOT_OK content=1.0.0 editor=6000.6.9f1
+Saving results to: F:\Unity\american_football_Lazy_Kickers\Evidence\M0-playmode.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

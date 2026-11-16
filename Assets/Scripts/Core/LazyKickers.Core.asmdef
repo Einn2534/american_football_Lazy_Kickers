@@ -1,0 +1,6 @@
+{
+  "name": "LazyKickers.Core",
+  "rootNamespace": "LazyKickers",
+  "references": [],
+  "autoReferenced": true
+}

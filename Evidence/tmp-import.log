@@ -1,0 +1,540 @@
+VBCSCompilerPreWarmer: watching VBCSCompiler (PID 54804)
+VBCSCompilerPreWarmer: pre-warm launched (dotnet PID 68708)
+VBCSCompiler prewarm took 27.74 ms
+[Licensing::Module] Trying to connect to existing licensing client channel...
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-einn" at "2026-11-16T14:07:31.3447708Z"
+Built from '6000.6/staging' branch; Version is '6000.6.9f1 (8c45277fb9c5) revision 9192743'; Using compiler version '194234433'; Build Type 'Release'
+OS: 'Windows 11  (10.0.26200) Core' Language: 'ja' Physical Memory: 32604 MB
+BatchMode: 1, IsHumanControllingUs: 0, StartBugReporterOnCrash: 0, Is64bit: 1
+System  architecture: x64
+Process architecture: x64
+Date: 2026-11-16T14:07:31Z
+[Licensing::Client] Code 10 while verifying Licensing Client signature (process Id: 44396, path: "F:/fail/Unity Hub/UnityLicensingClient_V1/Unity.Licensing.Client.exe")
+[Licensing::Module] LicensingClient has failed validation; ignoring
+[Licensing::Client] Error: HandshakeResponse reported an error:
+	ResponseCode: 505
+	ResponseStatus: Unsupported protocol version '1.19.0'.
+[Licensing::Module] Error: Failed to handshake to channel: "LicenseClient-einn"
+[Licensing::IpcConnector] LicenseClient-einn channel disconnected successfully.
+[Licensing::IpcConnector] Channel LicenseClient-einn-1.19.0 doesn't exist
+[Licensing::Module] Successfully launched the LicensingClient (PId: 11412)
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-einn-1.19.0" at "2026-11-16T14:07:31.6740297Z"
+
+COMMAND LINE ARGUMENTS:
+F:\Unity\Editors\6000.6.9f1\Editor\Unity.exe
+-batchmode
+-nographics
+-projectPath
+F:\Unity\american_football_Lazy_Kickers
+-executeMethod
+LazyKickers.Editor.TmpResourceInstaller.Install
+-logFile
+F:\Unity\american_football_Lazy_Kickers\Evidence\tmp-import.log
+Successfully changed project path to: F:\Unity\american_football_Lazy_Kickers
+F:/Unity/american_football_Lazy_Kickers
+[UnityMemory] Configuration Parameters - Can be set up in boot.config
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-nav-mesh-worker=65536"
+    "memorysetup-temp-allocator-size-audio-worker=65536"
+    "memorysetup-temp-allocator-size-cloud-worker=32768"
+    "memorysetup-temp-allocator-size-gfx=262144"
+    "memorysetup-remapper-allocator-initial-capacity=32768"
+    "memorysetup-temp-allocator-size-preload-manager=33554432"
+    "memorysetup-allocator-temp-initial-block-size-main=262144"
+    "memorysetup-allocator-temp-initial-block-size-worker=262144"
+    "memorysetup-temp-allocator-size-job-worker=262144"
+    "memorysetup-temp-allocator-size-background-worker=32768"
+    "memorysetup-bucket-allocator-granularity=16"
+    "memorysetup-bucket-allocator-bucket-count=8"
+    "memorysetup-bucket-allocator-block-size=33554432"
+    "memorysetup-bucket-allocator-block-count=8"
+    "memorysetup-main-allocator-block-size=16777216"
+    "memorysetup-thread-allocator-block-size=16777216"
+    "memorysetup-main-allocator-mimalloc-enabled=1"
+    "memorysetup-gfx-main-allocator-block-size=16777216"
+    "memorysetup-gfx-thread-allocator-block-size=16777216"
+    "memorysetup-cache-allocator-block-size=4194304"
+    "memorysetup-typetree-allocator-block-size=2097152"
+    "memorysetup-profiler-bucket-allocator-granularity=16"
+    "memorysetup-profiler-bucket-allocator-bucket-count=8"
+    "memorysetup-profiler-bucket-allocator-block-size=33554432"
+    "memorysetup-profiler-bucket-allocator-block-count=8"
+    "memorysetup-profiler-allocator-block-size=16777216"
+    "memorysetup-profiler-editor-allocator-block-size=1048576"
+    "memorysetup-temp-allocator-size-main=16777216"
+    "memorysetup-job-temp-allocator-block-size=2097152"
+    "memorysetup-job-temp-allocator-block-size-background=1048576"
+    "memorysetup-job-temp-allocator-reduction-small-platforms=262144"
+Logging is directed to a specific file, skipping project log.
+Player connection [46820]  Target information:
+
+Player connection [46820]  * "[IP] 192.168.0.140 [Port] 55504 [Flags] 2 [Guid] 3358175862 [EditorId] 3358175862 [Version] 1048832 [Id] WindowsEditor(7,DESKTOP-A8MOEB4) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [46820] Host joined multi-casting on [225.0.0.222:54997]...
+Player connection [46820] Host joined alternative multi-casting on [225.0.0.222:34997]...
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+[Licensing::Client] Code 10 while verifying Licensing Client signature (process Id: 11412, path: "F:/Unity/Editors/6000.6.9f1/Editor/Data/Resources/Licensing/Client/Unity.Licensing.Client.exe")
+[Licensing::Module] LicensingClient has failed validation; ignoring
+[Licensing::Client] Handshaking with LicensingClient:
+  Version:                 1.19.0+4cc3dda
+  Session Id:              f9539596a11c4c208c5a392a812a85c9
+  Correlation Id:          1ee26d9699b12a27a3d52cffd6fb6413
+  External correlation Id: 3681028938441037315
+  Machine Id:              SS9lQkYozmz2IV50bJ1sZbRvjig=
+[Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-einn-1.19.0" (connect: 0.25s, validation: 0.01s, handshake: 0.04s)
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-einn-1.19.0-notifications" at "2026-11-16T14:07:31.7288362Z"
+[Licensing::Module] Connected to LicensingClient (PId: 11412, launch time: 0.01, total connection time: 0.30s)
+[Licensing::Module] Error: Access token is unavailable; failed to update
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] License group:
+  Id: 15669765522138-UnityPersXXXX
+  Product: Unity Personal
+  Type: Assigned
+  Expiration: Unlimited
+[Licensing::Client] Successfully updated license, isAsync: True, time: 0.00
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] Licensing Background thread has ended after 0.40s
+[Package Manager] Connected to IPC stream "Upm-67148" after 0.3 seconds.
+[Licensing::Client] Successfully resolved entitlement details
+Library Redirect Path: Library/
+Launching Unity Data Store - F:/Unity/Editors/6000.6.9f1/Editor/Data/Tools/Unity.DataStore.exe 
+Unity Data Store artifact dir = Library/DataStore, working dir = F:/Unity/american_football_Lazy_KickersUnity Data Store running and initialised
+[Physics::Module] Selected backend (deferred post-plugins).
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+Initialize engine version: 6000.6.9f1 (8c45277fb9c5)
+[EntityIdStore] init: VM path (explicit commit), pageSize=4096, blockCount=262144, entitiesPerBlock=1024, blocksPerSlotPage=0, slots reserved=4294967296 bytes
+[Subsystems] Discovering subsystems at path F:/Unity/Editors/6000.6.9f1/Editor/Data/Resources/UnitySubsystems
+[Subsystems] Discovering subsystems at path F:/Unity/american_football_Lazy_Kickers/Assets
+Forcing GfxDevice: Null
+GfxDevice: creating device client; kGfxThreadingModeNonThreaded
+NullGfxDevice:
+    Version:  NULL 1.0 [1.0]
+    Renderer: Null Device
+    Vendor:   Unity Technologies
+Initialize mono
+Mono path[0] = 'F:/Unity/Editors/6000.6.9f1/Editor/Data/Managed'
+Mono path[1] = 'F:/Unity/Editors/6000.6.9f1/Editor/Data/BCLExtensions/runtime/netstandard2.1'
+Mono path[2] = 'F:/Unity/Editors/6000.6.9f1/Editor/Data/MonoBleedingEdge/lib/mono/unityjit-win32'
+Mono config path = 'F:/Unity/Editors/6000.6.9f1/Editor/Data/MonoBleedingEdge/etc'
+Using monoOptions --debugger-agent=transport=dt_socket,embedding=1,server=y,suspend=n,address=127.0.0.1:56148
+CodeReloadManager initialized
+ImportWorker Server TCP listen port: 0
+AcceleratorClientConnectionCallback - disconnected - :0
+Begin MonoManager ReloadAssembly
+Registering precompiled unity dll's ...
+Register platform support module: F:/Unity/Editors/6000.6.9f1/Editor/Data/PlaybackEngines/WindowsStandaloneSupport/UnityEditor.WindowsStandalone.Extensions.dll
+[Licensing::Client] Successfully resolved entitlement details
+Register platform support module: F:/Unity/Editors/6000.6.9f1/Editor/Data/PlaybackEngines/AndroidPlayer/UnityEditor.Android.Extensions.dll
+Registered in 0.005692 seconds.
+Native extension for Android target not found
+Native extension for WindowsStandalone target not found
+Package Manager log level set to [2]
+ScheduleIndexationOnStartup MainProcess:False IndexOnStartup:True
+Scripting: successfully reloaded assembly
+- Finished resetting the current domain, in  0.779 seconds
+Domain Reload Profiling: 1465ms
+	BeginReloadAssembly (175ms)
+		CreateAndSetChildDomain (17ms)
+	RebuildCommonClasses (5ms)
+	RebuildNativeTypeToScriptingClass (18ms)
+	initialDomainReloadingComplete (80ms)
+	LoadAllAssembliesAndSetupDomain (406ms)
+		LoadAssemblies (158ms)
+		TypeCache.Refresh (287ms)
+			TypeCache.ScanAssembly (269ms)
+		AnalyzeDomain (1ms)
+	FinalizeReload (780ms)
+		SetupLoadedEditorAssemblies (0ms)
+			InitializePlatformSupportModulesInManaged (11ms)
+			BeforeProcessingInitializeOnLoad (120ms)
+			ProcessInitializeOnLoadAttributes (134ms)
+			ProcessInitializeOnLoadMethodAttributes (281ms)
+[Licensing::Client] Successfully resolved entitlement details
+Application.AssetDatabase Initial Refresh Start
+[Package Manager] Restoring resolved packages state from cache
+[Licensing::Client] Successfully resolved entitlement details
+[Package Manager] Registered 44 packages:
+  Packages from [https://packages.unity.com]:
+    com.unity.pipeline@1.0.0 (location: F:\Unity\american_football_Lazy_Kickers\Library\PackageCache\com.unity.pipeline@178b93997022)
+    com.unity.nuget.mono-cecil@1.11.6 (location: F:\Unity\american_football_Lazy_Kickers\Library\PackageCache\com.unity.nuget.mono-cecil@ecb9724e46ff)
+    com.unity.nuget.newtonsoft-json@3.2.2 (location: F:\Unity\american_football_Lazy_Kickers\Library\PackageCache\com.unity.nuget.newtonsoft-json@4dfd81071c64)
+  Built-in packages:
+    com.unity.test-framework@1.8.0 (location: F:\Unity\american_football_Lazy_Kickers\Library\PackageCache\com.unity.test-framework@01a8b42f9cf6)
+    com.unity.ugui@2.6.0 (location: F:\Unity\american_football_Lazy_Kickers\Library\PackageCache\com.unity.ugui@ff4f88904a57)
+    com.unity.modules.accessibility@1.0.0 (location: F:\Unity\american_football_Lazy_Kickers\Library\PackageCache\com.unity.modules.accessibility)
+    com.unity.modules.adaptiveperformance@1.0.0 (location: F:\Unity\american_football_Lazy_Kickers\Library\PackageCache\com.unity.modules.adaptiveperformance)
+    com.unity.modules.ai@1.0.0 (location: F:\Unity\american_football_Lazy_Kickers\Library\PackageCache\com.unity.modules.ai)
+    com.unity.modules.androidjni@1.0.0 (location: F:\Unity\american_football_Lazy_Kickers\Library\PackageCache\com.unity.modules.androidjni)
+    com.unity.modules.animation@1.0.0 (location: F:\Unity\american_football_Lazy_Kickers\Library\PackageCache\com.unity.modules.animation)
+    com.unity.modules.assetbundle@1.0.0 (location: F:\Unity\american_football_Lazy_Kickers\Library\PackageCache\com.unity.modules.assetbundle)
+    com.unity.modules.audio@1.0.0 (location: F:\Unity\american_football_Lazy_Kickers\Library\PackageCache\com.unity.modules.audio)
+    com.unity.modules.cloth@1.0.0 (location: F:\Unity\american_football_Lazy_Kickers\Library\PackageCache\com.unity.modules.cloth)
+    com.unity.modules.director@1.0.0 (location: F:\Unity\american_football_Lazy_Kickers\Library\PackageCache\com.unity.modules.director)
+    com.unity.modules.imageconversion@1.0.0 (location: F:\Unity\american_football_Lazy_Kickers\Library\PackageCache\com.unity.modules.imageconversion)
+    com.unity.modules.imgui@1.0.0 (location: F:\Unity\american_football_Lazy_Kickers\Library\PackageCache\com.unity.modules.imgui)
+    com.unity.modules.jsonserialize@1.0.0 (location: F:\Unity\american_football_Lazy_Kickers\Library\PackageCache\com.unity.modules.jsonserialize)
+    com.unity.modules.particlesystem@1.0.0 (location: F:\Unity\american_football_Lazy_Kickers\Library\PackageCache\com.unity.modules.particlesystem)
+    com.unity.modules.physics@1.0.0 (location: F:\Unity\american_football_Lazy_Kickers\Library\PackageCache\com.unity.modules.physics)
+    com.unity.modules.physics2d@1.0.0 (location: F:\Unity\american_football_Lazy_Kickers\Library\PackageCache\com.unity.modules.physics2d)
+    com.unity.modules.physicscore2d@1.0.0 (location: F:\Unity\american_football_Lazy_Kickers\Library\PackageCache\com.unity.modules.physicscore2d)
+    com.unity.modules.screencapture@1.0.0 (location: F:\Unity\american_football_Lazy_Kickers\Library\PackageCache\com.unity.modules.screencapture)
+    com.unity.modules.terrain@1.0.0 (location: F:\Unity\american_football_Lazy_Kickers\Library\PackageCache\com.unity.modules.terrain)
+    com.unity.modules.terrainphysics@1.0.0 (location: F:\Unity\american_football_Lazy_Kickers\Library\PackageCache\com.unity.modules.terrainphysics)
+    com.unity.modules.tetgen@1.0.0 (location: F:\Unity\american_football_Lazy_Kickers\Library\PackageCache\com.unity.modules.tetgen)
+    com.unity.modules.tilemap@1.0.0 (location: F:\Unity\american_football_Lazy_Kickers\Library\PackageCache\com.unity.modules.tilemap)
+    com.unity.modules.timelinefoundation@1.0.0 (location: F:\Unity\american_football_Lazy_Kickers\Library\PackageCache\com.unity.modules.timelinefoundation)
+    com.unity.modules.ui@1.0.0 (location: F:\Unity\american_football_Lazy_Kickers\Library\PackageCache\com.unity.modules.ui)
+    com.unity.modules.uielements@1.0.0 (location: F:\Unity\american_football_Lazy_Kickers\Library\PackageCache\com.unity.modules.uielements)
+    com.unity.modules.umbra@1.0.0 (location: F:\Unity\american_football_Lazy_Kickers\Library\PackageCache\com.unity.modules.umbra)
+    com.unity.modules.unityanalytics@1.0.0 (location: F:\Unity\american_football_Lazy_Kickers\Library\PackageCache\com.unity.modules.unityanalytics)
+    com.unity.modules.unitywebrequest@1.0.0 (location: F:\Unity\american_football_Lazy_Kickers\Library\PackageCache\com.unity.modules.unitywebrequest)
+    com.unity.modules.unitywebrequestassetbundle@1.0.0 (location: F:\Unity\american_football_Lazy_Kickers\Library\PackageCache\com.unity.modules.unitywebrequestassetbundle)
+    com.unity.modules.unitywebrequestaudio@1.0.0 (location: F:\Unity\american_football_Lazy_Kickers\Library\PackageCache\com.unity.modules.unitywebrequestaudio)
+    com.unity.modules.unitywebrequesttexture@1.0.0 (location: F:\Unity\american_football_Lazy_Kickers\Library\PackageCache\com.unity.modules.unitywebrequesttexture)
+    com.unity.modules.unitywebrequestwww@1.0.0 (location: F:\Unity\american_football_Lazy_Kickers\Library\PackageCache\com.unity.modules.unitywebrequestwww)
+    com.unity.modules.vectorgraphics@1.0.0 (location: F:\Unity\american_football_Lazy_Kickers\Library\PackageCache\com.unity.modules.vectorgraphics)
+    com.unity.modules.vehicles@1.0.0 (location: F:\Unity\american_football_Lazy_Kickers\Library\PackageCache\com.unity.modules.vehicles)
+    com.unity.modules.video@1.0.0 (location: F:\Unity\american_football_Lazy_Kickers\Library\PackageCache\com.unity.modules.video)
+    com.unity.modules.wind@1.0.0 (location: F:\Unity\american_football_Lazy_Kickers\Library\PackageCache\com.unity.modules.wind)
+    com.unity.modules.xr@1.0.0 (location: F:\Unity\american_football_Lazy_Kickers\Library\PackageCache\com.unity.modules.xr)
+    com.unity.modules.subsystems@1.0.0 (location: F:\Unity\american_football_Lazy_Kickers\Library\PackageCache\com.unity.modules.subsystems)
+    com.unity.modules.hierarchycore@1.0.0 (location: F:\Unity\american_football_Lazy_Kickers\Library\PackageCache\com.unity.modules.hierarchycore)
+    com.unity.ext.nunit@2.1.0 (location: F:\Unity\american_football_Lazy_Kickers\Library\PackageCache\com.unity.ext.nunit@0198eae3b53e)
+[Subsystems] No new subsystems found in resolved package list.
+[Package Manager] Done registering packages in 0.01 seconds
+[ScriptCompilation] Requested script compilation because: AssetDatabase observed changes in script compilation related files
+Starting: F:\Unity\Editors\6000.6.9f1\Editor\Data\Tools\BuildPipeline\bee_backend.exe --ipc --defer-dag-verification --dagfile="Library/Bee/1900b0aE.dag" --continue-on-failure --profile="Library/Bee/backend1.traceevents" ScriptAssemblies
+WorkingDir: F:/Unity/american_football_Lazy_Kickers
+DisplayProgressbar: Compiling Scripts
+ExitCode: 0 Duration: 0s777ms
+[315/372    0s] ILPP-Configuration Library/ilpp-configuration.nevergeneratedoutput
+[364/372    0s] Csc Library/Bee/artifacts/1900b0aE.dag/LazyKickers.PlayMode.dll (+2 others)
+[365/372    0s] Csc Library/Bee/artifacts/1900b0aE.dag/Assembly-CSharp-Editor.dll (+2 others)
+[366/372    0s] ILPostProcess Library/Bee/artifacts/1900b0aE.dag/post-processed/LazyKickers.PlayMode.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aE.dag/LazyKickers.PlayMode.dll, with 148 defines and 295 references
+
+processors: Unity.Pipeline.CodeGen.MethodReloadInPlaceILPostProcessor, zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+1 processor(s) skipped this assembly
+
+running Unity.Pipeline.CodeGen.MethodReloadInPlaceILPostProcessor
+[367/372    0s] CopyFiles Library/ScriptAssemblies/LazyKickers.PlayMode.pdb
+[368/372    0s] CopyFiles Library/ScriptAssemblies/LazyKickers.PlayMode.dll
+[369/372    0s] ILPostProcess Library/Bee/artifacts/1900b0aE.dag/post-processed/Assembly-CSharp-Editor.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aE.dag/Assembly-CSharp-Editor.dll, with 146 defines and 321 references
+
+processors: Unity.Pipeline.CodeGen.MethodReloadInPlaceILPostProcessor, zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+1 processor(s) skipped this assembly
+
+running Unity.Pipeline.CodeGen.MethodReloadInPlaceILPostProcessor
+[370/372    0s] CopyFiles Library/ScriptAssemblies/Assembly-CSharp-Editor.pdb
+[371/372    0s] CopyFiles Library/ScriptAssemblies/Assembly-CSharp-Editor.dll
+*** Tundra build success (0.74 seconds), 9 items updated, 372 evaluated
+AssetDatabase: script compilation time: 1.314562s
+Begin MonoManager ReloadAssembly
+Native extension for Android target not found
+Native extension for WindowsStandalone target not found
+Start HTTP server: port:7800
+Pipeline: Descriptor written to F:\Unity\american_football_Lazy_Kickers\Library\Pipeline\.unity-pipeline-port
+ScheduleIndexationOnStartup MainProcess:True IndexOnStartup:True
+Scripting: successfully reloaded assembly
+- Finished resetting the current domain, in  0.855 seconds
+Domain Reload Profiling: 1795ms
+	BeginReloadAssembly (415ms)
+		DisableScriptedObjects (48ms)
+		CreateAndSetChildDomain (157ms)
+	RebuildCommonClasses (14ms)
+	RebuildNativeTypeToScriptingClass (16ms)
+	initialDomainReloadingComplete (84ms)
+	LoadAllAssembliesAndSetupDomain (409ms)
+		LoadAssemblies (278ms)
+		TypeCache.Refresh (132ms)
+			TypeCache.ScanAssembly (117ms)
+		AnalyzeDomain (25ms)
+			BuildScriptInfoCaches (19ms)
+			ResolveRequiredComponents (4ms)
+	FinalizeReload (856ms)
+		SetupLoadedEditorAssemblies (0ms)
+			InitializePlatformSupportModulesInManaged (6ms)
+			BeforeProcessingInitializeOnLoad (126ms)
+			ProcessInitializeOnLoadAttributes (355ms)
+			ProcessInitializeOnLoadMethodAttributes (44ms)
+		AwakeInstancesAfterBackupRestoration (28ms)
+Starting new worker id: 0 with log in F:/Unity/american_football_Lazy_Kickers/Logs/AssetImportWorkerHW0.log
+
+Asset Pipeline Refresh (id=fbab21948c497c649b04a22d9889bff0): Total: 3.541 seconds - Initiated by InitialRefreshV2(ForceSynchronousImport)
+	(Values over 0.05ms)
+	Summary:
+		Imports: total=0 (actual=0, local cache=0, cache server=0)
+		Asset DB Process Time: managed=0 ms, native=1145 ms
+		Asset DB Callback time: managed=61 ms, native=16 ms
+		Scripting: domain reloads=1, domain reload time=990 ms, compile time=1317 ms, other=10 ms
+		Project Asset Count: scripts=326, non-scripts=119
+		Asset File Changes: new=0, changed=2, moved=0, deleted=0
+		Scan Filter Count: 0
+	InvokePackagesCallback: 17.411ms
+	ApplyChangesToAssetFolders: 0.558ms
+	Scan: 58.260ms
+	Collect global state as custom dependencies: 14.102ms
+	OnSourceAssetsModified: 0.646ms
+	CategorizeScriptCompilationAssets: 10.622ms
+	ProcessAssetsWithTransientArtifactChanges: 19.811ms
+	CategorizeAssets: 2.586ms
+	CompileScripts: 1316.803ms
+	ImportOutOfDateAssets: 908.965ms (856.463ms without children)
+		UnloadImportedAssets: 1.099ms
+		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 0.073ms
+		ImportSchedulerStart: 51.327ms
+	PostProcessAllAssets: 61.925ms
+		VCAutoAddAssetPostprocess 0.787ms
+		MonoPostProcessAllAssets: 60.727ms
+			AssetPostprocessor.OnPostprocessAllAssets 27.845ms
+			StyleCatalogPostProcessor.OnPostprocessAllAssets 7.911ms
+			BuilderAssetPostprocessor.OnPostprocessAllAssets 4.981ms
+			SyncVS.PostprocessSyncProject 2.577ms
+			WindowAssetPostprocessingWatcher.OnPostprocessAllAssets 2.096ms
+			AssetChangedListener.OnPostprocessAllAssets 2.035ms
+			RetainedModeAssetPostprocessor.OnPostprocessAllAssets 1.190ms
+			SpeedTree9Postprocessor.OnPostprocessAllAssets 0.791ms
+			EditModeScopePostprocessor.OnPostprocessAllAssets 0.784ms
+			TextAssetPostProcessor.OnPostprocessAllAssets 0.616ms
+			ArtifactBrowserPostProcessor.OnPostprocessAllAssets 0.479ms
+			ReferencedClipsPostProcessor.OnPostprocessAllAssets 0.284ms
+			AssetEvents.OnPostprocessAllAssets 0.253ms
+			AudioMixerPostprocessor.OnPostprocessAllAssets 0.245ms
+			TMPro_TexturePostProcessor.OnPostprocessAllAssets 0.237ms
+			TerrainToolbarOverlayPostProcessor.OnPostprocessAllAssets 0.189ms
+			SpeedTreePostProcessor.OnPostprocessAllAssets 0.152ms
+			AssetDatabaseCallbacks.OnPostprocessAllAssets 0.139ms
+			ThemePostprocessor.OnPostprocessAllAssets 0.132ms
+			ConfigAssetsTracker.OnPostprocessAllAssets 0.123ms
+			RenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 0.107ms
+			ScenarioDriftAssetsTracker.OnPostprocessAllAssets 0.102ms
+			AudioContainerPostProcessor.OnPostprocessAllAssets 0.069ms
+	PostAssetChangesProfiler: 0.713ms
+	UnloadStreamsBegin: 1.149ms
+	Untracked: 1103.143ms
+
+Application.AssetDatabase Initial Refresh End
+Scanning for USB devices : 6.702ms
+Initializing Unity extensions:
+[MODES] ModeService[none].Initialize
+[MODES] ModeService[none].LoadModes
+[MODES] Loading mode Default (0) for mode-current-id-アメフト放置ゲーム
+Unloading 4 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 1130 unused Assets / (0.9 MB). Loaded Objects now: 1839.
+Memory consumption went from 261.0 MB to 260.1 MB.
+Total: 5.568400 ms (FindLiveObjects: 0.263900 ms CreateObjectMapping: 0.058900 ms MarkObjects: 4.767700 ms  DeleteObjects: 0.350500 ms)
+
+Microsoft Media Foundation video decoding to texture disabled: graphics device is Null, only Direct3D 11 and Direct3D 12 (only on desktop) are supported for hardware-accelerated video decoding.
+[Project] Loading completed in 7.877 seconds
+	Project init time: 				5.804 seconds
+		Template init time: 		0.000 seconds
+		Package Manager init time: 		0.262 seconds
+		Asset Database init time: 		0.281 seconds
+		Global illumination init time: 	0.004 seconds
+		Assemblies load time: 			1.506 seconds
+		Unity extensions init time: 	0.007 seconds
+		Asset Database refresh time: 	3.542 seconds
+	Scene opening time: 			1.690 seconds
+##utp:{"type":"ProjectInfo","version":2,"phase":"Immediate","time":1794838059182,"processId":67148,"projectLoad":7.876596,"projectInit":5.8039184,"templateInit":0.0,"packageManagerInit":0.2623098,"assetDatabaseInit":0.2814372,"globalIlluminationInit":0.0040254,"assembliesLoad":1.5058423,"unityExtensionsInit":0.0065187,"assetDatabaseRefresh":3.5416671,"sceneOpening":1.6896347}
+##utp:{"type":"EditorInfo","version":2,"phase":"Immediate","time":1794838059182,"processId":67148,"editorVersion":"6000.6.9f1 (8c45277fb9c5)","branch":"6000.6/staging","buildType":"Release","platform":"Windows"}
+[Licensing::Client] Successfully resolved entitlement details
+Start Indexing on Editor startup
+Worker ready: AssetImportWorkerHW0 0
+[Indexing] Starting Initial Indexing for Assets
+Importing 'GUID: f54d1bd14bd3ca042bd867b519fee8cc - Path: Assets/TextMesh Pro' with importer (DefaultImporter)
+Imported 'GUID: f54d1bd14bd3ca042bd867b519fee8cc' -> (Import Result ID: '8712daf9d3b95c72f186e30662b78988') in 0.003 seconds [static dependencies only]. Details - ImportResultOutputID=07d54fd0b42542d364c57c8100cd7673 DependenciesID=81e348e08cfbf683260fce8968e354dc StaticDependenciesID=141731b302ee35f3505a729e05f04825 
+Importing 'GUID: 243e06394e614e5d99fab26083b707fa - Path: Assets/TextMesh Pro/Resources' with importer (DefaultImporter)
+Imported 'GUID: 243e06394e614e5d99fab26083b707fa' -> (Import Result ID: 'dba7fb4c2c9724c420a5231d03295920') in 0.001 seconds [static dependencies only]. Details - ImportResultOutputID=337f7928f0a9e6d09ca17b3d2cadb9ff DependenciesID=34bb55da82317cbac54bff677ae4878c StaticDependenciesID=3af243cbefaac330f75f021e99720af8 
+Importing 'GUID: e9f693669af91aa45ad615fc681ed29f - Path: Assets/TextMesh Pro/Shaders' with importer (DefaultImporter)
+Imported 'GUID: e9f693669af91aa45ad615fc681ed29f' -> (Import Result ID: '8fcfbf574434906d6d183d24c485e008') in 0.001 seconds [static dependencies only]. Details - ImportResultOutputID=e1a435da0e5a5132786c0692b655407b DependenciesID=0b779fab10f1da1f9c506a0e3ecf95bd StaticDependenciesID=212a099e704a75a37522cb1bf52f8800 
+Importing 'GUID: 6ab70aee4d56447429c680537fbf93ed - Path: Assets/TextMesh Pro/Fonts' with importer (DefaultImporter)
+Imported 'GUID: 6ab70aee4d56447429c680537fbf93ed' -> (Import Result ID: 'dfa207cbd2e4fc08f2fce45ce3fbe99f') in 0.000 seconds [static dependencies only]. Details - ImportResultOutputID=31a627b057c18a7022d98fc12eca437c DependenciesID=23756c0753be09958db7288b25e21b61 StaticDependenciesID=0ce0e8244de9f62eb32ae67cd1fdab53 
+Importing 'GUID: 731f1baa9d144a9897cb1d341c2092b8 - Path: Assets/TextMesh Pro/Resources/Fonts & Materials' with importer (DefaultImporter)
+Imported 'GUID: 731f1baa9d144a9897cb1d341c2092b8' -> (Import Result ID: 'e8c3b288ed6b269d0dc4d3be481fc93f') in 0.001 seconds [static dependencies only]. Details - ImportResultOutputID=be71128b6e507064624e3531fc1104be DependenciesID=4772e1d0687cb4bfea2c68d6962b0f1d StaticDependenciesID=dbf992900be276aa47360e1afab0bad9 
+Importing 'GUID: 4aecb92fff08436c8303b10eab8da368 - Path: Assets/TextMesh Pro/Resources/Style Sheets' with importer (DefaultImporter)
+Imported 'GUID: 4aecb92fff08436c8303b10eab8da368' -> (Import Result ID: 'a91670a3ee9aa5653f7eb418413d0be1') in 0.000 seconds [static dependencies only]. Details - ImportResultOutputID=654d6535d746c387e871080dd73d0049 DependenciesID=2bb88bdd738d6c036d0d42aa021852a4 StaticDependenciesID=ccf1d065662f39f93ebc99c8b6bdad8b 
+Importing 'GUID: 124c112a6e8f1a54e8b0870e881b56d8 - Path: Assets/TextMesh Pro/Shaders/TMP_SDF-URP Unlit.shadergraph' with importer (DefaultImporter)
+Imported 'GUID: 124c112a6e8f1a54e8b0870e881b56d8' -> (Import Result ID: '28e568ecb42907084bbf9900c7c96c19') in 0.039 seconds [static dependencies only]. Details - ImportResultOutputID=d52dda2cf8cd31d5260d58e380b0622c DependenciesID=60b089250b617bca3906f0501118e8f0 StaticDependenciesID=7bfb1fca272ef508e22987e33b43c98e 
+Importing 'GUID: a3d800b099a06e0478fb790c5e79057a - Path: Assets/TextMesh Pro/Shaders/TMP_SDF-URP Lit.shadergraph' with importer (DefaultImporter)
+Imported 'GUID: a3d800b099a06e0478fb790c5e79057a' -> (Import Result ID: '580d4e90ec27b7d27f9fde2266a4fd8b') in 0.001 seconds [static dependencies only]. Details - ImportResultOutputID=ccba059cdad1982524903ff52716e2ba DependenciesID=d57918061f5bb9e004846763a5fbc979 StaticDependenciesID=13f32c4dc88987f22ff9af9aff4e8403 
+Importing 'GUID: f63d574838ccfb44f84acc05fed0af48 - Path: Assets/TextMesh Pro/Shaders/TMP_SDF-HDRP UNLIT.shadergraph' with importer (DefaultImporter)
+Imported 'GUID: f63d574838ccfb44f84acc05fed0af48' -> (Import Result ID: 'df1a3a4b1b1d29cf88965c15a54e1897') in 0.001 seconds [static dependencies only]. Details - ImportResultOutputID=12e329debfff8666436068c8e3864686 DependenciesID=d1ee2663738300e69048ef2a228c4d48 StaticDependenciesID=69df792f388b7a47f6403abbd73bc671 
+Importing 'GUID: ca2ed216f98028c4dae6c5224a952b3c - Path: Assets/TextMesh Pro/Shaders/TMP_SDF-HDRP LIT.shadergraph' with importer (DefaultImporter)
+Imported 'GUID: ca2ed216f98028c4dae6c5224a952b3c' -> (Import Result ID: 'c49146837e859027a1b1312ad167740d') in 0.001 seconds [static dependencies only]. Details - ImportResultOutputID=8e177b64f8e157241622e8b42ad4cf50 DependenciesID=93012f0b23799fb1b01faf1e88958564 StaticDependenciesID=70f9d0349ce01a9942d00bf2c45bf435 
+Importing 'GUID: 407bc68d299748449bbf7f48ee690f8d - Path: Assets/TextMesh Pro/Shaders/TMPro.cginc' with importer (ShaderIncludeImporter)
+Imported 'GUID: 407bc68d299748449bbf7f48ee690f8d' -> (Import Result ID: 'd227f2dd508ce61a689b34921e048c35') in 0.001 seconds [static dependencies only]. Details - ImportResultOutputID=46a1927eb95741484c2d104891d14e5e DependenciesID=b4ff306b5e1616d41a9fb0ccb124ba0b StaticDependenciesID=eec1547f024763f4eab6bf4290b5a3da 
+Importing 'GUID: c334973cef89a9840b0b0c507e0377ab - Path: Assets/TextMesh Pro/Shaders/TMPro_Mobile.cginc' with importer (ShaderIncludeImporter)
+Imported 'GUID: c334973cef89a9840b0b0c507e0377ab' -> (Import Result ID: '941ca3ab0f2c9c9712307cd2f3bf3666') in 0.001 seconds [static dependencies only]. Details - ImportResultOutputID=927d0fffe06b84ba422840e2831f6165 DependenciesID=75024ca808231fb9c3256a9b4e6aa291 StaticDependenciesID=d219936ba5ad2c559469fd2392b77617 
+Importing 'GUID: 96de908384869cd409c75efa351d5edf - Path: Assets/TextMesh Pro/Shaders/SDFFunctions.hlsl' with importer (ShaderIncludeImporter)
+Imported 'GUID: 96de908384869cd409c75efa351d5edf' -> (Import Result ID: '54d83cc44a8d97ce8a0874e3ab654a3a') in 0.001 seconds [static dependencies only]. Details - ImportResultOutputID=d6f60797eddd41edf5a61b71d05d4077 DependenciesID=202b3b66ba46548fb1ef5dcfad2c1bc1 StaticDependenciesID=7f201b7190e8d0ac2d22cc6f9e6c8a71 
+Importing 'GUID: 3997e2241185407d80309a82f9148466 - Path: Assets/TextMesh Pro/Shaders/TMPro_Properties.cginc' with importer (ShaderIncludeImporter)
+Imported 'GUID: 3997e2241185407d80309a82f9148466' -> (Import Result ID: '6fe094437061bd298fd555aade7610c3') in 0.001 seconds [static dependencies only]. Details - ImportResultOutputID=c25f0464bdc49b204f1022ec115aee10 DependenciesID=8275019b884c6de5fced4d68339c67f9 StaticDependenciesID=d762073601b2acefe9900f689fc2f9a3 
+Importing 'GUID: d930090c0cd643c7b55f19a38538c162 - Path: Assets/TextMesh Pro/Shaders/TMPro_Surface.cginc' with importer (ShaderIncludeImporter)
+Imported 'GUID: d930090c0cd643c7b55f19a38538c162' -> (Import Result ID: '3cb6cfc362a63fcfa483ba7595f09283') in 0.001 seconds [static dependencies only]. Details - ImportResultOutputID=dfcddd3eeb30280548e7170739efda9b DependenciesID=6ec92dc8079733725bf7308024edd48c StaticDependenciesID=efce7f45d5ff52a2617d5a5a68bed86e 
+Importing 'GUID: a02a7d8c237544f1962732b55a9aebf1 - Path: Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile Overlay.shader' with importer (ShaderImporter)
+Launched and connected shader compiler UnityShaderCompiler.exe after 0.02 seconds
+Imported 'GUID: a02a7d8c237544f1962732b55a9aebf1' -> (Import Result ID: '617718b13e88095a219b494dcb2c76fd') in 0.088 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=9da4d99d64ee918f939dd52f68d68a92 DependenciesID=6b6db631e6c49f8e14ca7a82c409f1ee StaticDependenciesID=aba77a95c07a63c3eb5d7edd7ecbb2e4 
+Importing 'GUID: 0178fcb869bafef4690d177d31d17db8 - Path: Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile-2-Pass.shader' with importer (ShaderImporter)
+Imported 'GUID: 0178fcb869bafef4690d177d31d17db8' -> (Import Result ID: '9e78cac253667ac6dc8d8c8d838ee5c8') in 0.007 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=62f4ea8677021feb82c75c34d858f4ff DependenciesID=d1d040f5d52105844ceac06e8418f450 StaticDependenciesID=b395f17e22b97e232decd98d1446bb37 
+Importing 'GUID: 128e987d567d4e2c824d754223b3f3b0 - Path: Assets/TextMesh Pro/Shaders/TMP_Bitmap.shader' with importer (ShaderImporter)
+Imported 'GUID: 128e987d567d4e2c824d754223b3f3b0' -> (Import Result ID: '76f3a659a19a0cf625d077dd8beaa0dc') in 0.006 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=e197bf0ef6881c359f093776a069e9f6 DependenciesID=632a9c1b0cb52f2191a9199e389a3005 StaticDependenciesID=a6bdefdff2bc423c1ea0bb27b11a69f4 
+Importing 'GUID: 14eb328de4b8eb245bb7cea29e4ac00b - Path: Assets/TextMesh Pro/Shaders/TMP_SDF SSD.shader' with importer (ShaderImporter)
+Imported 'GUID: 14eb328de4b8eb245bb7cea29e4ac00b' -> (Import Result ID: '9d1c034cd60eb20500bd81e9c2a33f72') in 0.007 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=24e814dc0e0557731ff9963a59dc337e DependenciesID=af591f02aad7070493dd98214f469613 StaticDependenciesID=0dc21b5bf94efb15c2ef9e7d861fcd75 
+Importing 'GUID: 85187c2149c549c5b33f0cdb02836b17 - Path: Assets/TextMesh Pro/Shaders/TMP_SDF-Surface-Mobile.shader' with importer (ShaderImporter)
+Imported 'GUID: 85187c2149c549c5b33f0cdb02836b17' -> (Import Result ID: '1a12ba43fe7531631d67a087864947d4') in 0.172 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=9b926ee88c9f56485fa35fed374e7b79 DependenciesID=afaec5ff4a78f7d0c8b9e7a994c23ac2 StaticDependenciesID=fa4371816394caa72e816ac76871b906 
+Importing 'GUID: b5ab6cb89ffa7004ca59c01dddd06493 - Path: Assets/TextMesh Pro/Shaders/TMP_SDF SpaceWarp.shader' with importer (ShaderImporter)
+Imported 'GUID: b5ab6cb89ffa7004ca59c01dddd06493' -> (Import Result ID: '15424c5a5a12f9544f348e3c7b5021c4') in 0.011 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=4256d4b398ef916e75c777fbbb041640 DependenciesID=70f9db27bd187285eaf52bbe5561c8e4 StaticDependenciesID=2fde26cb22fc85ccc5f83236b6419736 
+Importing 'GUID: f7ada0af4f174f0694ca6a487b8f543d - Path: Assets/TextMesh Pro/Shaders/TMP_SDF-Surface.shader' with importer (ShaderImporter)
+Imported 'GUID: f7ada0af4f174f0694ca6a487b8f543d' -> (Import Result ID: 'cd364eb9782b4bc0256cb31dfca3bb02') in 0.297 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=a961bbf4be07caabcd2847046a94400a DependenciesID=6c60fcef4b828c602ad6fa9769a81fe7 StaticDependenciesID=ede61b4875151285d735658afc2beda0 
+Importing 'GUID: 48bb5f55d8670e349b6e614913f9d910 - Path: Assets/TextMesh Pro/Shaders/TMP_Bitmap-Custom-Atlas.shader' with importer (ShaderImporter)
+Imported 'GUID: 48bb5f55d8670e349b6e614913f9d910' -> (Import Result ID: '53e18e9d40a5267875697e05869c3920') in 0.008 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=237503f7db9b7abc10ec21e6170758a9 DependenciesID=2964a4225bb08a99aaa60dc28c5b899b StaticDependenciesID=70ad083497d642b308f90f2efa474f10 
+Importing 'GUID: 68e6db2ebdc24f95958faec2be5558d6 - Path: Assets/TextMesh Pro/Shaders/TMP_SDF.shader' with importer (ShaderImporter)
+Imported 'GUID: 68e6db2ebdc24f95958faec2be5558d6' -> (Import Result ID: '941f432a88b96f0d53afad78e31adcbc') in 0.008 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=f8cfd4e4a874e8c54e8729747e2f34b6 DependenciesID=08b23c727455ef452e3f4011befe8726 StaticDependenciesID=e215a09018cd2c721b4761806dddceb5 
+Importing 'GUID: c8d12adcee749c344b8117cf7c7eb912 - Path: Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile SSD.shader' with importer (ShaderImporter)
+Imported 'GUID: c8d12adcee749c344b8117cf7c7eb912' -> (Import Result ID: 'adecf61f7079c8ee6515a7c8347c9d2e') in 0.010 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=ccb58e7d4a5386aabd38761a30533511 DependenciesID=d95e4a82b25418f777ff38c5ee7c179a StaticDependenciesID=a8ec54940a758547332134bba24516f2 
+Importing 'GUID: 2ae3f84ba70f31a448850bf95ca45125 - Path: Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile SpaceWarp.shader' with importer (ShaderImporter)
+Imported 'GUID: 2ae3f84ba70f31a448850bf95ca45125' -> (Import Result ID: '7248fa58970a11025d08491c31cbb7b8') in 0.008 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=f797bbab309d78e7c20de83009c727ca DependenciesID=2547801a83018e0331f774aa6e438aef StaticDependenciesID=4f83f5324df22500632cf99be9dc5bcd 
+Importing 'GUID: 5c6f31a5a80ebc04f8bcfdeed8327fe1 - Path: Assets/TextMesh Pro/Shaders/TMP_SDF SSD SpaceWarp.shader' with importer (ShaderImporter)
+Imported 'GUID: 5c6f31a5a80ebc04f8bcfdeed8327fe1' -> (Import Result ID: '7478fa0ce7ab1fda0d3eeebb0dff0b6e') in 0.008 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=6e3cc1be0a24451c37af164d1dd1fe58 DependenciesID=8554903b1f0f79bdc6ff7b23dffd1a35 StaticDependenciesID=52f1d86df3477967f7f0acda294b07fc 
+Importing 'GUID: bc1ede39bf3643ee8e493720e4259791 - Path: Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile Masking.shader' with importer (ShaderImporter)
+Imported 'GUID: bc1ede39bf3643ee8e493720e4259791' -> (Import Result ID: '479f849cf1f4650efafcdd532fc061a5') in 0.006 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=e170b98ca7f76161218af28c7bb7e2ed DependenciesID=9c4a0190eef41a9570a4eb76c795034b StaticDependenciesID=b7e7b1c769b03bfc0e25022489e2e07e 
+Importing 'GUID: dd89cf5b9246416f84610a006f916af7 - Path: Assets/TextMesh Pro/Shaders/TMP_SDF Overlay.shader' with importer (ShaderImporter)
+Imported 'GUID: dd89cf5b9246416f84610a006f916af7' -> (Import Result ID: '9422b6eb683c38b20183ecbe1d508f69') in 0.007 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=6f0bf85cd711871e7cd810865d75d69f DependenciesID=d41d6695f2e08e830386a337c4d0e4dd StaticDependenciesID=8a6fb65dd4b0639a26516685b0cd6348 
+Importing 'GUID: 1e3b057af24249748ff873be7fafee47 - Path: Assets/TextMesh Pro/Shaders/TMP_Bitmap-Mobile.shader' with importer (ShaderImporter)
+Imported 'GUID: 1e3b057af24249748ff873be7fafee47' -> (Import Result ID: '1ea4d4cb5ee38a6dfdbd887881e8a809') in 0.018 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=e24c245dbab5776d092015d4be5153ac DependenciesID=36a14573ccad04e6c07465cd6d1f75ad StaticDependenciesID=b204e391030d8532ffc7155a07de0775 
+Importing 'GUID: fe393ace9b354375a9cb14cdbbc28be4 - Path: Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile.shader' with importer (ShaderImporter)
+Imported 'GUID: fe393ace9b354375a9cb14cdbbc28be4' -> (Import Result ID: '5acb3639415c6731750eefefb5de3e41') in 0.006 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=4e1bca89916680db85a21e7c9b6f4858 DependenciesID=929125004de7cb73a976717741c8cdf9 StaticDependenciesID=99167ffab2029c66ef3719f7ab4710df 
+Importing 'GUID: 2f52e8cb070aaf94289b130df84e2882 - Path: Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile SSD SpaceWarp.shader' with importer (ShaderImporter)
+Imported 'GUID: 2f52e8cb070aaf94289b130df84e2882' -> (Import Result ID: 'ebad92ca5dc7e347e0a65fbd15dc7486') in 0.010 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=94737448964a3ce8b1d9bdc9807e6184 DependenciesID=e711791811e0a4634c139cd7bf6d7097 StaticDependenciesID=f952afa11168b2eda24140e60a543224 
+Importing 'GUID: cf81c85f95fe47e1a27f6ae460cf182c - Path: Assets/TextMesh Pro/Shaders/TMP_Sprite.shader' with importer (ShaderImporter)
+Imported 'GUID: cf81c85f95fe47e1a27f6ae460cf182c' -> (Import Result ID: 'd1b045d22a21c74b7c8623968e614d19') in 0.008 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=3375e2ed83fc1770e59c778527622495 DependenciesID=92349f513a7c11f7dd32433780fa6a1c StaticDependenciesID=0a2b64f4bb1ca0ce9dbb24e73b8ef954 
+Importing 'GUID: e73a58f6e2794ae7b1b7e50b7fb811b0 - Path: Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF - Drop Shadow.mat' with importer (NativeFormatImporter)
+Imported 'GUID: e73a58f6e2794ae7b1b7e50b7fb811b0' -> (Import Result ID: '22351b6fe615ff23095778099322d553') in 0.012 seconds [static dependencies only]. Details - ImportResultOutputID=c428cf535d72a5be5785afed635f9e54 DependenciesID=dcbdaa5568a5a5e02c3699aa51c51fad StaticDependenciesID=b2f246f6eeb574b51ca16791cd3972f5 
+Importing 'GUID: 79459efec17a4d00a321bdcc27bbc385 - Path: Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF - Outline.mat' with importer (NativeFormatImporter)
+Imported 'GUID: 79459efec17a4d00a321bdcc27bbc385' -> (Import Result ID: 'ba50dd45a61d873a1b376c7fa2c4af4f') in 0.001 seconds [static dependencies only]. Details - ImportResultOutputID=2682b122d46e1a6b6bf23e29c4026251 DependenciesID=380f614febc0662e12e88e0f917496d3 StaticDependenciesID=41b6999c542dd9794842c3aefa332423 
+Serialized file "Assets/TextMesh Pro/Fonts/LiberationSans.ttf.meta" contains a TrueTypeFontImporter object at version 2, below the supported minimum (4). Open and re-save the file to upgrade.
+Importing 'GUID: e3265ab4bf004d28a9537516768c1c75 - Path: Assets/TextMesh Pro/Fonts/LiberationSans.ttf' with importer (TrueTypeFontImporter)
+Imported 'GUID: e3265ab4bf004d28a9537516768c1c75' -> (Import Result ID: '68217ccbe3c1972e3f47f1443437ee9b') in 0.345 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=6359cbb47b5005d30e79887d086d7686 DependenciesID=286f7725f5a108b686e13e1390035ced StaticDependenciesID=9cb9c18831ae635933df6326b5ae3140 
+Importing 'GUID: f952c082cb03451daed3ee968ac6c63e - Path: Assets/TextMesh Pro/Resources/Style Sheets/Default Style Sheet.asset' with importer (NativeFormatImporter)
+Imported 'GUID: f952c082cb03451daed3ee968ac6c63e' -> (Import Result ID: 'ac651d7984c68288d0e69f56e30e8f0f') in 0.002 seconds [static dependencies only]. Details - ImportResultOutputID=a0ece0a9c498454841a18af31b0b9a41 DependenciesID=8d596c754299580c48537dd80955af32 StaticDependenciesID=24a632da1a35e992125fdb41a5f62bad 
+Importing 'GUID: 2e498d1c8094910479dc3e1b768306a4 - Path: Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF - Fallback.asset' with importer (NativeFormatImporter)
+Imported 'GUID: 2e498d1c8094910479dc3e1b768306a4' -> (Import Result ID: '594767e065be67de7511a036a7f9e94d') in 0.017 seconds [static dependencies only]. Details - ImportResultOutputID=15c8c079d336d28f621b2cb41a27d1c5 DependenciesID=2a1087a6e13911eb3b7149f35fd2a528 StaticDependenciesID=b39e9398ebabaead3374994a6a0f6822 
+Importing 'GUID: 3f5b5dff67a942289a9defa416b206f3 - Path: Assets/TextMesh Pro/Resources/TMP Settings.asset' with importer (NativeFormatImporter)
+Imported 'GUID: 3f5b5dff67a942289a9defa416b206f3' -> (Import Result ID: '8ebe0fb86c15ad9d1e3fe8fe34aad3a5') in 0.010 seconds [static dependencies only]. Details - ImportResultOutputID=603efaa7f5869716d3b798bcf98e4051 DependenciesID=bb34636286dc8c40060ed25abb654566 StaticDependenciesID=44806fb80757889a50693f4eb230ac07 
+Importing 'GUID: 8f586378b4e144a9851e7b34d9b748ee - Path: Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF.asset' with importer (NativeFormatImporter)
+Imported 'GUID: 8f586378b4e144a9851e7b34d9b748ee' -> (Import Result ID: '1299350bea1bf08c888bdf4449f30694') in 0.002 seconds [static dependencies only]. Details - ImportResultOutputID=cbfa3f1a3614d2631609046721426d07 DependenciesID=50ba76ff15b26facb63710723173c22d StaticDependenciesID=1473ac5895a2f6d44b30ac155258162f 
+Importing 'GUID: d82c1b31c7e74239bff1220585707d2b - Path: Assets/TextMesh Pro/Resources/LineBreaking Leading Characters.txt' with importer (TextScriptImporter)
+Imported 'GUID: d82c1b31c7e74239bff1220585707d2b' -> (Import Result ID: 'ae47c18b96fcb81aa9c2ce84d6069478') in 0.001 seconds [static dependencies only]. Details - ImportResultOutputID=accbd916521184ba52956bf5a3d569e8 DependenciesID=be87e060d2bf568c99219215b0d15428 StaticDependenciesID=eab78316816044ef656b5d8cdaf1f3fa 
+Importing 'GUID: fade42e8bc714b018fac513c043d323b - Path: Assets/TextMesh Pro/Resources/LineBreaking Following Characters.txt' with importer (TextScriptImporter)
+Imported 'GUID: fade42e8bc714b018fac513c043d323b' -> (Import Result ID: 'e70f5531d92f367a097dfb0a0a2f59e0') in 0.001 seconds [static dependencies only]. Details - ImportResultOutputID=c8e4cb8494a571806026f46ac8e51867 DependenciesID=b68b3a300b7b57863a818365947d2d80 StaticDependenciesID=e2cd1f8fe0c327e1314ed548f89a1e0a 
+Importing 'GUID: 6e59c59b81ab47f9b6ec5781fa725d2c - Path: Assets/TextMesh Pro/Fonts/LiberationSans - OFL.txt' with importer (TextScriptImporter)
+Imported 'GUID: 6e59c59b81ab47f9b6ec5781fa725d2c' -> (Import Result ID: 'f4cfd38c40ddfe40e1882ffbe2b82743') in 0.001 seconds [static dependencies only]. Details - ImportResultOutputID=a7cf72e10b5334f76bceabe6ce29cc32 DependenciesID=ee3690583f4188d956a910e55c119296 StaticDependenciesID=cc9d7fc8aa195c5d30db41d4d39ad4d3 
+Launched and connected shader compiler UnityShaderCompiler.exe after 0.02 seconds
+
+Asset Pipeline Refresh (id=06b7a83fa7d69b440ab5097aebf5e03d): Total: 1.328 seconds - Initiated by RefreshV2(ForceSynchronousImport)
+	(Values over 0.05ms)
+	Summary:
+		Imports: total=43 (actual=43, local cache=0, cache server=0)
+		Asset DB Process Time: managed=3 ms, native=1210 ms
+		Asset DB Callback time: managed=53 ms, native=60 ms
+		Scripting: domain reloads=0, domain reload time=0 ms, compile time=0 ms, other=0 ms
+		Project Asset Count: scripts=332, non-scripts=156
+		Asset File Changes: new=43, changed=43, moved=0, deleted=0
+		Scan Filter Count: 0
+	InvokePackagesCallback: 0.688ms
+	ApplyChangesToAssetFolders: 0.085ms
+	Scan: 62.727ms
+	Collect global state as custom dependencies: 0.557ms
+	OnSourceAssetsModified: 12.522ms
+	CategorizeAssets: 0.372ms
+	ImportOutOfDateAssets: 1146.005ms (0.840ms without children)
+		ImportManagerImport: 1144.748ms (2.428ms without children)
+			UpdateCategorizedAssets: 0.267ms
+		UnloadImportedAssets: 0.204ms
+		ImportSchedulerStart: 0.158ms
+	PostProcessAllAssets: 100.301ms
+		ShaderAssetModifiedCallback 46.582ms
+		VersionControlSettings.HiddenFilePostprocess 0.384ms
+		ComputeShaderImportPostprocess 0.113ms
+		RaytracingShaderImportPostprocess 0.071ms
+		BlockShaderImporter.PostprocessAllAssets 0.058ms
+		PostProcessCallbackCreateDeferredMaterials 0.055ms
+		MonoPostProcessAllAssets: 52.326ms
+			TMPro_TexturePostProcessor.OnPostprocessAllAssets 43.389ms
+			AssetPostprocessor.OnPostprocessAllAssets 7.583ms
+			AssetChangedListener.OnPostprocessAllAssets 0.460ms
+			TextAssetPostProcessor.OnPostprocessAllAssets 0.251ms
+			SyncVS.PostprocessSyncProject 0.107ms
+	PostAssetChangesProfiler: 0.877ms
+	UnloadStreamsBegin: 1.179ms
+	PersistCurrentRevisions: 0.127ms
+	Untracked: 2.379ms
+
+Asset Pipeline Refresh (id=749923687f6053c418bb8b309837ac23): Total: 0.027 seconds - Initiated by RefreshV2(ForceSynchronousImport)
+Launched and connected shader compiler UnityShaderCompiler.exe after 0.03 seconds
+Asset Pipeline Refresh (id=a96526e2a9d81ca44bc186e9ae939c66): Total: 0.003 seconds - Initiated by RefreshV2(NoUpdateAssetOptions)
+TMP_RESOURCES_IMPORTED TMP Essential Resources
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+LazyKickers.Editor.TmpResourceInstaller:Completed (string) (at Assets/Editor/ProjectBootstrap/TmpResourceInstaller.cs:27)
+UnityEditor.AssetDatabase:Internal_CallImportPackageCompleted (string)
+
+(Filename: Assets/Editor/ProjectBootstrap/TmpResourceInstaller.cs Line: 27)
+
+MonoPathRemapper: Attempts to remap: 7484; Successful remaps: 966
+Launched and connected shader compiler UnityShaderCompiler.exe after 0.02 seconds
+Launched and connected shader compiler UnityShaderCompiler.exe after 0.02 seconds
+Launched and connected shader compiler UnityShaderCompiler.exe after 0.02 seconds
+Launched and connected shader compiler UnityShaderCompiler.exe after 0.03 seconds
+Launched and connected shader compiler UnityShaderCompiler.exe after 0.03 seconds
+Launched and connected shader compiler UnityShaderCompiler.exe after 0.02 seconds
+Launched and connected shader compiler UnityShaderCompiler.exe after 0.02 seconds
+Launched and connected shader compiler UnityShaderCompiler.exe after 0.01 seconds
+Launched and connected shader compiler UnityShaderCompiler.exe after 0.02 seconds
+Launched and connected shader compiler UnityShaderCompiler.exe after 0.01 seconds
+Launched and connected shader compiler UnityShaderCompiler.exe after 0.02 seconds
+Launched and connected shader compiler UnityShaderCompiler.exe after 0.01 seconds
+Launched and connected shader compiler UnityShaderCompiler.exe after 0.01 seconds
+Launched and connected shader compiler UnityShaderCompiler.exe after 0.01 seconds
+Launched and connected shader compiler UnityShaderCompiler.exe after 0.01 seconds
+Launched and connected shader compiler UnityShaderCompiler.exe after 0.02 seconds
+Launched and connected shader compiler UnityShaderCompiler.exe after 0.01 seconds
+Serialized file version minimum: 23, current 23
+Curl error 42: Callback aborted
+Pipeline Server stopped
+Killing ADB server in 2.0920097 seconds.
+[Physics::Module] Cleanup current backend.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input Polling Thread exited.
+Input System module state changed to: Shutdown.
+[Licensing::IpcConnector] LicenseClient-einn-1.19.0-notifications channel disconnected successfully.
+[Licensing::IpcConnector] LicenseClient-einn-1.19.0 channel disconnected successfully.
+Lingering sessions upon destruction of worker manager
+Unity Data Store service was successfully shut down
+UDS shutting down local client system
+AcceleratorClientConnectionCallback - disconnected - :0
+Cleanup mono
+CodeReloadManager destroyed
+VBCSCompilerPreWarmer: requested VBCSCompiler shutdown
+Checking for leaked weakptr:
+  Found no leaked weakptrs.
+[Package Manager] Server process was shutdown
+##utp:{"type":"MemoryLeaks","version":2,"phase":"Immediate","time":1794838065939,"processId":67148,"allocatedMemory":11761067,"memoryLabels":[{"Default":208791},{"Permanent":15516},{"NewDelete":69839},{"Thread":4198064},{"Manager":35293},{"VertexData":8},{"Geometry":824},{"Texture":24},{"Shader":852685},{"Material":132},{"GfxDevice":55968},{"Animation":952},{"Audio":1272},{"Font":350245},{"FreeType":6868},{"FontEngine":736},{"Physics":1970},{"Physics2D":16},{"Serialization":17144},{"Input":42840},{"JobScheduler":264},{"TextLib":280},{"Mono":48},{"ScriptingNativeRuntime":1307568},{"BaseObject":43024},{"Resource":1444},{"Renderer":2504},{"Transform":4781},{"File":4424},{"WebCam":616},{"Culling":32},{"Terrain":11442},{"Wind":24},{"STL":40},{"String":477278},{"StaticString":3808},{"Utility":2675350},{"Curl":2559},{"PoolAlloc":2168},{"AI":80},{"TypeTree":18701},{"ScriptManager":12688},{"CodeReload":448},{"RuntimeInitializeOnLoadManager":64},{"Sprites":102},{"SpriteAtlas":120},{"GI":7816},{"Director":8296},{"CloudService":7152},{"WebRequest":672},{"VR":49650},{"SceneManager":608},{"Video":64},{"LazyScriptCache":32},{"Camera":729},{"Secure":2377},{"SerializationCache":9256},{"APIUpdating":10320},{"Subsystems":336},{"VirtualTexturing":57888},{"StaticSafetyDebugInfo":278528},{"Analytics":960},{"Hierarchy":1188},{"UIElements":40},{"CoreStats":14536},{"Identifiers":7152},{"EntityIdStore":33088},{"Gui":128},{"EditorUtility":123258},{"VersionControl":8},{"Undo":931},{"AssetDatabase":658356},{"AssetImporter":40},{"EditorGi":328},{"UnityConnect":40465},{"Upm":1912},{"UpmDiagnostics":8},{"AssetCompliance":96},{"DrivenProperties":72},{"LocalIPC":217},{"ProfilerEditor":9746},{"CoreBusinessMetrics":3618},{"Windowing":456},{"Licensing":1632},{"AssetReference":32},{"IPCStream":32}]}
