@@ -90,6 +90,7 @@ namespace LazyKickers.UI
             if(ModeM5){game.Session.PrestigeChanged+=SnapshotPrestige;game.Session.ResultConfirmed+=SnapshotResult;}
             if(ModeM6)game.Session.OfflineSettled+=OnM6Settlement;
             if(ModeM7)ProfileHost.Instance.gameObject.AddComponent<QaMenuSweep>().Initialize(game);
+            if(QaPurchasePolicy.Requested!=null)game.gameObject.AddComponent<QaPurchasePolicy>().Initialize(game);
         }
         void Update()
         {
@@ -101,6 +102,7 @@ namespace LazyKickers.UI
             if(!capturedFirst && game.Session.State.lifetimeTD>initialTD)
             {capturedFirst=true;StartCoroutine(CaptureAfterUiRefresh("first-td.png"));}
             if(HourMode){UpdateHour();return;}
+            if(QaPurchasePolicy.Requested!=null)return;
             if(ModeM7)return;
             if(ModeM2){UpdateM2();return;}
             if(ModeM3){UpdateM3();return;}

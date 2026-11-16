@@ -84,6 +84,7 @@ namespace LazyKickers.UI
                 {
                     if(game.Session.OfflineResultReady)yield return Press("CloseOffline");else yield return null;
                 }
+                if(game.Session.Paused)yield return Press("Resume");
                 Check(game.Simulation.AgentCount==200&&game.Simulation.DefenseCount==30,"Expected maximum roster/defense UI fixture");
                 Check(game.Session.State.coins>8_000_000_000_000_000,"Expected near-cap money UI fixture");
                 yield return Capture("maximum-playing");
