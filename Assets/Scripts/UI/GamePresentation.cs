@@ -59,7 +59,7 @@ namespace LazyKickers.UI
             verificationPrefix=config.verificationLabel==null?"":"短縮検証｜";
 #if UNITY_EDITOR || LAZYKICKERS_QA
             if(QaPerformance.Requested)verificationPrefix="性能検証｜";
-            else if(Array.IndexOf(Environment.GetCommandLineArgs(),"-qaM7MaxUi")>=0)verificationPrefix="構成検証｜";
+            else if(Array.IndexOf(Environment.GetCommandLineArgs(),"-qaM7MaxUi")>=0||Array.IndexOf(Environment.GetCommandLineArgs(),"-qaM7Polish")>=0)verificationPrefix="構成検証｜";
 #endif
             Session=session ?? throw new ArgumentNullException(nameof(session));
             Clock=new SimulationClock(config.rules);Clock.SetPaused(Session.Paused); step=Session.Step; ui=new UiFactory();
@@ -158,7 +158,7 @@ namespace LazyKickers.UI
             var card=ui.FlowCard("Role"+role,parent,460);
             roleLabels.Add(ui.Label(card,"",28,new Vector2(.18f,.52f),new Vector2(.98f,.98f)));
             ui.Icon(card,role,new Vector2(.02f,.80f),new Vector2(.16f,.96f));
-            void Open(){if(Blocked)return;roleExpanded[role]=true;card.GetComponent<UnityEngine.UI.LayoutElement>().preferredHeight=720;Refresh();}
+            void Open(){if(Blocked)return;roleExpanded[role]=true;card.GetComponent<UnityEngine.UI.LayoutElement>().preferredHeight=920;Refresh();}
             var info=MainButton(card,"RoleInfo"+role,"説明",new Vector2(.02f,.54f),new Vector2(.16f,.74f),Open);
             info.gameObject.AddComponent<FocusExplanation>().Open=Open;
             PurchaseButton(card,"Hire"+role,PurchaseKind.Hire,role,new Vector2(.03f,.27f),new Vector2(.97f,.50f));
@@ -293,8 +293,20 @@ namespace LazyKickers.UI
             }
             if(!s.roleUnlocked[role])text+=$"\nL{c.roles[role].unlockLeague}入場で解放";
             if(role>=2&&s.roleUnlocked[2]&&s.roleUnlocked[3]&&(s.paidHires[2]==0||s.paidHires[3]==0))text+="\nパスにはQBとWRが各1人必要";
-            if(roleExpanded[role])text+="\n\n"+(role==0?"球を受け取り右端でTD。\n強化で速さと突破率が上がります。":role==1?"近い守備をブロックして道を開けます。\n強化で移動と封鎖時間が向上します。":role==2?"空いているWRへ投球します。\n強化で距離が増え、再投球が早まります。":"捕球後に右端へ走ってTD。\n強化で速さと捕球率が上がります。");
+            if(roleExpanded[role])
+            {
+                text+="\n\n"+(role==0?"球を受け取り右端でTD。\n強化で速さと突破率が上がります。":role==1?"近い守備をブロックして道を開けます。\n強化で移動と封鎖時間が向上します。":role==2?"空いているWRへ投球します。\n強化で距離が増え、再投球が早まります。":"捕球後に右端へ走ってTD。\n強化で速さと捕球率が上がります。");
+                text+="\n"+PurchaseExplanation(PurchaseKind.Hire,role,"増員")+"\n"+PurchaseExplanation(PurchaseKind.Upgrade,role,"強化");
+            }
             return text;
+        }
+        string PurchaseExplanation(PurchaseKind kind,int index,string verb)
+        {
+            var q=Session.Economy.Quote(Session.State,kind,index,amount);
+            if(q.reason==PurchaseReason.Locked)return verb+"：L"+Simulation.Config.roles[index].unlockLeague+"入場で解放";
+            if(q.reason==PurchaseReason.Limit)return verb+"：MAX（上限）";
+            if(q.reason==PurchaseReason.Insufficient)return verb+$"：不足 {q.nextCost-Session.State.coins:N0}コイン";
+            return verb+"：購入できます";
         }
         public void SetPaused(bool paused)
         {

@@ -1,4 +1,4 @@
-param([string]$BuildNumber='M5.2',[string]$ProfileTag=('M5-'+[DateTime]::UtcNow.ToString('yyyyMMddHHmmss')),[ValidateSet('Normal','Minimized')][string]$WindowStyle='Normal')
+param([string]$BuildNumber='M5.2',[string]$ProfileTag=('M5-'+[DateTime]::UtcNow.ToString('yyyyMMddHHmmss')),[ValidateSet('Normal','Minimized')][string]$WindowStyle='Normal',[switch]$Ui150)
 $ErrorActionPreference='Stop'
 if($BuildNumber -notmatch '^M[57]\.\d+$' -or $ProfileTag -notmatch '^M5-[0-9]{14}$'){throw 'Invalid validation identifier'}
 $taskRoot=Split-Path -Parent $PSScriptRoot
@@ -10,6 +10,7 @@ Copy-Item -LiteralPath (Join-Path $taskRoot 'Assets\Resources\Data\game-config.j
 $log=Join-Path $evidence 'player.log';$screens=Join-Path $evidence 'screens'
 New-Item -ItemType Directory -Path $screens | Out-Null
 $arguments=@('-screen-width','1280','-screen-height','720','-screen-fullscreen','0','-qaM5','-qaShortLeagues','-qaStart','-qaProfile',$ProfileTag,'-qaEvidenceDirectory',$screens,'-logFile',$log)
+if($Ui150){$arguments+='-qaM5Ui150'}
 $playerProcess=Start-Process -FilePath $executable -ArgumentList $arguments -WindowStyle $WindowStyle -PassThru
 $record=[ordered]@{build=$BuildNumber;profileTag=$ProfileTag;pid=$playerProcess.Id;windowStyle=$WindowStyle;startedUtc=[DateTime]::UtcNow.ToString('o');input='automatic normal UI events';seed=1;fixture='all league goals 1 TD / 1 coin; defense counts 0; production master unchanged; boundary progression only';log=$log}
 Write-Output ('PLAYER_STARTED pid='+$playerProcess.Id+' evidence='+$evidence)

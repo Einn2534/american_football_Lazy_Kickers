@@ -79,6 +79,7 @@ namespace LazyKickers.UI
         }
         IEnumerator Run()
         {
+            if(Array.IndexOf(Environment.GetCommandLineArgs(),"-qaM7Polish")>=0){yield return Polish();yield break;}
             bool maximum=Array.IndexOf(Environment.GetCommandLineArgs(),"-qaM7MaxUi")>=0;
             if(maximum)
             {
@@ -112,6 +113,11 @@ namespace LazyKickers.UI
             Check(game.Simulation.Tick>tick+20,"Records screen did not continue normal simulation");yield return Capture("records-150");yield return Traverse();
             yield return Press("CloseUtility");yield return Press("OpenHelp");yield return Capture("help-150");yield return Traverse();yield return Press("CloseUtility");
             yield return Press("Resume");yield return Press("TeamTab");yield return Capture("team-150");yield return Traverse();
+            for(int role=0;role<4;role++)
+            {
+                var info=GameObject.Find("RoleInfo"+role);EventSystem.current.SetSelectedGameObject(info);UiNavigation.Reveal(info.transform);
+                yield return Capture("role"+role+"-focus-150");
+            }
             yield return Press("EquipmentTab");yield return Capture("equipment-150");yield return Traverse();
             yield return Press("LeagueTab");yield return Capture("league-150");yield return Traverse();
             yield return Press("Pause");
@@ -128,6 +134,38 @@ namespace LazyKickers.UI
             yield return Press("TitleCredits");yield return Capture("title-credits");yield return Traverse();yield return Press("CloseTitleInformation");
             File.WriteAllText(Path.Combine(directory,"sweep-result.json"),"{\"failures\":"+failures+",\"unscriptedInputs\":"+unscriptedInputs+",\"input\":\"normal UI events; not physical input\"}");
             Debug.Log("QA_MENU_SWEEP_COMPLETE failures="+failures+" unscriptedInputs="+unscriptedInputs);Click("Quit");
+        }
+        IEnumerator FocusRole(int role)
+        {
+            var info=GameObject.Find("RoleInfo"+role);EventSystem.current.SetSelectedGameObject(info);UiNavigation.Reveal(info.transform);
+            yield return Capture("role"+role+"-focus-150");
+        }
+        IEnumerator Polish()
+        {
+            while(game.Session.OfflineActive)
+            {if(game.Session.OfflineResultReady)yield return Press("CloseOffline");else yield return null;}
+            if(game.Session.Paused)yield return Press("Resume");
+            var s=game.Session.State;long beforeIncome=s.lifetimeIncome,beforeCoins=s.coins;
+            Check(s.currentLeague==3&&s.paidHires[2]==1&&s.paidHires[3]==0&&s.levels[4]==30&&s.tutorialAllSkipped,"Expected explicit stock/QB-only boundary fixture");
+            yield return Press("Pause");yield return Press("OpenSettings");
+            yield return Press("CycleResolution");yield return Press("CycleResolution");yield return Press("CycleUiScale");yield return Press("CycleUiScale");
+            yield return Press("CloseSettings");yield return Press("Resume");
+            double deadline=game.WallSeconds+15;
+            while(game.Simulation.Supply.Inventory<50&&game.WallSeconds<deadline)yield return null;
+            Check(game.Simulation.Supply.Inventory==50&&s.passAttempts==0,"Stock must fill without QB consuming a ball when no WR exists");
+            var rack=GameObject.Find("SupplyStock");Check(rack!=null&&rack.GetComponentsInChildren<UnityEngine.UI.Image>().Length==9,"Expected rack plus exactly eight stock balls");
+            yield return Capture("stock-full-150");yield return FocusRole(2);yield return FocusRole(3);
+            yield return Press("OpenAmounts");yield return Capture("amounts-150");yield return Press("CloseUtility");
+            yield return Press("Hire3");yield return Press("Hire1");
+            Check(s.paidHires[3]==1&&s.paidHires[1]==1,"Ordinary WR/OL purchases did not commit");
+            long expectedSpent=game.Simulation.Config.roles[3].prices[0]+game.Simulation.Config.roles[1].prices[0];
+            deadline=game.WallSeconds+90;
+            while((s.catches==0||s.roleTD[3]==0)&&game.WallSeconds<deadline)yield return null;
+            Check(s.passAttempts>0&&s.catches>0&&s.roleTD[3]>0,"QB/WR pair did not produce a real pass, catch and WR TD");
+            Check(s.coins==beforeCoins+s.lifetimeIncome-beforeIncome-expectedSpent&&s.lifetimeOfflineIncome==0,"Polish scenario wallet/income/purchase mismatch");
+            yield return Capture("pair-playing-150");yield return Press("Pause");yield return Capture("final-pause");
+            File.WriteAllText(Path.Combine(directory,"sweep-result.json"),"{\"failures\":"+failures+",\"unscriptedInputs\":"+unscriptedInputs+",\"fixture\":\"explicit L3 QB-only/supply30 boundary; normal clock and prices\"}");
+            Debug.Log("QA_MENU_SWEEP_COMPLETE failures="+failures+" unscriptedInputs="+unscriptedInputs);Click("QuitGame");
         }
     }
 }

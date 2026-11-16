@@ -16,3 +16,5 @@
 
 M7.9の初回試行ではMonoのProcess.PrivateMemorySize64/WorkingSet64が0だったため、そのカウンターは測定不能とした。M7.10以降はWindowsの[GetProcessMemoryInfo](https://learn.microsoft.com/en-us/windows/win32/api/psapi/nf-psapi-getprocessmemoryinfo)と[PROCESS_MEMORY_COUNTERS_EX](https://learn.microsoft.com/en-us/windows/win32/api/psapi/ns-psapi-process_memory_counters_ex)を使用する。PrivateUsageはそのプロセスのprivate commit、WorkingSetSizeはworking setとして別々に記録し、0/取得不能は不合格にする。Unity allocated/reserved/Mono/GCの各値も0を許さない。
 
+M7.12のMemoryOnly実行は、OS最小化中も通常の描画・論理進行を継続して1時間のメモリ・有界構造だけを検証する。実描画フレーム数が平均25fps以上であることを追加条件とする。前面p95の合格には使わず、memoryPassとframePassを分け、QA26全体は前面測定が揃うまで未確認とする。
+

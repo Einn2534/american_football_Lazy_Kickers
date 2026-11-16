@@ -119,4 +119,3 @@ namespace LazyKickers.UI
         }
     }
 }
-

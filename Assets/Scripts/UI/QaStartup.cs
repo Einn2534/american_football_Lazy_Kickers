@@ -52,6 +52,7 @@ namespace LazyKickers.UI
         long initialRbTD,initialWrTD;
         bool flightCaptured,mixedCaptured,flightMoveRequested;
         bool finalSeasonDone;
+        bool preparingM5Ui;
         string modalKey;
         double modalReadyAt;
         long lastOfflineSequence=-1;
@@ -88,7 +89,7 @@ namespace LazyKickers.UI
             Directory.CreateDirectory(directory);
             Debug.Log("QA_INITIAL_STATE mode="+(ContinueRequested?"continue":"new")+" coins="+game.Session.State.coins+" paidRB="+game.Session.State.paidHires[0]+" supply="+game.Session.State.levels[4]+" td="+initialTD+" runtimeStock="+game.Simulation.Supply.Inventory);
             if(ContinueRequested)StartCoroutine(CaptureAfterUiRefresh("resumed-initial.png"));
-            if(ModeM5){game.Session.PrestigeChanged+=SnapshotPrestige;game.Session.ResultConfirmed+=SnapshotResult;}
+            if(ModeM5){game.Session.PrestigeChanged+=SnapshotPrestige;game.Session.ResultConfirmed+=SnapshotResult;if(Flag("-qaM5Ui150")){preparingM5Ui=true;StartCoroutine(PrepareM5Ui());}}
             if(ModeM6)game.Session.OfflineSettled+=OnM6Settlement;
             if(ModeM7)ProfileHost.Instance.gameObject.AddComponent<QaMenuSweep>().Initialize(game);
             if(QaPurchasePolicy.Requested!=null)game.gameObject.AddComponent<QaPurchasePolicy>().Initialize(game);
@@ -201,6 +202,7 @@ namespace LazyKickers.UI
         }
         void UpdateM5()
         {
+            if(preparingM5Ui)return;
             if(finalSeasonDone)
             {
                 if(!pauseRequested && game.WallSeconds>=quitAt){pauseRequested=true;quitAt=game.WallSeconds+.3;Invoke("Pause");}
@@ -226,6 +228,13 @@ namespace LazyKickers.UI
             if(state.highestLeague>state.currentLeague && !game.Clock.Paused)
             {TryInvoke("LeagueTab");TryInvoke("MoveLeague"+(state.currentLeague+1));}
             if(game.WallSeconds>=480){Debug.LogError("QA_FAILURE: M5の4シーズン通しが完了しません。");finalSeasonDone=true;quitAt=game.WallSeconds;}
+        }
+        IEnumerator PrepareM5Ui()
+        {
+            foreach(var name in new[]{"Pause","OpenSettings","CycleResolution","CycleResolution","CycleUiScale","CycleUiScale","CloseSettings","Resume"})
+            {Invoke(name);yield return new WaitForSecondsRealtime(.25f);}
+            if(Screen.width!=1280||Screen.height!=720||game.Session.State.settings.uiScale!=150)Debug.LogError("QA_FAILURE: M5 UI150 setup geometry mismatch");
+            preparingM5Ui=false;
         }
         bool ModalReady(string key,string capture)
         {
@@ -338,6 +347,22 @@ namespace LazyKickers.UI
         IEnumerator CaptureAfterUiRefresh(string name,float delay=.3f)
         {
             yield return new WaitForSecondsRealtime(delay);
+            if(ModeM5&&Flag("-qaM5Ui150")&&!preparingM5Ui)
+            {
+                Canvas.ForceUpdateCanvases();var canvas=GameObject.Find("UI").GetComponent<Canvas>();
+                var text=new System.Collections.Generic.List<object>();
+                foreach(var label in canvas.GetComponentsInChildren<TMPro.TextMeshProUGUI>())
+                {
+                    if(string.IsNullOrWhiteSpace(label.text))continue;label.ForceMeshUpdate();
+                    float pixels=label.fontSize*canvas.scaleFactor;
+                    text.Add(new{label.name,label.text,pixels,overflow=label.isTextOverflowing});
+                    if(pixels<17.8f||label.isTextOverflowing)Debug.LogError("QA_FAILURE: M5 text visibility "+label.text);
+                }
+                var selected=UnityEngine.EventSystems.EventSystem.current.currentSelectedGameObject;
+                if(name.StartsWith("confirm-")&&(selected==null||selected.name!="CancelPrestige"))Debug.LogError("QA_FAILURE: Prestige initial focus must be Back");
+                if(Screen.width!=1280||Screen.height!=720||game.Session.State.settings.uiScale!=150)Debug.LogError("QA_FAILURE: M5 capture geometry "+name);
+                File.WriteAllText(Path.Combine(directory,Path.GetFileNameWithoutExtension(name)+"-ui.json"),Newtonsoft.Json.JsonConvert.SerializeObject(new{build=game.Simulation.Config.buildNumber,width=Screen.width,height=Screen.height,uiScale=game.Session.State.settings.uiScale,selected=selected?.name,text},Newtonsoft.Json.Formatting.Indented));
+            }
             ScreenCapture.CaptureScreenshot(Path.Combine(directory,name));Debug.Log("QA_SCREENSHOT path="+Path.Combine(directory,name));
         }
         void OnDestroy(){if(game!=null && ModeM5){game.Session.PrestigeChanged-=SnapshotPrestige;game.Session.ResultConfirmed-=SnapshotResult;}if(game!=null && ModeM6)game.Session.OfflineSettled-=OnM6Settlement;}
