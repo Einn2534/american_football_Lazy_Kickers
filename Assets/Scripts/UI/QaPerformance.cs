@@ -16,13 +16,15 @@ namespace LazyKickers.UI
     {
         static readonly string[] Arguments=Environment.GetCommandLineArgs();
         public static bool Requested=>Array.IndexOf(Arguments,"-qaPerformance")>=0;
+        bool MemoryOnly=>Array.IndexOf(Arguments,"-qaMemoryOnly")>=0;
         readonly double[] frames=new double[1_000_000];
         readonly bool[] foreground=new bool[1_000_000];
         GamePresentation game;FieldEffects effects;string directory;System.Diagnostics.Process process;
         int frameCount,failures,endingPauseFrames;bool measuring,complete,firstTenMinutes;
-        double began,lastFrame,startOnline,nextMemory;long startTD;
+        double began,lastFrame,startOnline,nextMemory;long startTD;int startRendered;
 #if UNITY_STANDALONE_WIN
         [System.Runtime.InteropServices.DllImport("user32.dll")] static extern bool SetForegroundWindow(IntPtr window);
+        [System.Runtime.InteropServices.DllImport("user32.dll")] static extern bool ShowWindow(IntPtr window,int command);
         [System.Runtime.InteropServices.StructLayout(System.Runtime.InteropServices.LayoutKind.Sequential)]
         struct MemoryCounters
         {
@@ -71,8 +73,12 @@ namespace LazyKickers.UI
             if(!WorkloadValid()||game.Session.Paused||game.Session.Frozen||game.Session.SaveError!=null){AbortPreparation("Initial workload conditions not met");yield break;}
 #if UNITY_STANDALONE_WIN
             yield return new WaitForSecondsRealtime(1);process.Refresh();
-            Debug.Log("QA_PERFORMANCE_FOREGROUND_REQUEST handle="+process.MainWindowHandle.ToInt64()+" accepted="+SetForegroundWindow(process.MainWindowHandle));
+            if(MemoryOnly){ShowWindow(process.MainWindowHandle,6);Debug.Log("QA_PERFORMANCE_MEMORY_ONLY background=true frame_acceptance=false");}
+            else Debug.Log("QA_PERFORMANCE_FOREGROUND_REQUEST handle="+process.MainWindowHandle.ToInt64()+" accepted="+SetForegroundWindow(process.MainWindowHandle));
 #endif
+            if(MemoryOnly)yield return new WaitForSecondsRealtime(60);
+            else
+            {
             Debug.Log("QA_PERFORMANCE_WARMUP needs=60_continuous_foreground_seconds initial_focus_click_is_preparation");
             deadline=Time.realtimeSinceStartupAsDouble+300;double quietSince=-1;
             while(quietSince<0||Time.realtimeSinceStartupAsDouble-quietSince<60)
@@ -83,7 +89,9 @@ namespace LazyKickers.UI
                 else if(quietSince<0)quietSince=Time.realtimeSinceStartupAsDouble;
                 yield return null;
             }
+            }
             began=lastFrame=Time.realtimeSinceStartupAsDouble;startOnline=game.Session.State.onlineSeconds;startTD=game.Session.State.lifetimeTD;
+            startRendered=Time.renderedFrameCount;
             nextMemory=0;measuring=true;Debug.Log("QA_PERFORMANCE_BEGIN actualSeconds=3600 frameSeconds=600");
             ScreenCapture.CaptureScreenshot(Path.Combine(directory,"measurement-start.png"));
         }
@@ -103,7 +111,7 @@ namespace LazyKickers.UI
         {
             if(!measuring||complete)return;
             double now=Time.realtimeSinceStartupAsDouble,elapsed=now-began,delta=now-lastFrame;lastFrame=now;
-            if(WindowInput.Active&&Input.anyKeyDown)Fail("unexpected focused input during measurement");
+            if(!MemoryOnly&&WindowInput.Active&&Input.anyKeyDown)Fail("unexpected focused input during measurement");
             if(game.Session.Paused)
             {
                 if(firstTenMinutes&&game.Session.State.champion&&!game.Session.State.seasonResultSeen&&GameObject.Find("EndingContinue")!=null)
@@ -155,7 +163,7 @@ namespace LazyKickers.UI
         IEnumerator Finish(double seconds)
         {
             SampleMemory(seconds);if(GameObject.Find("Pause")?.GetComponent<UnityEngine.UI.Button>().IsInteractable()==true)Click("Pause");yield return new WaitForSecondsRealtime(.3f);
-            File.WriteAllText(Path.Combine(directory,"hour-result.json"),Newtonsoft.Json.JsonConvert.SerializeObject(new{build=game.Simulation.Config.buildNumber,actualSeconds=seconds,onlineSeconds=game.Session.State.onlineSeconds-startOnline,tdAdded=game.Session.State.lifetimeTD-startTD,failures,endingPauseFrames,frameSamples=frameCount,kind="Real elapsed native Player; normal master; max configuration workload fixture, not earned progression"},Newtonsoft.Json.Formatting.Indented));
+            File.WriteAllText(Path.Combine(directory,"hour-result.json"),Newtonsoft.Json.JsonConvert.SerializeObject(new{build=game.Simulation.Config.buildNumber,memoryOnly=MemoryOnly,actualSeconds=seconds,onlineSeconds=game.Session.State.onlineSeconds-startOnline,tdAdded=game.Session.State.lifetimeTD-startTD,renderedFrames=Time.renderedFrameCount-startRendered,failures,endingPauseFrames,frameSamples=frameCount,kind="Real elapsed native Player; normal master; max configuration workload fixture, not earned progression"},Newtonsoft.Json.Formatting.Indented));
             ScreenCapture.CaptureScreenshot(Path.Combine(directory,"one-hour.png"));Debug.Log("QA_PERFORMANCE_COMPLETE failures="+failures+" wall="+seconds+" online="+(game.Session.State.onlineSeconds-startOnline));
             yield return new WaitForSecondsRealtime(.3f);if(GameObject.Find("QuitGame")?.GetComponent<UnityEngine.UI.Button>().IsInteractable()==true)Click("QuitGame");else Application.Quit();
         }

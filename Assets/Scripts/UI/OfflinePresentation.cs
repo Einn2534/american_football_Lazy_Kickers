@@ -73,7 +73,9 @@ namespace LazyKickers.UI
             if(!offlineWasVisible || lastOfflineReady!=Session.OfflineResultReady || lastOfflineError!=Session.SaveError)
             {
                 string reason=q.clockReversed?"時計が戻ったため今回は0コイン。収益を再計測します。":q.paused?"停止状態のため不在報酬は0コインです。":q.rate==0?"変更後の収益を計測中です。今回は0コイン。":"最大8時間、基準収益の50%を加算します。";
-                offlineText.text=(Session.OfflineResultReady?"不在精算を保存しました":"不在精算の保存を待っています")+$"\n対象 {q.eligibleSeconds:F1}秒 / 基準 {q.rate:F3}コイン/秒\n今回 {q.coins:N0}コイン\n{reason}\n"+(Session.OfflineResultReady?"加算済みです。閉じる操作では入金しません。":Session.SaveError??"進行と購入を停止しています。");
+                double elapsed=Math.Max(0,(q.endUtc-q.originUtc).TotalSeconds);
+                string cap=q.paused||q.clockReversed?"停止・時計逆行のため上限判定対象外":elapsed>Simulation.Config.rules.offlineCap?"8時間の上限を適用":"8時間の上限内（上限適用なし）";
+                offlineText.text=(Session.OfflineResultReady?"不在精算を保存しました":"不在精算の保存を待っています")+$"\n経過 {elapsed:F1}秒 / 対象 {q.eligibleSeconds:F1}秒\n{cap} / 効率50%\n基準 {q.rate:F3}コイン/秒 / 今回 {q.coins:N0}コイン\n{reason}\n"+(Session.OfflineResultReady?"加算済みです。閉じる操作では入金しません。":Session.SaveError??"進行と購入を停止しています。");
                 lastOfflineReady=Session.OfflineResultReady;lastOfflineError=Session.SaveError;
             }
             offlineClose.interactable=Session.OfflineResultReady && !Session.Frozen;

@@ -7,10 +7,12 @@ read=lambda f:json.loads(f.read_text(encoding='utf-8-sig'))
 run=read(d/'run.json');ten=read(d/'screens/ten-minute-result.json');hour=read(d/'screens/hour-result.json');env=read(d/'screens/environment.json');ref=read(d/'reference-pc.json')
 assert run['exitCode']==0 and ten['failures']==hour['failures']==0
 assert run['build']==ten['build']==hour['build']==env['build']
+assert run['pid']==env['pid'] and run['memoryOnly']==hour['memoryOnly']
 assert env['cpu'].strip()==ref['cpu'].strip() and env['gpu'] in [g['Name'] for g in ref['gpu']]
 assert str(ref['windows']['BuildNumber']) in env['os']
 assert ten['seconds']>=600 and ten['onlineSeconds']>=600-1e-6
 assert hour['actualSeconds']>=3600 and hour['onlineSeconds']>=3600-1e-6
+assert hour['renderedFrames']>=hour['actualSeconds']*25
 assert run['hostElapsedSeconds']>=hour['actualSeconds']+60-.25
 with (d/'screens/frames.csv').open(encoding='utf-8-sig',newline='') as f:frames=list(csv.DictReader(f))
 assert len(frames)==ten['samples']==hour['frameSamples'] and len(frames)<1_000_000
@@ -56,9 +58,10 @@ for key in ['privateBytes','unityAllocated','unityReserved','monoUsed','monoHeap
     metrics[key]=dict(fiveMinuteMedians=medians,slopePerMinute=slope,ci95Lower=lower,ci95Upper=upper,stableBand=band,observedRange=drift,pass_=ok)
     metrics[key]['pass']=metrics[key].pop('pass_')
     if not ok:growth.append(key)
-performance_pass=p95<=20 and focused/len(frames)>=.99
+performance_pass=not run['memoryOnly'] and p95<=20 and focused/len(frames)>=.99
 result=dict(build=run['build'],p95Milliseconds=p95,frameSamples=len(frames),foregroundFraction=focused/len(frames),framePass=performance_pass,actualSeconds=hour['actualSeconds'],onlineSeconds=hour['onlineSeconds'],memoryMetrics=metrics,memoryVerdict='合格（観測範囲の非正傾向と安定帯）' if not growth else '未確認：正傾向または安定帯外 '+','.join(growth),pass_=performance_pass and not growth,limits='Finite observations under the recorded host load/configuration; confidence intervals are reported, not proof of absence of growth. Maximum workload fixture is not first-clear timing or another Windows environment. Probe overhead is included; no forced GC.')
-result['pass']=result.pop('pass_');(d/'verification.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+result['pass']=result.pop('pass_');result['memoryOnly']=run['memoryOnly'];result['memoryPass']=not growth
+(d/'verification.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
 print(json.dumps(result,ensure_ascii=False))
 
 # Export standard plots from the entire retained observations.
@@ -76,4 +79,4 @@ for v in durations:t+=v/1000;elapsed.append(t)
 axes[0].plot(elapsed,durations,linewidth=.35);axes[0].set(xlabel='actual seconds',ylabel='frame ms',yscale='log');axes[0].axhline(20,color='red',linestyle='--')
 axes[1].hist(durations,bins=[10**(-2+n*.06) for n in range(110)]);axes[1].set(xscale='log',yscale='log',xlabel='frame ms',ylabel='frames');axes[1].axvline(p95,color='red',label='p95 %.4f ms'%p95);axes[1].legend()
 fig.tight_layout();fig.savefig(d/'performance-frames.png',dpi=150);plt.close(fig)
-raise SystemExit(0 if result['pass'] else 1)
+raise SystemExit(0 if result['pass'] or (run['memoryOnly'] and result['memoryPass']) else 1)

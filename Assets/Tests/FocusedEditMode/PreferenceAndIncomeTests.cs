@@ -10,6 +10,19 @@ namespace LazyKickers.Tests
 {
     public sealed class PreferenceAndIncomeTests
     {
+        [Test] public void CompactMoneyUsesOneDecimalWithoutRoundingUpTheWallet()
+        {
+            long[] values={0,999,1000,1999,999999,1000000,1000000000,9000000000000000};
+            string[] expected={"0","999","1.0K","1.9K","999.9K","1.0M","1.0B","9000000.0B"};
+            for(int i=0;i<values.Length;i++)Assert.That(MoneyText.Compact(values[i]),Is.EqualTo(expected[i]));
+        }
+        [Test] public void PrestigeSuppressesBasicAutoGuidesWithoutDiscardingHistory()
+        {
+            var state=new GameState();state.tutorial[0].shown=true;
+            Assert.That(MilestoneTracker.NextGuide(state),Is.EqualTo(0));state.prestigeCount=1;
+            Assert.That(MilestoneTracker.NextGuide(state),Is.EqualTo(-1));
+            Assert.That(state.tutorial[0].shown,Is.True);Assert.That(state.tutorial[0].skipped,Is.False);Assert.That(state.tutorial[0].completed,Is.False);
+        }
         string directory;SaveStore store;GameConfig config;FaultFiles files;
         [SetUp] public void Setup()
         {

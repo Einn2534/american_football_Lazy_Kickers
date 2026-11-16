@@ -42,7 +42,7 @@ namespace LazyKickers.Core
         }
         public static int NextGuide(GameState state)
         {
-            if(state.tutorialAllSkipped)return -1;
+            if(state.tutorialAllSkipped||state.prestigeCount>0)return -1;
             // Newly unlocked pass play must not wait for an unfinished block lesson.
             if(state.roleUnlocked[2])
                 for(int i=6;i<8;i++)if(!state.tutorial[i].completed&&!state.tutorial[i].skipped)return i;

@@ -1,4 +1,4 @@
-param([string]$BuildNumber='M7.10')
+param([string]$BuildNumber='M7.11',[switch]$MemoryOnly)
 $ErrorActionPreference='Stop'
 if($BuildNumber -notmatch '^M[78]\.\d+$'){throw 'Invalid build identifier'}
 $taskRoot=Split-Path -Parent $PSScriptRoot
@@ -14,9 +14,12 @@ Copy-Item -LiteralPath (Join-Path $taskRoot 'Assets/Resources/Data/game-config.j
 Copy-Item -LiteralPath (Join-Path $taskRoot 'Evidence/reference-pc.json') -Destination (Join-Path $taskEvidence 'reference-pc.json')
 $taskExe=Join-Path $taskRoot ('Builds/'+$BuildNumber+'-1.0.0/FootballIdle-1.0.0.exe');$taskLog=Join-Path $taskEvidence 'player.log'
 $taskTimer=[Diagnostics.Stopwatch]::StartNew()
-$taskPlayer=Start-Process -FilePath $taskExe -ArgumentList @('-screen-width','1920','-screen-height','1080','-screen-fullscreen','0','-qaContinue','-qaPerformance','-qaProfile',$taskTag,'-qaEvidenceDirectory',$taskScreens,'-logFile',$taskLog) -WindowStyle Normal -PassThru
+$taskArgs=@('-screen-width','1920','-screen-height','1080','-screen-fullscreen','0','-qaContinue','-qaPerformance','-qaProfile',$taskTag,'-qaEvidenceDirectory',$taskScreens,'-logFile',$taskLog)
+if($MemoryOnly){$taskArgs+='-qaMemoryOnly'}
+$taskStyle=if($MemoryOnly){'Minimized'}else{'Normal'}
+$taskPlayer=Start-Process -FilePath $taskExe -ArgumentList $taskArgs -WindowStyle $taskStyle -PassThru
 $taskOtherPlayers=@(Get-Process -Name 'FootballIdle-1.0.0' -ErrorAction SilentlyContinue|Where-Object {$_.Id -ne $taskPlayer.Id}|Select-Object Id,Path)
-$taskRecord=[ordered]@{build=$BuildNumber;profileTag=$taskTag;pid=$taskPlayer.Id;startedUtc=[DateTime]::UtcNow.ToString('o');otherPlayers=$taskOtherPlayers;input='ordinary UI events for close/resume/ending/exit; actual 60s warmup, 600s frame window, >=3600s active workload; no simulated clock';seed=1}
+$taskRecord=[ordered]@{build=$BuildNumber;memoryOnly=[bool]$MemoryOnly;profileTag=$taskTag;pid=$taskPlayer.Id;startedUtc=[DateTime]::UtcNow.ToString('o');otherPlayers=$taskOtherPlayers;input='ordinary UI events for close/resume/ending/exit; actual 60s warmup, 600s frame window, >=3600s active workload; no simulated clock';seed=1}
 $taskRecord|ConvertTo-Json -Depth 4|Set-Content (Join-Path $taskEvidence 'run-start.json')
 Write-Output ('PERFORMANCE_PLAYER_STARTED pid='+$taskPlayer.Id+' evidence='+$taskEvidence)
 $taskLast='';$taskFailureAt=$null
@@ -53,4 +56,4 @@ $taskRecord|ConvertTo-Json -Depth 4|Set-Content (Join-Path $taskEvidence 'run.js
 if($taskRecord.exitCode -ne 0 -or $taskContent -match 'QA_FAILURE|Exception:' -or $taskContent -notmatch 'QA_PERFORMANCE_COMPLETE failures=0'){throw 'Performance workload did not complete; partial evidence retained'}
 & (Join-Path $taskRoot '.qa-venv311/Scripts/python.exe') (Join-Path $taskRoot 'Tools/verify_performance_run.py') $taskEvidence
 if($LASTEXITCODE -ne 0){throw 'Independent performance verification did not pass'}
-Write-Output ('PERFORMANCE_SCENARIO_PASS evidence='+$taskEvidence)
+Write-Output ('PERFORMANCE_SCOPE_PASS memoryOnly='+[bool]$MemoryOnly+' evidence='+$taskEvidence)

@@ -40,6 +40,8 @@ namespace LazyKickers.UI
         readonly List<PurchaseView> purchases=new List<PurchaseView>();
         readonly List<TextMeshProUGUI> roleLabels=new List<TextMeshProUGUI>();
         readonly bool[] roleExpanded=new bool[4];
+        readonly UnityEngine.UI.Image[] stockImages=new UnityEngine.UI.Image[8];
+        GameObject stockRack;
         TextMeshProUGUI supplyLabel,rewardLabel;
         PurchaseAmount amount=PurchaseAmount.One;
         double nextStatus,nextReport,lastUpdateWall,lastSaveAttempt;
@@ -65,7 +67,8 @@ namespace LazyKickers.UI
             presentedSettings=Session.State.settings;
             var bg=ui.Panel("Background",ui.Root,new Color(.035f,.065f,.10f),Vector2.zero,Vector2.one);
             ui.ApplyScale(Session.State.settings.uiScale);
-            header=ui.Label(bg,"",42,new Vector2(.01f,.91f),new Vector2(.729f,.995f));ui.Important(header);
+            header=ui.Label(bg,"",42,new Vector2(.01f,.91f),new Vector2(.64f,.995f));ui.Important(header);
+            MainButton(bg,"OpenAmounts","コイン詳細",new Vector2(.65f,.915f),new Vector2(.729f,.99f),()=>OpenUtility(0));
             metrics=ui.Label(bg,"",30,new Vector2(.74f,.915f),new Vector2(.99f,.995f));
             var frame=ui.Panel("FieldArea",bg,Color.clear,new Vector2(.01f,.139f),new Vector2(.729f,.907f));
             frame.gameObject.AddComponent<UnityEngine.UI.RectMask2D>();
@@ -76,6 +79,7 @@ namespace LazyKickers.UI
             var effectsGo=new GameObject("FieldEffects",typeof(RectTransform),typeof(FieldEffects));effectsGo.transform.SetParent(field.transform,false);
             var effectsRect=effectsGo.GetComponent<RectTransform>();effectsRect.anchorMin=Vector2.zero;effectsRect.anchorMax=Vector2.one;effectsRect.offsetMin=effectsRect.offsetMax=Vector2.zero;
             effects=effectsGo.GetComponent<FieldEffects>();effects.Initialize(field,ui);
+            BuildStockRack(field.transform);
             stageInfo=ui.Label(bg,"",34,new Vector2(.01f,.045f),new Vector2(.56f,.139f));ui.Important(stageInfo);
             stageInfo.lineSpacing=-6;
             saveStatus=ui.Label(bg,"",27,new Vector2(.01f,.005f),new Vector2(.56f,.045f));
@@ -154,10 +158,23 @@ namespace LazyKickers.UI
             var card=ui.FlowCard("Role"+role,parent,460);
             roleLabels.Add(ui.Label(card,"",28,new Vector2(.18f,.52f),new Vector2(.98f,.98f)));
             ui.Icon(card,role,new Vector2(.02f,.80f),new Vector2(.16f,.96f));
-            MainButton(card,"RoleInfo"+role,"説明",new Vector2(.02f,.54f),new Vector2(.16f,.74f),()=>{
-                roleExpanded[role]=!roleExpanded[role];card.GetComponent<UnityEngine.UI.LayoutElement>().preferredHeight=roleExpanded[role]?720:460;Refresh();});
+            void Open(){if(Blocked)return;roleExpanded[role]=true;card.GetComponent<UnityEngine.UI.LayoutElement>().preferredHeight=720;Refresh();}
+            var info=MainButton(card,"RoleInfo"+role,"説明",new Vector2(.02f,.54f),new Vector2(.16f,.74f),Open);
+            info.gameObject.AddComponent<FocusExplanation>().Open=Open;
             PurchaseButton(card,"Hire"+role,PurchaseKind.Hire,role,new Vector2(.03f,.27f),new Vector2(.97f,.50f));
             PurchaseButton(card,"Upgrade"+role,PurchaseKind.Upgrade,role,new Vector2(.03f,.02f),new Vector2(.97f,.25f));
+        }
+        void BuildStockRack(Transform parent)
+        {
+            var rack=ui.Panel("SupplyStock",parent,new Color(.025f,.06f,.10f,.94f),Vector2.zero,Vector2.zero);stockRack=rack.gameObject;
+            rack.anchorMin=rack.anchorMax=new Vector2(0,1);rack.pivot=new Vector2(0,1);rack.anchoredPosition=new Vector2(25,0);rack.sizeDelta=new Vector2(260,30);
+            var sprites=Resources.LoadAll<Sprite>("Art/Ball");if(sprites.Length==0)throw new InvalidOperationException("Supply ball artwork missing");
+            for(int i=0;i<8;i++)
+            {
+                var slot=ui.Panel("StockBall"+i,rack,Color.white,Vector2.zero,Vector2.zero);
+                slot.anchorMin=slot.anchorMax=new Vector2(0,.5f);slot.pivot=new Vector2(0,.5f);slot.anchoredPosition=new Vector2(8+i*30,0);slot.sizeDelta=new Vector2(26,26);
+                stockImages[i]=slot.GetComponent<UnityEngine.UI.Image>();stockImages[i].sprite=sprites[0];stockImages[i].preserveAspect=true;
+            }
         }
         void BuildEquipmentCard(Transform parent,int upgrade,float bottom,GameConfig config)
         {
@@ -222,10 +239,11 @@ namespace LazyKickers.UI
                 else ui.ApplyScale(s.settings.uiScale);
                 presentedSettings=s.settings;
             }
-            stageInfo.text=$"TD {progress.td:N0} / {league.requiredTD:N0}\n累計収益 {progress.earnedCoins:N0} / {league.requiredCoins:N0} コイン";
+            stageInfo.text=$"TD {progress.td:N0} / {league.requiredTD:N0}\n累計収益 {MoneyText.Compact(progress.earnedCoins)} / {MoneyText.Compact(league.requiredCoins)} コイン";
             leagueInfo.text=$"L{s.currentLeague} {league.name}\n報酬{league.multiplier}倍・守備{Simulation.DefenseCount}人\n移動は無料。進捗は保持します。";
-            header.text=verificationPrefix+$"L{s.currentLeague} {league.name}　{s.coins:N0} コイン";
-            metrics.text=$"{Simulation.Recent.CoinsPerSecond:F2} コイン/秒　{Simulation.Recent.TouchdownsPerMinute} TD/分\n{Simulation.AgentCount}人　シーズン更新 {s.prestigeCount}/3";
+            header.text=verificationPrefix+$"L{s.currentLeague} {league.name}　{MoneyText.Compact(s.coins)} コイン";
+            metrics.text=$"{MoneyText.Rate(Simulation.Recent.CoinsPerSecond)} コイン/秒　{Simulation.Recent.TouchdownsPerMinute} TD/分\n{Simulation.AgentCount}人　在庫{Simulation.Supply.Inventory}/50　更新{s.prestigeCount}/3";
+            stockRack.SetActive(Simulation.Supply.Inventory>0);for(int i=0;i<8;i++)stockImages[i].gameObject.SetActive(i<Simulation.Supply.Inventory);
             for(int i=0;i<4;i++)roleLabels[i].text=RoleDescription(i);
             double supply=c.rules.baseSupply*Math.Pow(c.rules.supplyGrowth,s.levels[4]);
             double nextSupply=c.rules.baseSupply*Math.Pow(c.rules.supplyGrowth,Math.Min(c.upgrades[4].maxLevel,s.levels[4]+1));
@@ -274,6 +292,7 @@ namespace LazyKickers.UI
                 text+=role==1?$"封鎖 {Block(level):F2} → {Block(next):F2}秒":role==3?$"捕球 {100*(r.catchBase+r.catchPerLevel*level):F1} → {100*(r.catchBase+r.catchPerLevel*next):F1}%":$"突破 {Break(level):F1} → {Break(next):F1}%";
             }
             if(!s.roleUnlocked[role])text+=$"\nL{c.roles[role].unlockLeague}入場で解放";
+            if(role>=2&&s.roleUnlocked[2]&&s.roleUnlocked[3]&&(s.paidHires[2]==0||s.paidHires[3]==0))text+="\nパスにはQBとWRが各1人必要";
             if(roleExpanded[role])text+="\n\n"+(role==0?"球を受け取り右端でTD。\n強化で速さと突破率が上がります。":role==1?"近い守備をブロックして道を開けます。\n強化で移動と封鎖時間が向上します。":role==2?"空いているWRへ投球します。\n強化で距離が増え、再投球が早まります。":"捕球後に右端へ走ってTD。\n強化で速さと捕球率が上がります。");
             return text;
         }
@@ -298,7 +317,7 @@ namespace LazyKickers.UI
         void OnPurchased(PurchaseKind kind,int index,PurchaseQuote quote){audio?.Play(kind==PurchaseKind.Hire?GameSound.Hire:GameSound.Upgrade);UnityEngine.Debug.Log("PURCHASE kind="+kind+" index="+index+" count="+quote.count+" cost="+quote.cost+" coins="+Session.State.coins);}
         void OnPurchaseRejected(PurchaseReason reason){audio?.Play(GameSound.Denied);AddNotice("PURCHASE_REJECTED",reason==PurchaseReason.Insufficient?"資金が足りません。\n必要額と不足額をご確認ください。":reason==PurchaseReason.Limit?"人数・Lvは上限です。":"今は購入できません。\n解放条件をご確認ください。");}
         void OnSaved(long revision,string state)=>UnityEngine.Debug.Log("SAVE_SUCCESS revision="+revision+" session="+state+" coins="+Session.State.coins+" paidRB="+Session.State.paidHires[0]+" supply="+Session.State.levels[4]);
-        void OnLeagueChanged(int target){audio?.SetLeague(target);ResetVisit();UnityEngine.Debug.Log("LEAGUE_MOVED target="+target+" coins="+Session.State.coins+" defenses="+Simulation.DefenseCount);Refresh();}
+        void OnLeagueChanged(int target){audio?.SetLeague(target);notices.RemoveAll(n=>n.target>0&&n.target<=target);ResetVisit();UnityEngine.Debug.Log("LEAGUE_MOVED target="+target+" coins="+Session.State.coins+" defenses="+Simulation.DefenseCount);Refresh();}
         void OnFeedback(SimulationFeedback feedback)
         {
             effects?.Emit(feedback);

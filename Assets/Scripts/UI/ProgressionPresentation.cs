@@ -100,6 +100,8 @@ namespace LazyKickers.UI
         void OnPrestigeChanged(int count)
         {
             resumeAfterPrestige=true;
+            notices.RemoveAll(n=>n.target>0||n.id=="PURCHASE_REJECTED"||n.id=="SEASON_MULTIPLIER");ResetVisit();audio?.SetLeague(1);
+            AddNotice("SEASON_MULTIPLIER","シーズン更新 "+count+"/3\n通常報酬 "+((4+count)/4.0).ToString("F2")+"倍");
             UnityEngine.Debug.Log("PRESTIGE_COMMITTED p="+count+" season="+Session.State.seasonId+" coins="+Session.State.coins+" roster="+Simulation.AgentCount);
         }
         void ProgressionBack()
