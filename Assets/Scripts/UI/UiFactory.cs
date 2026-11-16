@@ -25,7 +25,7 @@ namespace LazyKickers.UI
             var scale = go.GetComponent<UnityEngine.UI.CanvasScaler>();
             scale.uiScaleMode = UnityEngine.UI.CanvasScaler.ScaleMode.ScaleWithScreenSize;
             scale.referenceResolution = new Vector2(1920, 1080); scale.matchWidthOrHeight = .5f;
-            if(EventSystem.current==null)new GameObject("EventSystem", typeof(EventSystem), typeof(StandaloneInputModule));
+            if(EventSystem.current==null)new GameObject("EventSystem", typeof(EventSystem), typeof(ForegroundInputModule));
             EventSystem.current.sendNavigationEvents=false;
             Navigation=go.AddComponent<UiNavigation>();
         }

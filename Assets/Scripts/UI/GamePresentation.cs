@@ -172,6 +172,8 @@ namespace LazyKickers.UI
         void Update()
         {
             if(Session==null)return;
+            bool inputActive=WindowInput.Active;
+            int frameRate=inputActive?60:30;if(Application.targetFrameRate!=frameRate)Application.targetFrameRate=frameRate;
             double now=wall.Elapsed.TotalSeconds;
             if(Session.Paused!=Clock.Paused) {Clock.SetPaused(Session.Paused);lastUpdateWall=now;}
             double elapsed=now-lastUpdateWall; lastUpdateWall=now;
@@ -179,12 +181,12 @@ namespace LazyKickers.UI
             if(!DetectInterruption(elapsed,utc))
             {
                 if(!Session.OfflineActive)lastProcessedUtc=utc;
-                if(Application.isFocused && Input.GetKeyDown(KeyCode.Escape) && !Session.Frozen)
+                if(inputActive && Input.GetKeyDown(KeyCode.Escape) && !Session.Frozen)
                 {
                     if(OfflineModalOpen)CloseOffline();else if(ProgressionModalOpen)ProgressionBack();else if(UtilityOpen)CloseUtility();else SetPaused(!Clock.Paused);
                     elapsed=0;
                 }
-                if(Application.isFocused && !Blocked)
+                if(inputActive && !Blocked)
                 {
                     if(Input.GetKeyDown(KeyCode.Alpha1))ShowTab(0);if(Input.GetKeyDown(KeyCode.Alpha2))ShowTab(1);if(Input.GetKeyDown(KeyCode.Alpha3))ShowTab(2);
                     if(Input.GetKeyDown(KeyCode.Space)&&!Session.TryCheer())audio?.Play(GameSound.Denied);

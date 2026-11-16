@@ -48,6 +48,8 @@ namespace LazyKickers.UI
             }
             bool title=UnityEngine.SceneManagement.SceneManager.GetActiveScene().name=="Title";
             var preferences=title?ProfileHost.Instance.Preferences:game.Session.State.settings;
+            if(name.EndsWith("-150",StringComparison.Ordinal)||name=="settings-muted-reduced"||name=="final-pause")
+                Check(Screen.width==1280&&Screen.height==720&&preferences.uiScale==150,"Capture left required 1280x720/UI150%: "+name);
             var sources=GameAudio.Current.GetComponents<AudioSource>();float volume=0;string music="";
             foreach(var source in sources){volume=Mathf.Max(volume,source.volume);if(source.loop&&source.clip!=null)music=source.clip.name;}
             Check(sources.Length==13,"Expected twelve effect sources plus one music source");

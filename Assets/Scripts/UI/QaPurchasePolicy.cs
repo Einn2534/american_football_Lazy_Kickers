@@ -58,7 +58,7 @@ namespace LazyKickers.UI
             if(finished)return;
             if(Input.anyKeyDown)
             {
-                if(Application.isFocused){unscriptedInputs++;Debug.Log("QA_POLICY_UNSCRIPTED_INPUT focused=true mouse="+(Input.GetMouseButtonDown(0)||Input.GetMouseButtonDown(1)));Fail("Unscripted focused input during policy measurement");}
+                if(WindowInput.Active){unscriptedInputs++;Debug.Log("QA_POLICY_UNSCRIPTED_INPUT inputActive=true mouse="+(Input.GetMouseButtonDown(0)||Input.GetMouseButtonDown(1)));Fail("Unscripted focused input during policy measurement");}
                 else ignoredBackgroundInputs++;
             }
             if(game.Session.State.offline.claimSequence!=0)Fail("Interruption/offline settlement invalidates normal online measurement");
@@ -100,7 +100,7 @@ namespace LazyKickers.UI
             {
                 var window=System.Diagnostics.Process.GetCurrentProcess().MainWindowHandle;
                 if(window==IntPtr.Zero)Fail("Owned policy window was not found");
-                else {ShowWindow(window,6);yield return new WaitForSecondsRealtime(.3f);Debug.Log("QA_POLICY_BACKGROUND iconic="+IsIconic(window)+" focused="+Application.isFocused);if(!IsIconic(window)||Application.isFocused)Fail("Owned policy window did not minimize");}
+                else {ShowWindow(window,6);yield return new WaitForSecondsRealtime(.3f);Debug.Log("QA_POLICY_BACKGROUND iconic="+IsIconic(window)+" inputActive="+WindowInput.Active+" unityFocused="+Application.isFocused);if(!IsIconic(window)||WindowInput.Active)Fail("Owned policy window did not minimize");}
             }
 #endif
             double nextDecision=30,nextHeartbeat=60;
