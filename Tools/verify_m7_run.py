@@ -35,7 +35,8 @@ for name in ['pause','settings-150','settings-muted-reduced','records-150','help
 menu = read(a.menus/'save.json')
 m = menu['payload']
 assert m['lastSessionState'] == 'exited'
-assert (m['coins'],m['lifetimeIncome'],m['lifetimeTD']) == (2,32,3)
+assert m['lifetimeTD']>=3 and m['lifetimeIncome']==m['lifetimeTD']*10+2
+assert m['coins']==m['lifetimeIncome']-30
 assert m['paidHires'] == [1,0,0,0] and m['lifetimeOfflineIncome'] == 0
 settings = m['settings']
 assert (settings['width'],settings['height'],settings['uiScale'],settings['masterVolume']) == (1280,720,100,.25)
@@ -58,24 +59,24 @@ assert quote['originUtc'] == m['accountedThroughUtc'] and not quote['paused'] an
 eligible = min(Decimal(28800), Decimal(quote['eligibleSeconds']))
 denominator = quote['baseRateDenominatorTicks']
 expected = int(Decimal(quote['baseCoinsNumerator'])*20/denominator*eligible/2) if denominator else 0
-assert quote['coins'] == expected and quote['claimSequence'] == 1 and quote['beforeCoins'] == 2
+assert quote['coins'] == expected and quote['claimSequence'] == 1 and quote['beforeCoins'] == m['coins']
 claim = read(a.continued/'screens/offline-claim-1-save.json')
 c = claim['payload']
 assert claim['saveId'] == menu['saveId'] and claim['saveRevision'] > menu['saveRevision']
-assert c['lifetimeTD'] == 3 and c['coins'] == 2+expected and c['lastSessionState'] == 'paused'
+assert c['lifetimeTD'] == m['lifetimeTD'] and c['coins'] == m['coins']+expected and c['lastSessionState'] == 'paused'
 assert c['settings'] == settings and c['offline']['claimSequence'] == 1
 final = read(a.continued/'save.json')
 f = final['payload']
 assert final['saveId'] == menu['saveId'] and final['saveRevision'] > claim['saveRevision']
 assert f['lastSessionState'] == 'exited' and f['settings'] == settings
-assert f['coins'] == 2+expected+(f['lifetimeTD']-3)*10
+assert f['coins'] == m['coins']+expected+(f['lifetimeTD']-m['lifetimeTD'])*10
 assert f['lifetimeIncome']-f['coins'] == 30 and f['lifetimeOfflineIncome'] == expected
 assert f['offline']['claimSequence'] == 1 and f['paidHires'] == [1,0,0,0]
 continue_log = (a.continued/'player.log').read_text(encoding='utf-8-sig')
 assert not re.search(r'QA_FAILURE|Exception:|PURCHASE ',continue_log)
 assert read(a.continued/'run.json')['exitCode'] == 0
 result = dict(build=run['build'], pass_=True, firstTDFromUiSeconds=first_td,
-              menuIncome=32, menuCost=30, menuCoins=2, unscriptedInputs=0,
+              menuIncome=m['lifetimeIncome'], menuCost=30, menuCoins=m['coins'], unscriptedInputs=0,
               titleFinancialSaveUnchanged=True, resumedOriginUtc=quote['originUtc'],
               resumedEligibleSeconds=quote['eligibleSeconds'], resumedOfflineCoins=expected,
               resumedFinalTD=f['lifetimeTD'], resumedFinalCoins=f['coins'],

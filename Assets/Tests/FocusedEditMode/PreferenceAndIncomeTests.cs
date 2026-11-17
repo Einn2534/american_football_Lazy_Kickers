@@ -98,6 +98,72 @@ namespace LazyKickers.Tests
             Assert.That(sim.State.coins,Is.EqualTo(10));Assert.That(sim.State.lifetimeTD,Is.EqualTo(1));
             Assert.That(sim.Recent.TouchdownsPerMinute,Is.EqualTo(1));Assert.That(sim.Recent.CoinsPerSecond,Is.EqualTo(10.0/60).Within(1e-12));
         }
+        GameState ObservedState(DateTime origin)
+        {
+            var state=new GameState{coins=100,lifetimeIncome=100,savedAtUtc=origin.ToString("O"),accountedThroughUtc=origin.ToString("O"),lastSessionState="exited"};
+            for(int tick=0;tick<1200;tick++){IncomeSamples.AdvanceTick(state.offline);if(tick%50==49)IncomeSamples.RecordBaseReward(state.offline,10,config.rules.moneyCap);}
+            IncomeSamples.FreezeRate(state.offline);return state;
+        }
+        [Test] public void FailedOfflineCommitKeepsItsQuoteAndWalletAcrossRetryWait()
+        {
+            var origin=new DateTime(2026,11,17,0,0,0,DateTimeKind.Utc);var now=origin.AddMinutes(10);
+            Assert.That(store.NewProfile(ObservedState(origin)),Is.EqualTo(WriteStatus.Saved));var game=new GameSession(config,store.ReadCommittedState(),store,()=>now);
+            var before=File.ReadAllBytes(Path.Combine(directory,"save.json"));Assert.That(game.BeginOfflineSettlement(origin,now,false,false),Is.True);
+            files.failWrite=true;Assert.That(game.RetryOfflineSettlement(),Is.EqualTo(WriteStatus.Failed));
+            Assert.That(game.State.coins,Is.EqualTo(100));Assert.That(File.ReadAllBytes(Path.Combine(directory,"save.json")),Is.EqualTo(before));
+            now=now.AddHours(1);Assert.That(game.EnqueuePurchase(LazyKickers.Economy.PurchaseKind.Hire,0,LazyKickers.Economy.PurchaseAmount.One),Is.False);
+            Assert.That(game.SaveSnapshot("exited"),Is.EqualTo(WriteStatus.Failed));game.Step();Assert.That(game.State.onlineSeconds,Is.Zero);
+            files.failWrite=false;Assert.That(game.RetryOfflineSettlement(),Is.EqualTo(WriteStatus.Saved));
+            Assert.That(game.OfflineResult.eligibleSeconds,Is.EqualTo(600));Assert.That(game.State.coins,Is.EqualTo(1300));
+            Assert.That(game.State.lifetimeOfflineIncome,Is.EqualTo(1200));Assert.That(game.State.lifetimeTD,Is.Zero);Assert.That(game.State.seasonIncome,Is.Zero);
+            Assert.That(StateValidation.ParseUtc(game.State.accountedThroughUtc),Is.EqualTo(now));
+            Assert.That(SaveCodec.Decode(File.ReadAllText(Path.Combine(directory,"save.json")),config).payload.coins,Is.EqualTo(1300));
+        }
+        [Test] public void UnknownOfflineCommitReconcilesOnceAndCloseCannotCreditAgain()
+        {
+            var origin=new DateTime(2026,11,17,0,0,0,DateTimeKind.Utc);var now=origin.AddHours(10);
+            store.NewProfile(ObservedState(origin));var game=new GameSession(config,store.ReadCommittedState(),store,()=>now);
+            game.BeginOfflineSettlement(origin,now,false,false);files.failAfterReplace=true;
+            Assert.That(game.RetryOfflineSettlement(),Is.EqualTo(WriteStatus.Uncertain));Assert.That(game.State.coins,Is.EqualTo(100));
+            now=now.AddHours(1);files.blockProbe=false;Assert.That(game.RetryOfflineSettlement(),Is.EqualTo(WriteStatus.Saved));
+            Assert.That(game.State.coins,Is.EqualTo(57700));Assert.That(game.State.offline.claimSequence,Is.EqualTo(1));
+            Assert.That(game.State.lastSessionState,Is.EqualTo("paused"));Assert.That(game.RetryOfflineSettlement(),Is.EqualTo(WriteStatus.Saved));
+            Assert.That(game.CloseOfflineResult(),Is.EqualTo(WriteStatus.Saved));Assert.That(game.CloseOfflineResult(),Is.EqualTo(WriteStatus.Failed));
+            Assert.That(game.State.coins,Is.EqualTo(57700));Assert.That(game.State.lifetimeIncome,Is.EqualTo(57700));
+            Assert.That(game.State.lifetimeTD,Is.Zero);Assert.That(game.State.onlineSeconds,Is.Zero);
+        }
+        [Test] public void FutureAndBothCorruptFilesCannotBeAutomaticallyOverwritten()
+        {
+            Funded();string main=Path.Combine(directory,"save.json"),backup=Path.Combine(directory,"save.bak");
+            var envelope=Newtonsoft.Json.Linq.JObject.Parse(File.ReadAllText(main));envelope["schemaVersion"]=999;File.WriteAllText(main,envelope.ToString());
+            byte[] future=File.ReadAllBytes(main);store.Dispose();store=new SaveStore(directory,config,files);
+            Assert.That(store.Load().status,Is.EqualTo(LoadStatus.Future));Assert.That(store.Save(new GameState()),Is.EqualTo(WriteStatus.Failed));
+            Assert.That(File.ReadAllBytes(main),Is.EqualTo(future));
+            Assert.That(store.NewProfile(new GameState()),Is.EqualTo(WriteStatus.Saved));
+            Assert.That(Directory.GetFiles(directory,"preserved-*.json").Length,Is.GreaterThanOrEqualTo(1));
+            File.WriteAllText(main,"{broken-main");File.WriteAllText(backup,"{broken-backup");store.Dispose();store=new SaveStore(directory,config,files);
+            Assert.That(store.Load().status,Is.EqualTo(LoadStatus.Corrupt));Assert.That(store.Save(new GameState()),Is.EqualTo(WriteStatus.Failed));
+            Assert.That(File.ReadAllText(main),Is.EqualTo("{broken-main"));Assert.That(File.ReadAllText(backup),Is.EqualTo("{broken-backup"));
+        }
+        [Test] public void RecoveringACorruptPrimaryKeepsTheValidBackupThroughTheNextSave()
+        {
+            var game=Funded();var newer=SaveCodec.Clone(game.State);newer.coins=newer.lifetimeIncome=200;store.Save(newer);
+            string main=Path.Combine(directory,"save.json"),backup=Path.Combine(directory,"save.bak");File.WriteAllText(main,"{broken");
+            store.Dispose();store=new SaveStore(directory,config,files);var recovered=store.Load();
+            Assert.That(recovered.status,Is.EqualTo(LoadStatus.Recovered));Assert.That(recovered.state.coins,Is.EqualTo(100));
+            Assert.That(recovered.message,Does.Contain(recovered.state.savedAtUtc));Assert.That(store.Save(recovered.state),Is.EqualTo(WriteStatus.Saved));
+            Assert.That(SaveCodec.Decode(File.ReadAllText(main),config).payload.coins,Is.EqualTo(100));
+            Assert.That(SaveCodec.Decode(File.ReadAllText(backup),config).payload.coins,Is.EqualTo(100));
+        }
+        [Test] public void CheerBonusIsExcludedFromOfflineRateAndCooldownSurvivesSaveRestart()
+        {
+            var game=Funded();for(int i=0;i<356;i++)game.Step();Assert.That(game.TryCheer(),Is.True);Assert.That(game.TryCheer(),Is.False);
+            for(int i=0;i<60;i++)game.Step();Assert.That(game.State.coins,Is.EqualTo(122));Assert.That(game.Simulation.CheerRemaining,Is.EqualTo(0).Within(1e-12));
+            IncomeSamples.FreezeRate(game.State.offline);Assert.That(game.State.offline.baseCoinsNumerator,Is.EqualTo(20));
+            Assert.That(game.SaveSnapshot("running"),Is.EqualTo(WriteStatus.Saved));var resumed=new GameSession(config,store.ReadCommittedState(),store);
+            Assert.That(resumed.Simulation.CheerRemaining,Is.Zero);Assert.That(resumed.State.cheerCooldownRemaining,Is.EqualTo(17).Within(1e-8));Assert.That(resumed.TryCheer(),Is.False);
+            for(int i=0;i<340;i++)resumed.Step();Assert.That(resumed.TryCheer(),Is.True);
+        }
         sealed class FaultFiles:ISaveFiles
         {
             readonly PhysicalSaveFiles inner=new PhysicalSaveFiles();public bool failWrite,failAfterReplace,blockProbe;

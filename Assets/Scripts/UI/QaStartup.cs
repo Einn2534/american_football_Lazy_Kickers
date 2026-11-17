@@ -53,6 +53,7 @@ namespace LazyKickers.UI
         bool flightCaptured,mixedCaptured,flightMoveRequested;
         bool finalSeasonDone;
         bool preparingM5Ui;
+        bool retainedSeasonStarted;
         readonly bool[] multiplierCaptured=new bool[4];
         string modalKey;
         double modalReadyAt;
@@ -106,6 +107,7 @@ namespace LazyKickers.UI
             if(!capturedFirst && game.Session.State.lifetimeTD>initialTD)
             {capturedFirst=true;StartCoroutine(CaptureAfterUiRefresh("first-td.png"));}
             if(HourMode){UpdateHour();return;}
+            if(Flag("-qaMilestoneContinue")){UpdateMilestoneContinue();return;}
             if(QaPurchasePolicy.Requested!=null)return;
             if(QaPerformance.Requested)return;
             if(ModeM7)return;
@@ -204,6 +206,8 @@ namespace LazyKickers.UI
         void UpdateM5()
         {
             if(preparingM5Ui)return;
+            if(Flag("-qaM5Retained")&&game.Session.OfflineActive)
+            {if(game.Session.OfflineResultReady)TryInvoke("CloseOffline");return;}
             if(finalSeasonDone)
             {
                 if(!pauseRequested && game.WallSeconds>=quitAt){pauseRequested=true;quitAt=game.WallSeconds+.3;Invoke("Pause");}
@@ -212,6 +216,14 @@ namespace LazyKickers.UI
             }
             if(game.Session.Frozen)return;
             var state=game.Session.State;
+            if(Flag("-qaM5Retained")&&!retainedSeasonStarted)
+            {
+                retainedSeasonStarted=true;
+                bool ready=ContinueRequested&&state.prestigeCount==0&&state.champion&&state.seasonResultSeen&&state.lifetimeTD>=100000;
+                for(int i=0;i<13;i++)ready&=state.achievements[i];
+                if(!ready){Debug.LogError("QA_FAILURE: retained-season run requires an earned champion with all first thirteen achievements");Application.Quit();return;}
+                CopyCheckpoint("retained-before-update");TryInvoke("Pause");TryInvoke("MenuPrestige");return;
+            }
             if(Flag("-qaM5Ui150")&&state.prestigeCount>0&&!multiplierCaptured[state.prestigeCount])
             {
                 foreach(var label in GameObject.Find("UI").GetComponentsInChildren<TMPro.TextMeshProUGUI>())
@@ -228,6 +240,12 @@ namespace LazyKickers.UI
                     var next=GameObject.Find("EndingNextSeason").GetComponent<UnityEngine.UI.Button>();
                     if(next.IsInteractable() || game.Session.CanPrestige(state.seasonId))Debug.LogError("QA_FAILURE: 4回目の更新が可能です。");
                     else Debug.Log("QA_M5_FOURTH_PROHIBITED uiDisabled=true backendCanPrestige=false p="+state.prestigeCount);
+                    if(Flag("-qaM5Retained"))
+                    {
+                        bool all=true;foreach(bool achieved in state.achievements)all&=achieved;
+                        if(!all)Debug.LogError("QA_FAILURE: retained-season run lost an achievement");
+                        else Debug.Log("QA_M5_RETAINED_ALL15 confirmed=true lifetimeTD="+state.lifetimeTD);
+                    }
                     if(TryInvoke("EndingContinue")){finalSeasonDone=true;quitAt=game.WallSeconds+.3;}
                 }
                 return;
@@ -235,6 +253,22 @@ namespace LazyKickers.UI
             if(state.highestLeague>state.currentLeague && !game.Clock.Paused)
             {TryInvoke("LeagueTab");TryInvoke("MoveLeague"+(state.currentLeague+1));}
             if(game.WallSeconds>=480){Debug.LogError("QA_FAILURE: M5の4シーズン通しが完了しません。");finalSeasonDone=true;quitAt=game.WallSeconds;}
+        }
+        void UpdateMilestoneContinue()
+        {
+            if(game.Session.OfflineActive){if(game.Session.OfflineResultReady)TryInvoke("CloseOffline");return;}
+            if(game.Session.Frozen||game.Session.SaveError!=null)return;
+            if(pauseRequested){if(!quitRequested&&game.WallSeconds>=quitAt){quitRequested=true;Invoke("QuitGame");}return;}
+            if(GameObject.Find("ResultPanel")!=null){TryInvoke("EndingContinue");return;}
+            if(game.Clock.Paused){TryInvoke("Resume");return;}
+            if(game.Session.State.lifetimeTD>=100000)
+            {
+                var s=game.Session.State;bool all=true;for(int i=0;i<13;i++)all&=s.achievements[i];
+                if(!all)Debug.LogError("QA_FAILURE: earned 100000 TD did not retain/unlock all first thirteen achievements");
+                Debug.Log("QA_MILESTONE_FIRST13_COMPLETE td="+s.lifetimeTD+" coins="+s.coins+" offline="+s.lifetimeOfflineIncome);
+                Invoke("Pause");CopyCheckpoint("all-first13-achievements");pauseRequested=true;quitAt=game.WallSeconds+1;return;
+            }
+            if(game.WallSeconds>=1200){Debug.LogError("QA_FAILURE: milestone continuation did not reach 100000 TD");Invoke("Pause");pauseRequested=true;quitAt=game.WallSeconds+1;}
         }
         IEnumerator PrepareM5Ui()
         {

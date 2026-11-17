@@ -13,6 +13,7 @@ assert str(ref['windows']['BuildNumber']) in env['os']
 assert ten['seconds']>=600 and ten['onlineSeconds']>=600-1e-6
 assert hour['actualSeconds']>=3600 and hour['onlineSeconds']>=3600-1e-6
 assert hour['renderedFrames']>=hour['actualSeconds']*25
+render_boundary_verified=hour.get('renderCountAtCutoff',False) is True
 assert run['hostElapsedSeconds']>=hour['actualSeconds']+60-.25
 with (d/'screens/frames.csv').open(encoding='utf-8-sig',newline='') as f:frames=list(csv.DictReader(f))
 assert len(frames)==ten['samples']==hour['frameSamples'] and len(frames)<1_000_000
@@ -60,7 +61,10 @@ for key in ['privateBytes','unityAllocated','unityReserved','monoUsed','monoHeap
     if not ok:growth.append(key)
 performance_pass=not run['memoryOnly'] and p95<=20 and focused/len(frames)>=.99
 result=dict(build=run['build'],p95Milliseconds=p95,frameSamples=len(frames),foregroundFraction=focused/len(frames),framePass=performance_pass,actualSeconds=hour['actualSeconds'],onlineSeconds=hour['onlineSeconds'],memoryMetrics=metrics,memoryVerdict='合格（観測範囲の非正傾向と安定帯）' if not growth else '未確認：正傾向または安定帯外 '+','.join(growth),pass_=performance_pass and not growth,limits='Finite observations under the recorded host load/configuration; confidence intervals are reported, not proof of absence of growth. Maximum workload fixture is not first-clear timing or another Windows environment. Probe overhead is included; no forced GC.')
-result['pass']=result.pop('pass_');result['memoryOnly']=run['memoryOnly'];result['memoryPass']=not growth
+result['pass']=result.pop('pass_') and render_boundary_verified
+result['memoryOnly']=run['memoryOnly'];result['renderBoundaryVerified']=render_boundary_verified
+result['memoryCountersPass']=not growth;result['memoryPass']=not growth and render_boundary_verified
+if not render_boundary_verified:result['memoryVerdict']='未確認：描画数の終了境界が未固定。'+result['memoryVerdict']
 (d/'verification.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
 print(json.dumps(result,ensure_ascii=False))
 
