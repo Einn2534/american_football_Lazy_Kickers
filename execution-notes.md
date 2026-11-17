@@ -1,6 +1,6 @@
 # 実行ノート
 
-更新: 2026-11-17 12:24 JST。**制作継続中。完成判定なし**。経緯はDocs/execution-history-20261117.md、工程verdict、Git履歴へ保全。
+更新: 2026-11-17 13:05 JST。**制作継続中。完成判定なし**。経緯はDocs/execution-history-20261117.md、工程verdict、Git履歴へ保全。
 
 ## 確定・保全
 
@@ -11,6 +11,12 @@
 - テスト50件超で一度削除: 128件時点で削除、旧ソース483fcf8/削除96fae9b。**現Edit24+Play4=28/28合格**、Console現行0/0。今後も50件超でリセット。旧128を現版合格へ流用しない。archiveから基本8契約を選択し、場再構築/財布capの2境界を追加。全件一括復元はせず現在28件。
 
 ## 最新版・現在の状態
+
+- 最新M7.20: 非QA候補134698047bytes/3.54秒、QA134787647bytes/6.62秒build成功、未起動。BuildFingerprintはPrepare後/BuildPipeline前に全Assets/Packages/ProjectSettings/Docs-Licensesのraw入力を捕捉し、終了後同一を要求、成功した配布物とbuild-origin.jsonを記録。既存非空build folder拒否。
+- package一般化の独立review P2（旧binaryに新commitを付けられる）を解消。originとの現入力/全core artifact照合＋commit全入力集合/OIDでsourceRefを拘束。stale source/変更DLL/余分DLL/欠落fileをTempコピーで拒否。Git内にCRLFで保持されていたC#4個はindexだけ正規化し、実build入力raw不変を確認。
+- test bindingの独立review P2（Refreshせず旧loaded assemblyを新sourceへ帰属）も解消。schema3: fresh recompile/import要求・完了待ち・前後code/config一致・fresh command/result/consoleのSHA。M7.20-ReleaseCandidate-Boundは28/28、Console0/0。art/scene視認・実Playerはscope外。
+- テスト後のdynamic font保存でbuild-input照合が拒否した。既存FontSetup.Generateを再実行すると実build時rawへ完全一致した。wrapperはbinding確定後にcanonical生成を行い、packageはorigin一致しなければ拒否。視認合格には広げない。
+- 最新配布候補: Artifacts/FootballIdle-1.0.0-M7.20-ReleaseCandidate.zip、52330575bytes/216files、SHA 408a16b4a4aab9da61f89bb578fcd1b0ba5c766dc5fdf4f1b3807ed3fec2ac3b。全CRC/SHAとbuild/source/test bindingを照合。静的6DLLからQA/Editor/Test依存なし。未完成・未起動、全最終QA未確認。旧17r2/19候補は保全。19の旧出所結合の限界はreview-limitへ明記。
 
 - M7.19検証用Windows build成功134787647bytes/16.39s、qaHarness=true。未起動。任意CategoryCountersで12種・各容量1のメモリ内訳を採り、OFF時は追加Recorderなし。run/env/10分/1hのモードと主CSVの件数・時刻を検算し、QA26閾値不変。Editorのみ0.6秒3採取/12種を確認、Release能力は未確認。28/28（post-build）、Console0/0。M7.19-master-metadata-change.jsonはbuildNumberだけ17→19、供給1.10/reader8/価格/ルール不変。
 - フォントEditor再生成ではglyph/文字metadataは同一だが4MB中640pixelが変化し最大alpha差174。表示同等の証明にはせず視認未確認。M7.19-font-regeneration.json。既存候補17r2とsnapshotはその時点のまま保全。
@@ -52,6 +58,6 @@
 3. 最大200/30・1920x1080標準の前面600s p95<=20ms、実1h memory/ID/history/ball非継続増加を最終値で測る。過去2hourは未確認のまま原因/計測を調査し、新規証拠を取る。
 4. 最新通常/最大UI・実績日本語・負例UI150の再読、全操作/応援連打・移動・再開/quiet reducedの実Player結合、最新Codec全保存確認（M7.17負例とM7.16保持通しは完了）。
 5. 別Windows/EditorなしQA28は利用可能環境未取得。Sandbox/VMware/VirtualBox既知実行環境なし。同PC別folder代用禁止。他の可能作業を尽くしてから最小ユーザー対応。
-6. 次の非QA候補ではpackagerのbuild固定17を一般化する必要あり。現在はcandidate/current master/referenceの版一致guardが不一致梱包を拒否する。QA01〜28正本acceptance.csvのStage欄を最新証拠へ更新、最終版欄は全て未確認（Stage限定と区別）。Docs/ReleaseReferenceへ承認変更反映仕様/同一SHAのmaster/全379価格/役割・強化・league・実績・守備を出力し、受入未完を明記。最終仕様/masters/変更履歴/操作保存制限/非QA配布版一致/全指紋、自己差分と証拠確認、最後に新規spawnで読み取り独立レビュー。
+6. packagerの版一般化とbuild/source/testの出所結合は完了。追加準備中のSource課題で完成範囲を狭めない。QA01〜28正本acceptance.csvのStage欄を最新証拠へ更新、最終版欄は全て未確認（Stage限定と区別）。Docs/ReleaseReferenceへ承認変更反映仕様/同一SHAのmaster/全379価格/役割・強化・league・実績・守備を出力し、受入未完を明記。最終仕様/masters/変更履歴/操作保存制限/非QA配布版一致/全指紋、自己差分と証拠確認、最後に新規spawnで読み取り独立レビュー。
 
 全完成証拠・QA全合格・重大既知0でのみ完了。未阻害必須作業が残る間は継続。必要な仕様変更は確認する。実時間・性能・別PCの証拠を模擬で置換しない。
