@@ -37,7 +37,7 @@
 ## 次の必須作業
 
 1. 実S3はユーザーと実行時間を相談するまで停止。Evidence/M7.17-RealSleep-20261117012308はAPI成功だが約16.827秒でUSB controllerにより早期復帰、600秒不成立で不合格。wake timer解除・検証Player2個終了済み。時計/電源設定/入力機器設定は変更しない。再測定には実低電力区間のPower events/QPC/unbiasedとquote/raw ring/実保存の独立照合が必要。
-2. 1.10のrun/pass/balancedを新規から実時間で再測定。非アクティブdesktop起動案は安全上の指摘により不採用。実Playerでの実行は時間相談が必要。中央値4〜6h目標。全実測中OSsleep禁止。
+2. 1.10のrun/pass/balancedを新規から実時間で再測定。 独立再レビューで通常Run-PurchasePolicyの起動後例外時cleanup不足が残ると指摘。現在は合意なしguardで到達不可、後日実Player再開前に所有processのfinally回収を直す。非アクティブdesktop起動案は安全上の指摘により不採用。実Playerでの実行は時間相談が必要。中央値4〜6h目標。全実測中OSsleep禁止。
 3. 最大200/30・1920x1080標準の前面600s p95<=20ms、実1h memory/ID/history/ball非継続増加を最終値で測る。過去2hourは未確認のまま原因/計測を調査し、新規証拠を取る。
 4. 最新通常/最大UI・実績日本語・負例UI150の再読、全操作/応援連打・移動・再開/quiet reducedの実Player結合、最新Codec全保存確認。
 5. 別Windows/EditorなしQA28は利用可能環境未取得。Sandbox/VMware/VirtualBox既知実行環境なし。同PC別folder代用禁止。他の可能作業を尽くしてから最小ユーザー対応。

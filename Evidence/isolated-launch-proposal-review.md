@@ -7,3 +7,5 @@
 - 画面/入力へ漏れる具体経路は読解範囲で未発見。ただし起動の安全性の実証ではない。
 
 採否: PC使用中の制約と最小実装を優先し、未実行の案全体を取り下げた。IsolatedPlayer helperおよびQA silent boot変更を削除し、ゲーム/masterはM7.17へ戻す。既存の通常起動に時間合意の事前guardを追加。これにより指摘の対象経路は残さない。後日、合意した時間に既存の実Player検証を行う。
+
+再確認: ゲーム3ファイル差分なし、IsolatedPlayer削除、13 guardを独立reviewerが確認。隠しdesktop P1/P2経路は除去。通常Run-PurchasePolicyの例外時cleanupは既存のままで、時間合意後の再起動前に修正する未完了事項としてexecution-notesへ記録。現時点でPlayer起動なし。
