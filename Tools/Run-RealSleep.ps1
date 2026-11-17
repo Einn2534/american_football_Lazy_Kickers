@@ -44,7 +44,7 @@ try{
             if((Get-Content -LiteralPath $taskPhase.log -Raw -ErrorAction SilentlyContinue) -match 'QA_FAILURE|Exception:'){throw 'Probe failed before sleep'}
             $taskPhase.process.Refresh()
             if(-not [SleepPlayerWindow]::IsIconic($taskPhase.process.MainWindowHandle)){[void][SleepPlayerWindow]::ShowWindow($taskPhase.process.MainWindowHandle,6)}
-            try{$taskData=Get-Content (Join-Path $taskPhase.screens 'sleep-protocol-ready.json') -Raw -ErrorAction Stop|ConvertFrom-Json -ErrorAction Stop;$taskReadies[$taskPhase.mode]=$taskData}catch{$taskReady=$false}
+            try{$taskData=Get-Content (Join-Path $taskPhase.screens 'sleep-protocol-ready.json') -Raw -ErrorAction Stop|ConvertFrom-Json -DateKind String -ErrorAction Stop;$taskReadies[$taskPhase.mode]=$taskData}catch{$taskReady=$false}
         }
         if($taskReady){break}
         if($taskHostTimer.Elapsed.TotalSeconds -gt 80){throw 'Sleep preparation timed out'}
@@ -57,7 +57,7 @@ try{
     foreach($taskData in @($taskReadyState,$taskPauseState)){
         if($taskData.state.coins -ne $taskData.state.lifetimeTD*10 -or $taskData.state.lifetimeOfflineIncome -ne 0 -or ($taskData.state.paidHires|Measure-Object -Sum).Sum -ne 0 -or ($taskData.state.levels|Measure-Object -Sum).Sum -ne 0){throw 'Unexpected pre-sleep economy/input'}
     }
-    $taskTarget=[DateTime]::Parse($taskReadyState.expectedSuspendUtc).ToUniversalTime()
+    $taskTarget=[DateTime]::Parse($taskReadyState.expectedSuspendUtc,[Globalization.CultureInfo]::InvariantCulture,[Globalization.DateTimeStyles]::RoundtripKind).ToUniversalTime()
     foreach($taskPhase in $taskPhases){foreach($taskName in @('save.json','save.bak')){Copy-Item -LiteralPath (Join-Path $taskPhase.profile $taskName) -Destination (Join-Path $taskPhase.directory ('before-sleep-'+$taskName))}}
     while(($taskTarget-[DateTime]::UtcNow).TotalSeconds -gt .01){
         $taskRemaining=($taskTarget-[DateTime]::UtcNow).TotalMilliseconds
