@@ -22,7 +22,7 @@ public static class RealSleepNative
         public string beforeUtc,afterUtc,wakeTargetUtc;
         public long beforeQpc,afterQpc,frequency;
         public ulong beforeUnbiased,afterUnbiased;
-        public double elapsedSeconds,estimatedSleepSeconds;
+        public double elapsedSeconds,estimatedSleepSeconds,deadlineOffsetMilliseconds;
         public bool returnedSuccess;
         public int nativeError;
     }
@@ -38,9 +38,10 @@ public static class RealSleepNative
         }
         finally{CloseHandle(token);}
     }
-    public static Observation SuspendWithWakeTimer(int seconds)
+    public static Observation SuspendWithWakeTimer(int seconds,DateTime expectedSuspendUtc)
     {
         if(seconds!=600)throw new ArgumentOutOfRangeException(nameof(seconds));
+        if(expectedSuspendUtc.Kind!=DateTimeKind.Utc)throw new ArgumentException("Sleep deadline must be UTC");
         EnableShutdownPrivilege();
         var timer=CreateWaitableTimer(IntPtr.Zero,true,null);if(timer==IntPtr.Zero)throw new Win32Exception(Marshal.GetLastWin32Error());
         try
@@ -50,6 +51,8 @@ public static class RealSleepNative
             if(!armed||error!=0)throw new Win32Exception(error,"Absolute wake timer could not promise resume support");
             var result=new Observation{beforeUtc=DateTime.UtcNow.ToString("O"),wakeTargetUtc=target.ToString("O"),frequency=Stopwatch.Frequency,beforeQpc=Stopwatch.GetTimestamp()};
             if(!QueryUnbiasedInterruptTime(out result.beforeUnbiased))throw new Win32Exception(Marshal.GetLastWin32Error());
+            result.deadlineOffsetMilliseconds=(DateTime.UtcNow-expectedSuspendUtc).TotalMilliseconds;
+            if(result.deadlineOffsetMilliseconds< -50||result.deadlineOffsetMilliseconds>200)throw new InvalidOperationException("Actual suspend API missed the 29-second deadline; sleep canceled");
             byte ok=SetSuspendState(0,0,0);error=Marshal.GetLastWin32Error();
             result.afterQpc=Stopwatch.GetTimestamp();result.afterUtc=DateTime.UtcNow.ToString("O");
             if(!QueryUnbiasedInterruptTime(out result.afterUnbiased))throw new Win32Exception(Marshal.GetLastWin32Error());

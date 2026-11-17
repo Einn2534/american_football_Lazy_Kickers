@@ -68,7 +68,7 @@ try{
     foreach($taskOther in [Diagnostics.Process]::GetProcessesByName('FootballIdle-1.0.0')){if($taskOther.Id -notin $taskIds){throw 'Another Player started; sleep canceled'}}
     [ordered]@{build=$BuildNumber;targetUtc=$taskTarget.ToString('o');savedUtc=$taskReadyState.savedUtc;requestedUtc=[DateTime]::UtcNow.ToString('o');seconds=600;pids=$taskIds}|ConvertTo-Json|Set-Content (Join-Path $taskEvidence 'sleep-request.json')
     Write-Output ('REAL_OS_SLEEP_REQUEST target=600s evidence='+$taskEvidence)
-    $taskObservation=[RealSleepNative]::SuspendWithWakeTimer(600)
+    $taskObservation=[RealSleepNative]::SuspendWithWakeTimer(600,$taskTarget)
     $taskObservation|ConvertTo-Json -Depth 4|Set-Content (Join-Path $taskEvidence 'native-sleep-observation.json')
     if(-not $taskObservation.returnedSuccess -or $taskObservation.elapsedSeconds -lt 590){throw 'OS sleep did not complete; observation retained'}
     foreach($taskPhase in $taskPhases){
