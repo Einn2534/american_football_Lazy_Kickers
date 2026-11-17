@@ -17,9 +17,11 @@ namespace LazyKickers.UI
         static readonly string[] Arguments=Environment.GetCommandLineArgs();
         public static bool Requested=>Array.IndexOf(Arguments,"-qaPerformance")>=0;
         bool MemoryOnly=>Array.IndexOf(Arguments,"-qaMemoryOnly")>=0;
+        bool CategoryCounters=>Array.IndexOf(Arguments,"-qaMemoryCategories")>=0;
         readonly double[] frames=new double[1_000_000];
         readonly bool[] foreground=new bool[1_000_000];
         GamePresentation game;FieldEffects effects;string directory;System.Diagnostics.Process process;
+        QaMemoryCounters memoryCounters;
         int frameCount,failures,endingPauseFrames;bool measuring,complete,firstTenMinutes;
         double began,lastFrame,startOnline,nextMemory;long startTD;int startRendered;
 #if UNITY_STANDALONE_WIN
@@ -48,8 +50,9 @@ namespace LazyKickers.UI
             directory=args[index+1];Directory.CreateDirectory(directory);process=System.Diagnostics.Process.GetCurrentProcess();effects=UnityEngine.Object.FindAnyObjectByType<FieldEffects>();
             if(effects==null)throw new InvalidOperationException("Performance field renderer missing");
             File.WriteAllText(Path.Combine(directory,"runtime-config.json"),JsonUtility.ToJson(game.Simulation.Config,true));
-            File.WriteAllText(Path.Combine(directory,"environment.json"),Newtonsoft.Json.JsonConvert.SerializeObject(new{build=game.Simulation.Config.buildNumber,pid=process.Id,cpu=SystemInfo.processorType,gpu=SystemInfo.graphicsDeviceName,ramMB=SystemInfo.systemMemorySize,os=SystemInfo.operatingSystem,quality=QualitySettings.names[QualitySettings.GetQualityLevel()],vSync=QualitySettings.vSyncCount,frameLimit=Application.targetFrameRate,memoryCounter="Win32 GetProcessMemoryInfo / PROCESS_MEMORY_COUNTERS_EX"},Newtonsoft.Json.Formatting.Indented));
+            File.WriteAllText(Path.Combine(directory,"environment.json"),Newtonsoft.Json.JsonConvert.SerializeObject(new{build=game.Simulation.Config.buildNumber,pid=process.Id,categoryCounters=CategoryCounters,cpu=SystemInfo.processorType,gpu=SystemInfo.graphicsDeviceName,ramMB=SystemInfo.systemMemorySize,os=SystemInfo.operatingSystem,quality=QualitySettings.names[QualitySettings.GetQualityLevel()],vSync=QualitySettings.vSyncCount,frameLimit=Application.targetFrameRate,memoryCounter="Win32 GetProcessMemoryInfo / PROCESS_MEMORY_COUNTERS_EX"},Newtonsoft.Json.Formatting.Indented));
             File.WriteAllText(Path.Combine(directory,"memory.csv"),"wallSeconds,onlineSeconds,privateBytes,workingSetBytes,unityAllocated,unityReserved,monoUsed,monoHeap,gcUsed,objects,audioSources,fontAtlases,agents,defenders,ballSlots,activeAttacks,inventory,retainedAttackIds,historyBits,particles,width,height,foreground,unityFocused,paused,td\n");
+            if(CategoryCounters)memoryCounters=new QaMemoryCounters(directory,game.Simulation.Config.buildNumber);
             StartCoroutine(Prepare());
         }
         void Fail(string reason){if(failures++<10)Debug.LogError("QA_FAILURE: performance "+reason);}
@@ -137,12 +140,13 @@ namespace LazyKickers.UI
             for(int i=0;i<frameCount;i++){text.Append(i).Append(',').Append(frames[i].ToString("F6",CultureInfo.InvariantCulture)).Append(',').Append(foreground[i]?1:0).Append('\n');if(foreground[i])focused++;}
             File.WriteAllText(Path.Combine(directory,"frames.csv"),text.ToString());
             var sorted=new double[frameCount];Array.Copy(frames,sorted,frameCount);Array.Sort(sorted);double p95=sorted[Math.Max(0,(int)Math.Ceiling(frameCount*.95)-1)];
-            File.WriteAllText(Path.Combine(directory,"ten-minute-result.json"),Newtonsoft.Json.JsonConvert.SerializeObject(new{build=game.Simulation.Config.buildNumber,seconds,onlineSeconds=game.Session.State.onlineSeconds-startOnline,samples=frameCount,foregroundSamples=focused,p95Milliseconds=p95,failures},Newtonsoft.Json.Formatting.Indented));
+            File.WriteAllText(Path.Combine(directory,"ten-minute-result.json"),Newtonsoft.Json.JsonConvert.SerializeObject(new{build=game.Simulation.Config.buildNumber,seconds,categoryCounters=CategoryCounters,onlineSeconds=game.Session.State.onlineSeconds-startOnline,samples=frameCount,foregroundSamples=focused,p95Milliseconds=p95,failures},Newtonsoft.Json.Formatting.Indented));
             Debug.Log("QA_PERFORMANCE_TEN_MINUTES samples="+frameCount+" p95ms="+p95+" foreground="+focused+" failures="+failures);
         }
         // Probe and screenshot overhead remains in the following frame samples; it is never filtered out.
         void SampleMemory(double seconds)
         {
+            memoryCounters?.Sample(seconds);
             bool memoryAvailable=ReadProcessMemory(out long privateBytes,out long workingBytes);
             if(!memoryAvailable)Fail("Win32 process memory counters unavailable");
             var sim=game.Simulation;var ids=new HashSet<LazyKickers.Simulation.AttackId>();int bits=0,active=0;
@@ -166,11 +170,11 @@ namespace LazyKickers.UI
             double onlineAtCutoff=game.Session.State.onlineSeconds-startOnline;
             long tdAtCutoff=game.Session.State.lifetimeTD-startTD;
             SampleMemory(seconds);if(GameObject.Find("Pause")?.GetComponent<UnityEngine.UI.Button>().IsInteractable()==true)Click("Pause");yield return new WaitForSecondsRealtime(.3f);
-            File.WriteAllText(Path.Combine(directory,"hour-result.json"),Newtonsoft.Json.JsonConvert.SerializeObject(new{build=game.Simulation.Config.buildNumber,memoryOnly=MemoryOnly,actualSeconds=seconds,onlineSeconds=onlineAtCutoff,tdAdded=tdAtCutoff,renderedFrames=renderedAtCutoff,renderCountAtCutoff=true,failures,endingPauseFrames,frameSamples=frameCount,kind="Real elapsed native Player; normal master; max configuration workload fixture, not earned progression"},Newtonsoft.Json.Formatting.Indented));
+            File.WriteAllText(Path.Combine(directory,"hour-result.json"),Newtonsoft.Json.JsonConvert.SerializeObject(new{build=game.Simulation.Config.buildNumber,memoryOnly=MemoryOnly,categoryCounters=CategoryCounters,actualSeconds=seconds,onlineSeconds=onlineAtCutoff,tdAdded=tdAtCutoff,renderedFrames=renderedAtCutoff,renderCountAtCutoff=true,failures,endingPauseFrames,frameSamples=frameCount,kind="Real elapsed native Player; normal master; max configuration workload fixture, not earned progression"},Newtonsoft.Json.Formatting.Indented));
             ScreenCapture.CaptureScreenshot(Path.Combine(directory,"one-hour.png"));Debug.Log("QA_PERFORMANCE_COMPLETE failures="+failures+" wall="+seconds+" online="+(game.Session.State.onlineSeconds-startOnline));
             yield return new WaitForSecondsRealtime(.3f);if(GameObject.Find("QuitGame")?.GetComponent<UnityEngine.UI.Button>().IsInteractable()==true)Click("QuitGame");else Application.Quit();
         }
-        void OnDestroy(){process?.Dispose();}
+        void OnDestroy(){memoryCounters?.Dispose();process?.Dispose();}
     }
 }
 #endif

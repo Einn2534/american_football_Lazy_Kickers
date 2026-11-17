@@ -1,6 +1,6 @@
 # 実行ノート
 
-更新: 2026-11-17 11:54 JST。**制作継続中。完成判定なし**。経緯はDocs/execution-history-20261117.md、工程verdict、Git履歴へ保全。
+更新: 2026-11-17 12:24 JST。**制作継続中。完成判定なし**。経緯はDocs/execution-history-20261117.md、工程verdict、Git履歴へ保全。
 
 ## 確定・保全
 
@@ -11,6 +11,10 @@
 - テスト50件超で一度削除: 128件時点で削除、旧ソース483fcf8/削除96fae9b。**現Edit24+Play4=28/28合格**、Console現行0/0。今後も50件超でリセット。旧128を現版合格へ流用しない。archiveから基本8契約を選択し、場再構築/財布capの2境界を追加。全件一括復元はせず現在28件。
 
 ## 最新版・現在の状態
+
+- M7.19検証用Windows build成功134787647bytes/16.39s、qaHarness=true。未起動。任意CategoryCountersで12種・各容量1のメモリ内訳を採り、OFF時は追加Recorderなし。run/env/10分/1hのモードと主CSVの件数・時刻を検算し、QA26閾値不変。Editorのみ0.6秒3採取/12種を確認、Release能力は未確認。28/28（post-build）、Console0/0。M7.19-master-metadata-change.jsonはbuildNumberだけ17→19、供給1.10/reader8/価格/ルール不変。
+- フォントEditor再生成ではglyph/文字metadataは同一だが4MB中640pixelが変化し最大alpha差174。表示同等の証明にはせず視認未確認。M7.19-font-regeneration.json。既存候補17r2とsnapshotはその時点のまま保全。
+- M7.19診断差分は同じ読み取りreviewerが確認し新たなP1/P2なし。欠測/0/一定値を安定判定へ広げない。4種の不正counter入力を拒否、performance runnerの実finallyをheadless子2個で確認。Player結合は未確認。
 
 - M7.17: game source51bd78bd25b979768f2e18fc2809d6863fcf4be8、Win build成功134778511bytes、全175配布指紋M7.17-provenance.json。sourceBasis dec205b（Power helper改善後、Assets/Packages/ProjectSettingsがbuild時51bdと同一であることを確認）。その後の変更は外部検証tool/記録のみ。ゲームの実行時ソース/Resources/Packages/ProjectSettingsは51bdと同一、Assets/Testsのみ10境界を追加。
 - M7.17は供給1.10/reader8、日本語実績条件（内部ID表示を修正）。新規QA helper参照不足のcompile失敗はEvidenceへ保全し修正済み。当時18件、現在は24Edit+4Play=28/28（M7.17-core-boundary-tests.json）、Console現行0/0。実Player/実時間/性能の代替にしない。旧7保存4個を製品reader8で読み、金融payload全体が同値・raw不変を確認（Evidence/M7.17-legacy-preservation.json）。
@@ -39,7 +43,7 @@
 
 - M7.9部分試行177秒とM7.10前面準備301秒は不合格/不成立。OS前面化要求が拒否。前面10分p95は未確認、背景17msを代用しない。
 - M7.12-Performance-M7Menu-20261116232913は実3606.231s/online3600。描画数cutoff旧不備+privateのOLS正で未確認。M7.14-Performance-M7Menu-20261116235728は修正版実1h完了だがprivate/unityAllocatedの正傾向で未確認。他の有界構造・heap等が安定でも全体を合格にしない。図/生CSV/全失敗を保全。
-- 登録基準はDocs/performance-measurement-plan.mdを維持。tail中央値/高水位だけへ緩和する案は独立レビューの微小連続増加の反例があり**不採用**。観測1hに限定し、CIが0を跨ぐだけで不存在を言わない。次は新1.10で測定/必要なら計測負荷やnative割当の原因を調査。診断用Playerへのカテゴリcounter実装・取得検証は未実施で、実機再開前の準備として残る。再分析でobjects2274一定、allocated12段階の増分を記録したが原因未特定。Docs/memory-investigation.md、Editorでのcounter名列挙はPlayerの代用にしない。
+- 登録基準はDocs/performance-measurement-plan.mdを維持。tail中央値/高水位だけへ緩和する案は独立レビューの微小連続増加の反例があり**不採用**。観測1hに限定し、CIが0を跨ぐだけで不存在を言わない。次は新1.10で測定/必要なら計測負荷やnative割当の原因を調査。診断用カテゴリcounter実装とEditor能力確認は完了。Releaseでの取得・原因同定・実機検証は時間合意後。再分析でobjects2274一定、allocated12段階の増分を記録したが原因未特定。Docs/memory-investigation.md、Editorでのcounter名列挙はPlayerの代用にしない。
 
 ## 次の必須作業
 
@@ -48,6 +52,6 @@
 3. 最大200/30・1920x1080標準の前面600s p95<=20ms、実1h memory/ID/history/ball非継続増加を最終値で測る。過去2hourは未確認のまま原因/計測を調査し、新規証拠を取る。
 4. 最新通常/最大UI・実績日本語・負例UI150の再読、全操作/応援連打・移動・再開/quiet reducedの実Player結合、最新Codec全保存確認（M7.17負例とM7.16保持通しは完了）。
 5. 別Windows/EditorなしQA28は利用可能環境未取得。Sandbox/VMware/VirtualBox既知実行環境なし。同PC別folder代用禁止。他の可能作業を尽くしてから最小ユーザー対応。
-6. QA01〜28正本acceptance.csvのStage欄を最新証拠へ更新、最終版欄は全て未確認（Stage限定と区別）。Docs/ReleaseReferenceへ承認変更反映仕様/同一SHAのmaster/全379価格/役割・強化・league・実績・守備を出力し、受入未完を明記。最終仕様/masters/変更履歴/操作保存制限/非QA配布版一致/全指紋、自己差分と証拠確認、最後に新規spawnで読み取り独立レビュー。
+6. 次の非QA候補ではpackagerのbuild固定17を一般化する必要あり。現在はcandidate/current master/referenceの版一致guardが不一致梱包を拒否する。QA01〜28正本acceptance.csvのStage欄を最新証拠へ更新、最終版欄は全て未確認（Stage限定と区別）。Docs/ReleaseReferenceへ承認変更反映仕様/同一SHAのmaster/全379価格/役割・強化・league・実績・守備を出力し、受入未完を明記。最終仕様/masters/変更履歴/操作保存制限/非QA配布版一致/全指紋、自己差分と証拠確認、最後に新規spawnで読み取り独立レビュー。
 
 全完成証拠・QA全合格・重大既知0でのみ完了。未阻害必須作業が残る間は継続。必要な仕様変更は確認する。実時間・性能・別PCの証拠を模擬で置換しない。

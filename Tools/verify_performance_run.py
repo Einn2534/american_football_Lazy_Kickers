@@ -1,5 +1,5 @@
 """Validate complete raw performance observations; never infer success from a completion log."""
-import argparse,csv,hashlib,json,math,statistics,struct
+import argparse,csv,hashlib,json,math,statistics,struct,subprocess,sys
 from pathlib import Path
 
 p=argparse.ArgumentParser();p.add_argument('directory',type=Path);a=p.parse_args();d=a.directory
@@ -65,6 +65,15 @@ result['pass']=result.pop('pass_') and render_boundary_verified
 result['memoryOnly']=run['memoryOnly'];result['renderBoundaryVerified']=render_boundary_verified
 result['memoryCountersPass']=not growth;result['memoryPass']=not growth and render_boundary_verified
 if not render_boundary_verified:result['memoryVerdict']='未確認：描画数の終了境界が未固定。'+result['memoryVerdict']
+categories_enabled=run.get('categoryCounters',False)
+assert type(categories_enabled) is bool
+assert all(data.get('categoryCounters',False)==categories_enabled for data in [env,ten,hour])
+category_metadata=d/'screens/memory-counter-metadata.json'
+assert category_metadata.exists()==categories_enabled, 'Category data must match the recorded diagnostic mode'
+if categories_enabled:
+    subprocess.run([sys.executable,str(Path(__file__).with_name('verify_memory_counters.py')),str(d/'screens')],check=True)
+    result['categoryDiagnostics']=dict(structuralCheck='PASS',evidence='screens/memory-counters-verification.json',scope='Diagnostic observations only; primary acceptance criteria unchanged')
+else:result['categoryDiagnostics']=dict(structuralCheck='not enabled in this run')
 (d/'verification.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
 print(json.dumps(result,ensure_ascii=False))
 

@@ -1,0 +1,32 @@
+{
+  "verdict": "PASS",
+  "scope": "Four malformed verifier inputs rejected; not QA26 stability or Release capability",
+  "source": "Evidence/M7.19-EditorCountersSmoke-20261117030154",
+  "verifierSha256": "7b23f51bd2135ba25b85096b953526179505d27c2312dba7e6ca7e12b104e252",
+  "cases": [
+    {
+      "case": "missing_as_zero",
+      "expected": "reject",
+      "exitCode": 1,
+      "result": "rejected"
+    },
+    {
+      "case": "infinite_time",
+      "expected": "reject",
+      "exitCode": 1,
+      "result": "rejected"
+    },
+    {
+      "case": "wrong_scope",
+      "expected": "reject",
+      "exitCode": 1,
+      "result": "rejected"
+    },
+    {
+      "case": "wrong_capacity",
+      "expected": "reject",
+      "exitCode": 1,
+      "result": "rejected"
+    }
+  ]
+}

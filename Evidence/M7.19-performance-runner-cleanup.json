@@ -1,0 +1,11 @@
+{
+  "recordedUtc": "2026-11-17T03:19:58.0789470Z",
+  "bystanderPid": 15952,
+  "limits": "Does not replace an agreed real Player run",
+  "verdict": "PASS",
+  "test": "Actual finally AST, injected exception, two owned headless PowerShell probes; no game Player",
+  "ownedPid": 83532,
+  "bystanderStillRunning": true,
+  "runnerSha256": "AF90EED5BBADBBB7BB0E34C84C55E0DBF1352E3ABF1D1977214343C97E6EFD21",
+  "ownedExited": true
+}

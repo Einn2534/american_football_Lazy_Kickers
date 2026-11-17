@@ -1,4 +1,4 @@
-param([string]$BuildNumber='M7.11',[switch]$MemoryOnly,[switch]$UserTimeAgreed)
+param([string]$BuildNumber='M7.19',[switch]$MemoryOnly,[switch]$CategoryCounters,[switch]$UserTimeAgreed)
 $ErrorActionPreference='Stop'
 if(-not $UserTimeAgreed){throw 'Player launch is disabled until a time has been agreed with the user who is using this PC'}
 if($BuildNumber -notmatch '^M[78]\.\d+$'){throw 'Invalid build identifier'}
@@ -17,10 +17,15 @@ $taskExe=Join-Path $taskRoot ('Builds/'+$BuildNumber+'-1.0.0/FootballIdle-1.0.0.
 $taskTimer=[Diagnostics.Stopwatch]::StartNew()
 $taskArgs=@('-screen-width','1920','-screen-height','1080','-screen-fullscreen','0','-qaContinue','-qaPerformance','-qaProfile',$taskTag,'-qaEvidenceDirectory',$taskScreens,'-logFile',$taskLog)
 if($MemoryOnly){$taskArgs+='-qaMemoryOnly'}
+if($CategoryCounters){$taskArgs+='-qaMemoryCategories'}
 $taskStyle=if($MemoryOnly){'Minimized'}else{'Normal'}
+$taskPlayer=$null
+$taskOwnedHandle=$null
+try {
 $taskPlayer=Start-Process -FilePath $taskExe -ArgumentList $taskArgs -WindowStyle $taskStyle -PassThru
+$taskOwnedHandle=$taskPlayer.SafeHandle
 $taskOtherPlayers=@(Get-Process -Name 'FootballIdle-1.0.0' -ErrorAction SilentlyContinue|Where-Object {$_.Id -ne $taskPlayer.Id}|Select-Object Id,Path)
-$taskRecord=[ordered]@{build=$BuildNumber;memoryOnly=[bool]$MemoryOnly;profileTag=$taskTag;pid=$taskPlayer.Id;startedUtc=[DateTime]::UtcNow.ToString('o');otherPlayers=$taskOtherPlayers;input='ordinary UI events for close/resume/ending/exit; actual 60s warmup, 600s frame window, >=3600s active workload; no simulated clock';seed=1}
+$taskRecord=[ordered]@{build=$BuildNumber;memoryOnly=[bool]$MemoryOnly;categoryCounters=[bool]$CategoryCounters;profileTag=$taskTag;pid=$taskPlayer.Id;startedUtc=[DateTime]::UtcNow.ToString('o');otherPlayers=$taskOtherPlayers;input='ordinary UI events for close/resume/ending/exit; actual 60s warmup, 600s frame window, >=3600s active workload; no simulated clock';seed=1}
 $taskRecord|ConvertTo-Json -Depth 4|Set-Content (Join-Path $taskEvidence 'run-start.json')
 Write-Output ('PERFORMANCE_PLAYER_STARTED pid='+$taskPlayer.Id+' evidence='+$taskEvidence)
 $taskLast='';$taskFailureAt=$null
@@ -33,13 +38,10 @@ while(-not $taskPlayer.HasExited){
         if($taskSnapshot -match 'QA_FAILURE|Exception:|QA_PERFORMANCE_PREPARATION_FAILED' -and $null -eq $taskFailureAt){$taskFailureAt=$taskTimer.Elapsed.TotalSeconds}
     }
     if($null -ne $taskFailureAt -and $taskTimer.Elapsed.TotalSeconds-$taskFailureAt -gt 10){
-        $taskLive=Get-Process -Id $taskPlayer.Id -ErrorAction SilentlyContinue
-        if($taskLive -and $taskLive.Path -eq $taskExe){Stop-Process -Id $taskLive.Id;$taskRecord.terminatedAfterFailure=$true}
+        if(-not $taskPlayer.HasExited){$taskPlayer.Kill();$taskRecord.terminatedAfterFailure=$true}
         break
     }
     if($taskTimer.Elapsed.TotalSeconds -gt 4500){
-        $taskLive=Get-Process -Id $taskPlayer.Id -ErrorAction SilentlyContinue
-        if($taskLive -and $taskLive.Path -eq $taskExe){Stop-Process -Id $taskLive.Id}
         throw 'Owned performance measurement timed out; all evidence retained'
     }
 }
@@ -58,3 +60,15 @@ if($taskRecord.exitCode -ne 0 -or $taskContent -match 'QA_FAILURE|Exception:' -o
 & (Join-Path $taskRoot '.qa-venv311/Scripts/python.exe') (Join-Path $taskRoot 'Tools/verify_performance_run.py') $taskEvidence
 if($LASTEXITCODE -ne 0){throw 'Independent performance verification did not pass'}
 Write-Output ('PERFORMANCE_SCOPE_PASS memoryOnly='+[bool]$MemoryOnly+' evidence='+$taskEvidence)
+
+} finally {
+    if($null -ne $taskPlayer){
+        try {
+            if(-not $taskPlayer.HasExited){
+                $taskPlayer.Kill()
+                if(-not $taskPlayer.WaitForExit(5000)){throw 'Owned Player did not exit after cleanup; evidence retained'}
+            }
+        } finally {$taskPlayer.Dispose()}
+    }
+    [GC]::KeepAlive($taskOwnedHandle)
+}

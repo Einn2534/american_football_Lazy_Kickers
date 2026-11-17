@@ -1,0 +1,163 @@
+{
+  "build": "M7.19",
+  "editor": true,
+  "structuralCheck": "PASS",
+  "samples": 3,
+  "categories": [
+    {
+      "name": "App Committed Memory",
+      "startupAvailable": true,
+      "recorded": 2,
+      "missing": 1,
+      "first": 2998374400,
+      "last": 2998374400,
+      "minimum": 2998374400,
+      "maximum": 2998374400,
+      "distinct": 1,
+      "allZero": false
+    },
+    {
+      "name": "App Resident Memory",
+      "startupAvailable": true,
+      "recorded": 2,
+      "missing": 1,
+      "first": 1118035968,
+      "last": 1118040064,
+      "minimum": 1118035968,
+      "maximum": 1118040064,
+      "distinct": 2,
+      "allZero": false
+    },
+    {
+      "name": "Audio Reserved Memory",
+      "startupAvailable": true,
+      "recorded": 2,
+      "missing": 1,
+      "first": 1542878,
+      "last": 1542878,
+      "minimum": 1542878,
+      "maximum": 1542878,
+      "distinct": 1,
+      "allZero": false
+    },
+    {
+      "name": "Audio Used Memory",
+      "startupAvailable": true,
+      "recorded": 2,
+      "missing": 1,
+      "first": 1542878,
+      "last": 1542878,
+      "minimum": 1542878,
+      "maximum": 1542878,
+      "distinct": 1,
+      "allZero": false
+    },
+    {
+      "name": "GC Reserved Memory",
+      "startupAvailable": true,
+      "recorded": 2,
+      "missing": 1,
+      "first": 100507648,
+      "last": 100507648,
+      "minimum": 100507648,
+      "maximum": 100507648,
+      "distinct": 1,
+      "allZero": false
+    },
+    {
+      "name": "GC Used Memory",
+      "startupAvailable": true,
+      "recorded": 2,
+      "missing": 1,
+      "first": 58933248,
+      "last": 58953728,
+      "minimum": 58933248,
+      "maximum": 58953728,
+      "distinct": 2,
+      "allZero": false
+    },
+    {
+      "name": "Profiler Reserved Memory",
+      "startupAvailable": true,
+      "recorded": 2,
+      "missing": 1,
+      "first": 60346148,
+      "last": 60346148,
+      "minimum": 60346148,
+      "maximum": 60346148,
+      "distinct": 1,
+      "allZero": false
+    },
+    {
+      "name": "Profiler Used Memory",
+      "startupAvailable": true,
+      "recorded": 2,
+      "missing": 1,
+      "first": 60346148,
+      "last": 60346148,
+      "minimum": 60346148,
+      "maximum": 60346148,
+      "distinct": 1,
+      "allZero": false
+    },
+    {
+      "name": "Total Reserved Memory",
+      "startupAvailable": true,
+      "recorded": 2,
+      "missing": 1,
+      "first": 2916794368,
+      "last": 2916794368,
+      "minimum": 2916794368,
+      "maximum": 2916794368,
+      "distinct": 1,
+      "allZero": false
+    },
+    {
+      "name": "Total Used Memory",
+      "startupAvailable": true,
+      "recorded": 2,
+      "missing": 1,
+      "first": 1698672996,
+      "last": 1698693476,
+      "minimum": 1698672996,
+      "maximum": 1698693476,
+      "distinct": 2,
+      "allZero": false
+    },
+    {
+      "name": "Video Reserved Memory",
+      "startupAvailable": true,
+      "recorded": 2,
+      "missing": 1,
+      "first": 312,
+      "last": 312,
+      "minimum": 312,
+      "maximum": 312,
+      "distinct": 1,
+      "allZero": false
+    },
+    {
+      "name": "Video Used Memory",
+      "startupAvailable": true,
+      "recorded": 2,
+      "missing": 1,
+      "first": 312,
+      "last": 312,
+      "minimum": 312,
+      "maximum": 312,
+      "distinct": 1,
+      "allZero": false
+    }
+  ],
+  "inputs": [
+    {
+      "path": "memory-counter-metadata.json",
+      "sha256": "8de074290687c6fde06b703fa13f9ed4232c8bfc497379f8fa8bd320b4498fc0"
+    },
+    {
+      "path": "memory-counters.csv",
+      "sha256": "792cc2a6ec63c44ed6e86946f6815cf17b93ec11be6d565b5eb48121096047b0"
+    }
+  ],
+  "limits": "Diagnostic category observations only. Availability/zeros are reported explicitly. No frame, hour, memory stability or leak verdict is inferred. Editor smoke cannot establish Release Player capability."
+}

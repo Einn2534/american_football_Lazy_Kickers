@@ -1,10 +1,10 @@
 {
-  "generatedUtc": "2026-11-17T02:13:29.778609+00:00",
-  "build": "M7.17",
+  "generatedUtc": "2026-11-17T03:08:59.876622+00:00",
+  "build": "M7.19",
   "contentVersion": "1.0.0",
   "status": "受入未完了・完成判定なし",
   "originalSpecSha256": "46c7b1fd2529f18e52448098e7d4fa06810b2f915192d8804805710fda9bf664",
-  "gameMasterSha256": "0401cc75e4e5308f3b0f2c899fef207a0b5302145f4b019c32f8ad10fafacb27",
+  "gameMasterSha256": "09fd91268ad6379c920e94dd17f2b65ad56e3f2f3567fa91a0a713f34b9e5233",
   "approvedChanges": [
     {
       "before": "Unity 6.3 LTS系の安定パッチとC#。着手時にパッチ番号とパッケージを固定する[2]。",
@@ -41,7 +41,7 @@
     {
       "path": "game-config.json",
       "bytes": 13586,
-      "sha256": "0401cc75e4e5308f3b0f2c899fef207a0b5302145f4b019c32f8ad10fafacb27"
+      "sha256": "09fd91268ad6379c920e94dd17f2b65ad56e3f2f3567fa91a0a713f34b9e5233"
     },
     {
       "path": "leagues.json",

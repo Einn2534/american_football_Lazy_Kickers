@@ -1,0 +1,10 @@
+{
+  "path": "Assets/Resources/Fonts/UI-Japanese.asset",
+  "bytes": 4194304,
+  "changedPixels": 640,
+  "maximumAlphaDifference": 174,
+  "sameNonTextureMetadata": true,
+  "beforePixelSha256": "7616180686ec7bfaf691cd90219175491111cb285cabf8a2fe9047fb725bf9f9",
+  "afterPixelSha256": "985cf962506c2a2ab90fd3d95050a15bcad080b1d9ee6acc8020144e19c2419c",
+  "limits": "Unity font prewarm regeneration; glyph layout and character metadata must remain unchanged. This is not Player visual evidence."
+}

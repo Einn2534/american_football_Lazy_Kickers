@@ -1,0 +1,18 @@
+{
+  "success": true,
+  "command": "command script eval",
+  "data": {
+    "command": "script eval",
+    "parameters": {
+      "code": "if(System.IO.Directory.Exists(\"Builds/M7.19-1.0.0\"))throw new System.Exception(\"Existing build must be preserved\");LazyKickers.Editor.BuildProject.BuildTo(\"Builds/M7.19-1.0.0/FootballIdle-1.0.0.exe\",true);"
+    },
+    "result": null,
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "F:\\Unity\\american_football_Lazy_Kickers"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

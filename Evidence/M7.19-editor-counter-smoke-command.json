@@ -1,0 +1,18 @@
+{
+  "success": true,
+  "command": "command script eval",
+  "data": {
+    "command": "script eval",
+    "parameters": {
+      "code": "var directory=\"Evidence/M7.19-EditorCountersSmoke-\"+System.DateTime.UtcNow.ToString(\"yyyyMMddHHmmss\");\nvar timer=System.Diagnostics.Stopwatch.StartNew();var counters=new LazyKickers.UI.QaMemoryCounters(directory,LazyKickers.Core.GameConfig.Load().buildNumber);\ncounters.Sample(timer.Elapsed.TotalSeconds);int samples=1;\nUnityEditor.EditorApplication.CallbackFunction tick=null;\ntick=()=>{\n if(timer.Elapsed.TotalSeconds<samples*.3)return;\n try {\n  counters.Sample(timer.Elapsed.TotalSeconds);samples++;\n  if(samples<3)return;\n  System.IO.File.WriteAllText(directory+\"/editor-smoke-result.json\",Newtonsoft.Json.JsonConvert.SerializeObject(new{callbackCompleted=true,samples,seconds=timer.Elapsed.TotalSeconds,scope=\"Headless Editor API smoke only; no Player, game time or performance acceptance\"},Newtonsoft.Json.Formatting.Indented));\n } catch(System.Exception error){System.IO.File.WriteAllText(directory+\"/editor-smoke-failure.txt\",error.ToString());}\n UnityEditor.EditorApplication.update-=tick;counters.Dispose();\n};\nUnityEditor.EditorApplication.update+=tick;\nSystem.IO.File.WriteAllText(\"Evidence/M7.19-editor-counter-smoke-location.json\",Newtonsoft.Json.JsonConvert.SerializeObject(new{directory,scope=\"Editor only\"},Newtonsoft.Json.Formatting.Indented));"
+    },
+    "result": null,
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "F:\\Unity\\american_football_Lazy_Kickers"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

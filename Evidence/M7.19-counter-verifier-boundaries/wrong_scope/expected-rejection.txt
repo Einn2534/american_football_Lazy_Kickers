@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "F:\Unity\american_football_Lazy_Kickers\Tools\verify_memory_counters.py", line 19, in <module>
+    assert metadata['editor'] is a.editor_smoke
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

@@ -31,6 +31,8 @@ for assembly in inspection['assemblies']:
     assert digest(ROOT / assembly['path']) == assembly['sha256']
 reference = ROOT / 'Docs' / 'ReleaseReference'
 reference_report = read(reference / 'reference-manifest.json')
+current_master = read(ROOT / 'Assets' / 'Resources' / 'Data' / 'game-config.json')
+assert current_master['buildNumber'] == reference_report['build'] == report['buildNumber'], 'Candidate, current master and reference export must identify the same build'
 assert digest(ROOT / 'Assets' / 'Resources' / 'Data' / 'game-config.json') == reference_report['gameMasterSha256']
 assert digest(reference / 'game-config.json') == reference_report['gameMasterSha256']
 

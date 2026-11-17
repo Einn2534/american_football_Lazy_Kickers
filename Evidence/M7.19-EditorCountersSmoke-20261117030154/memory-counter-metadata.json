@@ -1,0 +1,106 @@
+{
+  "schema": 1,
+  "build": "M7.19",
+  "unity": "6000.6.9f1",
+  "editor": true,
+  "development": true,
+  "counters": [
+    {
+      "name": "App Committed Memory",
+      "category": "Memory",
+      "unit": "Bytes",
+      "available": true,
+      "reason": null,
+      "capacity": 1
+    },
+    {
+      "name": "App Resident Memory",
+      "category": "Memory",
+      "unit": "Bytes",
+      "available": true,
+      "reason": null,
+      "capacity": 1
+    },
+    {
+      "name": "Total Used Memory",
+      "category": "Memory",
+      "unit": "Bytes",
+      "available": true,
+      "reason": null,
+      "capacity": 1
+    },
+    {
+      "name": "Total Reserved Memory",
+      "category": "Memory",
+      "unit": "Bytes",
+      "available": true,
+      "reason": null,
+      "capacity": 1
+    },
+    {
+      "name": "GC Used Memory",
+      "category": "Memory",
+      "unit": "Bytes",
+      "available": true,
+      "reason": null,
+      "capacity": 1
+    },
+    {
+      "name": "GC Reserved Memory",
+      "category": "Memory",
+      "unit": "Bytes",
+      "available": true,
+      "reason": null,
+      "capacity": 1
+    },
+    {
+      "name": "Audio Used Memory",
+      "category": "Memory",
+      "unit": "Bytes",
+      "available": true,
+      "reason": null,
+      "capacity": 1
+    },
+    {
+      "name": "Audio Reserved Memory",
+      "category": "Memory",
+      "unit": "Bytes",
+      "available": true,
+      "reason": null,
+      "capacity": 1
+    },
+    {
+      "name": "Profiler Used Memory",
+      "category": "Memory",
+      "unit": "Bytes",
+      "available": true,
+      "reason": null,
+      "capacity": 1
+    },
+    {
+      "name": "Profiler Reserved Memory",
+      "category": "Memory",
+      "unit": "Bytes",
+      "available": true,
+      "reason": null,
+      "capacity": 1
+    },
+    {
+      "name": "Video Used Memory",
+      "category": "Memory",
+      "unit": "Bytes",
+      "available": true,
+      "reason": null,
+      "capacity": 1
+    },
+    {
+      "name": "Video Reserved Memory",
+      "category": "Memory",
+      "unit": "Bytes",
+      "available": true,
+      "reason": null,
+      "capacity": 1
+    }
+  ],
+  "limits": "Diagnostic categories only. Empty/unavailable values do not mean zero. Probe overhead is included; no acceptance threshold or game state is changed."
+}

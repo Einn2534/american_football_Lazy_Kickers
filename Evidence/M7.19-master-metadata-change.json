@@ -1,0 +1,12 @@
+{
+  "changes": [
+    {
+      "path": "/buildNumber",
+      "before": "M7.17",
+      "after": "M7.19"
+    }
+  ],
+  "pricesRulesAndSaveReaderUnchanged": true,
+  "masterSha256": "09fd91268ad6379c920e94dd17f2b65ad56e3f2f3567fa91a0a713f34b9e5233",
+  "reason": "Optional QA memory-category diagnostics; no gameplay or save-format change"
+}
