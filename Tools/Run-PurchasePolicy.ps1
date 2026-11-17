@@ -13,7 +13,12 @@ $taskArgs=@('-qaStart','-qaPolicy',$Policy,'-qaBackground','-qaProfile',$taskTag
 if($SmokeOnly){$taskArgs+='-qaPolicySmoke'}
 Copy-Item -LiteralPath (Join-Path $taskRoot 'Assets/Resources/Data/game-config.json') -Destination (Join-Path $taskEvidence 'production-master.json')
 $taskTimer=[Diagnostics.Stopwatch]::StartNew()
+$taskPlayer=$null
+$taskOwnedHandle=$null
+try {
 $taskPlayer=Start-Process -FilePath $taskExe -ArgumentList $taskArgs -WindowStyle Minimized -PassThru
+# Keep the original process handle alive; never reacquire a process by PID for cleanup.
+$taskOwnedHandle=$taskPlayer.SafeHandle
 $taskRecord=[ordered]@{build=$BuildNumber;policy=$Policy;profileTag=$taskTag;pid=$taskPlayer.Id;smokeOnly=[bool]$SmokeOnly;seed=1;startedUtc=[DateTime]::UtcNow.ToString('o');input='ordinary UI events; real time; no cheer or offline rewards; all tutorials skipped; muted through settings';decisionSeconds=30;maxPurchasesPerVisit=5}
 $taskRecord|ConvertTo-Json|Set-Content (Join-Path $taskEvidence 'run-start.json')
 Write-Output ('POLICY_PLAYER_STARTED policy='+$Policy+' pid='+$taskPlayer.Id+' evidence='+$taskEvidence)
@@ -25,8 +30,6 @@ while(-not $taskPlayer.HasExited){
         if($taskLine -and $taskLine -ne $taskLast){Write-Output $taskLine;$taskLast=$taskLine}
     }
     if($taskTimer.Elapsed.TotalSeconds -gt $(if($SmokeOnly){180}else{12*3600+60})){
-        $taskLive=Get-Process -Id $taskPlayer.Id -ErrorAction SilentlyContinue
-        if($taskLive -and $taskLive.Path -eq $taskExe){Stop-Process -Id $taskLive.Id}
         throw 'Owned policy run timed out; all evidence retained'
     }
 }
@@ -47,3 +50,18 @@ if(-not $SmokeOnly -and (-not $taskResult.champion -or -not $taskResult.endingSe
 python (Join-Path $taskRoot 'Tools/verify_policy_run.py') $taskEvidence
 if($LASTEXITCODE -ne 0){throw 'Independent policy evidence verification failed'}
 Write-Output ('POLICY_SCENARIO_PASS smokeOnly='+[bool]$SmokeOnly+' evidence='+$taskEvidence)
+
+} finally {
+    if($null -ne $taskPlayer){
+        try {
+            if(-not $taskPlayer.HasExited){
+                $taskPlayer.Kill()
+                if(-not $taskPlayer.WaitForExit(5000)){throw 'Owned Player did not exit after cleanup; evidence retained'}
+            }
+        } finally {
+            # Process.Dispose closes its cached original handle after the exit check.
+            $taskPlayer.Dispose()
+        }
+    }
+    [GC]::KeepAlive($taskOwnedHandle)
+}

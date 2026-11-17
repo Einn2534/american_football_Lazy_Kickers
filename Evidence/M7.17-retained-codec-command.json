@@ -1,0 +1,18 @@
+{
+  "success": true,
+  "command": "command script eval",
+  "data": {
+    "command": "script eval",
+    "parameters": {
+      "code": "var roots=new[]{\"Evidence/M7.16-earned-100k-M5-20261117002746\",\"Evidence/M7.16-retained-seasons-M5-20261117003059\"};\nvar config=LazyKickers.Core.GameConfig.Load();var files=new LazyKickers.Save.PhysicalSaveFiles();\nvar reports=new System.Collections.Generic.List<object>();\nforeach(var root in roots){\n var results=new System.Collections.Generic.List<object>();\n foreach(var p in System.IO.Directory.GetFiles(root,\"*\",System.IO.SearchOption.AllDirectories)){\n  if(!(p.EndsWith(\"save.json\")||p.EndsWith(\"save.bak\")))continue;\n  var raw=files.ReadSnapshot(p);var e=LazyKickers.Save.SaveCodec.Decode(raw.text,config);\n  if(files.ReadSnapshot(p).hash!=raw.hash)throw new System.Exception(\"Inspection changed original save: \"+p);\n  results.Add(new{path=p,sha256=raw.hash,e.saveId,e.saveRevision,coins=e.payload.coins,td=e.payload.lifetimeTD,prestige=e.payload.prestigeCount});\n }\n if(results.Count==0)throw new System.Exception(\"No checkpoint saves found\");\n var report=new{verdict=\"PASS\",readerBuild=config.buildNumber,readerLevel=config.saveReaderLevel,valid=results.Count,limits=\"Codec/schema/checksum/state inspection only; short-seasons remain explicit boundary evidence.\",results};\n System.IO.File.WriteAllText(root+\"/production-codec-inspection.json\",Newtonsoft.Json.JsonConvert.SerializeObject(report,Newtonsoft.Json.Formatting.Indented));reports.Add(report);\n}\nSystem.IO.File.WriteAllText(\"Evidence/M7.17-retained-codec-inspection.json\",Newtonsoft.Json.JsonConvert.SerializeObject(reports,Newtonsoft.Json.Formatting.Indented));"
+    },
+    "result": null,
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "F:\\Unity\\american_football_Lazy_Kickers"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

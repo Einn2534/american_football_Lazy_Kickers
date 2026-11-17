@@ -1,0 +1,81 @@
+{
+  "verdict": "PASS",
+  "readerBuild": "M7.17",
+  "readerLevel": 8,
+  "valid": 8,
+  "limits": "Codec/schema/checksum/state inspection only; short-seasons remain explicit boundary evidence.",
+  "results": [
+    {
+      "path": "Evidence/M7.16-earned-100k-M5-20261117002746\\initial-save.bak",
+      "sha256": "51a38bb0b7eadccfc0c85397e3bc52d576022123d29338b1bd2af2a9b003effe",
+      "saveId": "766310fff3174694ab4cd62b43b355c6",
+      "saveRevision": 350,
+      "coins": 19047144,
+      "td": 97687,
+      "prestige": 0
+    },
+    {
+      "path": "Evidence/M7.16-earned-100k-M5-20261117002746\\initial-save.json",
+      "sha256": "5ad6154a676f3366384ecdfb07c731ad52d9e75c3bd4f1322c5cf122c1830dae",
+      "saveId": "766310fff3174694ab4cd62b43b355c6",
+      "saveRevision": 351,
+      "coins": 19047144,
+      "td": 97687,
+      "prestige": 0
+    },
+    {
+      "path": "Evidence/M7.16-earned-100k-M5-20261117002746\\save.bak",
+      "sha256": "098f7d88d1c71ae2f5b03ee8d65669d02c4f0a5f2d7ceb2f7b416765f4bcb109",
+      "saveId": "766310fff3174694ab4cd62b43b355c6",
+      "saveRevision": 360,
+      "coins": 21775403,
+      "td": 100000,
+      "prestige": 0
+    },
+    {
+      "path": "Evidence/M7.16-earned-100k-M5-20261117002746\\save.json",
+      "sha256": "e44ffa732060eda83243ee10fd12df412dd81d0b17ad53f4e147e305da007caf",
+      "saveId": "766310fff3174694ab4cd62b43b355c6",
+      "saveRevision": 361,
+      "coins": 21775403,
+      "td": 100000,
+      "prestige": 0
+    },
+    {
+      "path": "Evidence/M7.16-earned-100k-M5-20261117002746\\screens\\all-first13-achievements-save.bak",
+      "sha256": "458d4b0ac7074a193f2d8c7f68aadd4bf57e1d47cc82c18af2e135c569907b8f",
+      "saveId": "766310fff3174694ab4cd62b43b355c6",
+      "saveRevision": 359,
+      "coins": 21740843,
+      "td": 99968,
+      "prestige": 0
+    },
+    {
+      "path": "Evidence/M7.16-earned-100k-M5-20261117002746\\screens\\all-first13-achievements-save.json",
+      "sha256": "098f7d88d1c71ae2f5b03ee8d65669d02c4f0a5f2d7ceb2f7b416765f4bcb109",
+      "saveId": "766310fff3174694ab4cd62b43b355c6",
+      "saveRevision": 360,
+      "coins": 21775403,
+      "td": 100000,
+      "prestige": 0
+    },
+    {
+      "path": "Evidence/M7.16-earned-100k-M5-20261117002746\\screens\\offline-claim-1-save.bak",
+      "sha256": "5ad6154a676f3366384ecdfb07c731ad52d9e75c3bd4f1322c5cf122c1830dae",
+      "saveId": "766310fff3174694ab4cd62b43b355c6",
+      "saveRevision": 351,
+      "coins": 19047144,
+      "td": 97687,
+      "prestige": 0
+    },
+    {
+      "path": "Evidence/M7.16-earned-100k-M5-20261117002746\\screens\\offline-claim-1-save.json",
+      "sha256": "224e3b932578691c331d3e075e78e406a879da811f928e3cf0098c45f785f974",
+      "saveId": "766310fff3174694ab4cd62b43b355c6",
+      "saveRevision": 352,
+      "coins": 19277363,
+      "td": 97687,
+      "prestige": 0
+    }
+  ]
+}

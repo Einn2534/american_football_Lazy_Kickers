@@ -1,0 +1,92 @@
+[
+  {
+    "id": "ACH01",
+    "name": "はじめてのタッチダウン",
+    "condition": "lifetimeTD",
+    "target": 1
+  },
+  {
+    "id": "ACH02",
+    "name": "仲間が増えた",
+    "condition": "rbPaid",
+    "target": 1
+  },
+  {
+    "id": "ACH03",
+    "name": "チーム始動",
+    "condition": "teamCount",
+    "target": 10
+  },
+  {
+    "id": "ACH04",
+    "name": "大きなチーム",
+    "condition": "teamCount",
+    "target": 50
+  },
+  {
+    "id": "ACH05",
+    "name": "フィールドいっぱい",
+    "condition": "teamCount",
+    "target": 200
+  },
+  {
+    "id": "ACH06",
+    "name": "道を開ける",
+    "condition": "blocks",
+    "target": 100
+  },
+  {
+    "id": "ACH07",
+    "name": "ナイスパス",
+    "condition": "catches",
+    "target": 1
+  },
+  {
+    "id": "ACH08",
+    "name": "空から突破",
+    "condition": "wrTD",
+    "target": 100
+  },
+  {
+    "id": "ACH09",
+    "name": "1000回の歓声",
+    "condition": "lifetimeTD",
+    "target": 1000
+  },
+  {
+    "id": "ACH10",
+    "name": "止まらない攻撃",
+    "condition": "lifetimeTD",
+    "target": 10000
+  },
+  {
+    "id": "ACH11",
+    "name": "10万回の得点",
+    "condition": "lifetimeTD",
+    "target": 100000
+  },
+  {
+    "id": "ACH12",
+    "name": "地区の王者",
+    "condition": "clearedLeague",
+    "target": 4
+  },
+  {
+    "id": "ACH13",
+    "name": "チャンピオン",
+    "condition": "clearedLeague",
+    "target": 8
+  },
+  {
+    "id": "ACH14",
+    "name": "次のシーズンへ",
+    "condition": "prestige",
+    "target": 1
+  },
+  {
+    "id": "ACH15",
+    "name": "常勝チーム",
+    "condition": "prestige",
+    "target": 3
+  }
+]

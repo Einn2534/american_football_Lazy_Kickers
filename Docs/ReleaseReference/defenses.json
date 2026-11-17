@@ -1,0 +1,17 @@
+[
+  {
+    "id": "tackler",
+    "speed": 6,
+    "detection": 8
+  },
+  {
+    "id": "chaser",
+    "speed": 10,
+    "detection": 12
+  },
+  {
+    "id": "pass_guard",
+    "speed": 4,
+    "detection": 8
+  }
+]

@@ -1,0 +1,106 @@
+[
+  {
+    "id": 1,
+    "name": "練習場",
+    "multiplier": 1,
+    "defenseRating": 0,
+    "requiredTD": 30,
+    "requiredCoins": 400,
+    "defenseCounts": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": 2,
+    "name": "ルーキーリーグ",
+    "multiplier": 2,
+    "defenseRating": 1,
+    "requiredTD": 200,
+    "requiredCoins": 6000,
+    "defenseCounts": [
+      3,
+      0,
+      0
+    ]
+  },
+  {
+    "id": 3,
+    "name": "街のリーグ",
+    "multiplier": 3,
+    "defenseRating": 2,
+    "requiredTD": 800,
+    "requiredCoins": 40000,
+    "defenseCounts": [
+      6,
+      0,
+      0
+    ]
+  },
+  {
+    "id": 4,
+    "name": "地区リーグ",
+    "multiplier": 5,
+    "defenseRating": 3,
+    "requiredTD": 2000,
+    "requiredCoins": 200000,
+    "defenseCounts": [
+      6,
+      3,
+      0
+    ]
+  },
+  {
+    "id": 5,
+    "name": "地域チャンピオン",
+    "multiplier": 8,
+    "defenseRating": 4,
+    "requiredTD": 5000,
+    "requiredCoins": 1000000,
+    "defenseCounts": [
+      6,
+      3,
+      3
+    ]
+  },
+  {
+    "id": 6,
+    "name": "全国チャレンジ",
+    "multiplier": 12,
+    "defenseRating": 6,
+    "requiredTD": 12000,
+    "requiredCoins": 4500000,
+    "defenseCounts": [
+      9,
+      6,
+      3
+    ]
+  },
+  {
+    "id": 7,
+    "name": "トップリーグ",
+    "multiplier": 18,
+    "defenseRating": 8,
+    "requiredTD": 26000,
+    "requiredCoins": 16000000,
+    "defenseCounts": [
+      12,
+      6,
+      6
+    ]
+  },
+  {
+    "id": 8,
+    "name": "チャンピオンリーグ",
+    "multiplier": 27,
+    "defenseRating": 10,
+    "requiredTD": 50000,
+    "requiredCoins": 50000000,
+    "defenseCounts": [
+      12,
+      12,
+      6
+    ]
+  }
+]

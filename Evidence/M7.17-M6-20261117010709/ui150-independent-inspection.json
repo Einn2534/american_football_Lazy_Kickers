@@ -1,0 +1,228 @@
+{
+  "build": "M7.17",
+  "screens": [
+    {
+      "path": "Evidence/M7.17-M6-20261117010709/both-corrupt/screens/save-inspection-ui.json",
+      "selected": "TitleSettings",
+      "minimumTextPixels": 27.0,
+      "pngSha256": "818129c4e1c5fb335dba8dbcf842461091d6131e5038ae4bea5a38b45b0502cb"
+    },
+    {
+      "path": "Evidence/M7.17-M6-20261117010709/cap/screens/first-td-ui.json",
+      "selected": "Pause",
+      "minimumTextPixels": 19.85,
+      "pngSha256": "e2b0d1280c08a30366e8275bd26b808c4331596f680d33e460b38e564afa345e"
+    },
+    {
+      "path": "Evidence/M7.17-M6-20261117010709/cap/screens/m6-before-exit-ui.json",
+      "selected": "Resume",
+      "minimumTextPixels": 19.85,
+      "pngSha256": "2d77afa173ab6349a6ddd560729aa22696e86e12b3c82ddde483982fd3600b3b"
+    },
+    {
+      "path": "Evidence/M7.17-M6-20261117010709/cap/screens/offline-claim-1-ui.json",
+      "selected": "CloseOffline",
+      "minimumTextPixels": 19.85,
+      "pngSha256": "cd780cbacfb423ed719ac99824bc5988a87156459d9cdf6f4b77e4100cc5fa05"
+    },
+    {
+      "path": "Evidence/M7.17-M6-20261117010709/cap/screens/resumed-initial-ui.json",
+      "selected": "CloseOffline",
+      "minimumTextPixels": 19.85
+    },
+    {
+      "path": "Evidence/M7.17-M6-20261117010709/cap/screens/save-inspection-ui.json",
+      "selected": "TitleSettings",
+      "minimumTextPixels": 27.0,
+      "pngSha256": "a0e33ba084bee79df683877d07e9f39b87c73d673fcca7bcb140de695c063dd6"
+    },
+    {
+      "path": "Evidence/M7.17-M6-20261117010709/corrupt/screens/first-td-ui.json",
+      "selected": "Pause",
+      "minimumTextPixels": 19.85,
+      "pngSha256": "0a45183eae4f5dd4d471d61404522fe0d96bada36a80a9bc9c58f53b2e5374eb"
+    },
+    {
+      "path": "Evidence/M7.17-M6-20261117010709/corrupt/screens/m6-before-exit-ui.json",
+      "selected": "Resume",
+      "minimumTextPixels": 19.85,
+      "pngSha256": "faa8062f24e998e8ff0eeaca05571cf6c5836136cb2d7abf4f4214273e89d16f"
+    },
+    {
+      "path": "Evidence/M7.17-M6-20261117010709/corrupt/screens/offline-claim-1-ui.json",
+      "selected": "CloseOffline",
+      "minimumTextPixels": 19.85,
+      "pngSha256": "05ec935b67dc8e706916b0dec4433c3b829dc70a50578565d2597ae24227a03d"
+    },
+    {
+      "path": "Evidence/M7.17-M6-20261117010709/corrupt/screens/resumed-initial-ui.json",
+      "selected": "CloseOffline",
+      "minimumTextPixels": 19.85
+    },
+    {
+      "path": "Evidence/M7.17-M6-20261117010709/corrupt/screens/save-inspection-ui.json",
+      "selected": "TitleSettings",
+      "minimumTextPixels": 27.0,
+      "pngSha256": "fe43f9b5374b2b63e04d72ec8af41da89773f5910c023c4b83aff20509ac6185"
+    },
+    {
+      "path": "Evidence/M7.17-M6-20261117010709/future/screens/save-inspection-ui.json",
+      "selected": "TitleSettings",
+      "minimumTextPixels": 27.0,
+      "pngSha256": "decae6d73e3c8d96d69daea5583afff28e54e6cef408deeaf45663aad5a766f1"
+    },
+    {
+      "path": "Evidence/M7.17-M6-20261117010709/repeat/screens/first-td-ui.json",
+      "selected": "Pause",
+      "minimumTextPixels": 19.85,
+      "pngSha256": "f212d168728889aa9e63f28e69d9ae93042aca678860cec3fbdc71f65c19f25f"
+    },
+    {
+      "path": "Evidence/M7.17-M6-20261117010709/repeat/screens/m6-before-exit-ui.json",
+      "selected": "Resume",
+      "minimumTextPixels": 19.85,
+      "pngSha256": "37ef385401254ab8a36b70c71f06f146ce3d319acd2f83f7fd3f6abfa67eb71d"
+    },
+    {
+      "path": "Evidence/M7.17-M6-20261117010709/repeat/screens/offline-claim-2-ui.json",
+      "selected": "CloseOffline",
+      "minimumTextPixels": 19.85,
+      "pngSha256": "908cf5a10d306bcbb87d7ae033d1225e0a854ec06f76954839341a447a0262b6"
+    },
+    {
+      "path": "Evidence/M7.17-M6-20261117010709/repeat/screens/resumed-initial-ui.json",
+      "selected": "CloseOffline",
+      "minimumTextPixels": 19.85
+    },
+    {
+      "path": "Evidence/M7.17-M6-20261117010709/repeat/screens/save-inspection-ui.json",
+      "selected": "TitleSettings",
+      "minimumTextPixels": 27.0,
+      "pngSha256": "a0e33ba084bee79df683877d07e9f39b87c73d673fcca7bcb140de695c063dd6"
+    },
+    {
+      "path": "Evidence/M7.17-M6-20261117010709/reset-future/screens/first-td-ui.json",
+      "selected": null,
+      "minimumTextPixels": 19.85,
+      "pngSha256": "4fe0e02a7f855ea83b24074733f43b9b78120912d3bc41f688688027385ceaea"
+    },
+    {
+      "path": "Evidence/M7.17-M6-20261117010709/reset-future/screens/m6-before-exit-ui.json",
+      "selected": "Resume",
+      "minimumTextPixels": 19.85,
+      "pngSha256": "e77cc7a39a1998bcbff5718eef264a4b65df04169144e3801f3e44f77bcf071f"
+    },
+    {
+      "path": "Evidence/M7.17-M6-20261117010709/reset-future/screens/reset-confirmation-ui.json",
+      "selected": "CancelNewGame",
+      "minimumTextPixels": 27.0,
+      "pngSha256": "e94d7891406085fee1086744d5b5b0da591a49b13b278957017c99d5d76c83b3"
+    },
+    {
+      "path": "Evidence/M7.17-M6-20261117010709/reset-future/screens/resumed-initial-ui.json",
+      "selected": null,
+      "minimumTextPixels": 19.85,
+      "pngSha256": "c9f48f07d3e6601ed5110f70ef04035bb970f468891eaf6f7fc44d76fa6d6977"
+    },
+    {
+      "path": "Evidence/M7.17-M6-20261117010709/reset-future/screens/save-inspection-ui.json",
+      "selected": "TitleSettings",
+      "minimumTextPixels": 27.0,
+      "pngSha256": "decae6d73e3c8d96d69daea5583afff28e54e6cef408deeaf45663aad5a766f1"
+    },
+    {
+      "path": "Evidence/M7.17-M6-20261117010709/retry/screens/before-offline-retry-ui.json",
+      "selected": "RetryOffline",
+      "minimumTextPixels": 19.85,
+      "pngSha256": "e8edb84e3fc6a42443707afaab428afec1ce7ccbb0fdd1c5d727e4761a2f62f2"
+    },
+    {
+      "path": "Evidence/M7.17-M6-20261117010709/retry/screens/first-td-ui.json",
+      "selected": "Pause",
+      "minimumTextPixels": 19.85,
+      "pngSha256": "98adae1f36521916ad75de4d6bfdfea12d104caaa651f1fad93df21486bfd86c"
+    },
+    {
+      "path": "Evidence/M7.17-M6-20261117010709/retry/screens/m6-before-exit-ui.json",
+      "selected": "Resume",
+      "minimumTextPixels": 19.85,
+      "pngSha256": "25959ed768e4d444fe84abe50b65ae0437dcaa54e722e59d527a8d194c482846"
+    },
+    {
+      "path": "Evidence/M7.17-M6-20261117010709/retry/screens/offline-claim-1-ui.json",
+      "selected": "CloseOffline",
+      "minimumTextPixels": 19.85,
+      "pngSha256": "bd5ef0855bc93014e8d3d5b2ad3e6e33955d85e9d8c9cd9170964e25cbd1d63b"
+    },
+    {
+      "path": "Evidence/M7.17-M6-20261117010709/retry/screens/resumed-initial-ui.json",
+      "selected": "RetryOffline",
+      "minimumTextPixels": 19.85
+    },
+    {
+      "path": "Evidence/M7.17-M6-20261117010709/retry/screens/save-inspection-ui.json",
+      "selected": "TitleSettings",
+      "minimumTextPixels": 27.0,
+      "pngSha256": "a0e33ba084bee79df683877d07e9f39b87c73d673fcca7bcb140de695c063dd6"
+    },
+    {
+      "path": "Evidence/M7.17-M6-20261117010709/rollback/screens/first-td-ui.json",
+      "selected": "Pause",
+      "minimumTextPixels": 19.85,
+      "pngSha256": "b21628f2e0cccd05e0dac1888d668101a0e6fd05397bebe244cb50a6408dbb2c"
+    },
+    {
+      "path": "Evidence/M7.17-M6-20261117010709/rollback/screens/m6-before-exit-ui.json",
+      "selected": "Resume",
+      "minimumTextPixels": 19.85,
+      "pngSha256": "3c6d0d7b798e108cbba9fff0f6fe73666d44ff9092fbd435c1f5b451cfeabf20"
+    },
+    {
+      "path": "Evidence/M7.17-M6-20261117010709/rollback/screens/offline-claim-1-ui.json",
+      "selected": "CloseOffline",
+      "minimumTextPixels": 19.85,
+      "pngSha256": "ac7a0fbfb94b96396f319f209c1110a14899b54249eca6ba7e0ef83736d66932"
+    },
+    {
+      "path": "Evidence/M7.17-M6-20261117010709/rollback/screens/resumed-initial-ui.json",
+      "selected": "CloseOffline",
+      "minimumTextPixels": 19.85,
+      "pngSha256": "ac7a0fbfb94b96396f319f209c1110a14899b54249eca6ba7e0ef83736d66932"
+    },
+    {
+      "path": "Evidence/M7.17-M6-20261117010709/rollback/screens/save-inspection-ui.json",
+      "selected": "TitleSettings",
+      "minimumTextPixels": 27.0,
+      "pngSha256": "a0e33ba084bee79df683877d07e9f39b87c73d673fcca7bcb140de695c063dd6"
+    },
+    {
+      "path": "Evidence/M7.17-M6-20261117010709/wake-quit/screens/offline-claim-1-ui.json",
+      "selected": "CloseOffline",
+      "minimumTextPixels": 19.85,
+      "pngSha256": "1b2502a85366d585fe6d66215fffd97ac763053163d6df9c932505bef406c1e1"
+    },
+    {
+      "path": "Evidence/M7.17-M6-20261117010709/wake-quit/screens/resumed-initial-ui.json",
+      "selected": "CloseOffline",
+      "minimumTextPixels": 19.85
+    },
+    {
+      "path": "Evidence/M7.17-M6-20261117010709/wake-quit/screens/save-inspection-ui.json",
+      "selected": "TitleSettings",
+      "minimumTextPixels": 27.0,
+      "pngSha256": "a0e33ba084bee79df683877d07e9f39b87c73d673fcca7bcb140de695c063dd6"
+    }
+  ],
+  "count": 36,
+  "pairedPngCount": 31,
+  "missingPng": [
+    "Evidence/M7.17-M6-20261117010709/cap/screens/resumed-initial.png",
+    "Evidence/M7.17-M6-20261117010709/corrupt/screens/resumed-initial.png",
+    "Evidence/M7.17-M6-20261117010709/repeat/screens/resumed-initial.png",
+    "Evidence/M7.17-M6-20261117010709/retry/screens/resumed-initial.png",
+    "Evidence/M7.17-M6-20261117010709/wake-quit/screens/resumed-initial.png"
+  ],
+  "textAndGeometry": "PASS",
+  "completeVisualEvidence": "未確認",
+  "limits": "Native recorded geometry/text and existing PNG dimensions rechecked; missing captures remain missing. Does not prove physical input, all controls or OS sleep. Duplicate-owner fallback is separate UI100."
+}

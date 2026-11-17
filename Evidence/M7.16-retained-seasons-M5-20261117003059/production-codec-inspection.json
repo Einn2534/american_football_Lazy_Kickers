@@ -1,0 +1,189 @@
+{
+  "verdict": "PASS",
+  "readerBuild": "M7.17",
+  "readerLevel": 8,
+  "valid": 20,
+  "limits": "Codec/schema/checksum/state inspection only; short-seasons remain explicit boundary evidence.",
+  "results": [
+    {
+      "path": "Evidence/M7.16-retained-seasons-M5-20261117003059\\initial-save.bak",
+      "sha256": "098f7d88d1c71ae2f5b03ee8d65669d02c4f0a5f2d7ceb2f7b416765f4bcb109",
+      "saveId": "766310fff3174694ab4cd62b43b355c6",
+      "saveRevision": 360,
+      "coins": 21775403,
+      "td": 100000,
+      "prestige": 0
+    },
+    {
+      "path": "Evidence/M7.16-retained-seasons-M5-20261117003059\\initial-save.json",
+      "sha256": "e44ffa732060eda83243ee10fd12df412dd81d0b17ad53f4e147e305da007caf",
+      "saveId": "766310fff3174694ab4cd62b43b355c6",
+      "saveRevision": 361,
+      "coins": 21775403,
+      "td": 100000,
+      "prestige": 0
+    },
+    {
+      "path": "Evidence/M7.16-retained-seasons-M5-20261117003059\\save.bak",
+      "sha256": "da129da5915cd42c135d23c059a49b2b85f2c207802e1f6878596644dff1a465",
+      "saveId": "766310fff3174694ab4cd62b43b355c6",
+      "saveRevision": 409,
+      "coins": 1328,
+      "td": 100024,
+      "prestige": 3
+    },
+    {
+      "path": "Evidence/M7.16-retained-seasons-M5-20261117003059\\save.json",
+      "sha256": "2ea6408bed2ed920b02ade9a68931e217c2e350a200afee4124cb6a950576892",
+      "saveId": "766310fff3174694ab4cd62b43b355c6",
+      "saveRevision": 410,
+      "coins": 1328,
+      "td": 100024,
+      "prestige": 3
+    },
+    {
+      "path": "Evidence/M7.16-retained-seasons-M5-20261117003059\\screens\\offline-claim-2-save.bak",
+      "sha256": "e44ffa732060eda83243ee10fd12df412dd81d0b17ad53f4e147e305da007caf",
+      "saveId": "766310fff3174694ab4cd62b43b355c6",
+      "saveRevision": 361,
+      "coins": 21775403,
+      "td": 100000,
+      "prestige": 0
+    },
+    {
+      "path": "Evidence/M7.16-retained-seasons-M5-20261117003059\\screens\\offline-claim-2-save.json",
+      "sha256": "de667ed2e3bcd11124317566bcc7d32d3cbfb66ffeb8f1ecb8263a197eaec79f",
+      "saveId": "766310fff3174694ab4cd62b43b355c6",
+      "saveRevision": 362,
+      "coins": 21836976,
+      "td": 100000,
+      "prestige": 0
+    },
+    {
+      "path": "Evidence/M7.16-retained-seasons-M5-20261117003059\\screens\\prestige-1-save.bak",
+      "sha256": "8afe81c62ba30eef491096920fd7355b2b7847cc01576026910956eda970fee7",
+      "saveId": "766310fff3174694ab4cd62b43b355c6",
+      "saveRevision": 365,
+      "coins": 21836976,
+      "td": 100000,
+      "prestige": 0
+    },
+    {
+      "path": "Evidence/M7.16-retained-seasons-M5-20261117003059\\screens\\prestige-1-save.json",
+      "sha256": "fa9251a6be17749e7c7b874a4cd122dc3d9044489a621e43afb6bd1e967d198c",
+      "saveId": "766310fff3174694ab4cd62b43b355c6",
+      "saveRevision": 366,
+      "coins": 0,
+      "td": 100000,
+      "prestige": 1
+    },
+    {
+      "path": "Evidence/M7.16-retained-seasons-M5-20261117003059\\screens\\prestige-2-save.bak",
+      "sha256": "6afd2316b059bb17b322cb9889575cf99cab3731fce341bf38a716d34939365a",
+      "saveId": "766310fff3174694ab4cd62b43b355c6",
+      "saveRevision": 379,
+      "coins": 948,
+      "td": 100008,
+      "prestige": 1
+    },
+    {
+      "path": "Evidence/M7.16-retained-seasons-M5-20261117003059\\screens\\prestige-2-save.json",
+      "sha256": "7c7b10f14e414f77988b67cb52623a0a0d25ef5738dd9ab05c0e1efc883234e3",
+      "saveId": "766310fff3174694ab4cd62b43b355c6",
+      "saveRevision": 380,
+      "coins": 0,
+      "td": 100008,
+      "prestige": 2
+    },
+    {
+      "path": "Evidence/M7.16-retained-seasons-M5-20261117003059\\screens\\prestige-3-save.bak",
+      "sha256": "f2201724dc2b50fff64c003c02513607322476f59a2c2171cace579aa9197b65",
+      "saveId": "766310fff3174694ab4cd62b43b355c6",
+      "saveRevision": 394,
+      "coins": 1140,
+      "td": 100016,
+      "prestige": 2
+    },
+    {
+      "path": "Evidence/M7.16-retained-seasons-M5-20261117003059\\screens\\prestige-3-save.json",
+      "sha256": "98b91bdc3f95ae332a5740060258b6f860b0a2222ff0b012eef81ac2dc367ffb",
+      "saveId": "766310fff3174694ab4cd62b43b355c6",
+      "saveRevision": 395,
+      "coins": 0,
+      "td": 100016,
+      "prestige": 3
+    },
+    {
+      "path": "Evidence/M7.16-retained-seasons-M5-20261117003059\\screens\\result-1-save.bak",
+      "sha256": "3047d525468f47e34c04dbd8c7e51637dfa035929ef2dd03730ce3587d9e6dbc",
+      "saveId": "766310fff3174694ab4cd62b43b355c6",
+      "saveRevision": 377,
+      "coins": 948,
+      "td": 100008,
+      "prestige": 1
+    },
+    {
+      "path": "Evidence/M7.16-retained-seasons-M5-20261117003059\\screens\\result-1-save.json",
+      "sha256": "ce1972258c1f853ec34b99d303c5b7d0a653b06719784ac55519b6b6ab1f1991",
+      "saveId": "766310fff3174694ab4cd62b43b355c6",
+      "saveRevision": 378,
+      "coins": 948,
+      "td": 100008,
+      "prestige": 1
+    },
+    {
+      "path": "Evidence/M7.16-retained-seasons-M5-20261117003059\\screens\\result-2-save.bak",
+      "sha256": "b7e20576c5c19ac78e58014a79d65bff83e704f4d14974037e22d6f901b70c8e",
+      "saveId": "766310fff3174694ab4cd62b43b355c6",
+      "saveRevision": 392,
+      "coins": 1140,
+      "td": 100016,
+      "prestige": 2
+    },
+    {
+      "path": "Evidence/M7.16-retained-seasons-M5-20261117003059\\screens\\result-2-save.json",
+      "sha256": "daaababe7a03125f62f9ea44d1fec4ab79767068683eb70e1fc73b217717f84a",
+      "saveId": "766310fff3174694ab4cd62b43b355c6",
+      "saveRevision": 393,
+      "coins": 1140,
+      "td": 100016,
+      "prestige": 2
+    },
+    {
+      "path": "Evidence/M7.16-retained-seasons-M5-20261117003059\\screens\\result-3-save.bak",
+      "sha256": "84b64d70922fdb2db712a8172c4c1152191b9beb61553e65e5b567c4eff0b99f",
+      "saveId": "766310fff3174694ab4cd62b43b355c6",
+      "saveRevision": 406,
+      "coins": 1328,
+      "td": 100024,
+      "prestige": 3
+    },
+    {
+      "path": "Evidence/M7.16-retained-seasons-M5-20261117003059\\screens\\result-3-save.json",
+      "sha256": "c28f3307d46ad401e694a2285537e001077640e64b0785fe0849eb1780d6c248",
+      "saveId": "766310fff3174694ab4cd62b43b355c6",
+      "saveRevision": 407,
+      "coins": 1328,
+      "td": 100024,
+      "prestige": 3
+    },
+    {
+      "path": "Evidence/M7.16-retained-seasons-M5-20261117003059\\screens\\retained-before-update-save.bak",
+      "sha256": "de667ed2e3bcd11124317566bcc7d32d3cbfb66ffeb8f1ecb8263a197eaec79f",
+      "saveId": "766310fff3174694ab4cd62b43b355c6",
+      "saveRevision": 362,
+      "coins": 21836976,
+      "td": 100000,
+      "prestige": 0
+    },
+    {
+      "path": "Evidence/M7.16-retained-seasons-M5-20261117003059\\screens\\retained-before-update-save.json",
+      "sha256": "d1fa8b4a959c8f93026505983548d51e5d51bad064b1c8865bccc5c785265cb4",
+      "saveId": "766310fff3174694ab4cd62b43b355c6",
+      "saveRevision": 363,
+      "coins": 21836976,
+      "td": 100000,
+      "prestige": 0
+    }
+  ]
+}

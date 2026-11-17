@@ -1,6 +1,6 @@
 # 実行ノート
 
-更新: 2026-11-17 11:08 JST。**制作継続中。完成判定なし**。経緯はDocs/execution-history-20261117.md、工程verdict、Git履歴へ保全。
+更新: 2026-11-17 11:17 JST。**制作継続中。完成判定なし**。経緯はDocs/execution-history-20261117.md、工程verdict、Git履歴へ保全。
 
 ## 確定・保全
 
@@ -12,7 +12,7 @@
 
 ## 最新版・現在の状態
 
-- M7.17: game source51bd78bd25b979768f2e18fc2809d6863fcf4be8、Win build成功134778511bytes、全175配布指紋M7.17-provenance.json。sourceBasis dec205b（Power helper改善後、Assets/Packages/ProjectSettingsがbuild時51bdと同一であることを確認）。現HEAD527d07fは外部検証toolのUTC/identity修正のみ。
+- M7.17: game source51bd78bd25b979768f2e18fc2809d6863fcf4be8、Win build成功134778511bytes、全175配布指紋M7.17-provenance.json。sourceBasis dec205b（Power helper改善後、Assets/Packages/ProjectSettingsがbuild時51bdと同一であることを確認）。その後の変更は外部検証tool/記録のみ。ゲームAssets/Packages/ProjectSettingsは51bdと同一。
 - M7.17は供給1.10/reader8、日本語実績条件（内部ID表示を修正）。新規QA helper参照不足のcompile失敗はEvidenceへ保全し修正済み。18件/Console0が最終状態。旧7保存4個を製品reader8で読み、金融payload全体が同値・raw不変を確認（Evidence/M7.17-legacy-preservation.json）。
 - 旧3購入方針・M7.12/M7.14の1h・M7.16継続通し・M7.17負例10phaseは全て終了。現在Playerなし。**使用中PCを突然スリープさせたことをユーザーが禁止。時間相談までOSsleep/前面化/可視Player/予期しない音を伴う検証を行わない。** 全13本のPlayer起動scriptはUserTimeAgreedなしで起動前に拒否。構文解析と実際の拒否13件をEvidence/pc-use-guards.jsonへ記録。フラグ自体は許可の代わりではなく、実際に時間合意後のみ指定する。新1.10の実3方針は未開始。
 - M7.18案は未採用。非アクティブdesktopは音声を隔離せず、旧binaryでsilent flagが無効となるP1と例外時Player残留P2を独立レビューが指摘。起動せず提案を取り下げ、ゲーム/masterはM7.17へ戻した。新しい隠し起動機構を追加せず、Run-PurchasePolicyも時間合意なしで起動前に拒否する。M7.18準備時18/18・Console0/0は実施記録のまま保持し、存在しない配布版の合格へ使わない。
@@ -21,10 +21,10 @@
 
 - M0〜M5段階別build/verdictを維持。M6.3通常1hは実3604.748秒/online3600秒、342TD/3420coin、off0、Codec合格（Evidence/M6.3-M6H-20261116190024）。旧途中終了は不合格で保全。
 - 通常値1.12/seed1/no-cheer/no-offline/all-skipの3方針完走: Evidence/M7.8-Policy-{run,pass,balanced}-20261116214047。各379購入/支出54,049,213、初回結果・終了保存・独立検算合格。run9966.80s/pass10479.20s/balanced10002.95s、中央値2.779h。調整前実測として保全。加速候補1.10は中央値4.809hの予測で、実時間証拠ではない。
-- 正常値runのセーブを3者SHA一致で複製し、実2313TD追加→100000TD/初13実績、続けて短縮境界の3更新/4回目禁止/全15実績/firstClear保持/4seasonID/最終1328coinを独立検算。Evidence/M7.16-earned-100k-M5-20261117002746、M7.16-retained-seasons-M5-20261117003059。継続不在230219+61573は別勘定で、no-offline初回時間へ混ぜない。製品Codecで全checkpoint確認は残る。
+- 正常値runのセーブを3者SHA一致で複製し、実2313TD追加→100000TD/初13実績、続けて短縮境界の3更新/4回目禁止/全15実績/firstClear保持/4seasonID/最終1328coinを独立検算。Evidence/M7.16-earned-100k-M5-20261117002746、M7.16-retained-seasons-M5-20261117003059。継続不在230219+61573は別勘定で、no-offline初回時間へ混ぜない。reader8製品Codecで中間/終了28保存のschema/checksum/state/raw不変を確認（M7.17-retained-codec-inspection.json）。
 - M7.13短縮4season/UI150は18画面の実JSON/PNG1280x720/18px以上/overflow0、確認初期Back、倍率1/2/3通知を検算。ending-0/confirm-2 PNG視認。Normal時間/性能へ流用禁止。
 - 最大UI: M7.14-M7Menu-20261116235521、stock/QB-only: M7.14-M7Menu-20261116235614、通常UI: M7.14-M7Menu-20261116235427。全valid操作到達/実寸/収支検算、後者初TD10.503s。別Playerタイトル読戻し・再開で財布12+不在21+2TD20=53、保存/設定/UTC整合。物理キー入力とは呼ばない。
-- M7.17-M6-20261117010709: 10phaseをUI150%で再実行、Native QA_FAILURE/Exception0、Python金融検算合格。破損/未来/両破損/明示newの退避、最大8h半額、再試行/再加算防止等。実UI寸法/Text JSONの独立再読/PNG視認は残る。12秒mainthread停止はOSsleepの代用にしない。
+- M7.17-M6-20261117010709: 10phaseをUI150%で再実行、Native QA_FAILURE/Exception0、Python金融検算合格。破損/未来/両破損/明示newの退避、最大8h半額、再試行/再加算防止等。独立再読36JSONすべて1280x720/UI150/最小19.85px/overflow0、31PNGの寸法一致。resumed-initial.pngが5枚欠落し、完全な視覚証拠は未確認。retry結果/corrupt復元表示/reset確認の3PNGを視認。製品Codec58正常/想定保護8拒否。12秒mainthread停止はOSsleepの代用にしない。
 - M7.16-M6-20261117002307は同負例10phase+製品Codec58保存合格/想定保護8件の拒否を確認。想定外のDecode失敗は許さない方式。
 - 自作87slice/8背景/12SFX/2BGM/jingle。13固定音源、同種0.1s/TD3音程、clip/mute/接続検査。モデル音声入力非対応のため聴感確認済みとはしない。
 
@@ -37,10 +37,10 @@
 ## 次の必須作業
 
 1. 実S3はユーザーと実行時間を相談するまで停止。Evidence/M7.17-RealSleep-20261117012308はAPI成功だが約16.827秒でUSB controllerにより早期復帰、600秒不成立で不合格。wake timer解除・検証Player2個終了済み。時計/電源設定/入力機器設定は変更しない。再測定には実低電力区間のPower events/QPC/unbiasedとquote/raw ring/実保存の独立照合が必要。
-2. 1.10のrun/pass/balancedを新規から実時間で再測定。 独立再レビューで通常Run-PurchasePolicyの起動後例外時cleanup不足が残ると指摘。現在は合意なしguardで到達不可、後日実Player再開前に所有processのfinally回収を直す。非アクティブdesktop起動案は安全上の指摘により不採用。実Playerでの実行は時間相談が必要。中央値4〜6h目標。全実測中OSsleep禁止。
+2. 1.10のrun/pass/balancedを新規から実時間で再測定。 通常Run-PurchasePolicyの例外時finallyを追加し元process/SafeHandleを保持、PID再取得を廃止。実finally ASTへ例外注入しheadless子2個のうち対象だけ終了することを確認（policy-runner-cleanup.json）。実Player再開時の結合確認は残る。非アクティブdesktop起動案は安全上の指摘により不採用。実Playerでの実行は時間相談が必要。中央値4〜6h目標。全実測中OSsleep禁止。
 3. 最大200/30・1920x1080標準の前面600s p95<=20ms、実1h memory/ID/history/ball非継続増加を最終値で測る。過去2hourは未確認のまま原因/計測を調査し、新規証拠を取る。
-4. 最新通常/最大UI・実績日本語・負例UI150の再読、全操作/応援連打・移動・再開/quiet reducedの実Player結合、最新Codec全保存確認。
+4. 最新通常/最大UI・実績日本語・負例UI150の再読、全操作/応援連打・移動・再開/quiet reducedの実Player結合、最新Codec全保存確認（M7.17負例とM7.16保持通しは完了）。
 5. 別Windows/EditorなしQA28は利用可能環境未取得。Sandbox/VMware/VirtualBox既知実行環境なし。同PC別folder代用禁止。他の可能作業を尽くしてから最小ユーザー対応。
-6. QA01〜28正本acceptance.csvは最終全て未確認（Stage限定と区別）。最終仕様/masters/変更履歴/操作保存制限/非QA配布版一致/全指紋、自己差分と証拠確認、最後に新規spawnで読み取り独立レビュー。
+6. QA01〜28正本acceptance.csvのStage欄を最新証拠へ更新、最終版欄は全て未確認（Stage限定と区別）。Docs/ReleaseReferenceへ承認変更反映仕様/同一SHAのmaster/全379価格/役割・強化・league・実績・守備を出力し、受入未完を明記。最終仕様/masters/変更履歴/操作保存制限/非QA配布版一致/全指紋、自己差分と証拠確認、最後に新規spawnで読み取り独立レビュー。
 
 全完成証拠・QA全合格・重大既知0でのみ完了。未阻害必須作業が残る間は継続。必要な仕様変更は確認する。実時間・性能・別PCの証拠を模擬で置換しない。

@@ -1,0 +1,73 @@
+{
+  "generatedUtc": "2026-11-17T02:13:29.778609+00:00",
+  "build": "M7.17",
+  "contentVersion": "1.0.0",
+  "status": "受入未完了・完成判定なし",
+  "originalSpecSha256": "46c7b1fd2529f18e52448098e7d4fa06810b2f915192d8804805710fda9bf664",
+  "gameMasterSha256": "0401cc75e4e5308f3b0f2c899fef207a0b5302145f4b019c32f8ad10fafacb27",
+  "approvedChanges": [
+    {
+      "before": "Unity 6.3 LTS系の安定パッチとC#。着手時にパッチ番号とパッケージを固定する[2]。",
+      "after": "Unity 6000.6.9f1 (8c45277fb9c5)とC#。ユーザーの最新版指定により着手時の最新正式安定版へ固定。パッケージはPackages/manifest.jsonとpackages-lock.jsonで固定する。"
+    },
+    {
+      "before": "供給速度は0.5×1.12の供給レベル乗",
+      "after": "供給速度は0.5×1.10の供給レベル乗"
+    },
+    {
+      "before": "成功時はaccountedThroughUtcを実際の確定時刻まで進め、停止していた精算待ち時間も再受取の対象から除く。",
+      "after": "成功時のaccountedThroughUtcには保存内容を確定する直前のUTCを記録する。計算終了時刻と金額は初回に固定し、再試行では金額を変えず保存直前UTCだけを更新する。候補をlastSessionState=pausedで保存し、結果表示中も停止することでI/O待ち・結果表示時間の二重精算を防ぐ。"
+    },
+    {
+      "before": "Unity 6.3 LTSの安定パッチを1本に固定し、ProjectVersionとパッケージのロック情報を管理する[2]。",
+      "after": "Unity 6000.6.9f1 (8c45277fb9c5)を固定し、ProjectVersionとパッケージのロック情報を管理する。"
+    },
+    {
+      "before": "供給Lv30は約14.98球／秒。",
+      "after": "供給Lv30は約8.72球／秒。"
+    }
+  ],
+  "files": [
+    {
+      "path": "achievements.json",
+      "bytes": 1741,
+      "sha256": "12fcb1b62119e8258be2a6ca4dc24572c7d7e56afbf3c64f14394645e1abd930"
+    },
+    {
+      "path": "defenses.json",
+      "bytes": 219,
+      "sha256": "61f60df2eabf54a9a570b2145705e05b6452f59774918245a91ac718108343d5"
+    },
+    {
+      "path": "game-config.json",
+      "bytes": 13586,
+      "sha256": "0401cc75e4e5308f3b0f2c899fef207a0b5302145f4b019c32f8ad10fafacb27"
+    },
+    {
+      "path": "leagues.json",
+      "bytes": 1793,
+      "sha256": "4a6bc10baa01c306b1fc042384773bb840bcbe46fca1b1736f5dc622b403800d"
+    },
+    {
+      "path": "roles.json",
+      "bytes": 3320,
+      "sha256": "8f1f6a0ce436cf79f9e5efd8e943ebd10a703f3924353269839b24a3d2b13d67"
+    },
+    {
+      "path": "upgrades.json",
+      "bytes": 3214,
+      "sha256": "ea946dba51735f93bb4cc0dfff26e1c9babab6ea1196be6c0cb97168f726cb49"
+    },
+    {
+      "path": "仕様1.0_承認変更反映.txt",
+      "bytes": 62030,
+      "sha256": "3f6980dd9adb1c60321f88815ff063985fbb53e56b5978bfede3cf3532622408"
+    },
+    {
+      "path": "価格.csv",
+      "bytes": 8627,
+      "sha256": "bfbe60e3a9d528a680d0c9412ad376731bb7a952b2f24bb68f2cc2dd2f6bb0b6"
+    }
+  ],
+  "limits": "Current approved reference export, not a final binary or acceptance certificate. Regenerate after any approved master change."
+}
