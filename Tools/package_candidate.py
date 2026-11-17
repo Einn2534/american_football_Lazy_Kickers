@@ -1,0 +1,82 @@
+"""Package the existing non-QA candidate without starting it or declaring acceptance."""
+import argparse
+import hashlib
+import json
+import re
+import shutil
+import subprocess
+import zipfile
+from datetime import datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+parser = argparse.ArgumentParser()
+parser.add_argument('--source-ref', required=True)
+args = parser.parse_args()
+assert re.fullmatch('[0-9a-f]{40}', args.source_ref)
+subprocess.run(['git', 'diff', '--exit-code', args.source_ref, '--', 'Assets', 'Packages', 'ProjectSettings'], cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
+build = ROOT / 'Builds' / 'M7.17-ReleaseCandidate-1.0.0'
+read = lambda p: json.loads(p.read_text(encoding='utf-8-sig'))
+digest = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
+report = read(ROOT / 'Evidence' / 'M7.17-ReleaseCandidate-build.json')
+assert report['result'] == 'Succeeded' and report['qaHarness'] is False
+assert report['buildNumber'] == 'M7.17' and report['contentVersion'] == '1.0.0'
+assert report['output'] == build.relative_to(ROOT).as_posix() + '/FootballIdle-1.0.0.exe'
+inspection = read(ROOT / 'Evidence' / 'M7.17-ReleaseCandidate-code-inspection.json')
+assert inspection['result'] == 'PASS' and inspection['qaTypesAbsent'] and inspection['editorTestDependenciesAbsent']
+assert len(inspection['assemblies']) == 6
+for assembly in inspection['assemblies']:
+    assert digest(ROOT / assembly['path']) == assembly['sha256']
+reference = ROOT / 'Docs' / 'ReleaseReference'
+reference_report = read(reference / 'reference-manifest.json')
+assert digest(ROOT / 'Assets' / 'Resources' / 'Data' / 'game-config.json') == reference_report['gameMasterSha256']
+assert digest(reference / 'game-config.json') == reference_report['gameMasterSha256']
+
+artifacts = ROOT / 'Artifacts'
+artifacts.mkdir(exist_ok=True)
+archive = artifacts / 'FootballIdle-1.0.0-M7.17-ReleaseCandidate.zip'
+if archive.exists():
+    raise SystemExit('Existing package is preserved; choose a new candidate before regenerating.')
+documentation = build / 'Documentation'
+documentation.mkdir(exist_ok=True)
+for name in ['操作と保存.md', '配布候補の状態.md', '別Windows確認手順.md', 'american_football_idle_spec_v1.txt', 'spec-decisions.md', 'change-log.md', 'art-audio-source.md']:
+    shutil.copy2(ROOT / 'Docs' / name, documentation / name)
+shutil.copytree(reference, documentation / 'ReleaseReference', dirs_exist_ok=True)
+records = documentation / '確認記録'
+records.mkdir(exist_ok=True)
+for name in ['acceptance.csv', 'M7.17-tests.json', 'M7.17-ReleaseCandidate-build.json', 'M7.17-ReleaseCandidate-code-inspection.json', 'reference-pc.json', 'M7.17-master-change.json']:
+    shutil.copy2(ROOT / 'Evidence' / name, records / name)
+summaries = {
+    'M7.8-Policy-run-20261116214047/verification.json': '調整前ラン中心.json',
+    'M7.8-Policy-pass-20261116214047/verification.json': '調整前パス中心.json',
+    'M7.8-Policy-balanced-20261116214047/verification.json': '調整前均等.json',
+    'M7.14-Performance-M7Menu-20261116235728/verification.json': '性能未確認.json',
+    'M7.17-M6-20261117010709/verification.json': '不在復旧_工程検証.json',
+    'M7.17-M6-20261117010709/ui150-independent-inspection.json': 'UI150_欠落あり.json',
+    'M7.17-RealSleep-20261117012308/native-sleep-observation.json': '実sleep600秒不成立.json',
+}
+for source, destination in summaries.items():
+    shutil.copy2(ROOT / 'Evidence' / source, records / destination)
+shutil.copy2(ROOT / 'Docs' / '配布候補の状態.md', build / '最初にお読みください.md')
+paths = sorted(p for p in build.rglob('*') if p.is_file() and p.name != 'file-manifest.json')
+assert not any(p.name in ['save.json', 'save.bak'] for p in paths), 'Never package user saves'
+manifest = dict(contentVersion='1.0.0', build='M7.17', qaHarness=False, sourceRef=args.source_ref,
+                status='配布候補・受入未完了・起動検証未実施',
+                files=[dict(path=p.relative_to(build).as_posix(), bytes=p.stat().st_size, sha256=digest(p)) for p in paths])
+(build / 'file-manifest.json').write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+with zipfile.ZipFile(archive, 'x', compression=zipfile.ZIP_DEFLATED, compresslevel=6) as package:
+    for path in sorted(build.rglob('*')):
+        if path.is_file():
+            package.write(path, arcname=build.name + '/' + path.relative_to(build).as_posix())
+with zipfile.ZipFile(archive) as package:
+    assert package.testzip() is None
+    for row in manifest['files']:
+        data = package.read(build.name + '/' + row['path'])
+        assert len(data) == row['bytes'] and hashlib.sha256(data).hexdigest() == row['sha256']
+result = dict(recordedUtc=datetime.now(timezone.utc).isoformat(), archive=archive.relative_to(ROOT).as_posix(),
+              bytes=archive.stat().st_size, sha256=digest(archive), files=len(paths) + 1,
+              sourceRef=args.source_ref, build='M7.17', qaHarness=False,
+              zipCrcAndAllPayloadHashes='PASS', status='配布候補・受入未完了',
+              limits='Build and package only; Player was not started. Final acceptance/performance/separate Windows remain unproven.')
+(ROOT / 'Evidence' / 'M7.17-ReleaseCandidate-package.json').write_text(json.dumps(result, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+print(json.dumps(result, ensure_ascii=False))

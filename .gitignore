@@ -11,6 +11,7 @@
 *.pidb
 *.booproj
 /Builds/
+/Artifacts/
 /Evidence/editor-live.log
 /.qa-venv/
 /.qa-venv311/

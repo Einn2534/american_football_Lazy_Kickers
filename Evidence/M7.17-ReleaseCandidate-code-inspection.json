@@ -1,0 +1,120 @@
+{
+  "result": "PASS",
+  "qaTypesAbsent": true,
+  "editorTestDependenciesAbsent": true,
+  "assemblies": [
+    {
+      "path": "Builds/M7.17-ReleaseCandidate-1.0.0/FootballIdle-1.0.0_Data/Managed\\LazyKickers.Core.dll",
+      "sha256": "6aa8ed29004693f4afbefa295348f3be56aab19f6185d9dcd160741ded59dba5",
+      "types": [
+        "<Module>",
+        "LazyKickers.Core.RoleDefinition",
+        "LazyKickers.Core.UpgradeDefinition",
+        "LazyKickers.Core.LeagueDefinition",
+        "LazyKickers.Core.AchievementDefinition",
+        "LazyKickers.Core.Rules",
+        "LazyKickers.Core.DefenseDefinition",
+        "LazyKickers.Core.GameConfig",
+        "LazyKickers.Core.LeagueProgress",
+        "LazyKickers.Core.GameState",
+        "LazyKickers.Core.TutorialFlag",
+        "LazyKickers.Core.GameSettings",
+        "LazyKickers.Core.OfflineData",
+        "LazyKickers.Core.Amount",
+        "LazyKickers.Core.IncomeSamples",
+        "LazyKickers.Core.OfflineQuote",
+        "LazyKickers.Core.OfflineCalculator",
+        "LazyKickers.Core.MilestoneTracker",
+        "LazyKickers.Core.NewGameTiming",
+        "LazyKickers.Core.SimulationClock",
+        "LazyKickers.Core.StateValidation"
+      ]
+    },
+    {
+      "path": "Builds/M7.17-ReleaseCandidate-1.0.0/FootballIdle-1.0.0_Data/Managed\\LazyKickers.Economy.dll",
+      "sha256": "32d30f3bb8e4284a106ceb12eee1321cfa77aa1a1f54220c8ba10b4eda8087cd",
+      "types": [
+        "<Module>",
+        "LazyKickers.Economy.PurchaseKind",
+        "LazyKickers.Economy.PurchaseAmount",
+        "LazyKickers.Economy.PurchaseReason",
+        "LazyKickers.Economy.PurchaseQuote",
+        "LazyKickers.Economy.EconomyService"
+      ]
+    },
+    {
+      "path": "Builds/M7.17-ReleaseCandidate-1.0.0/FootballIdle-1.0.0_Data/Managed\\LazyKickers.Progression.dll",
+      "sha256": "4243412e2055eb1e5adf958566d7eceb539bcf369453d1e58837c507283ee01e",
+      "types": [
+        "<Module>",
+        "LazyKickers.Progression.ProgressionService"
+      ]
+    },
+    {
+      "path": "Builds/M7.17-ReleaseCandidate-1.0.0/FootballIdle-1.0.0_Data/Managed\\LazyKickers.Save.dll",
+      "sha256": "c0dd3b968e6d8fdda4dca76b7487b6f72e30ca30c7c0dc4ee0376ce8f227efe0",
+      "types": [
+        "<Module>",
+        "LazyKickers.Save.FutureSaveException",
+        "LazyKickers.Save.SaveInspectionException",
+        "LazyKickers.Save.SaveEnvelope",
+        "LazyKickers.Save.SaveCodec",
+        "LazyKickers.Save.SaveRead",
+        "LazyKickers.Save.ISaveFiles",
+        "LazyKickers.Save.PhysicalSaveFiles",
+        "LazyKickers.Save.LoadStatus",
+        "LazyKickers.Save.WriteStatus",
+        "LazyKickers.Save.LoadResult",
+        "LazyKickers.Save.SaveStore"
+      ]
+    },
+    {
+      "path": "Builds/M7.17-ReleaseCandidate-1.0.0/FootballIdle-1.0.0_Data/Managed\\LazyKickers.Simulation.dll",
+      "sha256": "e58239f3e61f93c8d33eee0ad11035e8531b88e505fefdccdeb3b6d0e2e3d84c",
+      "types": [
+        "<Module>",
+        "LazyKickers.Simulation.DefenseRuntime",
+        "LazyKickers.Simulation.FootballSimulation",
+        "LazyKickers.Simulation.AgentState",
+        "LazyKickers.Simulation.AttackResult",
+        "LazyKickers.Simulation.BallState",
+        "LazyKickers.Simulation.AttackId",
+        "LazyKickers.Simulation.AgentRuntime",
+        "LazyKickers.Simulation.BallRuntime",
+        "LazyKickers.Simulation.SupplyAccumulator",
+        "LazyKickers.Simulation.GameSession",
+        "LazyKickers.Simulation.OnlineWindow",
+        "LazyKickers.Simulation.FeedbackKind",
+        "LazyKickers.Simulation.SimulationFeedback"
+      ]
+    },
+    {
+      "path": "Builds/M7.17-ReleaseCandidate-1.0.0/FootballIdle-1.0.0_Data/Managed\\LazyKickers.UI.dll",
+      "sha256": "ac4dd47429f8d1ad5281ad50adc89265742ef26c3c93421ea43f17a2c33f327f",
+      "types": [
+        "<Module>",
+        "LazyKickers.UI.Bootstrap",
+        "LazyKickers.UI.FieldEffects",
+        "LazyKickers.UI.FieldGraphic",
+        "LazyKickers.UI.FieldActorLayer",
+        "LazyKickers.UI.FieldBallLayer",
+        "LazyKickers.UI.FieldDefenseMarks",
+        "LazyKickers.UI.FocusExplanation",
+        "LazyKickers.UI.ForegroundInputModule",
+        "LazyKickers.UI.GameSound",
+        "LazyKickers.UI.GameAudio",
+        "LazyKickers.UI.GamePresentation",
+        "LazyKickers.UI.MoneyText",
+        "LazyKickers.UI.ProfileHost",
+        "LazyKickers.UI.SettingsView",
+        "LazyKickers.UI.TitlePreferences",
+        "LazyKickers.UI.UiFactory",
+        "LazyKickers.UI.UiNavigation",
+        "LazyKickers.UI.UiFocusOutline",
+        "LazyKickers.UI.WindowInput",
+        "<PrivateImplementationDetails>"
+      ]
+    }
+  ],
+  "limits": "Static metadata inspection only; no Player start or runtime acceptance."
+}

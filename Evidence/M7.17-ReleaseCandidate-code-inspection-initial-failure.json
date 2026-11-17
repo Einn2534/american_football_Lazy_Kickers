@@ -1,0 +1,12 @@
+{
+  "success": false,
+  "command": "unity command script eval",
+  "data": null,
+  "errors": [
+    {
+      "code": "COMMAND_FAILED",
+      "message": "Pipeline server returned 400 Bad Request: Command Execution Failed. COMPILATION_ERROR: Compilation Failed: 1 error(s)\nline 1, col 6: error CS0433: The type 'AssemblyDefinition' exists in both 'Mono.Cecil, Version=0.11.5.0, Culture=neutral, PublicKeyToken=50cebf1cceb9d05e' and 'Unity.Cecil, Version=0.10.0.0, Culture=neutral, PublicKeyToken=fc15b93552389f74'"
+    }
+  ],
+  "warnings": []
+}
