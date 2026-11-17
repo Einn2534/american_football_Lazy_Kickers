@@ -1,0 +1,18 @@
+{
+  "success": true,
+  "command": "command script eval",
+  "data": {
+    "command": "script eval",
+    "parameters": {
+      "code": "var label=\"M7.19-ReleaseCandidate\";if(!System.Text.RegularExpressions.Regex.IsMatch(label,\"^M[78]\\\\.\\\\d+-ReleaseCandidate$\"))throw new System.ArgumentException(\"Invalid candidate label\");\r\nvar ce=System.Array.Find(System.AppDomain.CurrentDomain.GetAssemblies(),x=>x.GetName().Name==\"Mono.Cecil\");if(ce==null)throw new System.Exception(\"Metadata reader unavailable\");\r\nvar definition=ce.GetType(\"Mono.Cecil.AssemblyDefinition\");var read=definition.GetMethod(\"ReadAssembly\",new[]{typeof(string)});\r\nvar root=\"Builds/M7.19-ReleaseCandidate-1.0.0/FootballIdle-1.0.0_Data/Managed\";var reports=new System.Collections.Generic.List<object>();\r\nforeach(var path in System.IO.Directory.GetFiles(root,\"LazyKickers*.dll\")){\r\n var a=read.Invoke(null,new object[]{path});try{\r\n  var m=definition.GetProperty(\"MainModule\").GetValue(a);var types=new System.Collections.Generic.List<string>();\r\n  foreach(var t in (System.Collections.IEnumerable)m.GetType().GetProperty(\"Types\").GetValue(m)){\r\n   var full=(string)t.GetType().GetProperty(\"FullName\").GetValue(t);types.Add(full);\r\n   if(full.StartsWith(\"LazyKickers.UI.Qa\")||full.StartsWith(\"LazyKickers.Tests.\")||full.StartsWith(\"LazyKickers.Editor.\"))throw new System.Exception(\"QA/editor/test type leaked: \"+full);\r\n  }\r\n  foreach(var r in (System.Collections.IEnumerable)m.GetType().GetProperty(\"AssemblyReferences\").GetValue(m)){\r\n   var name=(string)r.GetType().GetProperty(\"Name\").GetValue(r);if(name.StartsWith(\"UnityEditor\")||name.Contains(\"TestRunner\")||name.StartsWith(\"nunit\"))throw new System.Exception(\"Editor/test dependency leaked: \"+name);\r\n  }\r\n  using(var hash=System.Security.Cryptography.SHA256.Create()){var sha256=System.BitConverter.ToString(hash.ComputeHash(System.IO.File.ReadAllBytes(path))).Replace(\"-\",\"\").ToLowerInvariant();reports.Add(new{path,sha256,types});}\r\n }finally{((System.IDisposable)a).Dispose();}\r\n}\r\nif(reports.Count!=6)throw new System.Exception(\"Expected six game assemblies\");\r\nSystem.IO.File.WriteAllText(\"Evidence/M7.19-ReleaseCandidate-code-inspection.json\",Newtonsoft.Json.JsonConvert.SerializeObject(new{result=\"PASS\",buildLabel=label,qaTypesAbsent=true,editorTestDependenciesAbsent=true,assemblies=reports,limits=\"Static metadata inspection only; no Player start or runtime acceptance.\"},Newtonsoft.Json.Formatting.Indented));"
+    },
+    "result": null,
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "F:\\Unity\\american_football_Lazy_Kickers"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}
