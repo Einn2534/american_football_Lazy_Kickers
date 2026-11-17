@@ -7,6 +7,8 @@ $taskStamp=[DateTime]::UtcNow.ToString('yyyyMMddHHmmss')
 $taskEvidence=Join-Path $taskRoot ('Evidence/'+$BuildNumber+'-RealSleep-'+$taskStamp)
 if(Test-Path -LiteralPath $taskEvidence){throw 'Existing evidence must be preserved'}
 New-Item -ItemType Directory -Path $taskEvidence|Out-Null
+[ordered]@{recordedUtc=[DateTime]::UtcNow.ToString('o');gitRef=(git -C $taskRoot rev-parse HEAD);powershell=$PSVersionTable.PSVersion.ToString();runnerSha256=(Get-FileHash -LiteralPath $PSCommandPath).Hash;nativeSha256=(Get-FileHash -LiteralPath (Join-Path $taskRoot 'Tools/RealSleepNative.cs')).Hash}|ConvertTo-Json|Set-Content (Join-Path $taskEvidence 'tool-identity.json')
+Copy-Item -LiteralPath (Join-Path $taskRoot 'Evidence/reference-pc.json') -Destination (Join-Path $taskEvidence 'reference-pc.json')
 $taskExe=Join-Path $taskRoot ('Builds/'+$BuildNumber+'-1.0.0/FootballIdle-1.0.0.exe')
 Add-Type -Path (Join-Path $taskRoot 'Tools/RealSleepNative.cs')
 Add-Type @'
