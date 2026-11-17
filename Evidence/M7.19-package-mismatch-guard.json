@@ -1,0 +1,9 @@
+{
+  "verdict": "PASS",
+  "scope": "Explicit mismatch boundary: old 17 candidate with current 19 master/reference is refused before packaging",
+  "expectedExit": "nonzero",
+  "exitCode": 1,
+  "noNewArchive": true,
+  "oldR2Unchanged": true,
+  "stderr": "Traceback (most recent call last):\n  File \"F:\\Unity\\american_football_Lazy_Kickers\\Tools\\package_candidate.py\", line 35, in <module>\n    assert current_master['buildNumber'] == reference_report['build'] == report['buildNumber'], 'Candidate, current master and reference export must identify the same build'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Candidate, current master and reference export must identify the same build\n"
+}
