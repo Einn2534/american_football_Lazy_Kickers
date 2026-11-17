@@ -1,6 +1,6 @@
 # 実行ノート
 
-更新: 2026-11-17 11:48 JST。**制作継続中。完成判定なし**。経緯はDocs/execution-history-20261117.md、工程verdict、Git履歴へ保全。
+更新: 2026-11-17 11:54 JST。**制作継続中。完成判定なし**。経緯はDocs/execution-history-20261117.md、工程verdict、Git履歴へ保全。
 
 ## 確定・保全
 
@@ -21,6 +21,9 @@
 - 配布候補r2: Artifacts/FootballIdle-1.0.0-M7.17-ReleaseCandidate-r2.zip、52281247bytes/209files、SHA a642f392337e1f8f83fa8c270d80507fa1b28dc4194b9a2ab54dc2c493bf94f7。全CRC/SHA検証済み。provided UI/Pipeline license通知を追加しr1を保全して改訂。ゲームbinary不変。説明書/承認仕様/master/価格/未確認一覧を同梱。完成版・起動合格ではない。
 - 新規spawnのm7_release_readonly_reviewは保存/経済/進行/UI/証拠/追加10境界を読取のみ確認し、新たに成立するP1/P2なし。財布capの実入金1とbaseRewardサンプル10の区別は仕様10/18に整合。最終全QA未確認のまま。review記録を保全。
 
+- プロジェクト＋取得済みEvidence snapshot: Artifacts/LazyKickers-project-evidence-20261117T024951Z.zip、82729336bytes/2720files、SHA 05e82183a6721eaf48274a35a72d38ba782d648db25522249f3a2981605cfe48。全CRC/個別SHA照合。Builds/cache/Git履歴を除外した11:49時点の未完成checkpointで、Windows候補は別zip。Artifacts/README.mdに両方の参照を記載。
+- その後、Evidence/原仕様/承認参照をGitの改行変換対象外へ指定。2332ファイルがworking treeとcommitted blobでバイト一致（git-exact-byte-inspection.json）。最初の照合は新規生成snapshot metadata未追跡で停止し、その理由を保全、追跡後batchで全件照合。snapshot自体のrawは変更していない。最終snapshotでは追加した.gitattributesも含める。
+
 ## 主要な取得証拠
 
 - M0〜M5段階別build/verdictを維持。M6.3通常1hは実3604.748秒/online3600秒、342TD/3420coin、off0、Codec合格（Evidence/M6.3-M6H-20261116190024）。旧途中終了は不合格で保全。
@@ -36,7 +39,7 @@
 
 - M7.9部分試行177秒とM7.10前面準備301秒は不合格/不成立。OS前面化要求が拒否。前面10分p95は未確認、背景17msを代用しない。
 - M7.12-Performance-M7Menu-20261116232913は実3606.231s/online3600。描画数cutoff旧不備+privateのOLS正で未確認。M7.14-Performance-M7Menu-20261116235728は修正版実1h完了だがprivate/unityAllocatedの正傾向で未確認。他の有界構造・heap等が安定でも全体を合格にしない。図/生CSV/全失敗を保全。
-- 登録基準はDocs/performance-measurement-plan.mdを維持。tail中央値/高水位だけへ緩和する案は独立レビューの微小連続増加の反例があり**不採用**。観測1hに限定し、CIが0を跨ぐだけで不存在を言わない。次は新1.10で測定/必要なら計測負荷やnative割当の原因を調査。再分析でobjects2274一定、allocated12段階の増分を記録したが原因未特定。Docs/memory-investigation.md、Editorでのcounter名列挙はPlayerの代用にしない。
+- 登録基準はDocs/performance-measurement-plan.mdを維持。tail中央値/高水位だけへ緩和する案は独立レビューの微小連続増加の反例があり**不採用**。観測1hに限定し、CIが0を跨ぐだけで不存在を言わない。次は新1.10で測定/必要なら計測負荷やnative割当の原因を調査。診断用Playerへのカテゴリcounter実装・取得検証は未実施で、実機再開前の準備として残る。再分析でobjects2274一定、allocated12段階の増分を記録したが原因未特定。Docs/memory-investigation.md、Editorでのcounter名列挙はPlayerの代用にしない。
 
 ## 次の必須作業
 
