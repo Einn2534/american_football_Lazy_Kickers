@@ -6,7 +6,7 @@ import argparse
 
 ROOT = Path(__file__).resolve().parents[1]
 parser=argparse.ArgumentParser()
-parser.add_argument('--build-number',default='M7.19')
+parser.add_argument('--build-number',default='M7.20')
 parser.add_argument('--output',type=Path,default=ROOT/'Assets/Resources/Data/game-config.json')
 args=parser.parse_args()
 

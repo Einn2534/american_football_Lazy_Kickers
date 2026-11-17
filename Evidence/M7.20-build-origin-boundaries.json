@@ -1,0 +1,27 @@
+{
+  "verdict": "PASS",
+  "scope": "Four invalid build-origin fixtures rejected in a verified workspace Temp copy; no real source or Player binary modified",
+  "baselineAndRestoredCopyAccepted": true,
+  "cases": [
+    {
+      "case": "stale_source_fingerprint",
+      "result": "rejected",
+      "reason": "Current sources differ from inputs captured before this build"
+    },
+    {
+      "case": "changed_game_dll",
+      "result": "rejected",
+      "reason": "Build artifacts differ from the successful build output"
+    },
+    {
+      "case": "unrecorded_extra_artifact",
+      "result": "rejected",
+      "reason": "Build artifacts differ from the successful build output"
+    },
+    {
+      "case": "missing_artifact",
+      "result": "rejected",
+      "reason": "Build artifacts differ from the successful build output"
+    }
+  ]
+}

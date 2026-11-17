@@ -55,8 +55,12 @@ namespace LazyKickers.Editor
         }
         public static void BuildTo(string output, bool qaHarness = false)
         {
+            var dir=Path.GetDirectoryName(output);
+            if(string.IsNullOrEmpty(dir))throw new ArgumentException("A new build directory is required");
+            if(Directory.Exists(dir)&&Directory.EnumerateFileSystemEntries(dir).Any())throw new IOException("Existing build must be preserved: "+dir);
             Prepare();
-            Directory.CreateDirectory(Path.GetDirectoryName(output));
+            var inputs=BuildFingerprint.CaptureSources();
+            Directory.CreateDirectory(dir);
             var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions {
                 scenes = EditorBuildSettings.scenes.Select(s => s.path).ToArray(),
                 locationPathName = output, target = BuildTarget.StandaloneWindows64, options = BuildOptions.None,
@@ -68,10 +72,10 @@ namespace LazyKickers.Editor
                 contentVersion = Application.version, buildNumber = GameConfig.Load().buildNumber, qaHarness = qaHarness, size = report.summary.totalSize.ToString(), seconds = report.summary.totalTime.TotalSeconds
             }, true));
             if (report.summary.result != BuildResult.Succeeded) throw new Exception("Windowsビルドに失敗しました。");
-            var dir = Path.GetDirectoryName(output);
             Directory.CreateDirectory(Path.Combine(dir, "Licenses"));
             foreach (var file in Directory.GetFiles("Docs/Licenses")) File.Copy(file, Path.Combine(dir, "Licenses", Path.GetFileName(file)), true);
             File.WriteAllText(Path.Combine(dir,"build-info.txt"), "Content 1.0.0\nBuild " + GameConfig.Load().buildNumber + "\nUnity " + Application.unityVersion + "\nQA harness " + qaHarness + "\nDevelopment milestone; not a completed product.\n");
+            BuildFingerprint.WriteOrigin(dir,output,GameConfig.Load().buildNumber,qaHarness,inputs);
             Debug.Log("BUILD_SUCCESS " + output);
         }
         [Serializable] sealed class BuildEvidence { public string output, result, unityVersion, contentVersion, buildNumber, size; public double seconds; public bool qaHarness; }

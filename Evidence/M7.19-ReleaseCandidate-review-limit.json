@@ -1,0 +1,1 @@
+{"status":"未完成の旧候補として保全","issue":"Build-time source attribution and test-loaded-assembly binding were insufficient in the old packaging method; fixed for M7.20 with build origin and freshly recompiled bound tests.","actualMixedBinaryConfirmed":false,"oldArchiveModified":false}

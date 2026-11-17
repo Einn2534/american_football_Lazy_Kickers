@@ -1,4 +1,4 @@
-param([string]$BuildNumber='M7.19',[switch]$MemoryOnly,[switch]$CategoryCounters,[switch]$UserTimeAgreed)
+param([string]$BuildNumber='M7.20',[switch]$MemoryOnly,[switch]$CategoryCounters,[switch]$UserTimeAgreed)
 $ErrorActionPreference='Stop'
 if(-not $UserTimeAgreed){throw 'Player launch is disabled until a time has been agreed with the user who is using this PC'}
 if($BuildNumber -notmatch '^M[78]\.\d+$'){throw 'Invalid build identifier'}
