@@ -1,0 +1,5 @@
+{
+  "result": "inspection incomplete",
+  "reason": "Snapshot metadata was created after git normalization and was not yet tracked; git show stopped on that new record. No captured payload mismatch was observed.",
+  "next": "Commit the new metadata, then compare all committed evidence/reference blobs in one batch."
+}

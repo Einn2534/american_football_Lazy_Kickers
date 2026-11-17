@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 stamp = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')
 output = ROOT / 'Artifacts' / ('LazyKickers-project-evidence-' + stamp + '.zip')
 output.parent.mkdir(exist_ok=True)
-paths = [ROOT / name for name in ['.gitignore', 'execution-notes.md']]
+paths = [ROOT / name for name in ['.gitignore', '.gitattributes', 'execution-notes.md']]
 for folder in ['Assets', 'Packages', 'ProjectSettings', 'Tools', 'Docs', 'Evidence']:
     paths.extend(p for p in (ROOT / folder).rglob('*') if p.is_file() and '__pycache__' not in p.parts and p.name != 'editor-live.log')
 paths = sorted(set(paths))
