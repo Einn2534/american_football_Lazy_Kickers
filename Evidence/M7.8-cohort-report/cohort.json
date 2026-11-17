@@ -1,0 +1,438 @@
+{
+  "build": "M7.8",
+  "supplyGrowth": 1.12,
+  "seed": 1,
+  "medianFirstClearSeconds": 10002.949999994684,
+  "medianFirstClearHours": 2.7785972222207453,
+  "targetHours": [
+    4,
+    6
+  ],
+  "meetsAdjustmentTarget": false,
+  "runs": [
+    {
+      "policy": "run",
+      "build": "M7.8",
+      "seed": 1,
+      "supplyGrowth": 1.12,
+      "firstClearSeconds": 9966.79999999521,
+      "hostSeconds": 9993.180792,
+      "firstHireSeconds": 60.2,
+      "lastPurchaseSeconds": 8610.15,
+      "maxPurchaseGapSeconds": 270.0,
+      "purchaseGapsOver300Seconds": [],
+      "thirtySecondSlotsWithPurchases": 193,
+      "medianPurchasedSlotGapSeconds": 30.0,
+      "maxPurchasedSlotGapSeconds": 270,
+      "allMaxToFirstClearSeconds": 1356.6499999952102,
+      "l1Through3OnlineSeconds": 1290.1999999993743,
+      "leagues": [
+        {
+          "league": 1,
+          "enteredOnlineSeconds": 0,
+          "exitedOnlineSeconds": 180.1500000000067,
+          "durationSeconds": 180.1500000000067,
+          "td": 52,
+          "coins": 520,
+          "tdPerMinute": 17.31890091590277
+        },
+        {
+          "league": 2,
+          "enteredOnlineSeconds": 180.1500000000067,
+          "exitedOnlineSeconds": 570.1500000000292,
+          "durationSeconds": 390.0000000000225,
+          "td": 255,
+          "coins": 6324,
+          "tdPerMinute": 39.23076923076697
+        },
+        {
+          "league": 3,
+          "enteredOnlineSeconds": 570.1500000000292,
+          "exitedOnlineSeconds": 1290.1999999993743,
+          "durationSeconds": 720.0499999993451,
+          "td": 839,
+          "coins": 42636,
+          "tdPerMinute": 69.91181167980805
+        },
+        {
+          "league": 4,
+          "enteredOnlineSeconds": 1290.1999999993743,
+          "exitedOnlineSeconds": 2070.1999999987656,
+          "durationSeconds": 779.9999999993913,
+          "td": 2103,
+          "coins": 225040,
+          "tdPerMinute": 161.769230769357
+        },
+        {
+          "league": 5,
+          "enteredOnlineSeconds": 2070.1999999987656,
+          "exitedOnlineSeconds": 2910.1500000018214,
+          "durationSeconds": 839.9500000030557,
+          "td": 5116,
+          "coins": 1050008,
+          "tdPerMinute": 365.45032442274334
+        },
+        {
+          "league": 6,
+          "enteredOnlineSeconds": 2910.1500000018214,
+          "exitedOnlineSeconds": 4020.1500000058595,
+          "durationSeconds": 1110.0000000040382,
+          "td": 12747,
+          "coins": 4578576,
+          "tdPerMinute": 689.0270270245204
+        },
+        {
+          "league": 7,
+          "enteredOnlineSeconds": 4020.1500000058595,
+          "exitedOnlineSeconds": 6060.150000013281,
+          "durationSeconds": 2040.0000000074215,
+          "td": 26574,
+          "coins": 16051932,
+          "tdPerMinute": 781.5882352912743
+        },
+        {
+          "league": 8,
+          "enteredOnlineSeconds": 6060.150000013281,
+          "exitedOnlineSeconds": 9966.949999995208,
+          "durationSeconds": 3906.7999999819267,
+          "td": 50001,
+          "coins": 51141321,
+          "tdPerMinute": 767.9072386643489
+        }
+      ],
+      "inputs": [
+        {
+          "path": "Evidence/M7.8-Policy-run-20261116214047/run.json",
+          "sha256": "fec0b6055a36c82bb63700850e0d9474f8cfb23adb0d87efbbe9e6ad090d579e"
+        },
+        {
+          "path": "Evidence/M7.8-Policy-run-20261116214047/save.json",
+          "sha256": "5ad6154a676f3366384ecdfb07c731ad52d9e75c3bd4f1322c5cf122c1830dae"
+        },
+        {
+          "path": "Evidence/M7.8-Policy-run-20261116214047/production-master.json",
+          "sha256": "95c024203b48b97563fd5c72e1c540d837a033652cb959773926aafc126e75a9"
+        },
+        {
+          "path": "Evidence/M7.8-Policy-run-20261116214047/verification.json",
+          "sha256": "dc55e0e010bf7bda23f61180766693abdcb20515c724537be4153b52f66694ad"
+        },
+        {
+          "path": "Evidence/M7.8-Policy-run-20261116214047/screens/purchases.csv",
+          "sha256": "8eccc2474c43f47b054500ccd2f1c94fe0ba7c8dfc8332215e0d1c6af62ce513"
+        },
+        {
+          "path": "Evidence/M7.8-Policy-run-20261116214047/screens/league-2-save.json",
+          "sha256": "48368384c3fc8b71ec76c512fb96047f727f74057327d8c35967a47d35815feb"
+        },
+        {
+          "path": "Evidence/M7.8-Policy-run-20261116214047/screens/league-3-save.json",
+          "sha256": "eecd0af43c56ccdfc948feb9da079ded4bbd441833ca3754bca671d89ed5c4fa"
+        },
+        {
+          "path": "Evidence/M7.8-Policy-run-20261116214047/screens/league-4-save.json",
+          "sha256": "c74bcbbaf36d5f3a39eb3ac0ccff617d3fe2912494bdcf502a055a7a08bf3e34"
+        },
+        {
+          "path": "Evidence/M7.8-Policy-run-20261116214047/screens/league-5-save.json",
+          "sha256": "ef8088cb1265273e2a44b0d11f51f588838ab714a56daa3b6f2c98767c69e785"
+        },
+        {
+          "path": "Evidence/M7.8-Policy-run-20261116214047/screens/league-6-save.json",
+          "sha256": "fb81509e4c6dfa00cc98ef2208d66bc2fe717140d6cd42dfc4acf9179d4c9384"
+        },
+        {
+          "path": "Evidence/M7.8-Policy-run-20261116214047/screens/league-7-save.json",
+          "sha256": "a69d87ba8ca77744f11f7082dc28f074783ea3aeb1acde2305e1ee233f247116"
+        },
+        {
+          "path": "Evidence/M7.8-Policy-run-20261116214047/screens/league-8-save.json",
+          "sha256": "abcede150c87e4fa56a5b1e373ab5fbb74a001999e7dcecd9dd4e87aa5047e0e"
+        }
+      ]
+    },
+    {
+      "policy": "pass",
+      "build": "M7.8",
+      "seed": 1,
+      "supplyGrowth": 1.12,
+      "firstClearSeconds": 10479.199999987753,
+      "hostSeconds": 10506.3910693,
+      "firstHireSeconds": 60.2,
+      "lastPurchaseSeconds": 9120.15,
+      "maxPurchaseGapSeconds": 300.0,
+      "purchaseGapsOver300Seconds": [],
+      "thirtySecondSlotsWithPurchases": 209,
+      "medianPurchasedSlotGapSeconds": 30.0,
+      "maxPurchasedSlotGapSeconds": 300,
+      "allMaxToFirstClearSeconds": 1359.0499999877538,
+      "l1Through3OnlineSeconds": 1470.1999999992106,
+      "leagues": [
+        {
+          "league": 1,
+          "enteredOnlineSeconds": 0,
+          "exitedOnlineSeconds": 240.15000000002036,
+          "durationSeconds": 240.15000000002036,
+          "td": 41,
+          "coins": 410,
+          "tdPerMinute": 10.243597751404504
+        },
+        {
+          "league": 2,
+          "enteredOnlineSeconds": 240.15000000002036,
+          "exitedOnlineSeconds": 630.1999999999746,
+          "durationSeconds": 390.04999999995425,
+          "td": 226,
+          "coins": 6104,
+          "tdPerMinute": 34.7647737469596
+        },
+        {
+          "league": 3,
+          "enteredOnlineSeconds": 630.1999999999746,
+          "exitedOnlineSeconds": 1470.1999999992106,
+          "durationSeconds": 839.999999999236,
+          "td": 822,
+          "coins": 41073,
+          "tdPerMinute": 58.71428571433911
+        },
+        {
+          "league": 4,
+          "enteredOnlineSeconds": 1470.1999999992106,
+          "exitedOnlineSeconds": 2370.199999999857,
+          "durationSeconds": 900.0000000006464,
+          "td": 2096,
+          "coins": 220785,
+          "tdPerMinute": 139.73333333323296
+        },
+        {
+          "league": 5,
+          "enteredOnlineSeconds": 2370.199999999857,
+          "exitedOnlineSeconds": 3300.15000000324,
+          "durationSeconds": 929.9500000033831,
+          "td": 5021,
+          "coins": 1015264,
+          "tdPerMinute": 323.9529006924071
+        },
+        {
+          "league": 6,
+          "enteredOnlineSeconds": 3300.15000000324,
+          "exitedOnlineSeconds": 4500.150000007606,
+          "durationSeconds": 1200.0000000043656,
+          "td": 13079,
+          "coins": 4634628,
+          "tdPerMinute": 653.9499999976209
+        },
+        {
+          "league": 7,
+          "enteredOnlineSeconds": 4500.150000007606,
+          "exitedOnlineSeconds": 6570.150000015136,
+          "durationSeconds": 2070.0000000075306,
+          "td": 26741,
+          "coins": 16166808,
+          "tdPerMinute": 775.1014492725425
+        },
+        {
+          "league": 8,
+          "enteredOnlineSeconds": 6570.150000015136,
+          "exitedOnlineSeconds": 10479.349999987751,
+          "durationSeconds": 3909.199999972615,
+          "td": 50002,
+          "coins": 51274593,
+          "tdPerMinute": 767.4511409037698
+        }
+      ],
+      "inputs": [
+        {
+          "path": "Evidence/M7.8-Policy-pass-20261116214047/run.json",
+          "sha256": "2a409be76d57714c1b4fa9dc06897a2c89fec2d0e70ecd8ebcf5ad7bae217563"
+        },
+        {
+          "path": "Evidence/M7.8-Policy-pass-20261116214047/save.json",
+          "sha256": "7bd53802a376bcb0db3642c9ddcd643f8ef40aa85194fc4d87c9dd866566aefe"
+        },
+        {
+          "path": "Evidence/M7.8-Policy-pass-20261116214047/production-master.json",
+          "sha256": "95c024203b48b97563fd5c72e1c540d837a033652cb959773926aafc126e75a9"
+        },
+        {
+          "path": "Evidence/M7.8-Policy-pass-20261116214047/verification.json",
+          "sha256": "f417acfbfb43211267ac592f4bb6e451e9dde9fd7ac17c3c8fc4226cc1b694ab"
+        },
+        {
+          "path": "Evidence/M7.8-Policy-pass-20261116214047/screens/purchases.csv",
+          "sha256": "428938fd914e994ad0c506f0e351414a18ca3457d3b94dcd5828dd782f392e21"
+        },
+        {
+          "path": "Evidence/M7.8-Policy-pass-20261116214047/screens/league-2-save.json",
+          "sha256": "b56138b870ebc2442daa37ab84fdeb942f5d1280bd6ebcd022d8ca93477b7f25"
+        },
+        {
+          "path": "Evidence/M7.8-Policy-pass-20261116214047/screens/league-3-save.json",
+          "sha256": "0f9ce88660074c9a10cb0894d6ad051e9a5848f98f3ca666b9191c6a5d8aa9c4"
+        },
+        {
+          "path": "Evidence/M7.8-Policy-pass-20261116214047/screens/league-4-save.json",
+          "sha256": "2efe33ab05808482aa8ff0477a2fdcd55e67498c10a7299ccdc633852753948a"
+        },
+        {
+          "path": "Evidence/M7.8-Policy-pass-20261116214047/screens/league-5-save.json",
+          "sha256": "2540a59295afa1a8111d379e04dbda3c1b281c90e4528bf348d51301344c3c93"
+        },
+        {
+          "path": "Evidence/M7.8-Policy-pass-20261116214047/screens/league-6-save.json",
+          "sha256": "7af976872d94f30acbada3a05956c47d04ea24e0c99f4037e3b34911644b2b46"
+        },
+        {
+          "path": "Evidence/M7.8-Policy-pass-20261116214047/screens/league-7-save.json",
+          "sha256": "ee789f5d7b1de3f147155dac985c5bd6f1346c57249327aa970583391ff68c56"
+        },
+        {
+          "path": "Evidence/M7.8-Policy-pass-20261116214047/screens/league-8-save.json",
+          "sha256": "21e5fc3b4387776ca2dbd3d199af7313d839d9e968509d7fb543a1abaccb6d30"
+        }
+      ]
+    },
+    {
+      "policy": "balanced",
+      "build": "M7.8",
+      "seed": 1,
+      "supplyGrowth": 1.12,
+      "firstClearSeconds": 10002.949999994684,
+      "hostSeconds": 10029.488488,
+      "firstHireSeconds": 60.2,
+      "lastPurchaseSeconds": 8610.15,
+      "maxPurchaseGapSeconds": 270.0,
+      "purchaseGapsOver300Seconds": [],
+      "thirtySecondSlotsWithPurchases": 193,
+      "medianPurchasedSlotGapSeconds": 30.0,
+      "maxPurchasedSlotGapSeconds": 270,
+      "allMaxToFirstClearSeconds": 1392.7999999946842,
+      "l1Through3OnlineSeconds": 1290.1999999993743,
+      "leagues": [
+        {
+          "league": 1,
+          "enteredOnlineSeconds": 0,
+          "exitedOnlineSeconds": 210.15000000001353,
+          "durationSeconds": 210.15000000001353,
+          "td": 45,
+          "coins": 450,
+          "tdPerMinute": 12.847965738757203
+        },
+        {
+          "league": 2,
+          "enteredOnlineSeconds": 210.15000000001353,
+          "exitedOnlineSeconds": 540.1500000000565,
+          "durationSeconds": 330.000000000043,
+          "td": 236,
+          "coins": 6044,
+          "tdPerMinute": 42.90909090908532
+        },
+        {
+          "league": 3,
+          "enteredOnlineSeconds": 540.1500000000565,
+          "exitedOnlineSeconds": 1290.1999999993743,
+          "durationSeconds": 750.0499999993178,
+          "td": 833,
+          "coins": 42024,
+          "tdPerMinute": 66.63555762955197
+        },
+        {
+          "league": 4,
+          "enteredOnlineSeconds": 1290.1999999993743,
+          "exitedOnlineSeconds": 2070.1999999987656,
+          "durationSeconds": 779.9999999993913,
+          "td": 2022,
+          "coins": 214635,
+          "tdPerMinute": 155.5384615385829
+        },
+        {
+          "league": 5,
+          "enteredOnlineSeconds": 2070.1999999987656,
+          "exitedOnlineSeconds": 2940.1500000019305,
+          "durationSeconds": 869.9500000031649,
+          "td": 5097,
+          "coins": 1042976,
+          "tdPerMinute": 351.5374446794499
+        },
+        {
+          "league": 6,
+          "enteredOnlineSeconds": 2940.1500000019305,
+          "exitedOnlineSeconds": 4050.1500000059686,
+          "durationSeconds": 1110.0000000040382,
+          "td": 12623,
+          "coins": 4517940,
+          "tdPerMinute": 682.324324321842
+        },
+        {
+          "league": 7,
+          "enteredOnlineSeconds": 4050.1500000059686,
+          "exitedOnlineSeconds": 6090.15000001339,
+          "durationSeconds": 2040.0000000074215,
+          "td": 26445,
+          "coins": 16144848,
+          "tdPerMinute": 777.7941176442292
+        },
+        {
+          "league": 8,
+          "enteredOnlineSeconds": 6090.15000001339,
+          "exitedOnlineSeconds": 10003.099999994682,
+          "durationSeconds": 3912.9499999812915,
+          "td": 50002,
+          "coins": 51551451,
+          "tdPerMinute": 766.7156493219551
+        }
+      ],
+      "inputs": [
+        {
+          "path": "Evidence/M7.8-Policy-balanced-20261116214047/run.json",
+          "sha256": "307a21c9bfb9680ea0f5154a5febd9815eedc36ea6b33cd60e8e8b6d4897806f"
+        },
+        {
+          "path": "Evidence/M7.8-Policy-balanced-20261116214047/save.json",
+          "sha256": "0bbbd25edaeb6c616acfaf229147cfd64026dc2fc5bc09401c8352634a6e5a23"
+        },
+        {
+          "path": "Evidence/M7.8-Policy-balanced-20261116214047/production-master.json",
+          "sha256": "95c024203b48b97563fd5c72e1c540d837a033652cb959773926aafc126e75a9"
+        },
+        {
+          "path": "Evidence/M7.8-Policy-balanced-20261116214047/verification.json",
+          "sha256": "982e7759f097ce41ab4255b72690ff67becdf3f8cd10418af16970a48031823a"
+        },
+        {
+          "path": "Evidence/M7.8-Policy-balanced-20261116214047/screens/purchases.csv",
+          "sha256": "3f9bdfc0c4c5f489811e9b3197c50d2b80bb84d0198113a976f9f5ccc4e6d061"
+        },
+        {
+          "path": "Evidence/M7.8-Policy-balanced-20261116214047/screens/league-2-save.json",
+          "sha256": "4f6cc18349b42b1418a18804d4c50ab2f992b85fef506c072f3ee34cbf6a71c1"
+        },
+        {
+          "path": "Evidence/M7.8-Policy-balanced-20261116214047/screens/league-3-save.json",
+          "sha256": "bece22bce57b2ba89cdee682a5f5644b9cc167d5612fbbba85e46b1f313e4c47"
+        },
+        {
+          "path": "Evidence/M7.8-Policy-balanced-20261116214047/screens/league-4-save.json",
+          "sha256": "279cdc2b02a16c2e26310c65aa406d5559dc08659eaa4fdcfd3eb3bee4f3d295"
+        },
+        {
+          "path": "Evidence/M7.8-Policy-balanced-20261116214047/screens/league-5-save.json",
+          "sha256": "3f2fb293fd9c779f69d64dfda134a10a474757d6be90df61848e1089678b2a57"
+        },
+        {
+          "path": "Evidence/M7.8-Policy-balanced-20261116214047/screens/league-6-save.json",
+          "sha256": "97be0d6e3fb4163425fd4fe74baa4d76bdb2f20b7dab7ba4dabd785ae55d2bf2"
+        },
+        {
+          "path": "Evidence/M7.8-Policy-balanced-20261116214047/screens/league-7-save.json",
+          "sha256": "1e7af30a17f1cca52d9b8a7bc278b309aebcd4964d48a21df7aa94639ded04df"
+        },
+        {
+          "path": "Evidence/M7.8-Policy-balanced-20261116214047/screens/league-8-save.json",
+          "sha256": "2ec473822fa1517636e4207a548647863458521a4f223e1f6665c5bed623928b"
+        }
+      ]
+    }
+  ],
+  "limits": "Observed one-seed cohort. Rates include the online wait for the next ordinary league-move decision. No offline/cheer. Tail after all purchases are maxed is reported separately, not called unaffordable purchase wait. Later approved supply and model forecasts are not measured by this report. Failure-reason/OL-hold/ball-wait time series were not recorded in this cohort."
+}

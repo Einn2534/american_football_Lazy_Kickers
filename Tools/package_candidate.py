@@ -12,7 +12,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 parser = argparse.ArgumentParser()
 parser.add_argument('--source-ref', required=True)
+parser.add_argument('--package-revision', type=int, default=1)
 args = parser.parse_args()
+assert 1 <= args.package_revision <= 99
 assert re.fullmatch('[0-9a-f]{40}', args.source_ref)
 subprocess.run(['git', 'diff', '--exit-code', args.source_ref, '--', 'Assets', 'Packages', 'ProjectSettings'], cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
 build = ROOT / 'Builds' / 'M7.17-ReleaseCandidate-1.0.0'
@@ -34,9 +36,11 @@ assert digest(reference / 'game-config.json') == reference_report['gameMasterSha
 
 artifacts = ROOT / 'Artifacts'
 artifacts.mkdir(exist_ok=True)
-archive = artifacts / 'FootballIdle-1.0.0-M7.17-ReleaseCandidate.zip'
+suffix = '' if args.package_revision == 1 else '-r%d' % args.package_revision
+archive = artifacts / ('FootballIdle-1.0.0-M7.17-ReleaseCandidate' + suffix + '.zip')
 if archive.exists():
     raise SystemExit('Existing package is preserved; choose a new candidate before regenerating.')
+shutil.copytree(ROOT / 'Docs' / 'Licenses', build / 'Licenses', dirs_exist_ok=True)
 documentation = build / 'Documentation'
 documentation.mkdir(exist_ok=True)
 for name in ['操作と保存.md', '配布候補の状態.md', '別Windows確認手順.md', 'american_football_idle_spec_v1.txt', 'spec-decisions.md', 'change-log.md', 'art-audio-source.md']:
@@ -60,7 +64,7 @@ for source, destination in summaries.items():
 shutil.copy2(ROOT / 'Docs' / '配布候補の状態.md', build / '最初にお読みください.md')
 paths = sorted(p for p in build.rglob('*') if p.is_file() and p.name != 'file-manifest.json')
 assert not any(p.name in ['save.json', 'save.bak'] for p in paths), 'Never package user saves'
-manifest = dict(contentVersion='1.0.0', build='M7.17', qaHarness=False, sourceRef=args.source_ref,
+manifest = dict(contentVersion='1.0.0', build='M7.17', qaHarness=False, sourceRef=args.source_ref, packageRevision=args.package_revision,
                 status='配布候補・受入未完了・起動検証未実施',
                 files=[dict(path=p.relative_to(build).as_posix(), bytes=p.stat().st_size, sha256=digest(p)) for p in paths])
 (build / 'file-manifest.json').write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
@@ -75,8 +79,8 @@ with zipfile.ZipFile(archive) as package:
         assert len(data) == row['bytes'] and hashlib.sha256(data).hexdigest() == row['sha256']
 result = dict(recordedUtc=datetime.now(timezone.utc).isoformat(), archive=archive.relative_to(ROOT).as_posix(),
               bytes=archive.stat().st_size, sha256=digest(archive), files=len(paths) + 1,
-              sourceRef=args.source_ref, build='M7.17', qaHarness=False,
+              sourceRef=args.source_ref, build='M7.17', qaHarness=False, packageRevision=args.package_revision,
               zipCrcAndAllPayloadHashes='PASS', status='配布候補・受入未完了',
               limits='Build and package only; Player was not started. Final acceptance/performance/separate Windows remain unproven.')
-(ROOT / 'Evidence' / 'M7.17-ReleaseCandidate-package.json').write_text(json.dumps(result, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+(ROOT / 'Evidence' / ('M7.17-ReleaseCandidate-package' + suffix + '.json')).write_text(json.dumps(result, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
 print(json.dumps(result, ensure_ascii=False))

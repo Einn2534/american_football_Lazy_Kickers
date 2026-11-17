@@ -1,0 +1,13 @@
+{
+  "recordedUtc": "2026-11-17T02:20:04.032576+00:00",
+  "archive": "Artifacts/FootballIdle-1.0.0-M7.17-ReleaseCandidate.zip",
+  "bytes": 52278523,
+  "sha256": "8fea17f2beaf8afb160e6be8de7606af477ba0db7600ddb5ca13c5e98c68ee5b",
+  "files": 206,
+  "sourceRef": "f41449e7e0bb76a545b51fed65a3674943a4c2e4",
+  "build": "M7.17",
+  "qaHarness": false,
+  "zipCrcAndAllPayloadHashes": "PASS",
+  "status": "配布候補・受入未完了",
+  "limits": "Build and package only; Player was not started. Final acceptance/performance/separate Windows remain unproven."
+}

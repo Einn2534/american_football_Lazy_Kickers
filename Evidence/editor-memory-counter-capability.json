@@ -1,0 +1,246 @@
+{
+  "unity": "6000.6.9f1",
+  "scope": "Headless Editor inventory only; availability/values in a Release Player remain unverified",
+  "counters": [
+    {
+      "name": "MemoryManager.FallbackDeallocation",
+      "category": "Internal",
+      "unit": "TimeNanoseconds"
+    },
+    {
+      "name": "MemoryManager.FallbackAllocation",
+      "category": "Memory",
+      "unit": "TimeNanoseconds"
+    },
+    {
+      "name": "GraphicsTexture.ReleaseUploadMemory",
+      "category": "Overhead",
+      "unit": "TimeNanoseconds"
+    },
+    {
+      "name": "GraphicsTexture.CopyToTextureMemory",
+      "category": "Overhead",
+      "unit": "TimeNanoseconds"
+    },
+    {
+      "name": "GraphicsTexture.AcquireUploadMemory",
+      "category": "Overhead",
+      "unit": "TimeNanoseconds"
+    },
+    {
+      "name": "Profiler.FlushMemoryCounters",
+      "category": "Overhead",
+      "unit": "TimeNanoseconds"
+    },
+    {
+      "name": "MemoryProfiler.TakeSnapshot",
+      "category": "Other",
+      "unit": "TimeNanoseconds"
+    },
+    {
+      "name": "TextureStreamingManager.MemoryBudget",
+      "category": "Loading",
+      "unit": "TimeNanoseconds"
+    },
+    {
+      "name": "Loading.ArchiveFileSystemMountFromMemory",
+      "category": "Loading",
+      "unit": "TimeNanoseconds"
+    },
+    {
+      "name": "Loading.MemoryFileSystemWrite",
+      "category": "Loading",
+      "unit": "TimeNanoseconds"
+    },
+    {
+      "name": "Loading.MemoryFileSystemRead",
+      "category": "Loading",
+      "unit": "TimeNanoseconds"
+    },
+    {
+      "name": "Loading.MemoryFileSystemSize",
+      "category": "Loading",
+      "unit": "TimeNanoseconds"
+    },
+    {
+      "name": "Loading.MemoryFileSystemClose",
+      "category": "Loading",
+      "unit": "TimeNanoseconds"
+    },
+    {
+      "name": "Loading.MemoryFileSystemOpen",
+      "category": "Loading",
+      "unit": "TimeNanoseconds"
+    },
+    {
+      "name": "D3D12ClientScratchAllocator.ReleaseAllUnusedMemory",
+      "category": "Render",
+      "unit": "TimeNanoseconds"
+    },
+    {
+      "name": "D3D12ClientScratchAllocator.ReclaimMemory",
+      "category": "Render",
+      "unit": "TimeNanoseconds"
+    },
+    {
+      "name": "D3D12ScratchAllocator.ReleaseAllUnusedMemory",
+      "category": "Render",
+      "unit": "TimeNanoseconds"
+    },
+    {
+      "name": "D3D12ScratchAllocator.ReclaimMemory",
+      "category": "Render",
+      "unit": "TimeNanoseconds"
+    },
+    {
+      "name": "GfxDeviceD3D12.ReserveScratchMemory",
+      "category": "Render",
+      "unit": "TimeNanoseconds"
+    },
+    {
+      "name": "FontEngine.LoadFontFace_From_Memory",
+      "category": "UI Render",
+      "unit": "TimeNanoseconds"
+    },
+    {
+      "name": "AudioManager.GetMemory",
+      "category": "Audio",
+      "unit": "TimeNanoseconds"
+    },
+    {
+      "name": "AudioClip.CreateMemoryAudioSampleProvider",
+      "category": "Audio",
+      "unit": "TimeNanoseconds"
+    },
+    {
+      "name": "System Used Memory",
+      "category": "Memory",
+      "unit": "Bytes"
+    },
+    {
+      "name": "System Total Used Memory",
+      "category": "Memory",
+      "unit": "Bytes"
+    },
+    {
+      "name": "App Resident Memory",
+      "category": "Memory",
+      "unit": "Bytes"
+    },
+    {
+      "name": "App Committed Memory",
+      "category": "Memory",
+      "unit": "Bytes"
+    },
+    {
+      "name": "Total Used Memory",
+      "category": "Memory",
+      "unit": "Bytes"
+    },
+    {
+      "name": "Total Reserved Memory",
+      "category": "Memory",
+      "unit": "Bytes"
+    },
+    {
+      "name": "GC Used Memory",
+      "category": "Memory",
+      "unit": "Bytes"
+    },
+    {
+      "name": "GC Reserved Memory",
+      "category": "Memory",
+      "unit": "Bytes"
+    },
+    {
+      "name": "Profiler Used Memory",
+      "category": "Memory",
+      "unit": "Bytes"
+    },
+    {
+      "name": "Profiler Reserved Memory",
+      "category": "Memory",
+      "unit": "Bytes"
+    },
+    {
+      "name": "Audio Used Memory",
+      "category": "Memory",
+      "unit": "Bytes"
+    },
+    {
+      "name": "Audio Reserved Memory",
+      "category": "Memory",
+      "unit": "Bytes"
+    },
+    {
+      "name": "Video Used Memory",
+      "category": "Memory",
+      "unit": "Bytes"
+    },
+    {
+      "name": "Video Reserved Memory",
+      "category": "Memory",
+      "unit": "Bytes"
+    },
+    {
+      "name": "Gfx Used Memory",
+      "category": "Memory",
+      "unit": "Bytes"
+    },
+    {
+      "name": "Gfx Reserved Memory",
+      "category": "Memory",
+      "unit": "Bytes"
+    },
+    {
+      "name": "Texture Memory",
+      "category": "Memory",
+      "unit": "Bytes"
+    },
+    {
+      "name": "Mesh Memory",
+      "category": "Memory",
+      "unit": "Bytes"
+    },
+    {
+      "name": "Material Memory",
+      "category": "Memory",
+      "unit": "Bytes"
+    },
+    {
+      "name": "AnimationClip Memory",
+      "category": "Memory",
+      "unit": "Bytes"
+    },
+    {
+      "name": "AudioClip Memory",
+      "category": "Memory",
+      "unit": "Bytes"
+    },
+    {
+      "name": "Physics Used Memory (2D)",
+      "category": "Memory",
+      "unit": "Bytes"
+    },
+    {
+      "name": "Physics Used Memory",
+      "category": "Memory",
+      "unit": "Bytes"
+    },
+    {
+      "name": "Video Memory Bytes",
+      "category": "Render",
+      "unit": "Bytes"
+    },
+    {
+      "name": "PostLateUpdate.MemoryFrameMaintenance",
+      "category": "PlayerLoop",
+      "unit": "TimeNanoseconds"
+    },
+    {
+      "name": "AssemblyReloadEvents.beforeAssemblyReload: Unity.Pipeline.Editor.Commands.Memory.MemorySnapshotCommands.UnsubscribeUpdate",
+      "category": "Other",
+      "unit": "TimeNanoseconds"
+    }
+  ]
+}

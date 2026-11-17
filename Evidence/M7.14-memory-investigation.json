@@ -1,0 +1,99 @@
+{
+  "build": "M7.14",
+  "supplyGrowth": 1.12,
+  "samples": 62,
+  "source": "Evidence/M7.14-Performance-M7Menu-20261116235728/screens/memory.csv",
+  "sha256": "dd1a982af01bd9296530c217047c183c555fe3a003a79d7f344a41cccdacbf7d",
+  "allocatedSteps": [
+    {
+      "wallSeconds": 60.015,
+      "td": 47539.0,
+      "allocatedDelta": -14880768.0,
+      "privateDelta": -23052288.0
+    },
+    {
+      "wallSeconds": 120.014,
+      "td": 48316.0,
+      "allocatedDelta": -65536.0,
+      "privateDelta": 2142208.0
+    },
+    {
+      "wallSeconds": 180.012,
+      "td": 49088.0,
+      "allocatedDelta": -65536.0,
+      "privateDelta": -69632.0
+    },
+    {
+      "wallSeconds": 360.006,
+      "td": 51424.0,
+      "allocatedDelta": -196608.0,
+      "privateDelta": -229376.0
+    },
+    {
+      "wallSeconds": 420.006,
+      "td": 52211.0,
+      "allocatedDelta": 65536.0,
+      "privateDelta": 192512.0
+    },
+    {
+      "wallSeconds": 600.0,
+      "td": 54548.0,
+      "allocatedDelta": 65536.0,
+      "privateDelta": 65536.0
+    },
+    {
+      "wallSeconds": 1020.004,
+      "td": 59927.0,
+      "allocatedDelta": 524288.0,
+      "privateDelta": 700416.0
+    },
+    {
+      "wallSeconds": 1740.017,
+      "td": 69191.0,
+      "allocatedDelta": 65536.0,
+      "privateDelta": 98304.0
+    },
+    {
+      "wallSeconds": 2820.001,
+      "td": 83144.0,
+      "allocatedDelta": 65536.0,
+      "privateDelta": 65536.0
+    },
+    {
+      "wallSeconds": 2940.015,
+      "td": 84697.0,
+      "allocatedDelta": -65536.0,
+      "privateDelta": -65536.0
+    },
+    {
+      "wallSeconds": 3000.013,
+      "td": 85465.0,
+      "allocatedDelta": 65536.0,
+      "privateDelta": 385024.0
+    },
+    {
+      "wallSeconds": 3420.0,
+      "td": 90927.0,
+      "allocatedDelta": 65536.0,
+      "privateDelta": 65536.0
+    }
+  ],
+  "objectsRange": [
+    2274.0,
+    2274.0
+  ],
+  "audioSourcesRange": [
+    13.0,
+    13.0
+  ],
+  "fontAtlasesRange": [
+    1.0,
+    1.0
+  ],
+  "monoHeapRange": [
+    18665472.0,
+    26165248.0
+  ],
+  "verdict": "原因未特定・性能未確認",
+  "limits": "Read-only reanalysis of the old 1.12 raw series. Stable counts do not disprove native memory growth. No new Player measurement, settings change or criterion relaxation."
+}

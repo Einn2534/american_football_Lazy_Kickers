@@ -1,0 +1,18 @@
+{
+  "success": true,
+  "command": "command script eval",
+  "data": {
+    "command": "script eval",
+    "parameters": {
+      "code": "var handles=new System.Collections.Generic.List<Unity.Profiling.LowLevel.Unsafe.ProfilerRecorderHandle>();Unity.Profiling.LowLevel.Unsafe.ProfilerRecorderHandle.GetAvailable(handles);\nvar rows=new System.Collections.Generic.List<object>();\nforeach(var h in handles){var d=Unity.Profiling.LowLevel.Unsafe.ProfilerRecorderHandle.GetDescription(h);if(d.Name.Contains(\"Memory\"))rows.Add(new{name=d.Name,category=d.Category.ToString(),unit=d.UnitType.ToString()});}\nSystem.IO.File.WriteAllText(\"Evidence/editor-memory-counter-capability.json\",Newtonsoft.Json.JsonConvert.SerializeObject(new{unity=UnityEngine.Application.unityVersion,scope=\"Headless Editor inventory only; availability/values in a Release Player remain unverified\",counters=rows},Newtonsoft.Json.Formatting.Indented));"
+    },
+    "result": null,
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "F:\\Unity\\american_football_Lazy_Kickers"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}
