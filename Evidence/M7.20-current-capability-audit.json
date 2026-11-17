@@ -1,0 +1,41 @@
+{
+  "players": [],
+  "commands": [
+    {
+      "available": false,
+      "name": "WindowsSandbox.exe"
+    },
+    {
+      "available": false,
+      "name": "VBoxManage.exe"
+    },
+    {
+      "available": false,
+      "name": "vmrun.exe"
+    },
+    {
+      "available": false,
+      "name": "qemu-system-x86_64.exe"
+    },
+    {
+      "available": false,
+      "name": "Get-VM"
+    }
+  ],
+  "limits": "Read-only local capability check; absence at these names/paths does not prove no other or remote Windows environment exists. User has not provided a separate environment or agreed PC time.",
+  "knownPaths": [
+    {
+      "path": "C:/Windows/System32/WindowsSandbox.exe",
+      "exists": false
+    },
+    {
+      "path": "C:/Program Files/Oracle/VirtualBox/VBoxManage.exe",
+      "exists": false
+    },
+    {
+      "path": "C:/Program Files (x86)/VMware/VMware Workstation/vmrun.exe",
+      "exists": false
+    }
+  ],
+  "recordedUtc": "2026-11-17T04:06:47.9066392Z"
+}

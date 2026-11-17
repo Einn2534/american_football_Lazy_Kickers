@@ -1,0 +1,87 @@
+{
+  "recordedUtc": "2026-11-17T04:09:51.290138+00:00",
+  "previousGoalTurn": "progress: source/build/test attribution fixes and new bound candidate",
+  "build": "M7.20",
+  "candidateNotStarted": true,
+  "buildOriginMatches": true,
+  "testBindingMatches": true,
+  "editorTestsPassed": 28,
+  "finalVerdicts": {
+    "未確認": 28
+  },
+  "requirements": [
+    {
+      "requirement": "固定Unity/UPM/プロジェクト",
+      "status": "現物あり",
+      "evidence": "ProjectSettings/ProjectVersion.txt; Packages/manifest.json; Packages/packages-lock.json"
+    },
+    {
+      "requirement": "全機能/日本語UI/通常進行/保存の最終確認",
+      "status": "未確認",
+      "evidence": "Current source and Editor contracts do not prove a final Player walkthrough"
+    },
+    {
+      "requirement": "M0〜M5工程buildと段階別証拠",
+      "status": "保全",
+      "evidence": "Builds and individual milestone verdicts"
+    },
+    {
+      "requirement": "M6/M7/M8完成ゲート",
+      "status": "未完",
+      "evidence": "S3/cheer/full final UI/reduced comparison/performance/separate Windows remain"
+    },
+    {
+      "requirement": "得点/入金/残高/破損保全の不変条件",
+      "status": "現code契約28合格、最終結合未確認",
+      "evidence": "Bound Editor test record and historical real save boundary traces"
+    },
+    {
+      "requirement": "通常1.10・不在0の3購入方針",
+      "status": "未実施",
+      "evidence": "1.12 actual median 2.779h is historical; 1.10 model is not measurement"
+    },
+    {
+      "requirement": "初TD12秒以内/最小画面UI150全操作",
+      "status": "最終候補未確認",
+      "evidence": "Old Player evidence is scoped to its build; current candidate not started"
+    },
+    {
+      "requirement": "基準PC200/30標準10分p95<=20ms",
+      "status": "未確認",
+      "evidence": "Old background samples cannot prove foreground performance"
+    },
+    {
+      "requirement": "最大構成実1hで非継続増大",
+      "status": "未確認",
+      "evidence": "Old positive native trends; optional diagnostic build is prepared"
+    },
+    {
+      "requirement": "実S3 600秒/保存後29秒/停止状態",
+      "status": "不成立・再確認必要",
+      "evidence": "Early wake in old real sleep attempt is not 600-second proof"
+    },
+    {
+      "requirement": "別Windows/Editorなし起動保存再開終了",
+      "status": "未実施",
+      "evidence": "No separate environment supplied or discovered"
+    },
+    {
+      "requirement": "配布/説明/承認仕様/master/履歴",
+      "status": "候補あり・完成版未判定",
+      "evidence": "Current 216-file non-QA candidate and project/evidence checkpoints"
+    },
+    {
+      "requirement": "自己差分/独立spawn review",
+      "status": "実施・最終実測後の再監査必要",
+      "evidence": "Read-only reviews resolved source attribution P2s; not runtime evidence"
+    },
+    {
+      "requirement": "既知重大0/全QA合格/全完成証拠",
+      "status": "未達",
+      "evidence": "Final acceptance remains 28 unconfirmed"
+    }
+  ],
+  "blocker": "User agreed PC time and a separate Windows environment remain unavailable; no foreground/audio/sleep/visible Player validation is authorized now.",
+  "preservedScope": "Full original goal remains; no completion condition waived or replaced by mocks, source inspection, old values, background performance or archives.",
+  "audit": "No known implementation or packaging correction remains before the next required real Player observations. Further changes should follow observed defects, not manufacture substitute acceptance evidence."
+}
