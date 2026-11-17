@@ -1,0 +1,4 @@
+# Verification hashes refer to exact captured bytes, including line endings.
+/Evidence/** -text whitespace=cr-at-eol
+/Docs/american_football_idle_spec_v1.txt -text whitespace=cr-at-eol
+/Docs/ReleaseReference/** -text whitespace=cr-at-eol
