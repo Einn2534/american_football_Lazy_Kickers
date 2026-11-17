@@ -1,5 +1,6 @@
-param([string]$BuildNumber='M7.5',[string]$ProfileTag=('M7Menu-'+[DateTime]::UtcNow.ToString('yyyyMMddHHmmss')),[ValidateSet('Normal','Minimized')][string]$WindowStyle='Minimized',[switch]$MaximumUi,[switch]$Polish)
+param([string]$BuildNumber='M7.5',[string]$ProfileTag=('M7Menu-'+[DateTime]::UtcNow.ToString('yyyyMMddHHmmss')),[ValidateSet('Normal','Minimized')][string]$WindowStyle='Minimized',[switch]$MaximumUi,[switch]$Polish,[switch]$UserTimeAgreed)
 $ErrorActionPreference='Stop'
+if(-not $UserTimeAgreed){throw 'Player launch is disabled until a time has been agreed with the user who is using this PC'}
 if($BuildNumber -notmatch '^M7\.\d+$' -or $ProfileTag -notmatch '^M7Menu-[0-9]{14}$'){throw 'Invalid UI scenario identifier'}
 $taskRoot=Split-Path -Parent $PSScriptRoot
 $exe=Join-Path $taskRoot ('Builds/'+$BuildNumber+'-1.0.0/FootballIdle-1.0.0.exe')

@@ -1,5 +1,6 @@
-param([string]$BuildNumber='M6.3',[string]$ProfileTag=('M6H-'+[DateTime]::UtcNow.ToString('yyyyMMddHHmmss')),[ValidateSet('Normal','Minimized')][string]$WindowStyle='Normal')
+param([string]$BuildNumber='M6.3',[string]$ProfileTag=('M6H-'+[DateTime]::UtcNow.ToString('yyyyMMddHHmmss')),[ValidateSet('Normal','Minimized')][string]$WindowStyle='Normal',[switch]$UserTimeAgreed)
 $ErrorActionPreference='Stop'
+if(-not $UserTimeAgreed){throw 'Player launch is disabled until a time has been agreed with the user who is using this PC'}
 if($BuildNumber -notmatch '^M6\.\d+$' -or $ProfileTag -notmatch '^M6H-[0-9]{14}$'){throw 'Invalid validation identifier'}
 $taskRoot=Split-Path -Parent $PSScriptRoot
 $executable=Join-Path $taskRoot ('Builds\'+$BuildNumber+'-1.0.0\FootballIdle-1.0.0.exe')

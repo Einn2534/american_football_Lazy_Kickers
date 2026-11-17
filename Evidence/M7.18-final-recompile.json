@@ -1,0 +1,18 @@
+{
+  "success": true,
+  "command": "command script recompile",
+  "data": {
+    "command": "script recompile",
+    "parameters": {},
+    "result": {
+      "status": "up_to_date"
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "F:\\Unity\\american_football_Lazy_Kickers"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

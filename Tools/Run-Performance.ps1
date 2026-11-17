@@ -1,5 +1,6 @@
-param([string]$BuildNumber='M7.11',[switch]$MemoryOnly)
+param([string]$BuildNumber='M7.11',[switch]$MemoryOnly,[switch]$UserTimeAgreed)
 $ErrorActionPreference='Stop'
+if(-not $UserTimeAgreed){throw 'Player launch is disabled until a time has been agreed with the user who is using this PC'}
 if($BuildNumber -notmatch '^M[78]\.\d+$'){throw 'Invalid build identifier'}
 $taskRoot=Split-Path -Parent $PSScriptRoot
 $taskTag='M7Menu-'+[DateTime]::UtcNow.ToString('yyyyMMddHHmmss')

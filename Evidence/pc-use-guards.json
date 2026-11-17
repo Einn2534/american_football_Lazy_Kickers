@@ -1,0 +1,58 @@
+{
+  "count": 13,
+  "recordedUtc": "2026-11-17T02:07:06.8024023Z",
+  "results": [
+    {
+      "result": "blocked before Player launch and evidence mutation",
+      "script": "F:\\Unity\\american_football_Lazy_Kickers\\Tools\\Run-M1Validation.ps1"
+    },
+    {
+      "result": "blocked before Player launch and evidence mutation",
+      "script": "F:\\Unity\\american_football_Lazy_Kickers\\Tools\\Run-M2Validation.ps1"
+    },
+    {
+      "result": "blocked before Player launch and evidence mutation",
+      "script": "F:\\Unity\\american_football_Lazy_Kickers\\Tools\\Run-M3Validation.ps1"
+    },
+    {
+      "result": "blocked before Player launch and evidence mutation",
+      "script": "F:\\Unity\\american_football_Lazy_Kickers\\Tools\\Run-M4Validation.ps1"
+    },
+    {
+      "result": "blocked before Player launch and evidence mutation",
+      "script": "F:\\Unity\\american_football_Lazy_Kickers\\Tools\\Run-M5Validation.ps1"
+    },
+    {
+      "result": "blocked before Player launch and evidence mutation",
+      "script": "F:\\Unity\\american_football_Lazy_Kickers\\Tools\\Run-M6Hour.ps1"
+    },
+    {
+      "result": "blocked before Player launch and evidence mutation",
+      "script": "F:\\Unity\\american_football_Lazy_Kickers\\Tools\\Run-M6Validation.ps1"
+    },
+    {
+      "result": "blocked before Player launch and evidence mutation",
+      "script": "F:\\Unity\\american_football_Lazy_Kickers\\Tools\\Run-M7Menus.ps1"
+    },
+    {
+      "result": "blocked before Player launch and evidence mutation",
+      "script": "F:\\Unity\\american_football_Lazy_Kickers\\Tools\\Run-M7Reopen.ps1"
+    },
+    {
+      "result": "blocked before Player launch and evidence mutation",
+      "script": "F:\\Unity\\american_football_Lazy_Kickers\\Tools\\Run-Performance.ps1"
+    },
+    {
+      "result": "blocked before Player launch and evidence mutation",
+      "script": "F:\\Unity\\american_football_Lazy_Kickers\\Tools\\Run-PurchasePolicy.ps1"
+    },
+    {
+      "result": "blocked before Player launch and evidence mutation",
+      "script": "F:\\Unity\\american_football_Lazy_Kickers\\Tools\\Run-RealSleep.ps1"
+    },
+    {
+      "result": "blocked before Player launch and evidence mutation",
+      "script": "F:\\Unity\\american_football_Lazy_Kickers\\Tools\\Run-RetainedProgression.ps1"
+    }
+  ]
+}

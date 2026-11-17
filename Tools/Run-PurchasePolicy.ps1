@@ -1,5 +1,6 @@
-param([string]$BuildNumber='M7.7',[ValidateSet('run','pass','balanced')][string]$Policy='balanced',[switch]$SmokeOnly)
+param([string]$BuildNumber='M7.17',[ValidateSet('run','pass','balanced')][string]$Policy='balanced',[switch]$SmokeOnly,[switch]$UserTimeAgreed)
 $ErrorActionPreference='Stop'
+if(-not $UserTimeAgreed){throw 'Player launch is disabled until a time has been agreed with the user who is using this PC'}
 if($BuildNumber -notmatch '^M[78]\.\d+$'){throw 'Invalid build identifier'}
 $taskRoot=Split-Path -Parent $PSScriptRoot
 $taskTag='Policy-'+$Policy+'-'+[DateTime]::UtcNow.ToString('yyyyMMddHHmmss')

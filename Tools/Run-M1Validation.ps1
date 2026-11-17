@@ -1,5 +1,6 @@
-param([string]$BuildNumber = 'M1.5', [string]$RunId = '')
+param([string]$BuildNumber = 'M1.5', [string]$RunId = '',[switch]$UserTimeAgreed)
 $ErrorActionPreference = 'Stop'
+if(-not $UserTimeAgreed){throw 'Player launch is disabled until a time has been agreed with the user who is using this PC'}
 if ($BuildNumber -notmatch '^M1\.\d+$') { throw 'Expected an M1 build number' }
 if (-not $RunId) { $RunId=$BuildNumber }
 if ($RunId -notmatch '^[a-zA-Z0-9.-]+$') { throw 'Invalid run identifier' }

@@ -1,5 +1,6 @@
-param([string]$BuildNumber='M7.17')
+param([string]$BuildNumber='M7.17',[switch]$UserTimeAgreed)
 $ErrorActionPreference='Stop'
+if(-not $UserTimeAgreed){throw 'OS sleep is disabled until a time has been agreed with the user who is using this PC'}
 $taskRoot=Split-Path -Parent $PSScriptRoot
 if($BuildNumber -notmatch '^M7\.\d+$'){throw 'Invalid build'}
 if([Diagnostics.Process]::GetProcessesByName('FootballIdle-1.0.0').Count){throw 'Other Player measurements must finish before OS sleep'}

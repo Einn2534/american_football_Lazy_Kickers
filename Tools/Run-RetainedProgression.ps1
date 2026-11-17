@@ -1,5 +1,6 @@
-param([Parameter(Mandatory)][string]$SourcePolicy,[string]$BuildNumber='M7.16')
+param([Parameter(Mandatory)][string]$SourcePolicy,[string]$BuildNumber='M7.16',[switch]$UserTimeAgreed)
 $ErrorActionPreference='Stop'
+if(-not $UserTimeAgreed){throw 'Player launch is disabled until a time has been agreed with the user who is using this PC'}
 $taskRoot=Split-Path -Parent $PSScriptRoot
 if($BuildNumber -notmatch '^M7\.\d+$'){throw 'Invalid build number'}
 $taskSource=[IO.Path]::GetFullPath((Join-Path $taskRoot $SourcePolicy))

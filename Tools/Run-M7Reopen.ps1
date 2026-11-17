@@ -1,5 +1,6 @@
-param([Parameter(Mandatory)][string]$Menus)
+param([Parameter(Mandatory)][string]$Menus,[switch]$UserTimeAgreed)
 $ErrorActionPreference='Stop'
+if(-not $UserTimeAgreed){throw 'Player launch is disabled until a time has been agreed with the user who is using this PC'}
 $taskRoot=Split-Path -Parent $PSScriptRoot
 $taskSource=[IO.Path]::GetFullPath((Join-Path $taskRoot $Menus))
 $taskAllowed=[IO.Path]::GetFullPath((Join-Path $taskRoot 'Evidence'))+[IO.Path]::DirectorySeparatorChar
