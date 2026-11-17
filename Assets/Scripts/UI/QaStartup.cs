@@ -4,6 +4,8 @@ using System.Collections;
 using System.IO;
 using System.Globalization;
 using LazyKickers.Economy;
+using LazyKickers.Core;
+using LazyKickers.Save;
 using UnityEngine;
 
 namespace LazyKickers.UI
@@ -59,6 +61,7 @@ namespace LazyKickers.UI
         double modalReadyAt;
         long lastOfflineSequence=-1;
         bool failureCaptured,didWakeProbe;
+        bool sleepProbeAnnounced,sleepPauseReady;
         double offlineReadyAt,activePlayStarted=-1;
         bool hourReached,hourUnexpected;
         [Serializable] sealed class HourEvidence
@@ -184,6 +187,19 @@ namespace LazyKickers.UI
                 if(game.WallSeconds>=offlineReadyAt)TryInvoke("CloseOffline");
                 return;
             }
+            if(Flag("-qaM6HoldPaused"))
+            {
+                if(!sleepPauseReady&&game.Session.State.onlineSeconds>=61)
+                {Invoke("Pause");sleepPauseReady=true;WriteSleepReady("paused");}
+                if(sleepPauseReady&&lastOfflineSequence>=1){pauseRequested=true;quitAt=game.WallSeconds+.3;}
+                return;
+            }
+            if(Flag("-qaM6SleepProbe")&&lastOfflineSequence<1)
+            {
+                if(!sleepProbeAnnounced&&game.Session.State.onlineSeconds>=61)
+                {sleepProbeAnnounced=true;WriteSleepReady("minimized-running");}
+                return;
+            }
             if(game.Clock.Paused){TryInvoke("Resume");return;}
             if(activePlayStarted<0)activePlayStarted=game.WallSeconds;
             if(Flag("-qaM6WakeQuit") && !didWakeProbe && game.WallSeconds-activePlayStarted>=5)
@@ -193,6 +209,16 @@ namespace LazyKickers.UI
             }
             if(game.WallSeconds-activePlayStarted>=15)
             {pauseRequested=true;quitAt=game.WallSeconds+.3;StartCoroutine(CaptureAfterUiRefresh("m6-before-exit.png"));Invoke("Pause");}
+        }
+        void WriteSleepReady(string mode)
+        {
+            CopyCheckpoint("pre-sleep-"+mode);
+            File.WriteAllText(Path.Combine(directory,"sleep-protocol-ready.json"),Newtonsoft.Json.JsonConvert.SerializeObject(new{
+                build=game.Simulation.Config.buildNumber,mode,readyUtc=DateTime.UtcNow.ToString("O"),savedUtc=game.Session.LastSuccessUtc,
+                lastProcessedUtc=game.LastProcessedUtc.ToString("O"),paused=game.Clock.Paused,state=SaveCodec.Clone(game.Session.State),
+                expectedSuspendUtc=StateValidation.ParseUtc(game.Session.LastSuccessUtc).AddSeconds(29).ToString("O")},Newtonsoft.Json.Formatting.Indented));
+            File.WriteAllText(Path.Combine(directory,"runtime-config.json"),JsonUtility.ToJson(game.Simulation.Config,true));
+            Debug.Log("QA_SLEEP_PROTOCOL_READY mode="+mode+" savedUtc="+game.Session.LastSuccessUtc);
         }
         void SnapshotPrestige(int count)=>CopyCheckpoint("prestige-"+count);
         void SnapshotResult()=>CopyCheckpoint("result-"+game.Session.State.prestigeCount);
@@ -389,7 +415,7 @@ namespace LazyKickers.UI
         IEnumerator CaptureAfterUiRefresh(string name,float delay=.3f)
         {
             yield return new WaitForSecondsRealtime(delay);
-            if(ModeM5&&Flag("-qaM5Ui150")&&!preparingM5Ui)
+            if((ModeM5&&Flag("-qaM5Ui150")&&!preparingM5Ui)||Flag("-qaUi150Title"))
             {
                 Canvas.ForceUpdateCanvases();var canvas=GameObject.Find("UI").GetComponent<Canvas>();
                 var text=new System.Collections.Generic.List<object>();

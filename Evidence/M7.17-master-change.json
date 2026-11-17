@@ -1,0 +1,24 @@
+{
+  "recordedUtc": "2026-11-17T00:49:13.701430+00:00",
+  "approved": "User selected supplyGrowth 1.10 and real-time remeasurement",
+  "basis": "6f353f959c6ce00f72153127de4f030196abd6e3",
+  "changes": [
+    {
+      "path": "/buildNumber",
+      "before": "M7.16",
+      "after": "M7.17"
+    },
+    {
+      "path": "/saveReaderLevel",
+      "before": 7,
+      "after": 8
+    },
+    {
+      "path": "/rules/supplyGrowth",
+      "before": 1.12,
+      "after": 1.1
+    }
+  ],
+  "pricesUnchanged": true,
+  "existingBalancesRecomputed": false
+}

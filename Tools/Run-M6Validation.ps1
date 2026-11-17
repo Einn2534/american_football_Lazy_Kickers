@@ -1,6 +1,6 @@
-param([string]$BuildNumber='M6.2',[string]$RunTag=('M6-'+[DateTime]::UtcNow.ToString('yyyyMMddHHmmss')))
+param([string]$BuildNumber='M6.2',[string]$RunTag=('M6-'+[DateTime]::UtcNow.ToString('yyyyMMddHHmmss')),[switch]$Ui150)
 $ErrorActionPreference='Stop'
-if($BuildNumber -notmatch '^M6\.\d+$' -or $RunTag -notmatch '^M6-[0-9]{14}$'){throw 'Invalid validation identifier'}
+if($BuildNumber -notmatch '^M[67]\.\d+$' -or $RunTag -notmatch '^M6-[0-9]{14}$'){throw 'Invalid validation identifier'}
 $taskRoot=Split-Path -Parent $PSScriptRoot
 $executable=Join-Path $taskRoot ('Builds\'+$BuildNumber+'-1.0.0\FootballIdle-1.0.0.exe')
 $evidence=Join-Path $taskRoot ('Evidence\'+$BuildNumber+'-'+$RunTag)
@@ -28,6 +28,10 @@ function Start-Phase([string]$name,[string]$tag,[string[]]$flags){
     }
     $log=Join-Path $phaseDirectory 'player.log'
     $arguments=@('-screen-width','1280','-screen-height','720','-screen-fullscreen','0','-qaM6','-qaProfile',$tag,'-qaEvidenceDirectory',$screens,'-logFile',$log)+$flags
+    if($Ui150 -and $name -ne 'duplicate'){
+        $arguments+='-qaUi150Title'
+        if('-qaInspectTitle' -notin $arguments){$arguments+=@('-qaInspectTitle','-qaContinueAfterInspect')}
+    }
     $process=Start-Process -FilePath $executable -ArgumentList $arguments -WindowStyle Normal -PassThru
     $record=[ordered]@{name=$name;build=$BuildNumber;profileTag=$tag;profile=$qaProfilePath;pid=$process.Id;startedUtc=[DateTime]::UtcNow.ToString('o');input='automatic normal UI events; isolated boundary fixture';initialHashes=$initial;log=$log}
     Write-Host ('PLAYER_STARTED phase='+$name+' pid='+$process.Id)

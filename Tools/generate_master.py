@@ -2,8 +2,13 @@
 from decimal import Decimal, ROUND_CEILING
 import json
 from pathlib import Path
+import argparse
 
 ROOT = Path(__file__).resolve().parents[1]
+parser=argparse.ArgumentParser()
+parser.add_argument('--build-number',default='M7.17')
+parser.add_argument('--output',type=Path,default=ROOT/'Assets/Resources/Data/game-config.json')
+args=parser.parse_args()
 
 def prices(base, growth, count):
     return [int((Decimal(base) * Decimal(growth) ** n).to_integral_value(rounding=ROUND_CEILING)) for n in range(count)]
@@ -39,11 +44,11 @@ for n,(name,condition,target) in enumerate([
     ('10万回の得点','lifetimeTD',100000),('地区の王者','clearedLeague',4),
     ('チャンピオン','clearedLeague',8),('次のシーズンへ','prestige',1),('常勝チーム','prestige',3)],1):
     achievements.append(dict(id='ACH%02d'%n,name=name,condition=condition,target=target))
-data=dict(contentVersion='1.0.0',buildNumber='M6.2',schemaVersion=1,saveReaderLevel=6,availableLeagues=8,roles=roles,upgrades=upgrades,leagues=leagues,achievements=achievements,
+data=dict(contentVersion='1.0.0',buildNumber=args.build_number,schemaVersion=1,saveReaderLevel=8,availableLeagues=8,roles=roles,upgrades=upgrades,leagues=leagues,achievements=achievements,
           defenses=[dict(id='tackler',speed=6,detection=8),dict(id='chaser',speed=10,detection=12),dict(id='pass_guard',speed=4,detection=8)],
           rules=dict(tickSeconds=0.05, maxCatchUp=5, fieldWidth=100, fieldHeight=60, lanes=[10,30,50],
                      startX=5, olStartX=12, baseWRWaitX=45, inventoryCap=50, ballPoolCap=160,
-                     allyCap=200, defenseCap=30, baseSupply=0.5, supplyGrowth=1.12, baseReward=10,
+                     allyCap=200, defenseCap=30, baseSupply=0.5, supplyGrowth=1.10, baseReward=10,
                      celebrationSeconds=0.6, recoverySeconds=2, passPrepareSeconds=0.25, passSpeed=45,
                      saveInterval=30, suspendThreshold=10, offlineCap=28800, offlineEfficiency=0.5,
                      maxPrestige=3, moneyCap=9000000000000000, rbSpeedPerLevel=0.04,
@@ -59,7 +64,7 @@ data=dict(contentVersion='1.0.0',buildNumber='M6.2',schemaVersion=1,saveReaderLe
                      interceptMin=0.02, interceptMax=0.25, interceptRadius=4, interceptCooldown=1.5))
 assert sum(sum(x['prices']) for x in roles)==18585375
 assert sum(sum(x['prices']) for x in upgrades)==35463838
-target=ROOT/'Assets/Resources/Data/game-config.json'
+target=args.output
 target.parent.mkdir(parents=True,exist_ok=True)
 target.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
 print('master generated; hire=18,585,375; upgrades=35,463,838; total=54,049,213')

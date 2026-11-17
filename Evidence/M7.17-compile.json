@@ -1,0 +1,24 @@
+{
+  "success": true,
+  "command": "command script recompile_status",
+  "data": {
+    "command": "script recompile_status",
+    "parameters": {},
+    "result": {
+      "status": "completed",
+      "failed": true,
+      "errors": [
+        "Assets\\Scripts\\UI\\QaStartup.cs(216,76): error CS0103: The name 'SaveCodec' does not exist in the current context",
+        "Assets\\Scripts\\UI\\QaStartup.cs(217,36): error CS0103: The name 'StateValidation' does not exist in the current context"
+      ],
+      "compilationFailed": true
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "F:\\Unity\\american_football_Lazy_Kickers"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

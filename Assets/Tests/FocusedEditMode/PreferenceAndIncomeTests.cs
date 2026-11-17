@@ -164,6 +164,17 @@ namespace LazyKickers.Tests
             Assert.That(resumed.Simulation.CheerRemaining,Is.Zero);Assert.That(resumed.State.cheerCooldownRemaining,Is.EqualTo(17).Within(1e-8));Assert.That(resumed.TryCheer(),Is.False);
             for(int i=0;i<340;i++)resumed.Step();Assert.That(resumed.TryCheer(),Is.True);
         }
+        [Test] public void ApprovedEconomyReadsOldSavesAndPreventsOldBuildsOverwritingNewOnes()
+        {
+            Funded();string main=Path.Combine(directory,"save.json"),backup=Path.Combine(directory,"save.bak");
+            var old=Newtonsoft.Json.Linq.JObject.Parse(File.ReadAllText(main));old["minimumReaderLevel"]=7;store.Dispose();File.WriteAllText(main,old.ToString());
+            store=new SaveStore(directory,config,files);var loaded=store.Load();Assert.That(loaded.status,Is.EqualTo(LoadStatus.Loaded));Assert.That(loaded.state.coins,Is.EqualTo(100));
+            Assert.That(store.Save(loaded.state),Is.EqualTo(WriteStatus.Saved));byte[] newMain=File.ReadAllBytes(main),oldBackup=File.ReadAllBytes(backup);
+            Assert.That((int)Newtonsoft.Json.Linq.JObject.Parse(File.ReadAllText(main))["minimumReaderLevel"],Is.EqualTo(8));
+            store.Dispose();var legacy=GameConfig.Load();legacy.saveReaderLevel=7;store=new SaveStore(directory,legacy,files);
+            Assert.That(store.Load().status,Is.EqualTo(LoadStatus.Future));Assert.That(store.Save(new GameState()),Is.EqualTo(WriteStatus.Failed));
+            Assert.That(File.ReadAllBytes(main),Is.EqualTo(newMain));Assert.That(File.ReadAllBytes(backup),Is.EqualTo(oldBackup));
+        }
         sealed class FaultFiles:ISaveFiles
         {
             readonly PhysicalSaveFiles inner=new PhysicalSaveFiles();public bool failWrite,failAfterReplace,blockProbe;

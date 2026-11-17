@@ -94,7 +94,22 @@ namespace LazyKickers.UI
             recordSummary.text=$"通算\n財布 {s.coins:N0} コイン\nオンライン {TimeText(s.onlineSeconds)}\nTD {s.lifetimeTD:N0}回 / RB{s.roleTD[0]:N0}・WR{s.roleTD[3]:N0}\n入金 {s.lifetimeIncome:N0} コイン\nうち不在 {s.lifetimeOfflineIncome:N0} コイン\nブロック {s.blocks:N0}回\n捕球 {s.catches:N0}回 / 投球 {s.passAttempts:N0}回\n初回優勝 {(s.firstClearSeconds<0?"未達":TimeText(s.firstClearSeconds))}\n\n現在のシーズン\nプレイ {TimeText(s.seasonSeconds)}\nTD {s.seasonTD:N0}回 / RB{s.seasonRoleTD[0]:N0}・WR{s.seasonRoleTD[3]:N0}\n入金 {s.seasonIncome:N0} コイン\nシーズン更新 {s.prestigeCount}/3";
             for(int i=0;i<15;i++)
             {
-                var a=Simulation.Config.achievements[i];achievementRows[i].text=(s.achievements[i]?"✓ 達成　":"未達　")+a.name+"\n"+a.condition+"\n進捗 "+AchievementProgress(i);
+                var a=Simulation.Config.achievements[i];achievementRows[i].text=(s.achievements[i]?"✓ 達成　":"未達　")+a.name+"\n"+AchievementRequirement(a)+"\n進捗 "+AchievementProgress(i);
+            }
+        }
+        static string AchievementRequirement(AchievementDefinition a)
+        {
+            switch(a.condition)
+            {
+                case "lifetimeTD":return $"通算TD {a.target:N0}回";
+                case "rbPaid":return $"有料RBを{a.target:N0}人雇う";
+                case "teamCount":return $"現在の味方総数 {a.target:N0}人";
+                case "blocks":return $"通算ブロック成功 {a.target:N0}回";
+                case "catches":return $"通算捕球成功 {a.target:N0}回";
+                case "wrTD":return $"WRの通算TD {a.target:N0}回";
+                case "clearedLeague":return $"L{a.target}を一度クリア";
+                case "prestige":return $"シーズン更新 {a.target:N0}回完了";
+                default:throw new InvalidOperationException("Unknown achievement condition");
             }
         }
         string AchievementProgress(int id)
