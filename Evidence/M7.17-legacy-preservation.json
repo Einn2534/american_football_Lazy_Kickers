@@ -1,0 +1,41 @@
+{
+  "verdict": "PASS",
+  "results": [
+    {
+      "path": "Evidence/M7.8-Policy-run-20261116214047/save.json",
+      "sha256": "5ad6154a676f3366384ecdfb07c731ad52d9e75c3bd4f1322c5cf122c1830dae",
+      "financialPayloadEqual": true,
+      "coins": 19047144,
+      "td": 97687,
+      "readerBuild": "M7.17",
+      "readerLevel": 8
+    },
+    {
+      "path": "Evidence/M7.8-Policy-pass-20261116214047/save.json",
+      "sha256": "7bd53802a376bcb0db3642c9ddcd643f8ef40aa85194fc4d87c9dd866566aefe",
+      "financialPayloadEqual": true,
+      "coins": 19310452,
+      "td": 98028,
+      "readerBuild": "M7.17",
+      "readerLevel": 8
+    },
+    {
+      "path": "Evidence/M7.8-Policy-balanced-20261116214047/save.json",
+      "sha256": "0bbbd25edaeb6c616acfaf229147cfd64026dc2fc5bc09401c8352634a6e5a23",
+      "financialPayloadEqual": true,
+      "coins": 19471155,
+      "td": 97303,
+      "readerBuild": "M7.17",
+      "readerLevel": 8
+    },
+    {
+      "path": "Evidence/M7.16-retained-seasons-M5-20261117003059/save.json",
+      "sha256": "2ea6408bed2ed920b02ade9a68931e217c2e350a200afee4124cb6a950576892",
+      "financialPayloadEqual": true,
+      "coins": 1328,
+      "td": 100024,
+      "readerBuild": "M7.17",
+      "readerLevel": 8
+    }
+  ]
+}

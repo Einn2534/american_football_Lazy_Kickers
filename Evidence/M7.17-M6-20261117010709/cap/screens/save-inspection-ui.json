@@ -1,0 +1,68 @@
+{
+  "width": 1280,
+  "height": 720,
+  "uiScale": 150,
+  "selected": "TitleSettings",
+  "text": [
+    {
+      "name": "Label",
+      "text": "アメフト放置ゲーム",
+      "pixels": 60.0,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "1.0.0 / M7.17",
+      "pixels": 29.8,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "保存データを確認しました。",
+      "pixels": 27.0,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "はじめから",
+      "pixels": 30.0,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "つづきから",
+      "pixels": 30.0,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "保存の再試行",
+      "pixels": 30.0,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "保存場所を開く",
+      "pixels": 30.0,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "終了",
+      "pixels": 30.0,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "設定",
+      "pixels": 30.0,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "クレジット",
+      "pixels": 30.0,
+      "overflow": false
+    }
+  ]
+}

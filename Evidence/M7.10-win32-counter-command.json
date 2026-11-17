@@ -1,0 +1,18 @@
+{
+  "success": true,
+  "command": "command script eval",
+  "data": {
+    "command": "script eval",
+    "parameters": {
+      "code": "if(!LazyKickers.UI.QaPerformance.ReadProcessMemory(out long p,out long w))throw new System.Exception(\"Win32 memory API unavailable\");System.IO.File.WriteAllText(\"Evidence/M7.10-win32-counter-validation.json\",Newtonsoft.Json.JsonConvert.SerializeObject(new{pid=System.Diagnostics.Process.GetCurrentProcess().Id,privateBytes=p,workingSetBytes=w,source=\"Win32 PROCESS_MEMORY_COUNTERS_EX\"},Newtonsoft.Json.Formatting.Indented));"
+    },
+    "result": null,
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "F:\\Unity\\american_football_Lazy_Kickers"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

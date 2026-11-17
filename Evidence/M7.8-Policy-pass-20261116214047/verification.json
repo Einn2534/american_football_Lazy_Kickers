@@ -1,0 +1,14 @@
+{
+  "build": "M7.8",
+  "policy": "pass",
+  "smokeOnly": false,
+  "hostElapsedSeconds": 10506.3910693,
+  "onlineSeconds": 10479.349999987751,
+  "firstClearSeconds": 10479.199999987753,
+  "spent": 54049213,
+  "purchases": 379,
+  "td": 98028,
+  "coins": 19310452,
+  "limits": "Smoke does not establish full clear; muted ordinary UI automation is not physical input, performance or another Windows environment.",
+  "pass": true
+}

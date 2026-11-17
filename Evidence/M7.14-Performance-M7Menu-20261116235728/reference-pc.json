@@ -1,0 +1,16 @@
+{
+  "registeredAt": "2026-11-16",
+  "cpu": "12th Gen Intel(R) Core(TM) i7-12700F",
+  "gpu": [
+    {
+      "Name": "NVIDIA GeForce RTX 3080",
+      "DriverVersion": "32.0.16.1088"
+    }
+  ],
+  "ramBytes": 34188201984,
+  "windows": {
+    "Caption": "Microsoft Windows 11 Home",
+    "Version": "10.0.26200",
+    "BuildNumber": "26200"
+  }
+}

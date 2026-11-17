@@ -1,0 +1,91 @@
+{
+  "success": true,
+  "command": "command test status",
+  "data": {
+    "command": "test status",
+    "parameters": {},
+    "result": {
+      "status": "completed",
+      "duration": 1.37,
+      "summary": {
+        "total": 9,
+        "passed": 9,
+        "failed": 0,
+        "skipped": 0,
+        "inconclusive": 0
+      },
+      "results": [
+        {
+          "fullName": "LazyKickers.Tests.PreferenceAndIncomeTests.FailedSettingsNeverPublishAndRetryKeepsNewlyEarnedCoins",
+          "status": "Passed",
+          "duration": 0.3045907,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "LazyKickers.Tests.PreferenceAndIncomeTests.PendingTitlePreferencesRequireBothSaveIdentityAndRevisionAndAreConsumed",
+          "status": "Passed",
+          "duration": 0.0323693,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "LazyKickers.Tests.PreferenceAndIncomeTests.ReducedMutedPresentationAndStandardHaveIdenticalOnlineIncome",
+          "status": "Passed",
+          "duration": 0.0174668,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "LazyKickers.Tests.PreferenceAndIncomeTests.RepeatedScoreDoesNotDuplicateTheNewHudWindowOrEconomy",
+          "status": "Passed",
+          "duration": 0.0059344,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "LazyKickers.Tests.PreferenceAndIncomeTests.ReversedExitAndTitlePreferencesSurviveUncertainResolutionTogether",
+          "status": "Passed",
+          "duration": 0.1517273,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "LazyKickers.Tests.PreferenceAndIncomeTests.UncertainSettingsResolveWithoutRebuildingAnActiveAttack",
+          "status": "Passed",
+          "duration": 0.1031342,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "LazyKickers.Tests.SettingsRetryTests.FailedScaleChangeRetriesTheDesiredValueRatherThanTheOldValue",
+          "status": "Passed",
+          "duration": 0.431661,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "LazyKickers.Tests.SettingsRetryTests.ResolvingAnUncertainToggleDoesNotToggleTheConfirmedSettingBack",
+          "status": "Passed",
+          "duration": 0.0221177,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "LazyKickers.Tests.SettingsRetryTests.SuccessfulTitleSettingClearsOnlyItsOwnFailure",
+          "status": "Passed",
+          "duration": 0.0558911,
+          "message": null,
+          "stackTrace": null
+        }
+      ]
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "F:\\Unity\\american_football_Lazy_Kickers"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

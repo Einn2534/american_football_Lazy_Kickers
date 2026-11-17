@@ -1,0 +1,13 @@
+{
+  "build": "M7.6",
+  "profileTag": "M7Menu-20261116212625",
+  "pid": 79576,
+  "windowStyle": "Minimized",
+  "maximumUiFixture": true,
+  "startedUtc": "2026-11-16T21:26:27.8769944Z",
+  "input": "normal UI events and same navigation method as Tab; not physical input",
+  "exitCode": 0,
+  "finishedUtc": "2026-11-16T21:26:52.9503481Z",
+  "profile": "C:\\Users\\einn\\AppData\\LocalLow\\LazyKickersProject\\アメフト放置ゲーム\\Verification\\M7Menu-20261116212625",
+  "saveSha256": "0DEB0D002E12EA17600FD3C86610A7F3F99D1F195CF60983B712C7BB5B2D7661"
+}

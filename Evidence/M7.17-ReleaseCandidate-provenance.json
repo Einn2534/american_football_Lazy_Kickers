@@ -1,10 +1,10 @@
 {
   "milestone": "M7.17-ReleaseCandidate",
   "contentVersion": "1.0.0",
-  "capturedUtc": "2026-11-17T02:20:08.539339+00:00",
-  "gitHead": "f41449e7e0bb76a545b51fed65a3674943a4c2e4",
-  "sourceBasis": "Git commit f41449e7e0bb76a545b51fed65a3674943a4c2e4 (normalized blobs)",
-  "sourceTreeSha256": "71cc46ea8aa85c2a4c5b983b8cf4b7da0ed39f3801c4ea9825c425dc3440ab8d",
+  "capturedUtc": "2026-11-17T02:39:46.930549+00:00",
+  "gitHead": "1580e5705c4e72a5724f965910b4ec52761cce2b",
+  "sourceBasis": "Git commit 1580e5705c4e72a5724f965910b4ec52761cce2b (normalized blobs)",
+  "sourceTreeSha256": "aa412b2c950777510d7f00619155df3f5a547f51560ff6aecb2939296cdea29c",
   "artifacts": [
     {
       "path": "build-info.txt",
@@ -23,8 +23,8 @@
     },
     {
       "path": "Documentation/art-audio-source.md",
-      "bytes": 1375,
-      "sha256": "2b83f31cfbdf584db37b4a0026b19a70c0dd94bcad4c86243c3c4f8984072cfc"
+      "bytes": 1755,
+      "sha256": "a459bc9fc73b47ae5494777c115c1a81c196b51ec8dd6c68febbfa5fe442ac7d"
     },
     {
       "path": "Documentation/change-log.md",
@@ -173,8 +173,8 @@
     },
     {
       "path": "file-manifest.json",
-      "bytes": 40274,
-      "sha256": "5a7d358dd19e969167ee5317d2db1ba534b992b1cb7b11b1891668ca60bd170d"
+      "bytes": 40825,
+      "sha256": "9fa249dd6a7af6f3dee607127754744bd07cc0b35d72322350c4c1c5e4bdd2b3"
     },
     {
       "path": "FootballIdle-1.0.0.exe",
@@ -920,6 +920,21 @@
       "path": "Licenses/NotoSansCJK-LICENSE.txt",
       "bytes": 4301,
       "sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2"
+    },
+    {
+      "path": "Licenses/Unity-Pipeline-LICENSE.md",
+      "bytes": 393,
+      "sha256": "290e974b1825ab83feafd9b045b0b25c33168b4091b64c09638c0afc66b6aeb9"
+    },
+    {
+      "path": "Licenses/Unity-Pipeline-Third-Party-Notices.md",
+      "bytes": 6892,
+      "sha256": "edb1f62b93337299b1c1f94282026d36b7da976f3201588bd772e6b0e7f2b3dd"
+    },
+    {
+      "path": "Licenses/Unity-UI-LICENSE.md",
+      "bytes": 431,
+      "sha256": "3f8833f9736c0b5db5076663ba5abb0a33606712fa9128456ac834fc9d43fdd6"
     },
     {
       "path": "MonoBleedingEdge/EmbedRuntime/mono-2.0-bdwgc.dll",
@@ -2765,13 +2780,23 @@
     },
     {
       "path": "Tools/package_candidate.py",
-      "bytes": 5529,
-      "sha256": "716eaf7255ebd1f5ccd3504f42c216605a71a95276d6ef7059cdede05481e324"
+      "bytes": 5908,
+      "sha256": "8be971f1fdd9c724b1caf599f534ed7bf9a9ef97d6c39301f26b2819a4103c42"
+    },
+    {
+      "path": "Tools/package_review_snapshot.py",
+      "bytes": 2825,
+      "sha256": "f66d635bb372d1bd2fa2283b32460b537f38c86e60461cedd068ab7ebeb016da"
     },
     {
       "path": "Tools/qa-requirements.txt",
       "bytes": 196,
       "sha256": "b2980fa452ea85bc60a3d8b156d61248fd658d09835ba1f5146378621f64f006"
+    },
+    {
+      "path": "Tools/report_policy_cohort.py",
+      "bytes": 7099,
+      "sha256": "d2cc82a8c50e34509c3a7aa29efe3fb87d66e70464c8b449b2d91fc4778858a8"
     },
     {
       "path": "Tools/verify_art_audio.py",

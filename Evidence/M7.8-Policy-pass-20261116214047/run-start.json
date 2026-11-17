@@ -1,0 +1,12 @@
+{
+  "build": "M7.8",
+  "policy": "pass",
+  "profileTag": "Policy-pass-20261116214047",
+  "pid": 82500,
+  "smokeOnly": false,
+  "seed": 1,
+  "startedUtc": "2026-11-16T21:40:48.0687340Z",
+  "input": "ordinary UI events; real time; no cheer or offline rewards; all tutorials skipped; muted through settings",
+  "decisionSeconds": 30,
+  "maxPurchasesPerVisit": 5
+}

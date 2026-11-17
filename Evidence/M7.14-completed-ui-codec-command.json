@@ -1,0 +1,18 @@
+{
+  "success": true,
+  "command": "command script eval",
+  "data": {
+    "command": "script eval",
+    "parameters": {
+      "code": "var config=LazyKickers.Core.GameConfig.Load();var results=new System.Collections.Generic.List<object>();foreach(var folder in new[]{\"Evidence/M7.13-M5-20261116234615\",\"Evidence/M7.14-M7Menu-20261116235427\",\"Evidence/M7.14-M7Menu-20261116235521\",\"Evidence/M7.14-M7Menu-20261116235614\"}){var paths=new System.Collections.Generic.List<string>(System.IO.Directory.GetFiles(folder,\"*-save.json\",System.IO.SearchOption.AllDirectories));paths.Add(folder+\"/save.json\");paths.Add(folder+\"/save.bak\");foreach(var file in paths){var text=System.IO.File.ReadAllText(file);var data=LazyKickers.Save.SaveCodec.Decode(text,config);results.Add(new{file,sha256=LazyKickers.Save.SaveCodec.Hash(text),data.saveRevision,coins=data.payload.coins,td=data.payload.lifetimeTD});}}System.IO.File.WriteAllText(\"Evidence/M7.14-completed-ui-codec.json\",Newtonsoft.Json.JsonConvert.SerializeObject(new{verdict=\"PASS\",readerBuild=config.buildNumber,results},Newtonsoft.Json.Formatting.Indented));"
+    },
+    "result": null,
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "F:\\Unity\\american_football_Lazy_Kickers"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

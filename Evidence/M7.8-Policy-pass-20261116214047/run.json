@@ -1,0 +1,17 @@
+{
+  "build": "M7.8",
+  "policy": "pass",
+  "profileTag": "Policy-pass-20261116214047",
+  "pid": 82500,
+  "smokeOnly": false,
+  "seed": 1,
+  "startedUtc": "2026-11-16T21:40:48.0687340Z",
+  "input": "ordinary UI events; real time; no cheer or offline rewards; all tutorials skipped; muted through settings",
+  "decisionSeconds": 30,
+  "maxPurchasesPerVisit": 5,
+  "exitCode": 0,
+  "finishedUtc": "2026-11-17T00:35:54.3409425Z",
+  "hostElapsedSeconds": 10506.3910693,
+  "profile": "C:\\Users\\einn\\AppData\\LocalLow\\LazyKickersProject\\アメフト放置ゲーム\\Verification\\Policy-pass-20261116214047",
+  "saveSha256": "7BD53802A376BCB0DB3642C9DDCD643F8EF40AA85194FC4D87C9DD866566AEFE"
+}

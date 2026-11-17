@@ -1,0 +1,12 @@
+{
+  "build": "M7.8",
+  "policy": "balanced",
+  "profileTag": "Policy-balanced-20261116213726",
+  "pid": 63612,
+  "smokeOnly": true,
+  "seed": 1,
+  "startedUtc": "2026-11-16T21:37:26.3686722Z",
+  "input": "ordinary UI events; real time; no cheer or offline rewards; all tutorials skipped; muted through settings",
+  "decisionSeconds": 30,
+  "maxPurchasesPerVisit": 5
+}

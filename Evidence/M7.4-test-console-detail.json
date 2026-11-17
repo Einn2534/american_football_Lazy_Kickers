@@ -1,0 +1,131 @@
+{
+  "success": true,
+  "command": "command console get",
+  "data": {
+    "command": "console get",
+    "parameters": {
+      "tail": "10"
+    },
+    "result": {
+      "entries": [
+        {
+          "seq": 1308,
+          "timestampUtc": "2026-11-16T20:44:35.8315372Z",
+          "level": "warn",
+          "logType": "Warning",
+          "message": "Assets\\Scripts\\UI\\QaMenuSweep.cs(51,101): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'",
+          "stackTrace": "",
+          "seeded": false
+        },
+        {
+          "seq": 1309,
+          "timestampUtc": "2026-11-16T20:44:40.0784118Z",
+          "level": "log",
+          "logType": "Log",
+          "message": "BUILD_SUCCESS Builds/M7.3-1.0.0/FootballIdle-1.0.0.exe",
+          "stackTrace": "UnityEngine.Debug:Log (object)\nLazyKickers.Editor.BuildProject:BuildTo (string,bool) (at Assets/Editor/BuildProject.cs:74)\nScript/<<Initialize>>d__0:MoveNext () (at eval.cs:1)\nSystem.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<object>:Start<Script/<<Initialize>>d__0> (Script/<<Initialize>>d__0&)\nScript:<Initialize> ()\nScript:<Factory> (object[])\nSystem.Reflection.MethodBase:Invoke (object,object[])\nUnity.Pipeline.Compilation.EvalCodeCompiler/<Run>d__6:MoveNext () (at ./Library/PackageCache/com.unity.pipeline@178b93997022/Runtime/Compilation/EvalCodeCompiler.cs:128)\nSystem.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<Unity.Pipeline.Models.EvalResponse>:Start<Unity.Pipeline.Compilation.EvalCodeCompiler/<Run>d__6> (Unity.Pipeline.Compilation.EvalCodeCompiler/<Run>d__6&)\nUnity.Pipeline.Compilation.EvalCodeCompiler:Run (Unity.Pipeline.Compilation.CompilationResult,bool,System.Diagnostics.Stopwatch,Unity.Pipeline.Telemetry.EvalAnalyticsDetails)\nUnity.Pipeline.Compilation.EvalCodeCompiler/<CompileAndExecuteAsync>d__5:MoveNext () (at ./Library/PackageCache/com.unity.pipeline@178b93997022/Runtime/Compilation/EvalCodeCompiler.cs:87)\nSystem.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<Unity.Pipeline.Models.EvalResponse>:Start<Unity.Pipeline.Compilation.EvalCodeCompiler/<CompileAndExecuteAsync>d__5> (Unity.Pipeline.Compilation.EvalCodeCompiler/<CompileAndExecuteAsync>d__5&)\nUnity.Pipeline.Compilation.EvalCodeCompiler:CompileAndExecuteAsync (string,System.Diagnostics.Stopwatch,bool,bool,bool,Unity.Pipeline.Telemetry.EvalAnalyticsDetails)\nUnity.Pipeline.Runtime.Commands.CodeEvalCommand/<EvaluateSource>d__10:MoveNext () (at ./Library/PackageCache/com.unity.pipeline@178b93997022/Runtime/Commands/CodeEvalCommand.cs:207)\nSystem.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<Unity.Pipeline.Models.EvalResponse>:Start<Unity.Pipeline.Runtime.Commands.CodeEvalCommand/<EvaluateSource>d__10> (Unity.Pipeline.Runtime.Commands.CodeEvalCommand/<EvaluateSource>d__10&)\nUnity.Pipeline.Runtime.Commands.CodeEvalCommand:EvaluateSource (string,string,bool,bool,bool)\nUnity.Pipeline.Runtime.Commands.CodeEvalCommand/<EvaluateAsync>d__2:MoveNext () (at ./Library/PackageCache/com.unity.pipeline@178b93997022/Runtime/Commands/CodeEvalCommand.cs:54)\nSystem.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<Unity.Pipeline.Models.EvalResponse>:Start<Unity.Pipeline.Runtime.Commands.CodeEvalCommand/<EvaluateAsync>d__2> (Unity.Pipeline.Runtime.Commands.CodeEvalCommand/<EvaluateAsync>d__2&)\nUnity.Pipeline.Runtime.Commands.CodeEvalCommand:EvaluateAsync (string,string,bool,bool,bool)\nUnity.Pipeline.Runtime.Commands.CodeEvalCommand/<Eval>d__1:MoveNext () (at ./Library/PackageCache/com.unity.pipeline@178b93997022/Runtime/Commands/CodeEvalCommand.cs:30)\nSystem.Runtime.CompilerServices.AsyncTaskMethodBuilder`1<Unity.Pipeline.Commands.ExitCode>:Start<Unity.Pipeline.Runtime.Commands.CodeEvalCommand/<Eval>d__1> (Unity.Pipeline.Runtime.Commands.CodeEvalCommand/<Eval>d__1&)\nUnity.Pipeline.Runtime.Commands.CodeEvalCommand:Eval (Unity.Pipeline.Commands.CommandContext,string,string,double,bool,bool,bool)\nSystem.Reflection.MethodBase:Invoke (object,object[])\nUnity.Pipeline.Commands.DefaultCommandQueue:InvokeDirect (Unity.Pipeline.Commands.CommandExecutionContext,Unity.Pipeline.Commands.CommandInfo,object[]) (at ./Library/PackageCache/com.unity.pipeline@178b93997022/Runtime/CommandExecution/CommandQueue/DefaultCommandQueue.cs:646)\nUnity.Pipeline.Commands.DefaultCommandQueue/<>c__DisplayClass21_0:<Invoke>b__2 () (at ./Library/PackageCache/com.unity.pipeline@178b93997022/Runtime/CommandExecution/CommandQueue/DefaultCommandQueue.cs:542)\nUnity.Pipeline.Threading.Dispatcher/WorkItem`1<object>:ExecuteCore () (at ./Library/PackageCache/com.unity.pipeline@178b93997022/Runtime/Common/Dispatcher.cs:342)\nUnity.Pipeline.Threading.Dispatcher/WorkItem:Execute () (at ./Library/PackageCache/com.unity.pipeline@178b93997022/Runtime/Common/Dispatcher.cs:285)\nUnity.Pipeline.Threading.Dispatcher:ProcessWorkQueue (int) (at ./Library/PackageCache/com.unity.pipeline@178b93997022/Runtime/Common/Dispatcher.cs:251)\nUnity.Pipeline.Threading.Dispatcher:ProcessWorkQueue () (at ./Library/PackageCache/com.unity.pipeline@178b93997022/Runtime/Common/Dispatcher.cs:266)\nUnityEditor.EditorApplication:Internal_CallUpdateFunctions ()\n",
+          "seeded": false
+        },
+        {
+          "seq": 1310,
+          "timestampUtc": "2026-11-16T20:59:08.8755664Z",
+          "level": "warn",
+          "logType": "Warning",
+          "message": "Assets\\Scripts\\UI\\QaMenuSweep.cs(56,153): warning CS0618: 'FindObjectsSortMode' is obsolete: 'FindObjectsSortMode has been deprecated. Use the FindObjectsByType overloads that do not take a FindObjectsSortMode parameter.'",
+          "stackTrace": "",
+          "seeded": false
+        },
+        {
+          "seq": 1311,
+          "timestampUtc": "2026-11-16T20:59:08.8755664Z",
+          "level": "warn",
+          "logType": "Warning",
+          "message": "Assets\\Scripts\\UI\\QaMenuSweep.cs(56,101): warning CS0618: 'Object.FindObjectsByType<T>(FindObjectsSortMode)' is obsolete: 'FindObjectsByType with FindObjectsSortMode parameter has been deprecated. Use FindObjectsByType<T>() or FindObjectsByType<T>(FindObjectsInactive) instead. InstanceID will be replaced in the future with EntityId and previous sort order cannot be maintained.'",
+          "stackTrace": "",
+          "seeded": false
+        },
+        {
+          "seq": 1312,
+          "timestampUtc": "2026-11-16T21:02:47.0948496Z",
+          "level": "log",
+          "logType": "Log",
+          "message": "[TestResultCollector] Run started: 6 test(s)",
+          "stackTrace": "UnityEngine.Debug:Log (object)\nUnity.Pipeline.Editor.Testing.TestResultCollector:RunStarted (UnityEditor.TestTools.TestRunner.Api.ITestAdaptor) (at ./Library/PackageCache/com.unity.pipeline@178b93997022/Editor/Testing/TestResultCollector.cs:58)\nUnityEditor.EditorApplication:Internal_CallUpdateFunctions ()\n",
+          "seeded": false
+        },
+        {
+          "seq": 1313,
+          "timestampUtc": "2026-11-16T21:02:47.8726902Z",
+          "level": "log",
+          "logType": "Log",
+          "message": "[TestResultCollector] Run finished: 6 total, 6 passed, 0 failed",
+          "stackTrace": "UnityEngine.Debug:Log (object)\nUnity.Pipeline.Editor.Testing.TestResultCollector:RunFinished (UnityEditor.TestTools.TestRunner.Api.ITestResultAdaptor) (at ./Library/PackageCache/com.unity.pipeline@178b93997022/Editor/Testing/TestResultCollector.cs:110)\nUnityEditor.EditorApplication:Internal_CallUpdateFunctions ()\n",
+          "seeded": false
+        },
+        {
+          "seq": 1314,
+          "timestampUtc": "2026-11-16T21:02:54.153769Z",
+          "level": "log",
+          "logType": "Log",
+          "message": "[PipelineTestRunner] Reattaching result collector after domain reload",
+          "stackTrace": "UnityEngine.Debug:Log (object)\nUnity.Pipeline.Editor.Testing.PipelineTestRunner:CheckForPendingTests () (at ./Library/PackageCache/com.unity.pipeline@178b93997022/Editor/Testing/PipelineTestRunner.cs:473)\nUnity.Pipeline.Editor.Testing.PipelineTestReloader:ResumePendingTests () (at ./Library/PackageCache/com.unity.pipeline@178b93997022/Editor/Testing/PipelineTestReloader.cs:60)\nUnity.Pipeline.Editor.Testing.PipelineTestReloader:CheckForPendingTests () (at ./Library/PackageCache/com.unity.pipeline@178b93997022/Editor/Testing/PipelineTestReloader.cs:34)\nUnityEditor.EditorApplication:Internal_CallDelayFunctions ()\n",
+          "seeded": false
+        },
+        {
+          "seq": 1315,
+          "timestampUtc": "2026-11-16T21:02:54.2524791Z",
+          "level": "log",
+          "logType": "Log",
+          "message": "[TestResultCollector] Run started: 3 test(s)",
+          "stackTrace": "UnityEngine.Debug:Log (object)\nUnity.Pipeline.Editor.Testing.TestResultCollector:RunStarted (UnityEditor.TestTools.TestRunner.Api.ITestAdaptor) (at ./Library/PackageCache/com.unity.pipeline@178b93997022/Editor/Testing/TestResultCollector.cs:58)\nUnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)\n",
+          "seeded": false
+        },
+        {
+          "seq": 1316,
+          "timestampUtc": "2026-11-16T21:02:54.9015599Z",
+          "level": "log",
+          "logType": "Log",
+          "message": "PROFILE_PATH C:\\Users\\einn\\AppData\\Local\\Temp\\LazyKickersFocusedTests\\a0ac4733c28e4af4a00dd87217a0f6f3",
+          "stackTrace": "UnityEngine.Debug:Log (object)\nLazyKickers.UI.ProfileHost:Initialize (LazyKickers.Core.GameConfig) (at Assets/Scripts/UI/ProfileHost.cs:48)\nLazyKickers.UI.ProfileHost:Ensure (LazyKickers.Core.GameConfig) (at Assets/Scripts/UI/ProfileHost.cs:32)\nLazyKickers.Tests.SettingsRetryTests/<SuccessfulTitleSettingClearsOnlyItsOwnFailure>d__6:MoveNext () (at Assets/Tests/FocusedPlayMode/SettingsRetryTests.cs:45)\nUnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)\n",
+          "seeded": false
+        },
+        {
+          "seq": 1317,
+          "timestampUtc": "2026-11-16T21:02:54.9596054Z",
+          "level": "log",
+          "logType": "Log",
+          "message": "[TestResultCollector] Run finished: 3 total, 2 passed, 1 failed",
+          "stackTrace": "UnityEngine.Debug:Log (object)\nUnity.Pipeline.Editor.Testing.TestResultCollector:RunFinished (UnityEditor.TestTools.TestRunner.Api.ITestResultAdaptor) (at ./Library/PackageCache/com.unity.pipeline@178b93997022/Editor/Testing/TestResultCollector.cs:110)\nUnityEngine.SetupCoroutine:InvokeMoveNext (System.Collections.IEnumerator,intptr)\n",
+          "seeded": false
+        }
+      ],
+      "cursor": 1317,
+      "session": "6507ac098a7d47278da43c0cfc0b161e",
+      "returned": 10,
+      "dropped": false,
+      "reset": false,
+      "counts": {
+        "error": 1,
+        "warn": 14,
+        "log": 1165
+      },
+      "groundTruth": {
+        "sampledUtc": "2026-11-16T21:03:09.3519515Z",
+        "ageMs": 118,
+        "compilationFailed": false,
+        "compiling": false,
+        "consoleErrors": 0,
+        "consoleWarnings": 0,
+        "consoleLogs": 4,
+        "seeded": true
+      }
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "F:\\Unity\\american_football_Lazy_Kickers"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

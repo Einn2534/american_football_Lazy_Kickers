@@ -1,0 +1,32 @@
+{
+  "build": "M7.14",
+  "memoryOnly": true,
+  "profileTag": "M7Menu-20261116235728",
+  "pid": 78556,
+  "startedUtc": "2026-11-16T23:57:30.3674185Z",
+  "otherPlayers": [
+    {
+      "Id": 82476,
+      "Path": "F:\\Unity\\american_football_Lazy_Kickers\\Builds\\M7.8-1.0.0\\FootballIdle-1.0.0.exe"
+    },
+    {
+      "Id": 82500,
+      "Path": "F:\\Unity\\american_football_Lazy_Kickers\\Builds\\M7.8-1.0.0\\FootballIdle-1.0.0.exe"
+    },
+    {
+      "Id": 84904,
+      "Path": "F:\\Unity\\american_football_Lazy_Kickers\\Builds\\M7.8-1.0.0\\FootballIdle-1.0.0.exe"
+    },
+    {
+      "Id": 88508,
+      "Path": "F:\\Unity\\american_football_Lazy_Kickers\\Builds\\M7.12-1.0.0\\FootballIdle-1.0.0.exe"
+    }
+  ],
+  "input": "ordinary UI events for close/resume/ending/exit; actual 60s warmup, 600s frame window, >=3600s active workload; no simulated clock",
+  "seed": 1,
+  "exitCode": 0,
+  "finishedUtc": "2026-11-17T00:58:45.6971278Z",
+  "hostElapsedSeconds": 3675.7178079,
+  "profile": "C:\\Users\\einn\\AppData\\LocalLow\\LazyKickersProject\\アメフト放置ゲーム\\Verification\\M7Menu-20261116235728",
+  "saveSha256": "B43414CD8C01D0523F96CDB0E3AF4565C7E9211654E132F9031258203F763EE7"
+}

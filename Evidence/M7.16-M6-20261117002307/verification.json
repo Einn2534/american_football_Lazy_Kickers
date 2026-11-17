@@ -1,0 +1,66 @@
+{
+  "build": "M7.16",
+  "verdict": "合格",
+  "phases": [
+    {
+      "phase": "duplicate",
+      "result": "second owner rejected and exited"
+    },
+    {
+      "phase": "cap",
+      "offlineCredited": 57600,
+      "onlineCredited": 30,
+      "coins": 58725,
+      "income": 58830
+    },
+    {
+      "phase": "repeat",
+      "offlineCredited": 13,
+      "onlineCredited": 30,
+      "coins": 58768,
+      "income": 58873
+    },
+    {
+      "phase": "retry",
+      "offlineCredited": 1211,
+      "onlineCredited": 30,
+      "coins": 2336,
+      "income": 2441
+    },
+    {
+      "phase": "rollback",
+      "offlineCredited": 0,
+      "onlineCredited": 30,
+      "coins": 1125,
+      "income": 1230
+    },
+    {
+      "phase": "corrupt",
+      "offlineCredited": 57600,
+      "onlineCredited": 30,
+      "coins": 58725,
+      "income": 58830
+    },
+    {
+      "phase": "future",
+      "result": "main and backup preserved byte for byte"
+    },
+    {
+      "phase": "both-corrupt",
+      "result": "main and backup preserved byte for byte"
+    },
+    {
+      "phase": "reset-future",
+      "result": "confirmed new game; both originals archived",
+      "coins": 10
+    },
+    {
+      "phase": "wake-quit",
+      "offlineCredited": 57622,
+      "onlineCredited": 0,
+      "coins": 58717,
+      "income": 58822
+    }
+  ],
+  "limits": "Explicit time/income fixtures and normal UI events. Wake test is a real 12-second main-thread suspension, not an OS sleep. Does not prove normal-value hour, performance, physical mouse input or another Windows environment."
+}

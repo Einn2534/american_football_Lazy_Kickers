@@ -1,0 +1,10 @@
+{
+  "utc": "2026-11-17T00:10:27.4032719Z",
+  "armed": true,
+  "nativeError": 0,
+  "restoreReportedUnsupported": false,
+  "canceled": true,
+  "kind": "Absolute wake timer capability only; no suspend or clock change",
+  "shutdownPrivilege": "\r\nSeShutdownPrivilege           Shut down the system                 Disabled\r\n\r\n",
+  "notes": "Native last error captured even on success, because ERROR_NOT_SUPPORTED may accompany true. powercfg /waketimers needs admin; AC wake policy previously read as enabled."
+}

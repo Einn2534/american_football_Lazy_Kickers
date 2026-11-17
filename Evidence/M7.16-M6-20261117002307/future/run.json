@@ -1,0 +1,22 @@
+{
+  "name": "future",
+  "build": "M7.16",
+  "profileTag": "M6-20261117002513",
+  "profile": "C:\\Users\\einn\\AppData\\LocalLow\\LazyKickersProject\\アメフト放置ゲーム\\Verification\\M6-20261117002513",
+  "pid": 72472,
+  "startedUtc": "2026-11-17T00:25:14.2451265Z",
+  "input": "automatic normal UI events; isolated boundary fixture",
+  "initialHashes": {
+    "save.json": "08599926A6FC4DF0F96967C38704A8201C34F3D20E5C8FA3C2954AE4BDD99351",
+    "fixture-valid-save.json": "9C6F0306FC189DC5C9537091ED13955D5BD1225CA0701EBC8AB3B68B1BBDEE35",
+    "save.bak": "D770F3B2DACA8BDE64145B20E714B3C5A90CB44046F553F336E17DF4069D8BAE",
+    "fixture-origin.txt": "BF34E7C3E2440261365ACC29C4AFF3ED81AAAF681C062222C9CF857849CC3C36"
+  },
+  "log": "F:\\Unity\\american_football_Lazy_Kickers\\Evidence\\M7.16-M6-20261117002307\\future\\player.log",
+  "finishedUtc": "2026-11-17T00:25:21.3034611Z",
+  "exitCode": 0,
+  "finalHashes": {
+    "save.bak": "D770F3B2DACA8BDE64145B20E714B3C5A90CB44046F553F336E17DF4069D8BAE",
+    "save.json": "08599926A6FC4DF0F96967C38704A8201C34F3D20E5C8FA3C2954AE4BDD99351"
+  }
+}

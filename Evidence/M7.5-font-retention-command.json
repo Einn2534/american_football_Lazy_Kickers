@@ -1,0 +1,18 @@
+{
+  "success": true,
+  "command": "command script eval",
+  "data": {
+    "command": "script eval",
+    "parameters": {
+      "code": "var f=UnityEngine.Resources.Load<TMPro.TMP_FontAsset>(\"Fonts/UI-Japanese\");var s=new UnityEditor.SerializedObject(f);System.IO.File.WriteAllText(\"Evidence/M7.5-font-retention.json\",\"{\\\"clearDynamicDataOnBuild\\\":\"+s.FindProperty(\"m_ClearDynamicDataOnBuild\").boolValue.ToString().ToLowerInvariant()+\",\\\"characters\\\":\"+f.characterTable.Count+\",\\\"atlasWidth\\\":\"+f.atlasTexture.width+\",\\\"atlasHeight\\\":\"+f.atlasTexture.height+\"}\");"
+    },
+    "result": null,
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "F:\\Unity\\american_football_Lazy_Kickers"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

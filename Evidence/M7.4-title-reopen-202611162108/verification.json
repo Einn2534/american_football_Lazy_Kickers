@@ -1,0 +1,26 @@
+{
+  "build": "M7.4",
+  "sourceRun": "M7Menu-20261116210429",
+  "pid": 2232,
+  "exitCode": 0,
+  "beforeSha256": "B769E55CC99C8131EBFC69DECAA59C960793006E10CA4A42B0C7E4C8B7A7F510",
+  "afterSha256": "B769E55CC99C8131EBFC69DECAA59C960793006E10CA4A42B0C7E4C8B7A7F510",
+  "preferences": {
+    "masterVolume": 0.25,
+    "musicVolume": 0.699999988079071,
+    "effectsVolume": 0.800000011920929,
+    "fullscreen": false,
+    "reducedEffects": false,
+    "shake": true,
+    "numbers": true,
+    "width": 1280,
+    "height": 720,
+    "uiScale": 100
+  },
+  "screen": {
+    "width": 1280,
+    "height": 720
+  },
+  "pass": true,
+  "input": "normal title UI quit event; separate Player process; no continue"
+}

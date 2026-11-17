@@ -1,0 +1,18 @@
+{
+  "success": true,
+  "command": "command script eval",
+  "data": {
+    "command": "script eval",
+    "parameters": {
+      "code": "LazyKickers.Editor.JapaneseFontSetup.Generate();var config=LazyKickers.Core.GameConfig.Load();var count=0;foreach(var file in System.IO.Directory.GetFiles(\"Evidence/M7.4-M5-20261116210630/screens\",\"*-save.json\")){LazyKickers.Save.SaveCodec.Decode(System.IO.File.ReadAllText(file),config);count++;}LazyKickers.Save.SaveCodec.Decode(System.IO.File.ReadAllText(\"Evidence/M7.4-M5-20261116210630/save.json\"),config);count++;System.IO.File.WriteAllText(\"Evidence/M7.4-M5-20261116210630/production-codec-inspection.txt\",\"PASS checksum/schema/state validation of \"+count+\" short boundary saves; not normal progression proof\");"
+    },
+    "result": null,
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "F:\\Unity\\american_football_Lazy_Kickers"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

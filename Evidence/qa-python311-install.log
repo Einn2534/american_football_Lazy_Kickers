@@ -1,0 +1,55 @@
+Collecting matplotlib==3.9.4 (from -r Tools/qa-requirements.txt (line 1))
+  Obtaining dependency information for matplotlib==3.9.4 from https://files.pythonhosted.org/packages/23/e1/4f0e237bf349c02ff9d1b6e7109f1a17f745263809b9714a8576dc17752b/matplotlib-3.9.4-cp311-cp311-win_amd64.whl.metadata
+  Downloading matplotlib-3.9.4-cp311-cp311-win_amd64.whl.metadata (11 kB)
+Collecting numpy==2.0.2 (from -r Tools/qa-requirements.txt (line 2))
+  Obtaining dependency information for numpy==2.0.2 from https://files.pythonhosted.org/packages/eb/57/3a3f14d3a759dcf9bf6e9eda905794726b758819df4663f217d658a58695/numpy-2.0.2-cp311-cp311-win_amd64.whl.metadata
+  Downloading numpy-2.0.2-cp311-cp311-win_amd64.whl.metadata (59 kB)
+     -------------------------------------- 59.7/59.7 kB 634.6 kB/s eta 0:00:00
+Collecting contourpy>=1.0.1 (from matplotlib==3.9.4->-r Tools/qa-requirements.txt (line 1))
+  Obtaining dependency information for contourpy>=1.0.1 from https://files.pythonhosted.org/packages/98/4b/9bd370b004b5c9d8045c6c33cf65bae018b27aca550a3f657cdc99acdbd8/contourpy-1.3.3-cp311-cp311-win_amd64.whl.metadata
+  Downloading contourpy-1.3.3-cp311-cp311-win_amd64.whl.metadata (5.5 kB)
+Collecting cycler>=0.10 (from matplotlib==3.9.4->-r Tools/qa-requirements.txt (line 1))
+  Obtaining dependency information for cycler>=0.10 from https://files.pythonhosted.org/packages/e7/05/c19819d5e3d95294a6f5947fb9b9629efb316b96de511b418c53d245aae6/cycler-0.12.1-py3-none-any.whl.metadata
+  Downloading cycler-0.12.1-py3-none-any.whl.metadata (3.8 kB)
+Collecting fonttools>=4.22.0 (from matplotlib==3.9.4->-r Tools/qa-requirements.txt (line 1))
+  Obtaining dependency information for fonttools>=4.22.0 from https://files.pythonhosted.org/packages/46/87/4ba592099172764aa56e66919b0c3ddaf944c775433e806e36e165062095/fonttools-4.68.0-cp311-cp311-win_amd64.whl.metadata
+  Downloading fonttools-4.68.0-cp311-cp311-win_amd64.whl.metadata (142 kB)
+     -------------------------------------- 142.6/142.6 kB 2.9 MB/s eta 0:00:00
+Collecting kiwisolver>=1.3.1 (from matplotlib==3.9.4->-r Tools/qa-requirements.txt (line 1))
+  Obtaining dependency information for kiwisolver>=1.3.1 from https://files.pythonhosted.org/packages/bf/9f/6f9e489c188200e6fb3193935501894811e8c97577c8ffe9033589bf3521/kiwisolver-1.5.1-cp311-cp311-win_amd64.whl.metadata
+  Downloading kiwisolver-1.5.1-cp311-cp311-win_amd64.whl.metadata (5.2 kB)
+Collecting packaging>=20.0 (from matplotlib==3.9.4->-r Tools/qa-requirements.txt (line 1))
+  Obtaining dependency information for packaging>=20.0 from https://files.pythonhosted.org/packages/63/34/ba1c580383c9eada3711951fef0795c80b829a078d72188184bcab9dd527/packaging-26.3-py3-none-any.whl.metadata
+  Using cached packaging-26.3-py3-none-any.whl.metadata (3.5 kB)
+Collecting pillow>=8 (from matplotlib==3.9.4->-r Tools/qa-requirements.txt (line 1))
+  Obtaining dependency information for pillow>=8 from https://files.pythonhosted.org/packages/7d/f6/6e2d96413e4c9dbec12ea584d9e646d602877d4cce3ea669099f959deac6/pillow-13.0.0-cp311-cp311-win_amd64.whl.metadata
+  Using cached pillow-13.0.0-cp311-cp311-win_amd64.whl.metadata (9.3 kB)
+Collecting pyparsing>=2.3.1 (from matplotlib==3.9.4->-r Tools/qa-requirements.txt (line 1))
+  Obtaining dependency information for pyparsing>=2.3.1 from https://files.pythonhosted.org/packages/38/bb/d215ee7c73b61497b28a5503f9f53523f294fcc936762b7caf90e0c1c2b5/pyparsing-3.3.3-py3-none-any.whl.metadata
+  Using cached pyparsing-3.3.3-py3-none-any.whl.metadata (5.9 kB)
+Collecting python-dateutil>=2.7 (from matplotlib==3.9.4->-r Tools/qa-requirements.txt (line 1))
+  Obtaining dependency information for python-dateutil>=2.7 from https://files.pythonhosted.org/packages/2f/a9/52b89563d154433d79b51ed1eb4842bf7334cb2696891a7fe135618853d7/python_dateutil-4.0.0-py3-none-any.whl.metadata
+  Downloading python_dateutil-4.0.0-py3-none-any.whl.metadata (7.3 kB)
+Collecting tzdata (from python-dateutil>=2.7->matplotlib==3.9.4->-r Tools/qa-requirements.txt (line 1))
+  Obtaining dependency information for tzdata from https://files.pythonhosted.org/packages/0a/66/9a06c2227fedfd4919f0eaaa8b94377d9730882a7e4f95823c9a331ab5e1/tzdata-2026.6-py2.py3-none-any.whl.metadata
+  Downloading tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+Downloading matplotlib-3.9.4-cp311-cp311-win_amd64.whl (7.8 MB)
+   ---------------------------------------- 7.8/7.8 MB 17.9 MB/s eta 0:00:00
+Downloading numpy-2.0.2-cp311-cp311-win_amd64.whl (15.9 MB)
+   ---------------------------------------- 15.9/15.9 MB 17.7 MB/s eta 0:00:00
+Downloading contourpy-1.3.3-cp311-cp311-win_amd64.whl (225 kB)
+   --------------------------------------- 225.2/225.2 kB 13.4 MB/s eta 0:00:00
+Downloading cycler-0.12.1-py3-none-any.whl (8.3 kB)
+Downloading fonttools-4.68.0-cp311-cp311-win_amd64.whl (1.7 MB)
+   ---------------------------------------- 1.7/1.7 MB 27.0 MB/s eta 0:00:00
+Downloading kiwisolver-1.5.1-cp311-cp311-win_amd64.whl (70 kB)
+   ---------------------------------------- 70.7/70.7 kB 4.0 MB/s eta 0:00:00
+Using cached packaging-26.3-py3-none-any.whl (129 kB)
+Using cached pillow-13.0.0-cp311-cp311-win_amd64.whl (7.3 MB)
+Using cached pyparsing-3.3.3-py3-none-any.whl (126 kB)
+Downloading python_dateutil-4.0.0-py3-none-any.whl (92 kB)
+   ---------------------------------------- 92.9/92.9 kB ? eta 0:00:00
+Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+   ---------------------------------------- 348.2/348.2 kB ? eta 0:00:00
+Installing collected packages: tzdata, pyparsing, pillow, packaging, numpy, kiwisolver, fonttools, cycler, python-dateutil, contourpy, matplotlib
+Successfully installed contourpy-1.3.3 cycler-0.12.1 fonttools-4.68.0 kiwisolver-1.5.1 matplotlib-3.9.4 numpy-2.0.2 packaging-26.3 pillow-13.0.0 pyparsing-3.3.3 python-dateutil-4.0.0 tzdata-2026.6

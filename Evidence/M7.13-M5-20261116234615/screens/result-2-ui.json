@@ -1,0 +1,225 @@
+{
+  "build": "M7.13",
+  "width": 1280,
+  "height": 720,
+  "uiScale": 150,
+  "selected": "CancelPrestige",
+  "text": [
+    {
+      "name": "Label",
+      "text": "短縮検証｜L8 チャンピオンリーグ　1.1K コイン",
+      "pixels": 37.35,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "コイン詳細",
+      "pixels": 20.2,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "18.75 コイン/秒　7 TD/分\n1人　在庫3/50　更新2/3",
+      "pixels": 19.85,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "TD 1 / 1\n累計収益 405 / 1 コイン",
+      "pixels": 23.85,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "保存済み 08:50:30 · 30秒ごとに自動保存",
+      "pixels": 19.85,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "L8 チャンピオンリーグ\n報酬27倍・守備0人\n移動は無料。進捗は保持します。",
+      "pixels": 27.6,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "L1 練習場\nクリア済み\nTD 1/1\n累計 15/1\n守備 0/0/0・D0",
+      "pixels": 28.0,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "無料で移動",
+      "pixels": 30.0,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "L2 ルーキーリーグ\nクリア済み\nTD 1/1\n累計 30/1\n守備 0/0/0・D1",
+      "pixels": 28.0,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "無料で移動",
+      "pixels": 30.0,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "L3 街のリーグ\nクリア済み\nTD 1/1\n累計 45/1\n守備 0/0/0・D2",
+      "pixels": 28.0,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "無料で移動",
+      "pixels": 30.0,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "L4 地区リーグ\nクリア済み\nTD 1/1\n累計 75/1\n守備 0/0/0・D3",
+      "pixels": 28.0,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "無料で移動",
+      "pixels": 30.0,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "L5 地域チャンピオン\nクリア済み\nTD 1/1\n累計 120/1\n守備 0/0/0・D4",
+      "pixels": 28.0,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "無料で移動",
+      "pixels": 30.0,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "L6 全国チャレンジ\nクリア済み\nTD 1/1\n累計 180/1\n守備 0/0/0・D6",
+      "pixels": 28.0,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "無料で移動",
+      "pixels": 30.0,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "L7 トップリーグ\nクリア済み\nTD 1/1\n累計 270/1\n守備 0/0/0・D8",
+      "pixels": 28.0,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "無料で移動",
+      "pixels": 30.0,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "L8 チャンピオンリーグ\n現在地\nTD 1/1\n累計 405/1\n守備 0/0/0・D10",
+      "pixels": 25.3,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "現在地",
+      "pixels": 30.0,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "優勝結果",
+      "pixels": 30.0,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "シーズン更新",
+      "pixels": 30.0,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "チーム",
+      "pixels": 24.85,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "設備",
+      "pixels": 24.85,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "リーグ",
+      "pixels": 24.85,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "1",
+      "pixels": 27.3,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "10",
+      "pixels": 27.3,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "MAX",
+      "pixels": 27.3,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "メニュー",
+      "pixels": 30.0,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "応援 [Space]\n3秒間 +25%",
+      "pixels": 27.3,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "シーズンを更新しますか？\n更新 2 → 3 / 3　報酬 1.75倍\n初期化: 財布・有料人数・全Lv・リーグ進捗・不在サンプル\n保持: 役割解放・実績・通算記録・初回終了・案内・設定\n無料RB1人、L1、0コインから再出発します。",
+      "pixels": 33.0,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "戻る",
+      "pixels": 30.0,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "更新する",
+      "pixels": 30.0,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "保存を再試行",
+      "pixels": 30.0,
+      "overflow": false
+    }
+  ]
+}

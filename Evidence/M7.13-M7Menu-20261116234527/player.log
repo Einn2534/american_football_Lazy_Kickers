@@ -1,0 +1,119 @@
+Mono path[0] = 'F:/Unity/american_football_Lazy_Kickers/Builds/M7.13-1.0.0/FootballIdle-1.0.0_Data/Managed'
+Mono config path = 'F:/Unity/american_football_Lazy_Kickers/Builds/M7.13-1.0.0/MonoBleedingEdge/etc'
+CodeReloadManager initialized
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.6.9f1 (8c45277fb9c5)
+[EntityIdStore] init: VM path (explicit commit), pageSize=4096, blockCount=262144, entitiesPerBlock=1024, blocksPerSlotPage=0, slots reserved=4294967296 bytes
+[Subsystems] Discovering subsystems at path F:/Unity/american_football_Lazy_Kickers/Builds/M7.13-1.0.0/FootballIdle-1.0.0_Data/UnitySubsystems
+[D3D12 Device Filter] Vendor Name: NVIDIA
+[D3D12 Device Filter] Device Name: NVIDIA GeForce RTX 3080
+[D3D12 Device Filter] Driver Version: 32.0.16.1088
+[D3D12 Device Filter] Feature Level: 12.2
+[D3D12 Device Filter] Graphics Memory: 10051 MB
+[D3D12 Device Filter] Processor Count: 20
+[D3D12 Device Filter] Device Type: Discrete
+GfxDevice: creating device client; kGfxThreadingModeSplitJobs
+d3d12: failed to query info queue interface (0x80004002).
+Direct3D:
+    Version:         Direct3D 12 [level 12.2]
+    Renderer:        NVIDIA GeForce RTX 3080 (ID=0x2216)
+    Vendor:          NVIDIA
+    VRAM:            10051 MB
+    App VRAM Budget: 9283 MB
+    Driver:          32.0.16.1088
+Begin MonoManager ReloadAssembly
+- Finished resetting the current domain, in  0.011 seconds
+[Physics::Module] Selected backend (deferred post-plugins).
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+<RI> Input initialized.
+UnloadTime: 1.600400 ms
+PROFILE_PATH C:\Users\einn\AppData\LocalLow\LazyKickersProject\アメフト放置ゲーム\Verification\M7Menu-20261116234527
+BOOT_OK content=1.0.0 build=M7.13 editor=6000.6.9f1
+Unloading 6 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 1.034500 ms
+Unloading 4 unused Assets to reduce memory usage. Loaded Objects now: 298.
+Total: 1.040000 ms (FindLiveObjects: 0.049000 ms CreateObjectMapping: 0.005500 ms MarkObjects: 0.957900 ms  DeleteObjects: 0.008000 ms)
+
+BOOT_OK content=1.0.0 build=M7.13 editor=6000.6.9f1
+QA_INPUT source=automatic-ui-event action=Continue
+Unloading 5 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 4.441800 ms
+Unloading 17 unused Assets to reduce memory usage. Loaded Objects now: 338.
+Total: 11.983600 ms (FindLiveObjects: 0.113500 ms CreateObjectMapping: 0.020400 ms MarkObjects: 1.830000 ms  DeleteObjects: 9.980700 ms)
+
+BOOT_OK content=1.0.0 build=M7.13 editor=6000.6.9f1
+OFFLINE_PANEL origin=2026-11-16T23:45:28.2582824Z end=2026-11-16T23:45:34.5828485Z coins=0 committed=True
+GAME_SESSION build=M7.13 coins=8999998945950787 paidRB=79 supply=30
+QA_INITIAL_STATE mode=continue coins=8999998945950787 paidRB=79 supply=30 td=46030 runtimeStock=0
+QA_MENU_INPUT automatic-ui-event CloseOffline
+SAVE_SUCCESS revision=3 session=paused coins=8999998945950787 paidRB=79 supply=30
+QA_SCREENSHOT path=F:\Unity\american_football_Lazy_Kickers\Evidence\M7.13-M7Menu-20261116234527\screens\resumed-initial.png
+QA_MENU_INPUT automatic-ui-event Resume
+SAVE_SUCCESS revision=4 session=running coins=8999998945950787 paidRB=79 supply=30
+QA_FIRST_BALL wall=0.610 sim=0.100
+QA_MENU_INPUT automatic-ui-event Pause
+SAVE_SUCCESS revision=5 session=paused coins=8999998945950787 paidRB=79 supply=30
+QA_MENU_INPUT automatic-ui-event OpenSettings
+SAVE_SUCCESS revision=6 session=paused coins=8999998945950787 paidRB=79 supply=30
+QA_MENU_INPUT automatic-ui-event CycleResolution
+SAVE_SUCCESS revision=7 session=paused coins=8999998945950787 paidRB=79 supply=30
+QA_MENU_INPUT automatic-ui-event CycleResolution
+SAVE_SUCCESS revision=8 session=paused coins=8999998945950787 paidRB=79 supply=30
+QA_MENU_INPUT automatic-ui-event CycleUiScale
+SAVE_SUCCESS revision=9 session=paused coins=8999998945950787 paidRB=79 supply=30
+QA_MENU_INPUT automatic-ui-event CycleUiScale
+SAVE_SUCCESS revision=10 session=paused coins=8999998945950787 paidRB=79 supply=30
+SAVE_SUCCESS revision=11 session=paused coins=8999998945950787 paidRB=79 supply=30
+QA_MENU_INPUT automatic-ui-event ToggleReducedEffects
+SAVE_SUCCESS revision=12 session=paused coins=8999998945950787 paidRB=79 supply=30
+SAVE_SUCCESS revision=13 session=paused coins=8999998945950787 paidRB=79 supply=30
+QA_MENU_INPUT automatic-ui-event ToggleReducedEffects
+SAVE_SUCCESS revision=14 session=paused coins=8999998945950787 paidRB=79 supply=30
+QA_MENU_INPUT automatic-ui-event CloseSettings
+SAVE_SUCCESS revision=15 session=paused coins=8999998945950787 paidRB=79 supply=30
+QA_MENU_INPUT automatic-ui-event OpenRecords
+SAVE_SUCCESS revision=16 session=running coins=8999998945950787 paidRB=79 supply=30
+GAME_FIRST_TD wall=9.378 sim=3.700 td=46031 coins=8999998945951867 roster=200
+FIRST_TD_FROM_UI_ACTION seconds=9.621 build=M7.13
+QA_SCREENSHOT path=F:\Unity\american_football_Lazy_Kickers\Evidence\M7.13-M7Menu-20261116234527\screens\first-td.png
+QA_MENU_INPUT automatic-ui-event CloseUtility
+SAVE_SUCCESS revision=17 session=paused coins=8999998945961587 paidRB=79 supply=30
+QA_MENU_INPUT automatic-ui-event OpenHelp
+SAVE_SUCCESS revision=18 session=paused coins=8999998945961587 paidRB=79 supply=30
+QA_MENU_INPUT automatic-ui-event CloseUtility
+SAVE_SUCCESS revision=19 session=paused coins=8999998945961587 paidRB=79 supply=30
+QA_MENU_INPUT automatic-ui-event Resume
+SAVE_SUCCESS revision=20 session=running coins=8999998945961587 paidRB=79 supply=30
+QA_MENU_INPUT automatic-ui-event TeamTab
+QA_MENU_INPUT automatic-ui-event EquipmentTab
+QA_MENU_INPUT automatic-ui-event LeagueTab
+QA_MENU_INPUT automatic-ui-event Pause
+SAVE_SUCCESS revision=21 session=paused coins=8999998946047987 paidRB=79 supply=30
+QA_MENU_INPUT automatic-ui-event ReturnToTitle
+SAVE_SUCCESS revision=22 session=paused coins=8999998946047987 paidRB=79 supply=30
+Unloading 4 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 5.882100 ms
+Unloading 33 unused Assets to reduce memory usage. Loaded Objects now: 377.
+Total: 9.187100 ms (FindLiveObjects: 0.069100 ms CreateObjectMapping: 0.023500 ms MarkObjects: 9.029500 ms  DeleteObjects: 0.029300 ms)
+
+BOOT_OK content=1.0.0 build=M7.13 editor=6000.6.9f1
+QA_MENU_INPUT automatic-ui-event TitleSettings
+QA_MENU_INPUT automatic-ui-event CycleUiScale
+QA_MENU_INPUT automatic-ui-event CloseSettings
+QA_MENU_INPUT automatic-ui-event TitleCredits
+QA_MENU_INPUT automatic-ui-event CloseTitleInformation
+QA_MENU_SWEEP_COMPLETE failures=0 unscriptedInputs=0
+QA_MENU_INPUT automatic-ui-event Quit
+[Physics::Module] Cleanup current backend.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input Polling Thread exited.
+Input System module state changed to: Shutdown.
+CodeReloadManager destroyed

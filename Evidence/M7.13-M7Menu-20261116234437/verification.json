@@ -1,0 +1,19 @@
+{
+  "build": "M7.13",
+  "verdict": "合格",
+  "coins": 890,
+  "lifetimeIncome": 389828,
+  "totalSpent": 388938,
+  "tdAdded": 3,
+  "wrTD": 1,
+  "catches": 2,
+  "passes": 2,
+  "screens": [
+    "amounts-150",
+    "pair-playing-150",
+    "role2-focus-150",
+    "role3-focus-150",
+    "stock-full-150"
+  ],
+  "limits": "Explicit synthetic L3/QB-only/supply30 boundary; normal time, prices and purchases. Eight drawn stock balls were checked by the native harness and screenshot, not inferred from saved runtime inventory. Production SaveCodec validation is separate."
+}

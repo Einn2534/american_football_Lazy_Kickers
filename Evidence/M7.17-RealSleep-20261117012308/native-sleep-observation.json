@@ -1,0 +1,15 @@
+{
+  "beforeUtc": "2026-11-17T01:24:45.0858922Z",
+  "afterUtc": "2026-11-17T01:25:12.2825048Z",
+  "wakeTargetUtc": "2026-11-17T01:34:45.0853511Z",
+  "beforeQpc": 21945642014000,
+  "afterQpc": 21945914312041,
+  "frequency": 10000000,
+  "beforeUnbiased": 21945641817468,
+  "afterUnbiased": 21945745845706,
+  "elapsedSeconds": 27.2298041,
+  "estimatedSleepSeconds": 16.8269803,
+  "deadlineOffsetMilliseconds": 91.8813,
+  "returnedSuccess": true,
+  "nativeError": 0
+}

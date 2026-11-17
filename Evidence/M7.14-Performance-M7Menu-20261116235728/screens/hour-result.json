@@ -1,0 +1,13 @@
+{
+  "build": "M7.14",
+  "memoryOnly": true,
+  "actualSeconds": 3605.8116133,
+  "onlineSeconds": 3600.0000000045538,
+  "tdAdded": 46520,
+  "renderedFrames": 216096,
+  "renderCountAtCutoff": true,
+  "failures": 0,
+  "endingPauseFrames": 0,
+  "frameSamples": 36027,
+  "kind": "Real elapsed native Player; normal master; max configuration workload fixture, not earned progression"
+}

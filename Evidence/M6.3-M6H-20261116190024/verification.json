@@ -1,0 +1,21 @@
+{
+  "build": "M6.3",
+  "verdict": "合格",
+  "hour": {
+    "build": "M6.3",
+    "input": "automatic new-game UI event; no purchases; actual elapsed time",
+    "wallSeconds": 3604.7482394,
+    "simulationSeconds": 3600.0,
+    "onlineSeconds": 3600.000000004331,
+    "touchdowns": 342,
+    "coins": 3420,
+    "offlineIncome": 0,
+    "claimSequence": 0,
+    "inventory": 50,
+    "activeAttacks": 1
+  },
+  "firstTDFromUiSeconds": 10.192,
+  "finalCoins": 3420,
+  "finalTD": 342,
+  "limits": "Actual normal-value hour with no purchases or offline rewards. Not the maximum-configuration performance or memory test. UI startup uses one normal Button.onClick event."
+}

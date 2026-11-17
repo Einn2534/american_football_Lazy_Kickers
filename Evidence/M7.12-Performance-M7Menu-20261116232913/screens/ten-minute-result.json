@@ -1,0 +1,9 @@
+{
+  "build": "M7.12",
+  "seconds": 601.100268,
+  "onlineSeconds": 600.04999999994789,
+  "samples": 36027,
+  "foregroundSamples": 0,
+  "p95Milliseconds": 17.459099999996397,
+  "failures": 0
+}

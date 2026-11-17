@@ -1,0 +1,18 @@
+{
+  "success": true,
+  "command": "command script eval",
+  "data": {
+    "command": "script eval",
+    "parameters": {
+      "code": "var root=\"Evidence/M7.16-M6-20261117002307\";var config=LazyKickers.Core.GameConfig.Load();var files=new LazyKickers.Save.PhysicalSaveFiles();\nvar future=new System.Collections.Generic.HashSet<string>();var corrupt=new System.Collections.Generic.HashSet<string>();\nforeach(var p in new[]{root+\"/future/initial-save.json\",root+\"/reset-future/initial-save.json\"})future.Add(files.ReadSnapshot(p).hash);\nforeach(var p in new[]{root+\"/corrupt/initial-save.json\",root+\"/both-corrupt/initial-save.json\",root+\"/both-corrupt/initial-save.bak\"})corrupt.Add(files.ReadSnapshot(p).hash);\nvar results=new System.Collections.Generic.List<object>();int valid=0,rejected=0;\nforeach(var p in System.IO.Directory.GetFiles(root,\"*\",System.IO.SearchOption.AllDirectories))\n{\n if(!(p.EndsWith(\"save.json\")||p.EndsWith(\"save.bak\")))continue;var snapshot=files.ReadSnapshot(p);bool expectedFuture=future.Contains(snapshot.hash),expectedCorrupt=corrupt.Contains(snapshot.hash);\n try{var e=LazyKickers.Save.SaveCodec.Decode(snapshot.text,config);if(expectedFuture||expectedCorrupt)throw new System.Exception(\"Protected fixture unexpectedly decoded: \"+p);valid++;results.Add(new{path=p,sha256=snapshot.hash,result=\"decoded\",e.saveRevision,e.saveId,coins=e.payload.coins});}\n catch(LazyKickers.Save.FutureSaveException){if(!expectedFuture)throw;rejected++;results.Add(new{path=p,sha256=snapshot.hash,result=\"expected future rejected\"});}\n catch(System.Exception e) when(expectedCorrupt&&(e is System.IO.InvalidDataException||e is Newtonsoft.Json.JsonException)){rejected++;results.Add(new{path=p,sha256=snapshot.hash,result=\"expected corrupt rejected\"});}\n}\nSystem.IO.File.WriteAllText(root+\"/production-codec-inspection.json\",Newtonsoft.Json.JsonConvert.SerializeObject(new{verdict=\"PASS\",readerBuild=config.buildNumber,valid,rejected,results},Newtonsoft.Json.Formatting.Indented));"
+    },
+    "result": null,
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "F:\\Unity\\american_football_Lazy_Kickers"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

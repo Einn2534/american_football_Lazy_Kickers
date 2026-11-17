@@ -1,0 +1,307 @@
+Mono path[0] = 'F:/Unity/american_football_Lazy_Kickers/Builds/M7.16-1.0.0/FootballIdle-1.0.0_Data/Managed'
+Mono config path = 'F:/Unity/american_football_Lazy_Kickers/Builds/M7.16-1.0.0/MonoBleedingEdge/etc'
+CodeReloadManager initialized
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.6.9f1 (8c45277fb9c5)
+[EntityIdStore] init: VM path (explicit commit), pageSize=4096, blockCount=262144, entitiesPerBlock=1024, blocksPerSlotPage=0, slots reserved=4294967296 bytes
+[Subsystems] Discovering subsystems at path F:/Unity/american_football_Lazy_Kickers/Builds/M7.16-1.0.0/FootballIdle-1.0.0_Data/UnitySubsystems
+[D3D12 Device Filter] Vendor Name: NVIDIA
+[D3D12 Device Filter] Device Name: NVIDIA GeForce RTX 3080
+[D3D12 Device Filter] Driver Version: 32.0.16.1088
+[D3D12 Device Filter] Feature Level: 12.2
+[D3D12 Device Filter] Graphics Memory: 10051 MB
+[D3D12 Device Filter] Processor Count: 20
+[D3D12 Device Filter] Device Type: Discrete
+GfxDevice: creating device client; kGfxThreadingModeSplitJobs
+d3d12: failed to query info queue interface (0x80004002).
+Direct3D:
+    Version:         Direct3D 12 [level 12.2]
+    Renderer:        NVIDIA GeForce RTX 3080 (ID=0x2216)
+    Vendor:          NVIDIA
+    VRAM:            10051 MB
+    App VRAM Budget: 9283 MB
+    Driver:          32.0.16.1088
+Begin MonoManager ReloadAssembly
+- Finished resetting the current domain, in  0.016 seconds
+[Physics::Module] Selected backend (deferred post-plugins).
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+<RI> Input initialized.
+UnloadTime: 1.670500 ms
+QA_CONFIG_BOUNDARY requiredTD=1 requiredCoins=1 defenses=0 productionMasterUnchanged=true
+PROFILE_PATH C:\Users\einn\AppData\LocalLow\LazyKickersProject\アメフト放置ゲーム\Verification\M5-20261117003059
+BOOT_OK content=1.0.0 build=M7.16 editor=6000.6.9f1
+Unloading 6 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 0.761100 ms
+Unloading 4 unused Assets to reduce memory usage. Loaded Objects now: 298.
+Total: 1.049500 ms (FindLiveObjects: 0.036200 ms CreateObjectMapping: 0.004700 ms MarkObjects: 0.982300 ms  DeleteObjects: 0.009700 ms)
+
+QA_CONFIG_BOUNDARY requiredTD=1 requiredCoins=1 defenses=0 productionMasterUnchanged=true
+BOOT_OK content=1.0.0 build=M7.16 editor=6000.6.9f1
+QA_INPUT source=automatic-ui-event action=Continue
+Unloading 5 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 4.293200 ms
+Unloading 17 unused Assets to reduce memory usage. Loaded Objects now: 338.
+Total: 11.413200 ms (FindLiveObjects: 0.051700 ms CreateObjectMapping: 0.008900 ms MarkObjects: 1.308600 ms  DeleteObjects: 10.014100 ms)
+
+QA_CONFIG_BOUNDARY requiredTD=1 requiredCoins=1 defenses=0 productionMasterUnchanged=true
+BOOT_OK content=1.0.0 build=M7.16 editor=6000.6.9f1
+OFFLINE_PANEL origin=2026-11-17T00:30:56.6087734Z end=2026-11-17T00:31:05.5541956Z coins=61573 committed=True
+GAME_SESSION build=M7.16 coins=21836976 paidRB=79 supply=30
+QA_INITIAL_STATE mode=continue coins=21836976 paidRB=79 supply=30 td=100000 runtimeStock=0
+QA_M6_QUOTE seq=2 coins=61573 seconds=8.9454222 committed=True
+QA_CHECKPOINT_COPY kind=offline-claim-2 season=c0da7263ac524266a2e7e8024ec709b6 coins=21836976
+QA_INPUT source=automatic-ui-event action=CloseOffline
+SAVE_SUCCESS revision=363 session=running coins=21836976 paidRB=79 supply=30
+QA_CHECKPOINT_COPY kind=retained-before-update season=c0da7263ac524266a2e7e8024ec709b6 coins=21836976
+QA_INPUT source=automatic-ui-event action=Pause
+SAVE_SUCCESS revision=364 session=paused coins=21836976 paidRB=79 supply=30
+QA_INPUT source=automatic-ui-event action=MenuPrestige
+SAVE_SUCCESS revision=365 session=paused coins=21836976 paidRB=79 supply=30
+QA_SCREENSHOT path=F:\Unity\american_football_Lazy_Kickers\Evidence\M7.16-retained-seasons-M5-20261117003059\screens\resumed-initial.png
+QA_SCREENSHOT path=F:\Unity\american_football_Lazy_Kickers\Evidence\M7.16-retained-seasons-M5-20261117003059\screens\offline-claim-2.png
+QA_SCREENSHOT path=F:\Unity\american_football_Lazy_Kickers\Evidence\M7.16-retained-seasons-M5-20261117003059\screens\retained-before-update.png
+QA_SCREENSHOT path=F:\Unity\american_football_Lazy_Kickers\Evidence\M7.16-retained-seasons-M5-20261117003059\screens\confirm-0.png
+QA_INPUT source=automatic-ui-event action=ConfirmPrestige
+SAVE_SUCCESS revision=366 session=paused coins=0 paidRB=0 supply=0
+PRESTIGE_COMMITTED p=1 season=cf809d9bafbf4808ba9059801b25d886 coins=0 roster=1
+QA_CHECKPOINT_COPY kind=prestige-1 season=cf809d9bafbf4808ba9059801b25d886 coins=0
+SAVE_SUCCESS revision=367 session=running coins=0 paidRB=0 supply=0
+QA_SCREENSHOT path=F:\Unity\american_football_Lazy_Kickers\Evidence\M7.16-retained-seasons-M5-20261117003059\screens\prestige-1.png
+QA_FIRST_BALL wall=3.431 sim=2.000
+GAME_FIRST_TD wall=11.317 sim=9.900 td=100001 coins=12 roster=1
+FIRST_TD_FROM_UI_ACTION seconds=11.590 build=M7.16
+QA_INPUT source=automatic-ui-event action=LeagueTab
+QA_INPUT source=automatic-ui-event action=MoveLeague2
+QA_INPUT source=automatic-ui-event action=LeagueTab
+QA_INPUT source=automatic-ui-event action=MoveLeague2
+QA_INPUT source=automatic-ui-event action=LeagueTab
+QA_INPUT source=automatic-ui-event action=MoveLeague2
+SAVE_SUCCESS revision=368 session=running coins=12 paidRB=0 supply=0
+LEAGUE_MOVED target=2 coins=12 defenses=0
+QA_SCREENSHOT path=F:\Unity\american_football_Lazy_Kickers\Evidence\M7.16-retained-seasons-M5-20261117003059\screens\first-td.png
+QA_INPUT source=automatic-ui-event action=LeagueTab
+QA_INPUT source=automatic-ui-event action=MoveLeague3
+QA_INPUT source=automatic-ui-event action=LeagueTab
+QA_INPUT source=automatic-ui-event action=MoveLeague3
+QA_INPUT source=automatic-ui-event action=LeagueTab
+QA_INPUT source=automatic-ui-event action=MoveLeague3
+SAVE_SUCCESS revision=369 session=running coins=37 paidRB=0 supply=0
+LEAGUE_MOVED target=3 coins=37 defenses=0
+QA_INPUT source=automatic-ui-event action=LeagueTab
+QA_INPUT source=automatic-ui-event action=MoveLeague4
+QA_INPUT source=automatic-ui-event action=LeagueTab
+QA_INPUT source=automatic-ui-event action=MoveLeague4
+SAVE_SUCCESS revision=370 session=running coins=74 paidRB=0 supply=0
+LEAGUE_MOVED target=4 coins=74 defenses=0
+SAVE_SUCCESS revision=371 session=running coins=74 paidRB=0 supply=0
+QA_INPUT source=automatic-ui-event action=LeagueTab
+QA_INPUT source=automatic-ui-event action=MoveLeague5
+QA_INPUT source=automatic-ui-event action=LeagueTab
+QA_INPUT source=automatic-ui-event action=MoveLeague5
+QA_INPUT source=automatic-ui-event action=LeagueTab
+QA_INPUT source=automatic-ui-event action=MoveLeague5
+SAVE_SUCCESS revision=372 session=running coins=136 paidRB=0 supply=0
+LEAGUE_MOVED target=5 coins=136 defenses=0
+QA_INPUT source=automatic-ui-event action=LeagueTab
+QA_INPUT source=automatic-ui-event action=MoveLeague6
+QA_INPUT source=automatic-ui-event action=LeagueTab
+QA_INPUT source=automatic-ui-event action=MoveLeague6
+QA_INPUT source=automatic-ui-event action=LeagueTab
+QA_INPUT source=automatic-ui-event action=MoveLeague6
+SAVE_SUCCESS revision=373 session=running coins=236 paidRB=0 supply=0
+LEAGUE_MOVED target=6 coins=236 defenses=0
+GAME_HEARTBEAT wall=60.013 sim=58.350 td=100005 coins=236 roster=1
+QA_INPUT source=automatic-ui-event action=LeagueTab
+QA_INPUT source=automatic-ui-event action=MoveLeague7
+QA_INPUT source=automatic-ui-event action=LeagueTab
+QA_INPUT source=automatic-ui-event action=MoveLeague7
+QA_INPUT source=automatic-ui-event action=LeagueTab
+QA_INPUT source=automatic-ui-event action=MoveLeague7
+SAVE_SUCCESS revision=374 session=running coins=386 paidRB=0 supply=0
+LEAGUE_MOVED target=7 coins=386 defenses=0
+SAVE_SUCCESS revision=375 session=running coins=386 paidRB=0 supply=0
+QA_INPUT source=automatic-ui-event action=LeagueTab
+QA_INPUT source=automatic-ui-event action=MoveLeague8
+QA_INPUT source=automatic-ui-event action=LeagueTab
+QA_INPUT source=automatic-ui-event action=MoveLeague8
+QA_INPUT source=automatic-ui-event action=LeagueTab
+QA_INPUT source=automatic-ui-event action=MoveLeague8
+SAVE_SUCCESS revision=376 session=running coins=611 paidRB=0 supply=0
+LEAGUE_MOVED target=8 coins=611 defenses=0
+SAVE_SUCCESS revision=377 session=paused coins=948 paidRB=0 supply=0
+RESULT_OPEN season=cf809d9bafbf4808ba9059801b25d886 p=1 first=False
+QA_SCREENSHOT path=F:\Unity\american_football_Lazy_Kickers\Evidence\M7.16-retained-seasons-M5-20261117003059\screens\ending-1.png
+QA_INPUT source=automatic-ui-event action=EndingNextSeason
+SAVE_SUCCESS revision=378 session=paused coins=948 paidRB=0 supply=0
+QA_CHECKPOINT_COPY kind=result-1 season=cf809d9bafbf4808ba9059801b25d886 coins=948
+SAVE_SUCCESS revision=379 session=paused coins=948 paidRB=0 supply=0
+QA_SCREENSHOT path=F:\Unity\american_football_Lazy_Kickers\Evidence\M7.16-retained-seasons-M5-20261117003059\screens\result-1.png
+QA_SCREENSHOT path=F:\Unity\american_football_Lazy_Kickers\Evidence\M7.16-retained-seasons-M5-20261117003059\screens\confirm-1.png
+QA_INPUT source=automatic-ui-event action=ConfirmPrestige
+SAVE_SUCCESS revision=380 session=paused coins=0 paidRB=0 supply=0
+PRESTIGE_COMMITTED p=2 season=f3b8754763574896a0fa8f3de9b9f0aa coins=0 roster=1
+QA_CHECKPOINT_COPY kind=prestige-2 season=f3b8754763574896a0fa8f3de9b9f0aa coins=0
+SAVE_SUCCESS revision=381 session=running coins=0 paidRB=0 supply=0
+QA_SCREENSHOT path=F:\Unity\american_football_Lazy_Kickers\Evidence\M7.16-retained-seasons-M5-20261117003059\screens\prestige-2.png
+QA_INPUT source=automatic-ui-event action=LeagueTab
+QA_INPUT source=automatic-ui-event action=MoveLeague2
+QA_INPUT source=automatic-ui-event action=LeagueTab
+QA_INPUT source=automatic-ui-event action=MoveLeague2
+QA_INPUT source=automatic-ui-event action=LeagueTab
+QA_INPUT source=automatic-ui-event action=MoveLeague2
+SAVE_SUCCESS revision=382 session=running coins=15 paidRB=0 supply=0
+LEAGUE_MOVED target=2 coins=15 defenses=0
+SAVE_SUCCESS revision=383 session=running coins=15 paidRB=0 supply=0
+QA_INPUT source=automatic-ui-event action=LeagueTab
+QA_INPUT source=automatic-ui-event action=MoveLeague3
+QA_INPUT source=automatic-ui-event action=LeagueTab
+QA_INPUT source=automatic-ui-event action=MoveLeague3
+QA_INPUT source=automatic-ui-event action=LeagueTab
+QA_INPUT source=automatic-ui-event action=MoveLeague3
+SAVE_SUCCESS revision=384 session=running coins=45 paidRB=0 supply=0
+LEAGUE_MOVED target=3 coins=45 defenses=0
+QA_INPUT source=automatic-ui-event action=LeagueTab
+QA_INPUT source=automatic-ui-event action=MoveLeague4
+QA_INPUT source=automatic-ui-event action=LeagueTab
+QA_INPUT source=automatic-ui-event action=MoveLeague4
+QA_INPUT source=automatic-ui-event action=LeagueTab
+QA_INPUT source=automatic-ui-event action=MoveLeague4
+SAVE_SUCCESS revision=385 session=running coins=90 paidRB=0 supply=0
+LEAGUE_MOVED target=4 coins=90 defenses=0
+GAME_HEARTBEAT wall=120.011 sim=115.100 td=100011 coins=90 roster=1
+QA_INPUT source=automatic-ui-event action=LeagueTab
+QA_INPUT source=automatic-ui-event action=MoveLeague5
+QA_INPUT source=automatic-ui-event action=LeagueTab
+QA_INPUT source=automatic-ui-event action=MoveLeague5
+QA_INPUT source=automatic-ui-event action=LeagueTab
+QA_INPUT source=automatic-ui-event action=MoveLeague5
+SAVE_SUCCESS revision=386 session=running coins=165 paidRB=0 supply=0
+LEAGUE_MOVED target=5 coins=165 defenses=0
+SAVE_SUCCESS revision=387 session=running coins=165 paidRB=0 supply=0
+QA_INPUT source=automatic-ui-event action=LeagueTab
+QA_INPUT source=automatic-ui-event action=MoveLeague6
+QA_INPUT source=automatic-ui-event action=LeagueTab
+QA_INPUT source=automatic-ui-event action=MoveLeague6
+QA_INPUT source=automatic-ui-event action=LeagueTab
+QA_INPUT source=automatic-ui-event action=MoveLeague6
+SAVE_SUCCESS revision=388 session=running coins=285 paidRB=0 supply=0
+LEAGUE_MOVED target=6 coins=285 defenses=0
+QA_INPUT source=automatic-ui-event action=LeagueTab
+QA_INPUT source=automatic-ui-event action=MoveLeague7
+QA_INPUT source=automatic-ui-event action=LeagueTab
+QA_INPUT source=automatic-ui-event action=MoveLeague7
+QA_INPUT source=automatic-ui-event action=LeagueTab
+QA_INPUT source=automatic-ui-event action=MoveLeague7
+SAVE_SUCCESS revision=389 session=running coins=465 paidRB=0 supply=0
+LEAGUE_MOVED target=7 coins=465 defenses=0
+Direct3D: detected that IDXGISwapChain::GetFrameStatistics is broken (it does not return proper timestamps). Delta time will now be calculated using cpu-side time stampling until the game window is moved.
+QA_INPUT source=automatic-ui-event action=LeagueTab
+QA_INPUT source=automatic-ui-event action=MoveLeague8
+QA_INPUT source=automatic-ui-event action=LeagueTab
+QA_INPUT source=automatic-ui-event action=MoveLeague8
+QA_INPUT source=automatic-ui-event action=LeagueTab
+QA_INPUT source=automatic-ui-event action=MoveLeague8
+SAVE_SUCCESS revision=390 session=running coins=735 paidRB=0 supply=0
+LEAGUE_MOVED target=8 coins=735 defenses=0
+SAVE_SUCCESS revision=391 session=running coins=735 paidRB=0 supply=0
+SAVE_SUCCESS revision=392 session=paused coins=1140 paidRB=0 supply=0
+RESULT_OPEN season=f3b8754763574896a0fa8f3de9b9f0aa p=2 first=False
+QA_SCREENSHOT path=F:\Unity\american_football_Lazy_Kickers\Evidence\M7.16-retained-seasons-M5-20261117003059\screens\ending-2.png
+QA_INPUT source=automatic-ui-event action=EndingNextSeason
+SAVE_SUCCESS revision=393 session=paused coins=1140 paidRB=0 supply=0
+QA_CHECKPOINT_COPY kind=result-2 season=f3b8754763574896a0fa8f3de9b9f0aa coins=1140
+SAVE_SUCCESS revision=394 session=paused coins=1140 paidRB=0 supply=0
+QA_SCREENSHOT path=F:\Unity\american_football_Lazy_Kickers\Evidence\M7.16-retained-seasons-M5-20261117003059\screens\result-2.png
+QA_SCREENSHOT path=F:\Unity\american_football_Lazy_Kickers\Evidence\M7.16-retained-seasons-M5-20261117003059\screens\confirm-2.png
+QA_INPUT source=automatic-ui-event action=ConfirmPrestige
+SAVE_SUCCESS revision=395 session=paused coins=0 paidRB=0 supply=0
+PRESTIGE_COMMITTED p=3 season=8403abd8bceb44ec94691cd243448ca5 coins=0 roster=1
+QA_CHECKPOINT_COPY kind=prestige-3 season=8403abd8bceb44ec94691cd243448ca5 coins=0
+SAVE_SUCCESS revision=396 session=running coins=0 paidRB=0 supply=0
+QA_SCREENSHOT path=F:\Unity\american_football_Lazy_Kickers\Evidence\M7.16-retained-seasons-M5-20261117003059\screens\prestige-3.png
+QA_INPUT source=automatic-ui-event action=LeagueTab
+QA_INPUT source=automatic-ui-event action=MoveLeague2
+QA_INPUT source=automatic-ui-event action=LeagueTab
+QA_INPUT source=automatic-ui-event action=MoveLeague2
+QA_INPUT source=automatic-ui-event action=LeagueTab
+QA_INPUT source=automatic-ui-event action=MoveLeague2
+SAVE_SUCCESS revision=397 session=running coins=17 paidRB=0 supply=0
+LEAGUE_MOVED target=2 coins=17 defenses=0
+GAME_HEARTBEAT wall=180.009 sim=171.800 td=100017 coins=17 roster=1
+QA_INPUT source=automatic-ui-event action=LeagueTab
+QA_INPUT source=automatic-ui-event action=MoveLeague3
+QA_INPUT source=automatic-ui-event action=LeagueTab
+QA_INPUT source=automatic-ui-event action=MoveLeague3
+QA_INPUT source=automatic-ui-event action=LeagueTab
+QA_INPUT source=automatic-ui-event action=MoveLeague3
+SAVE_SUCCESS revision=398 session=running coins=52 paidRB=0 supply=0
+LEAGUE_MOVED target=3 coins=52 defenses=0
+SAVE_SUCCESS revision=399 session=running coins=52 paidRB=0 supply=0
+QA_INPUT source=automatic-ui-event action=LeagueTab
+QA_INPUT source=automatic-ui-event action=MoveLeague4
+QA_INPUT source=automatic-ui-event action=LeagueTab
+QA_INPUT source=automatic-ui-event action=MoveLeague4
+SAVE_SUCCESS revision=400 session=running coins=104 paidRB=0 supply=0
+LEAGUE_MOVED target=4 coins=104 defenses=0
+QA_INPUT source=automatic-ui-event action=LeagueTab
+QA_INPUT source=automatic-ui-event action=MoveLeague5
+QA_INPUT source=automatic-ui-event action=LeagueTab
+QA_INPUT source=automatic-ui-event action=MoveLeague5
+QA_INPUT source=automatic-ui-event action=LeagueTab
+QA_INPUT source=automatic-ui-event action=MoveLeague5
+SAVE_SUCCESS revision=401 session=running coins=191 paidRB=0 supply=0
+LEAGUE_MOVED target=5 coins=191 defenses=0
+QA_INPUT source=automatic-ui-event action=LeagueTab
+QA_INPUT source=automatic-ui-event action=MoveLeague6
+QA_INPUT source=automatic-ui-event action=LeagueTab
+QA_INPUT source=automatic-ui-event action=MoveLeague6
+QA_INPUT source=automatic-ui-event action=LeagueTab
+QA_INPUT source=automatic-ui-event action=MoveLeague6
+SAVE_SUCCESS revision=402 session=running coins=331 paidRB=0 supply=0
+LEAGUE_MOVED target=6 coins=331 defenses=0
+SAVE_SUCCESS revision=403 session=running coins=331 paidRB=0 supply=0
+QA_INPUT source=automatic-ui-event action=LeagueTab
+QA_INPUT source=automatic-ui-event action=MoveLeague7
+QA_INPUT source=automatic-ui-event action=LeagueTab
+QA_INPUT source=automatic-ui-event action=MoveLeague7
+QA_INPUT source=automatic-ui-event action=LeagueTab
+QA_INPUT source=automatic-ui-event action=MoveLeague7
+SAVE_SUCCESS revision=404 session=running coins=541 paidRB=0 supply=0
+LEAGUE_MOVED target=7 coins=541 defenses=0
+QA_INPUT source=automatic-ui-event action=LeagueTab
+QA_INPUT source=automatic-ui-event action=MoveLeague8
+QA_INPUT source=automatic-ui-event action=LeagueTab
+QA_INPUT source=automatic-ui-event action=MoveLeague8
+QA_INPUT source=automatic-ui-event action=LeagueTab
+QA_INPUT source=automatic-ui-event action=MoveLeague8
+SAVE_SUCCESS revision=405 session=running coins=856 paidRB=0 supply=0
+LEAGUE_MOVED target=8 coins=856 defenses=0
+GAME_HEARTBEAT wall=240.007 sim=231.500 td=100023 coins=856 roster=1
+SAVE_SUCCESS revision=406 session=paused coins=1328 paidRB=0 supply=0
+RESULT_OPEN season=8403abd8bceb44ec94691cd243448ca5 p=3 first=False
+QA_SCREENSHOT path=F:\Unity\american_football_Lazy_Kickers\Evidence\M7.16-retained-seasons-M5-20261117003059\screens\ending-3.png
+QA_M5_FOURTH_PROHIBITED uiDisabled=true backendCanPrestige=false p=3
+QA_M5_RETAINED_ALL15 confirmed=true lifetimeTD=100024
+QA_INPUT source=automatic-ui-event action=EndingContinue
+SAVE_SUCCESS revision=407 session=paused coins=1328 paidRB=0 supply=0
+QA_CHECKPOINT_COPY kind=result-3 season=8403abd8bceb44ec94691cd243448ca5 coins=1328
+SAVE_SUCCESS revision=408 session=running coins=1328 paidRB=0 supply=0
+QA_SCREENSHOT path=F:\Unity\american_football_Lazy_Kickers\Evidence\M7.16-retained-seasons-M5-20261117003059\screens\result-3.png
+QA_INPUT source=automatic-ui-event action=Pause
+SAVE_SUCCESS revision=409 session=paused coins=1328 paidRB=0 supply=0
+QA_INPUT source=automatic-ui-event action=QuitGame
+SAVE_SUCCESS revision=410 session=exited coins=1328 paidRB=0 supply=0
+GAME_EXIT wall=248.701 sim=237.850 td=100024 coins=1328 roster=1
+[Physics::Module] Cleanup current backend.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input Polling Thread exited.
+Input System module state changed to: Shutdown.
+CodeReloadManager destroyed

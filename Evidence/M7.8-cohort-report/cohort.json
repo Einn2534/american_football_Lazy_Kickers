@@ -20,7 +20,7 @@
       "firstHireSeconds": 60.2,
       "lastPurchaseSeconds": 8610.15,
       "maxPurchaseGapSeconds": 270.0,
-      "purchaseGapsOver300Seconds": [],
+      "purchaseWaitsAtLeast300Seconds": [],
       "thirtySecondSlotsWithPurchases": 193,
       "medianPurchasedSlotGapSeconds": 30.0,
       "maxPurchasedSlotGapSeconds": 270,
@@ -161,7 +161,45 @@
       "firstHireSeconds": 60.2,
       "lastPurchaseSeconds": 9120.15,
       "maxPurchaseGapSeconds": 300.0,
-      "purchaseGapsOver300Seconds": [],
+      "purchaseWaitsAtLeast300Seconds": [
+        {
+          "seconds": 300.0,
+          "previous": {
+            "seconds": "8820.150",
+            "kind": "Upgrade",
+            "index": "5",
+            "count": "1",
+            "cost": "2638725",
+            "coins": "103794",
+            "income": "50326856",
+            "totalSpent": "50223062"
+          },
+          "next": {
+            "seconds": "9120.150",
+            "kind": "Upgrade",
+            "index": "5",
+            "count": "1",
+            "cost": "3826151",
+            "coins": "376972",
+            "income": "54426185",
+            "totalSpent": "54049213"
+          },
+          "paidHiresBeforeNext": [
+            79,
+            40,
+            20,
+            60
+          ],
+          "levelsBeforeNext": [
+            30,
+            30,
+            30,
+            30,
+            30,
+            29
+          ]
+        }
+      ],
       "thirtySecondSlotsWithPurchases": 209,
       "medianPurchasedSlotGapSeconds": 30.0,
       "maxPurchasedSlotGapSeconds": 300,
@@ -302,7 +340,7 @@
       "firstHireSeconds": 60.2,
       "lastPurchaseSeconds": 8610.15,
       "maxPurchaseGapSeconds": 270.0,
-      "purchaseGapsOver300Seconds": [],
+      "purchaseWaitsAtLeast300Seconds": [],
       "thirtySecondSlotsWithPurchases": 193,
       "medianPurchasedSlotGapSeconds": 30.0,
       "maxPurchasedSlotGapSeconds": 270,

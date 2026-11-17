@@ -1,0 +1,20 @@
+{
+  "build": "M7.8",
+  "policy": "balanced",
+  "seed": 1,
+  "smokeOnly": false,
+  "kind": "Actual elapsed native Player with normal values and ordinary UI events",
+  "wallSeconds": 10021.9923489,
+  "onlineSeconds": 10003.099999994682,
+  "firstClearSeconds": 10002.949999994684,
+  "champion": true,
+  "endingSeen": true,
+  "spent": 54049213,
+  "purchases": 379,
+  "failures": 0,
+  "unscriptedInputs": 0,
+  "ignoredBackgroundInputs": 0,
+  "coins": 19471155,
+  "income": 73520368,
+  "td": 97303
+}

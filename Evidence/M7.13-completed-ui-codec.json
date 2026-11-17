@@ -1,0 +1,62 @@
+{
+  "verdict": "PASS",
+  "readerBuild": "M7.13",
+  "results": [
+    {
+      "file": "Evidence/M7.8-M7Menu-20261116214006\\save.json",
+      "sha256": "218a0515b3011032067ea2c5beeaa345a4a57b8cda28d0e5f48e399fa2a38515",
+      "revision": 23,
+      "coins": 8999998946014507,
+      "td": 46089
+    },
+    {
+      "file": "Evidence/M7.8-M7Menu-20261116214006\\save.bak",
+      "sha256": "ce228004dad32824d154b458c9de27be9100d10bbaeaaf9576786eedab27be72",
+      "revision": 22,
+      "coins": 8999998946014507,
+      "td": 46089
+    },
+    {
+      "file": "Evidence/M7.12-M7Menu-20261116233329\\save.json",
+      "sha256": "21cd1b5571dcd84aed2bec09a5cc9022101d3fb887b34cf40063e285f6c27cdc",
+      "revision": 23,
+      "coins": 8999998946019907,
+      "td": 46094
+    },
+    {
+      "file": "Evidence/M7.12-M7Menu-20261116233329\\save.bak",
+      "sha256": "dd40f509c29a89db725b93dd82d5a179c3ad99107e2531685c94fee765e05d9f",
+      "revision": 22,
+      "coins": 8999998946019907,
+      "td": 46094
+    },
+    {
+      "file": "Evidence/M7.13-M7Menu-20261116234437\\save.json",
+      "sha256": "e87c34c5bdb1da3e92045e3a088288d00eb8f7e136cba14575233a6d6d90d0e5",
+      "revision": 16,
+      "coins": 890,
+      "td": 233
+    },
+    {
+      "file": "Evidence/M7.13-M7Menu-20261116234437\\save.bak",
+      "sha256": "12eff2cb7ef854933daed7f293e66d3ef86f7b68afc8544f7664fc9385c7fda3",
+      "revision": 15,
+      "coins": 890,
+      "td": 233
+    },
+    {
+      "file": "Evidence/M7.13-M7Menu-20261116234527\\save.json",
+      "sha256": "d6851342411ff21058ab9d313ebca14d47e16848af3a0d35399651eeabf7b77d",
+      "revision": 23,
+      "coins": 8999998946047987,
+      "td": 46120
+    },
+    {
+      "file": "Evidence/M7.13-M7Menu-20261116234527\\save.bak",
+      "sha256": "e09db545c8fcab7e8013f5a0bd58e9bbc1dd9da6a3b188202bc5134069c1341f",
+      "revision": 22,
+      "coins": 8999998946047987,
+      "td": 46120
+    }
+  ]
+}

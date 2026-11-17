@@ -1,6 +1,6 @@
 # 実行ノート
 
-更新: 2026-11-17 11:17 JST。**制作継続中。完成判定なし**。経緯はDocs/execution-history-20261117.md、工程verdict、Git履歴へ保全。
+更新: 2026-11-17 11:48 JST。**制作継続中。完成判定なし**。経緯はDocs/execution-history-20261117.md、工程verdict、Git履歴へ保全。
 
 ## 確定・保全
 
@@ -8,19 +8,23 @@
 - Unity最新版指定により6000.6.9f1(8c45277fb9c5)固定、UPM lockあり。F:/Unity/AGENTS.mdを適用。
 - 承認済み: 固定quote・保存直前UTC・結果中paused。失敗/確定不明は候補固定・重要処理停止、同一snapshotで照合。破損/未来形式の自動上書き禁止。
 - **供給成長率1.10へ変更して再測定をユーザー承認済み**。仕様06の1.12→1.10、初期0.5/価格/報酬/目標/人数Lvは不変。財布や過去の観測率を再計算せず保持、新たな観測は通常窓で更新。最低reader8、形式1/内容1.0.0。Docs/balance-proposal-supply110.md/spec-decisions.md/change-log.md、Evidence/M7.17-master-change.json（差分3箇所）、生成master一致。
-- テスト50件超で一度削除: 128件時点で削除、旧ソース483fcf8/削除96fae9b。**現Edit14+Play4=18/18合格**、Console現行0/0。今後も50件超でリセット。旧128を現版合格へ流用しない。
+- テスト50件超で一度削除: 128件時点で削除、旧ソース483fcf8/削除96fae9b。**現Edit24+Play4=28/28合格**、Console現行0/0。今後も50件超でリセット。旧128を現版合格へ流用しない。archiveから基本8契約を選択し、場再構築/財布capの2境界を追加。全件一括復元はせず現在28件。
 
 ## 最新版・現在の状態
 
-- M7.17: game source51bd78bd25b979768f2e18fc2809d6863fcf4be8、Win build成功134778511bytes、全175配布指紋M7.17-provenance.json。sourceBasis dec205b（Power helper改善後、Assets/Packages/ProjectSettingsがbuild時51bdと同一であることを確認）。その後の変更は外部検証tool/記録のみ。ゲームAssets/Packages/ProjectSettingsは51bdと同一。
-- M7.17は供給1.10/reader8、日本語実績条件（内部ID表示を修正）。新規QA helper参照不足のcompile失敗はEvidenceへ保全し修正済み。18件/Console0が最終状態。旧7保存4個を製品reader8で読み、金融payload全体が同値・raw不変を確認（Evidence/M7.17-legacy-preservation.json）。
+- M7.17: game source51bd78bd25b979768f2e18fc2809d6863fcf4be8、Win build成功134778511bytes、全175配布指紋M7.17-provenance.json。sourceBasis dec205b（Power helper改善後、Assets/Packages/ProjectSettingsがbuild時51bdと同一であることを確認）。その後の変更は外部検証tool/記録のみ。ゲームの実行時ソース/Resources/Packages/ProjectSettingsは51bdと同一、Assets/Testsのみ10境界を追加。
+- M7.17は供給1.10/reader8、日本語実績条件（内部ID表示を修正）。新規QA helper参照不足のcompile失敗はEvidenceへ保全し修正済み。当時18件、現在は24Edit+4Play=28/28（M7.17-core-boundary-tests.json）、Console現行0/0。実Player/実時間/性能の代替にしない。旧7保存4個を製品reader8で読み、金融payload全体が同値・raw不変を確認（Evidence/M7.17-legacy-preservation.json）。
 - 旧3購入方針・M7.12/M7.14の1h・M7.16継続通し・M7.17負例10phaseは全て終了。現在Playerなし。**使用中PCを突然スリープさせたことをユーザーが禁止。時間相談までOSsleep/前面化/可視Player/予期しない音を伴う検証を行わない。** 全13本のPlayer起動scriptはUserTimeAgreedなしで起動前に拒否。構文解析と実際の拒否13件をEvidence/pc-use-guards.jsonへ記録。フラグ自体は許可の代わりではなく、実際に時間合意後のみ指定する。新1.10の実3方針は未開始。
 - M7.18案は未採用。非アクティブdesktopは音声を隔離せず、旧binaryでsilent flagが無効となるP1と例外時Player残留P2を独立レビューが指摘。起動せず提案を取り下げ、ゲーム/masterはM7.17へ戻した。新しい隠し起動機構を追加せず、Run-PurchasePolicyも時間合意なしで起動前に拒否する。M7.18準備時18/18・Console0/0は実施記録のまま保持し、存在しない配布版の合格へ使わない。
+
+- 非QA配布候補: Builds/M7.17-ReleaseCandidate-1.0.0、内容1.0.0/M7.17、134697871bytes/37.12秒build成功。6ゲームDLLからQa/Editor/Test型依存がないことをCecilで検査し各DLLSHAを拘束。Player未起動。最初のmetadata検査はCecil二重参照で失敗し保全、reflectionによる読取で修正。
+- 配布候補r2: Artifacts/FootballIdle-1.0.0-M7.17-ReleaseCandidate-r2.zip、52281247bytes/209files、SHA a642f392337e1f8f83fa8c270d80507fa1b28dc4194b9a2ab54dc2c493bf94f7。全CRC/SHA検証済み。provided UI/Pipeline license通知を追加しr1を保全して改訂。ゲームbinary不変。説明書/承認仕様/master/価格/未確認一覧を同梱。完成版・起動合格ではない。
+- 新規spawnのm7_release_readonly_reviewは保存/経済/進行/UI/証拠/追加10境界を読取のみ確認し、新たに成立するP1/P2なし。財布capの実入金1とbaseRewardサンプル10の区別は仕様10/18に整合。最終全QA未確認のまま。review記録を保全。
 
 ## 主要な取得証拠
 
 - M0〜M5段階別build/verdictを維持。M6.3通常1hは実3604.748秒/online3600秒、342TD/3420coin、off0、Codec合格（Evidence/M6.3-M6H-20261116190024）。旧途中終了は不合格で保全。
-- 通常値1.12/seed1/no-cheer/no-offline/all-skipの3方針完走: Evidence/M7.8-Policy-{run,pass,balanced}-20261116214047。各379購入/支出54,049,213、初回結果・終了保存・独立検算合格。run9966.80s/pass10479.20s/balanced10002.95s、中央値2.779h。調整前実測として保全。加速候補1.10は中央値4.809hの予測で、実時間証拠ではない。
+- 通常値1.12/seed1/no-cheer/no-offline/all-skipの3方針完走: Evidence/M7.8-Policy-{run,pass,balanced}-20261116214047。各379購入/支出54,049,213、初回結果・終了保存・独立検算合格。run9966.80s/pass10479.20s/balanced10002.95s、中央値2.779h。調整前実測として保全。加速候補1.10は中央値4.809hの予測で、実時間証拠ではない。旧cohortのL1〜3は21.5〜24.5分、5分以上購入間隔はパスの300.000秒1件（最後の報酬Lv30、他は全上限）と調査。M7.8-cohort-reportに各league TD/分と購入待ちをrawから記録。
 - 正常値runのセーブを3者SHA一致で複製し、実2313TD追加→100000TD/初13実績、続けて短縮境界の3更新/4回目禁止/全15実績/firstClear保持/4seasonID/最終1328coinを独立検算。Evidence/M7.16-earned-100k-M5-20261117002746、M7.16-retained-seasons-M5-20261117003059。継続不在230219+61573は別勘定で、no-offline初回時間へ混ぜない。reader8製品Codecで中間/終了28保存のschema/checksum/state/raw不変を確認（M7.17-retained-codec-inspection.json）。
 - M7.13短縮4season/UI150は18画面の実JSON/PNG1280x720/18px以上/overflow0、確認初期Back、倍率1/2/3通知を検算。ending-0/confirm-2 PNG視認。Normal時間/性能へ流用禁止。
 - 最大UI: M7.14-M7Menu-20261116235521、stock/QB-only: M7.14-M7Menu-20261116235614、通常UI: M7.14-M7Menu-20261116235427。全valid操作到達/実寸/収支検算、後者初TD10.503s。別Playerタイトル読戻し・再開で財布12+不在21+2TD20=53、保存/設定/UTC整合。物理キー入力とは呼ばない。
@@ -32,11 +36,11 @@
 
 - M7.9部分試行177秒とM7.10前面準備301秒は不合格/不成立。OS前面化要求が拒否。前面10分p95は未確認、背景17msを代用しない。
 - M7.12-Performance-M7Menu-20261116232913は実3606.231s/online3600。描画数cutoff旧不備+privateのOLS正で未確認。M7.14-Performance-M7Menu-20261116235728は修正版実1h完了だがprivate/unityAllocatedの正傾向で未確認。他の有界構造・heap等が安定でも全体を合格にしない。図/生CSV/全失敗を保全。
-- 登録基準はDocs/performance-measurement-plan.mdを維持。tail中央値/高水位だけへ緩和する案は独立レビューの微小連続増加の反例があり**不採用**。観測1hに限定し、CIが0を跨ぐだけで不存在を言わない。次は新1.10で測定/必要なら計測負荷やnative割当の原因を調査。
+- 登録基準はDocs/performance-measurement-plan.mdを維持。tail中央値/高水位だけへ緩和する案は独立レビューの微小連続増加の反例があり**不採用**。観測1hに限定し、CIが0を跨ぐだけで不存在を言わない。次は新1.10で測定/必要なら計測負荷やnative割当の原因を調査。再分析でobjects2274一定、allocated12段階の増分を記録したが原因未特定。Docs/memory-investigation.md、Editorでのcounter名列挙はPlayerの代用にしない。
 
 ## 次の必須作業
 
-1. 実S3はユーザーと実行時間を相談するまで停止。Evidence/M7.17-RealSleep-20261117012308はAPI成功だが約16.827秒でUSB controllerにより早期復帰、600秒不成立で不合格。wake timer解除・検証Player2個終了済み。時計/電源設定/入力機器設定は変更しない。再測定には実低電力区間のPower events/QPC/unbiasedとquote/raw ring/実保存の独立照合が必要。
+1. 使用中PCの検証時間と別Windows環境の有無をasync質問済み、回答未取得。時間の推定や無回答を合意にしない。実S3はユーザーと実行時間を相談するまで停止。Evidence/M7.17-RealSleep-20261117012308はAPI成功だが約16.827秒でUSB controllerにより早期復帰、600秒不成立で不合格。wake timer解除・検証Player2個終了済み。時計/電源設定/入力機器設定は変更しない。再測定には実低電力区間のPower events/QPC/unbiasedとquote/raw ring/実保存の独立照合が必要。
 2. 1.10のrun/pass/balancedを新規から実時間で再測定。 通常Run-PurchasePolicyの例外時finallyを追加し元process/SafeHandleを保持、PID再取得を廃止。実finally ASTへ例外注入しheadless子2個のうち対象だけ終了することを確認（policy-runner-cleanup.json）。実Player再開時の結合確認は残る。非アクティブdesktop起動案は安全上の指摘により不採用。実Playerでの実行は時間相談が必要。中央値4〜6h目標。全実測中OSsleep禁止。
 3. 最大200/30・1920x1080標準の前面600s p95<=20ms、実1h memory/ID/history/ball非継続増加を最終値で測る。過去2hourは未確認のまま原因/計測を調査し、新規証拠を取る。
 4. 最新通常/最大UI・実績日本語・負例UI150の再読、全操作/応援連打・移動・再開/quiet reducedの実Player結合、最新Codec全保存確認（M7.17負例とM7.16保持通しは完了）。

@@ -1,0 +1,16 @@
+{
+  "build": "M7.14",
+  "firstTDFromUiSeconds": 10.503,
+  "menuIncome": 42,
+  "menuCost": 30,
+  "menuCoins": 12,
+  "unscriptedInputs": 0,
+  "titleFinancialSaveUnchanged": true,
+  "resumedOriginUtc": "2026-11-16T23:55:25.9007945Z",
+  "resumedEligibleSeconds": "261.7878066",
+  "resumedOfflineCoins": 21,
+  "resumedFinalTD": 6,
+  "resumedFinalCoins": 53,
+  "limits": "Actual normal UI events, not physical input. Initial L1 menus only; does not establish all QA25 states, audible quality, full progression, performance, or another Windows environment.",
+  "pass": true
+}

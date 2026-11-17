@@ -1,0 +1,9 @@
+{
+  "utc": "2026-11-17T00:08:41.7980315Z",
+  "armed": true,
+  "error": 0,
+  "canceled": true,
+  "timerQuery": "このコマンドには、管理者権限が必要です。管理者特権でのコマンド プロンプトで実行する必要があります。\r\n",
+  "kind": "Absolute wake timer capability probe; no suspend or clock change",
+  "acWakePolicy": "電源設定の GUID: 381b4222-f694-41f0-9685-ff5bb260df2e  (バランス)\r\n  GUID エイリアス: SCHEME_BALANCED\r\n  サブグループの GUID: 238c9fa8-0aad-41ed-83f4-97be242c8f20  (スリープ)\r\n    GUID エイリアス: SUB_SLEEP\r\n    電源設定の GUID: bd3b718a-0680-4d9d-8ab2-e1d2b4ac806d  (スリープ解除タイマーの許可)\r\n      GUID エイリアス: RTCWAKE\r\n      利用可能な設定のインデックス: 000\r\n      利用可能な設定のフレンドリ名: 無効\r\n      利用可能な設定のインデックス: 001\r\n      利用可能な設定のフレンドリ名: 有効\r\n      利用可能な設定のインデックス: 002\r\n      利用可能な設定のフレンドリ名: 重要なスリープ解除タイマーのみ\r\n    現在の AC 電源設定のインデックス: 0x00000001\r\n    現在の DC 電源設定のインデックス: 0x00000000\r\n\r\n"
+}

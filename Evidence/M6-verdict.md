@@ -1,5 +1,7 @@
 # M6 不在と復旧 — 未完了
 
+追記: 正常値60分はM6.3-M6H-20261116190024/verification.jsonで合格。実3604.748秒・論理3600秒・342TD/3420coin、購入/不在0、UI開始から初TD10.192秒。最終exited実保存を製品Codecで検証し、一時間PNGも視認。最小化指定起動であり、最小化状態維持・最大構成性能・実OSsleepは別確認。以下の実行中記述はこの追記で更新する。
+
 候補配布: Builds/M6.3-1.0.0、内容1.0.0 / M6.3、Unity6000.6.9f1。ソース456e4cc6ac2f4185c735d174e6d75e686b3e9c1c。全配布/ソース指紋はM6.3-provenance.json。Build成功129,999,391bytes/13.714474秒、QA専用UI自動入力あり。
 
 compile完了、Consoleエラー/警告0、EditMode/PlayMode117/117合格（M6.3-final-compile.json、M6.3-final-console.json、M6.3-finaltests.json）。独立レビューはM6-independent-review.md。時計逆行のP2をM6.3で修正、金額規則は不変。

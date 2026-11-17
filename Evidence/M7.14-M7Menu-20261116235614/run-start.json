@@ -1,0 +1,9 @@
+{
+  "build": "M7.14",
+  "profileTag": "M7Menu-20261116235614",
+  "pid": 77580,
+  "windowStyle": "Normal",
+  "maximumUiFixture": false,
+  "startedUtc": "2026-11-16T23:56:16.2384834Z",
+  "input": "normal UI events and same navigation method as Tab; not physical input"
+}

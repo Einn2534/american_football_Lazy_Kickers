@@ -1,0 +1,16 @@
+{
+  "build": "M7.16",
+  "phase": "retained-seasons",
+  "profileTag": "M5-20261117003059",
+  "profile": "C:\\Users\\einn\\AppData\\LocalLow\\LazyKickersProject\\アメフト放置ゲーム\\Verification\\M5-20261117003059",
+  "sourceEvidence": "F:\\Unity\\american_football_Lazy_Kickers\\Evidence\\M7.16-earned-100k-M5-20261117002746",
+  "initialHashes": {
+    "save.bak": "098F7D88D1C71AE2F5B03EE8D65669D02C4F0A5F2D7CEB2F7B416765F4BCB109",
+    "save.json": "E44FFA732060EDA83243EE10FD12DF412DD81D0B17AD53F4E147E305DA007CAF"
+  },
+  "pid": 19596,
+  "initiallyMinimized": true,
+  "startedUtc": "2026-11-17T00:31:02.1310281Z",
+  "input": "ordinary UI events; actual clock; byte-exact isolated copy of earned save",
+  "boundary": true
+}

@@ -1,0 +1,1 @@
+PASS checksum/schema/state validation of 8 short boundary saves; not normal progression proof

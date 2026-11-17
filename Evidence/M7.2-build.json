@@ -1,0 +1,10 @@
+{
+    "output": "Builds/M7.2-1.0.0/FootballIdle-1.0.0.exe",
+    "result": "Succeeded",
+    "unityVersion": "6000.6.9f1",
+    "contentVersion": "1.0.0",
+    "buildNumber": "M7.2",
+    "size": "130331871",
+    "seconds": 18.558798499999998,
+    "qaHarness": true
+}

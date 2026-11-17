@@ -1,0 +1,12 @@
+{
+  "build": "M6.2",
+  "profileTag": "M6H-20261116183022",
+  "pid": 57752,
+  "startedUtc": "2026-11-16T18:30:22.8977821Z",
+  "input": "automatic new-game UI event, real time, normal values, no purchases",
+  "log": "F:\\Unity\\american_football_Lazy_Kickers\\Evidence\\M6.2-M6H-20261116183022\\player.log",
+  "exitCode": 0,
+  "finishedUtc": "2026-11-16T18:56:57.5440211Z",
+  "profile": "C:\\Users\\einn\\AppData\\LocalLow\\LazyKickersProject\\アメフト放置ゲーム\\Verification\\M6H-20261116183022",
+  "saveSha256": "57058A6DCE2218906DCEEB7CCB2E098BAC5A7B05248AF110016D4368887E30D8"
+}

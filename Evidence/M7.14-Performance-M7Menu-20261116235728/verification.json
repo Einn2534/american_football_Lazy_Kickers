@@ -1,0 +1,130 @@
+{
+  "build": "M7.14",
+  "p95Milliseconds": 17.7554,
+  "frameSamples": 36027,
+  "foregroundFraction": 0.0,
+  "framePass": false,
+  "actualSeconds": 3605.8116133,
+  "onlineSeconds": 3600.000000004554,
+  "memoryMetrics": {
+    "privateBytes": {
+      "fiveMinuteMedians": [
+        826540032.0,
+        826540032.0,
+        826822656.0,
+        826855424.0,
+        827207680.0,
+        827277312.0
+      ],
+      "slopePerMinute": 32697.782857142858,
+      "ci95Lower": 20771.155589933755,
+      "ci95Upper": 44624.41012435196,
+      "stableBand": 16537477.120000001,
+      "observedRange": 737280.0,
+      "pass": false
+    },
+    "unityAllocated": {
+      "fiveMinuteMedians": [
+        210272414.0,
+        210272414.0,
+        210272414.0,
+        210272414.0,
+        210337950.0,
+        210403486.0
+      ],
+      "slopePerMinute": 4868.388571428572,
+      "ci95Lower": 336.92863982322706,
+      "ci95Upper": 9399.848503033916,
+      "stableBand": 21030518.200000003,
+      "observedRange": 131072.0,
+      "pass": false
+    },
+    "unityReserved": {
+      "fiveMinuteMedians": [
+        565772288.0,
+        565772288.0,
+        565772288.0,
+        565772288.0,
+        565772288.0,
+        565772288.0
+      ],
+      "slopePerMinute": 0.0,
+      "ci95Lower": 0.0,
+      "ci95Upper": 0.0,
+      "stableBand": 11315445.76,
+      "observedRange": 0.0,
+      "pass": true
+    },
+    "monoUsed": {
+      "fiveMinuteMedians": [
+        14532608.0,
+        14172160.0,
+        14319616.0,
+        14143488.0,
+        14581760.0,
+        14286848.0
+      ],
+      "slopePerMinute": -1006.4457142857143,
+      "ci95Lower": -27972.121658097487,
+      "ci95Upper": 25959.23022952606,
+      "stableBand": 2097152,
+      "observedRange": 438272.0,
+      "pass": true
+    },
+    "monoHeap": {
+      "fiveMinuteMedians": [
+        26165248.0,
+        26165248.0,
+        26165248.0,
+        26165248.0,
+        26165248.0,
+        26165248.0
+      ],
+      "slopePerMinute": 0.0,
+      "ci95Lower": 0.0,
+      "ci95Upper": 0.0,
+      "stableBand": 8388608,
+      "observedRange": 0.0,
+      "pass": true
+    },
+    "gcUsed": {
+      "fiveMinuteMedians": [
+        14532608.0,
+        14172160.0,
+        14319616.0,
+        14143488.0,
+        14581760.0,
+        14286848.0
+      ],
+      "slopePerMinute": -1006.4457142857143,
+      "ci95Lower": -27972.121658097487,
+      "ci95Upper": 25959.23022952606,
+      "stableBand": 2097152,
+      "observedRange": 438272.0,
+      "pass": true
+    },
+    "objects": {
+      "fiveMinuteMedians": [
+        2274.0,
+        2274.0,
+        2274.0,
+        2274.0,
+        2274.0,
+        2274.0
+      ],
+      "slopePerMinute": 0.0,
+      "ci95Lower": 0.0,
+      "ci95Upper": 0.0,
+      "stableBand": 4,
+      "observedRange": 0.0,
+      "pass": true
+    }
+  },
+  "memoryVerdict": "未確認：正傾向または安定帯外 privateBytes,unityAllocated",
+  "limits": "Finite observations under the recorded host load/configuration; confidence intervals are reported, not proof of absence of growth. Maximum workload fixture is not first-clear timing or another Windows environment. Probe overhead is included; no forced GC.",
+  "pass": false,
+  "memoryOnly": true,
+  "renderBoundaryVerified": true,
+  "memoryCountersPass": false,
+  "memoryPass": false
+}

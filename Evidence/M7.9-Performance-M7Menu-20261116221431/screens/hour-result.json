@@ -1,0 +1,10 @@
+{
+  "build": "M7.9",
+  "actualSeconds": 177.3010779,
+  "onlineSeconds": 177.0500000000209,
+  "tdAdded": 2284,
+  "failures": 1,
+  "endingPauseFrames": 0,
+  "frameSamples": 10620,
+  "kind": "Real elapsed native Player; normal master; max configuration workload fixture, not earned progression"
+}

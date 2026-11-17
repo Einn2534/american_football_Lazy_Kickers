@@ -1,0 +1,1958 @@
+Mono path[0] = 'F:/Unity/american_football_Lazy_Kickers/Builds/M7.8-1.0.0/FootballIdle-1.0.0_Data/Managed'
+Mono config path = 'F:/Unity/american_football_Lazy_Kickers/Builds/M7.8-1.0.0/MonoBleedingEdge/etc'
+CodeReloadManager initialized
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.6.9f1 (8c45277fb9c5)
+[EntityIdStore] init: VM path (explicit commit), pageSize=4096, blockCount=262144, entitiesPerBlock=1024, blocksPerSlotPage=0, slots reserved=4294967296 bytes
+[Subsystems] Discovering subsystems at path F:/Unity/american_football_Lazy_Kickers/Builds/M7.8-1.0.0/FootballIdle-1.0.0_Data/UnitySubsystems
+[D3D12 Device Filter] Vendor Name: NVIDIA
+[D3D12 Device Filter] Device Name: NVIDIA GeForce RTX 3080
+[D3D12 Device Filter] Driver Version: 32.0.16.1088
+[D3D12 Device Filter] Feature Level: 12.2
+[D3D12 Device Filter] Graphics Memory: 10051 MB
+[D3D12 Device Filter] Processor Count: 20
+[D3D12 Device Filter] Device Type: Discrete
+GfxDevice: creating device client; kGfxThreadingModeSplitJobs
+d3d12: failed to query info queue interface (0x80004002).
+Direct3D:
+    Version:         Direct3D 12 [level 12.2]
+    Renderer:        NVIDIA GeForce RTX 3080 (ID=0x2216)
+    Vendor:          NVIDIA
+    VRAM:            10051 MB
+    App VRAM Budget: 9283 MB
+    Driver:          32.0.16.1088
+Begin MonoManager ReloadAssembly
+- Finished resetting the current domain, in  0.016 seconds
+[Physics::Module] Selected backend (deferred post-plugins).
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+<RI> Input initialized.
+UnloadTime: 1.234800 ms
+PROFILE_PATH C:\Users\einn\AppData\LocalLow\LazyKickersProject\アメフト放置ゲーム\Verification\Policy-pass-20261116214047
+BOOT_OK content=1.0.0 build=M7.8 editor=6000.6.9f1
+Unloading 6 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 0.641400 ms
+Unloading 4 unused Assets to reduce memory usage. Loaded Objects now: 295.
+Total: 0.730400 ms (FindLiveObjects: 0.039500 ms CreateObjectMapping: 0.006000 ms MarkObjects: 0.657500 ms  DeleteObjects: 0.009200 ms)
+
+BOOT_OK content=1.0.0 build=M7.8 editor=6000.6.9f1
+QA_INPUT source=automatic-ui-event action=NewGame
+Unloading 5 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 3.101600 ms
+Unloading 17 unused Assets to reduce memory usage. Loaded Objects now: 335.
+Total: 11.028900 ms (FindLiveObjects: 0.038100 ms CreateObjectMapping: 0.006900 ms MarkObjects: 1.258800 ms  DeleteObjects: 9.698700 ms)
+
+BOOT_OK content=1.0.0 build=M7.8 editor=6000.6.9f1
+GAME_SESSION build=M7.8 coins=0 paidRB=0 supply=0
+QA_INITIAL_STATE mode=new coins=0 paidRB=0 supply=0 td=0 runtimeStock=0
+QA_POLICY_START policy=pass seed=1 decisionSeconds=30 batchLimit=5 cheer=false offlineAllowed=false input=normal-ui-events
+QA_POLICY_INPUT automatic-ui-event GuidanceAction
+SAVE_SUCCESS revision=2 session=running coins=0 paidRB=0 supply=0
+QA_POLICY_INPUT automatic-ui-event Pause
+SAVE_SUCCESS revision=3 session=paused coins=0 paidRB=0 supply=0
+QA_POLICY_INPUT automatic-ui-event OpenSettings
+SAVE_SUCCESS revision=4 session=paused coins=0 paidRB=0 supply=0
+SAVE_SUCCESS revision=5 session=paused coins=0 paidRB=0 supply=0
+QA_POLICY_INPUT automatic-ui-event CloseSettings
+SAVE_SUCCESS revision=6 session=paused coins=0 paidRB=0 supply=0
+QA_POLICY_INPUT automatic-ui-event Resume
+SAVE_SUCCESS revision=7 session=running coins=0 paidRB=0 supply=0
+QA_POLICY_BACKGROUND iconic=True inputActive=False unityFocused=True
+QA_FIRST_BALL wall=2.799 sim=2.000
+GAME_FIRST_TD wall=10.686 sim=9.900 td=1 coins=10 roster=1
+FIRST_TD_FROM_UI_ACTION seconds=11.054 build=M7.8
+QA_SCREENSHOT path=F:\Unity\american_football_Lazy_Kickers\Evidence\M7.8-Policy-pass-20261116214047\screens\first-td.png
+SAVE_SUCCESS revision=8 session=running coins=20 paidRB=0 supply=0
+Direct3D: detected that IDXGISwapChain::GetFrameStatistics is broken (it does not return proper timestamps). Delta time will now be calculated using cpu-side time stampling until the game window is moved.
+GAME_HEARTBEAT wall=60.014 sim=59.150 td=5 coins=50 roster=1
+SAVE_SUCCESS revision=9 session=running coins=50 paidRB=0 supply=0
+QA_POLICY_HEARTBEAT policy=pass wall=60.9161181 online=60.0499999999987 league=1 td=5 coins=50 spent=0
+QA_POLICY_INPUT automatic-ui-event EquipmentTab
+QA_POLICY_INPUT automatic-ui-event Upgrade4
+PURCHASE kind=Upgrade index=4 count=1 cost=30 coins=20
+QA_POLICY_INPUT automatic-ui-event EquipmentTab
+SAVE_SUCCESS revision=10 session=running coins=50 paidRB=0 supply=1
+QA_POLICY_INPUT automatic-ui-event Upgrade4
+PURCHASE kind=Upgrade index=4 count=1 cost=40 coins=10
+GAME_HEARTBEAT wall=120.013 sim=119.100 td=11 coins=40 roster=1
+QA_POLICY_HEARTBEAT policy=pass wall=120.9458918 online=120.049999999995 league=1 td=11 coins=40 spent=70
+QA_POLICY_INPUT automatic-ui-event TeamTab
+SAVE_SUCCESS revision=11 session=running coins=40 paidRB=0 supply=2
+QA_POLICY_INPUT automatic-ui-event Hire0
+PURCHASE kind=Hire index=0 count=1 cost=30 coins=10
+QA_POLICY_INPUT automatic-ui-event EquipmentTab
+SAVE_SUCCESS revision=12 session=running coins=70 paidRB=1 supply=2
+QA_POLICY_INPUT automatic-ui-event Upgrade4
+PURCHASE kind=Upgrade index=4 count=1 cost=53 coins=17
+GAME_HEARTBEAT wall=180.011 sim=179.000 td=22 coins=67 roster=2
+QA_POLICY_HEARTBEAT policy=pass wall=180.9774295 online=180.000000000007 league=1 td=22 coins=67 spent=153
+QA_POLICY_INPUT automatic-ui-event TeamTab
+SAVE_SUCCESS revision=13 session=running coins=67 paidRB=1 supply=3
+QA_POLICY_INPUT automatic-ui-event Hire0
+PURCHASE kind=Hire index=0 count=1 cost=35 coins=32
+QA_POLICY_INPUT automatic-ui-event EquipmentTab
+SAVE_SUCCESS revision=14 session=running coins=122 paidRB=2 supply=3
+QA_POLICY_INPUT automatic-ui-event Upgrade4
+PURCHASE kind=Upgrade index=4 count=1 cost=69 coins=53
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire0
+PURCHASE kind=Hire index=0 count=1 cost=40 coins=13
+GAME_HEARTBEAT wall=240.009 sim=238.950 td=40 coins=103 roster=4
+QA_POLICY_HEARTBEAT policy=pass wall=241.0423472 online=240.00000000002 league=1 td=41 coins=113 spent=297
+QA_POLICY_INPUT automatic-ui-event LeagueTab
+SAVE_SUCCESS revision=15 session=running coins=113 paidRB=3 supply=4
+QA_POLICY_INPUT automatic-ui-event MoveLeague2
+SAVE_SUCCESS revision=16 session=running coins=113 paidRB=3 supply=4
+LEAGUE_MOVED target=2 coins=113 defenses=3
+QA_POLICY_LEAGUE league=2 online=240.15000000002 wall=241.3305814
+QA_POLICY_INPUT automatic-ui-event EquipmentTab
+SAVE_SUCCESS revision=17 session=running coins=233 paidRB=3 supply=4
+QA_POLICY_INPUT automatic-ui-event Upgrade5
+PURCHASE kind=Upgrade index=5 count=1 cost=80 coins=153
+QA_POLICY_INPUT automatic-ui-event EquipmentTab
+QA_POLICY_INPUT automatic-ui-event Upgrade4
+PURCHASE kind=Upgrade index=4 count=1 cost=92 coins=61
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire0
+PURCHASE kind=Hire index=0 count=1 cost=46 coins=15
+GAME_HEARTBEAT wall=300.007 sim=298.850 td=56 coins=213 roster=5
+QA_POLICY_HEARTBEAT policy=pass wall=301.1573412 online=300.000000000034 league=2 td=56 coins=213 spent=515
+QA_POLICY_INPUT automatic-ui-event TeamTab
+SAVE_SUCCESS revision=18 session=running coins=213 paidRB=4 supply=5
+QA_POLICY_INPUT automatic-ui-event Hire1
+PURCHASE kind=Hire index=1 count=1 cost=80 coins=133
+QA_POLICY_INPUT automatic-ui-event EquipmentTab
+QA_POLICY_INPUT automatic-ui-event Upgrade5
+PURCHASE kind=Upgrade index=5 count=1 cost=116 coins=17
+QA_POLICY_INPUT automatic-ui-event EquipmentTab
+SAVE_SUCCESS revision=19 session=running coins=257 paidRB=4 supply=5
+QA_POLICY_INPUT automatic-ui-event Upgrade4
+PURCHASE kind=Upgrade index=4 count=1 cost=121 coins=136
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire1
+PURCHASE kind=Hire index=1 count=1 cost=95 coins=41
+GAME_HEARTBEAT wall=360.005 sim=358.750 td=76 coins=281 roster=7
+QA_POLICY_HEARTBEAT policy=pass wall=361.2389503 online=360.000000000048 league=2 td=76 coins=281 spent=927
+QA_POLICY_INPUT automatic-ui-event TeamTab
+SAVE_SUCCESS revision=20 session=running coins=281 paidRB=4 supply=6
+QA_POLICY_INPUT automatic-ui-event Upgrade1
+PURCHASE kind=Upgrade index=1 count=1 cost=100 coins=181
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire1
+PURCHASE kind=Hire index=1 count=1 cost=112 coins=69
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire0
+PURCHASE kind=Hire index=0 count=1 cost=53 coins=16
+QA_POLICY_INPUT automatic-ui-event EquipmentTab
+SAVE_SUCCESS revision=21 session=running coins=376 paidRB=5 supply=6
+QA_POLICY_INPUT automatic-ui-event Upgrade4
+PURCHASE kind=Upgrade index=4 count=1 cost=159 coins=217
+QA_POLICY_INPUT automatic-ui-event EquipmentTab
+QA_POLICY_INPUT automatic-ui-event Upgrade5
+PURCHASE kind=Upgrade index=5 count=1 cost=169 coins=48
+GAME_HEARTBEAT wall=420.004 sim=418.700 td=107 coins=464 roster=9
+QA_POLICY_HEARTBEAT policy=pass wall=421.3037206 online=420.000000000061 league=2 td=108 coins=490 spent=1520
+QA_POLICY_INPUT automatic-ui-event TeamTab
+SAVE_SUCCESS revision=22 session=running coins=490 paidRB=5 supply=7
+QA_POLICY_INPUT automatic-ui-event Hire1
+PURCHASE kind=Hire index=1 count=1 cost=132 coins=358
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Upgrade1
+PURCHASE kind=Upgrade index=1 count=1 cost=138 coins=220
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire1
+PURCHASE kind=Hire index=1 count=1 cost=156 coins=64
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire0
+PURCHASE kind=Hire index=0 count=1 cost=61 coins=3
+QA_POLICY_INPUT automatic-ui-event EquipmentTab
+SAVE_SUCCESS revision=23 session=running coins=419 paidRB=6 supply=7
+QA_POLICY_INPUT automatic-ui-event Upgrade4
+PURCHASE kind=Upgrade index=4 count=1 cost=210 coins=209
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire1
+PURCHASE kind=Hire index=1 count=1 cost=184 coins=25
+GAME_HEARTBEAT wall=480.002 sim=478.600 td=140 coins=441 roster=13
+QA_POLICY_HEARTBEAT policy=pass wall=481.3852673 online=480.000000000075 league=2 td=140 coins=441 spent=2401
+QA_POLICY_INPUT automatic-ui-event EquipmentTab
+SAVE_SUCCESS revision=24 session=running coins=441 paidRB=6 supply=8
+QA_POLICY_INPUT automatic-ui-event Upgrade5
+PURCHASE kind=Upgrade index=5 count=1 cost=244 coins=197
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Upgrade1
+PURCHASE kind=Upgrade index=1 count=1 cost=191 coins=6
+QA_POLICY_INPUT automatic-ui-event EquipmentTab
+SAVE_SUCCESS revision=25 session=running coins=482 paidRB=6 supply=8
+QA_POLICY_INPUT automatic-ui-event Upgrade4
+PURCHASE kind=Upgrade index=4 count=1 cost=277 coins=205
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire0
+PURCHASE kind=Hire index=0 count=1 cost=70 coins=135
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire0
+PURCHASE kind=Hire index=0 count=1 cost=80 coins=55
+GAME_HEARTBEAT wall=540.000 sim=538.500 td=179 coins=671 roster=15
+QA_POLICY_HEARTBEAT policy=pass wall=541.4668107 online=540.000000000057 league=2 td=180 coins=699 spent=3263
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire1
+PURCHASE kind=Hire index=1 count=1 cost=216 coins=483
+SAVE_SUCCESS revision=26 session=running coins=483 paidRB=8 supply=9
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire1
+PURCHASE kind=Hire index=1 count=1 cost=255 coins=228
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire0
+PURCHASE kind=Hire index=0 count=1 cost=92 coins=136
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Upgrade0
+PURCHASE kind=Upgrade index=0 count=1 cost=100 coins=36
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Upgrade1
+PURCHASE kind=Upgrade index=1 count=1 cost=263 coins=585
+SAVE_SUCCESS revision=27 session=running coins=585 paidRB=9 supply=9
+QA_POLICY_INPUT automatic-ui-event EquipmentTab
+QA_POLICY_INPUT automatic-ui-event Upgrade5
+PURCHASE kind=Upgrade index=5 count=1 cost=354 coins=231
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire0
+PURCHASE kind=Hire index=0 count=1 cost=106 coins=125
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire0
+PURCHASE kind=Hire index=0 count=1 cost=122 coins=3
+GAME_HEARTBEAT wall=600.015 sim=598.500 td=236 coins=813 roster=20
+QA_POLICY_HEARTBEAT policy=pass wall=601.5152766 online=600.000000000002 league=2 td=237 coins=843 spent=4771
+QA_POLICY_INPUT automatic-ui-event EquipmentTab
+QA_POLICY_INPUT automatic-ui-event Upgrade4
+PURCHASE kind=Upgrade index=4 count=1 cost=365 coins=478
+SAVE_SUCCESS revision=28 session=running coins=478 paidRB=11 supply=10
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire1
+PURCHASE kind=Hire index=1 count=1 cost=301 coins=177
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Upgrade0
+PURCHASE kind=Upgrade index=0 count=1 cost=138 coins=99
+QA_POLICY_INPUT automatic-ui-event LeagueTab
+QA_POLICY_INPUT automatic-ui-event MoveLeague3
+SAVE_SUCCESS revision=29 session=running coins=939 paidRB=11 supply=10
+LEAGUE_MOVED target=3 coins=939 defenses=6
+QA_POLICY_LEAGUE league=3 online=630.199999999975 wall=631.8406919
+SAVE_SUCCESS revision=30 session=running coins=939 paidRB=11 supply=10
+GAME_HEARTBEAT wall=660.014 sim=658.350 td=279 coins=1479 roster=21
+QA_POLICY_HEARTBEAT policy=pass wall=661.6969141 online=660.049999999947 league=3 td=279 coins=1479 spent=5575
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire3
+PURCHASE kind=Hire index=3 count=1 cost=120 coins=1359
+QA_POLICY_INPUT automatic-ui-event TeamTab
+SAVE_SUCCESS revision=31 session=running coins=1359 paidRB=11 supply=10
+QA_POLICY_INPUT automatic-ui-event Hire3
+PURCHASE kind=Hire index=3 count=1 cost=140 coins=1219
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Upgrade3
+PURCHASE kind=Upgrade index=3 count=1 cost=150 coins=1069
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire3
+PURCHASE kind=Hire index=3 count=1 cost=162 coins=907
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire3
+PURCHASE kind=Hire index=3 count=1 cost=188 coins=809
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Upgrade3
+PURCHASE kind=Upgrade index=3 count=1 cost=207 coins=1592
+QA_POLICY_INPUT automatic-ui-event TeamTab
+SAVE_SUCCESS revision=32 session=running coins=1592 paidRB=11 supply=10
+QA_POLICY_INPUT automatic-ui-event Hire3
+PURCHASE kind=Hire index=3 count=1 cost=218 coins=1374
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Upgrade2
+PURCHASE kind=Upgrade index=2 count=1 cost=200 coins=1174
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire3
+PURCHASE kind=Hire index=3 count=1 cost=253 coins=921
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Upgrade3
+PURCHASE kind=Upgrade index=3 count=1 cost=286 coins=680
+GAME_HEARTBEAT wall=720.012 sim=718.300 td=319 coins=1355 roster=27
+QA_POLICY_HEARTBEAT policy=pass wall=721.7616217 online=720.049999999893 league=3 td=320 coins=1400 spent=7499
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire3
+PURCHASE kind=Hire index=3 count=1 cost=293 coins=1107
+QA_POLICY_INPUT automatic-ui-event TeamTab
+SAVE_SUCCESS revision=33 session=running coins=1107 paidRB=11 supply=10
+QA_POLICY_INPUT automatic-ui-event Hire3
+PURCHASE kind=Hire index=3 count=1 cost=340 coins=767
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Upgrade2
+PURCHASE kind=Upgrade index=2 count=1 cost=276 coins=491
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire3
+PURCHASE kind=Hire index=3 count=1 cost=394 coins=97
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Upgrade3
+PURCHASE kind=Upgrade index=3 count=1 cost=395 coins=602
+QA_POLICY_INPUT automatic-ui-event TeamTab
+SAVE_SUCCESS revision=34 session=running coins=647 paidRB=11 supply=10
+QA_POLICY_INPUT automatic-ui-event Hire3
+PURCHASE kind=Hire index=3 count=1 cost=457 coins=190
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire0
+PURCHASE kind=Hire index=0 count=1 cost=140 coins=50
+GAME_HEARTBEAT wall=780.010 sim=778.200 td=355 coins=680 roster=32
+QA_POLICY_HEARTBEAT policy=pass wall=781.8264626 online=780.049999999838 league=3 td=357 coins=770 spent=9794
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Upgrade2
+PURCHASE kind=Upgrade index=2 count=1 cost=381 coins=389
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire1
+PURCHASE kind=Hire index=1 count=1 cost=355 coins=79
+SAVE_SUCCESS revision=35 session=running coins=79 paidRB=12 supply=10
+Direct3D: detected that IDXGISwapChain::GetFrameStatistics is broken (it does not return proper timestamps). Delta time will now be calculated using cpu-side time stampling until the game window is moved.
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire3
+PURCHASE kind=Hire index=3 count=1 cost=530 coins=494
+QA_POLICY_INPUT automatic-ui-event EquipmentTab
+QA_POLICY_INPUT automatic-ui-event Upgrade4
+PURCHASE kind=Upgrade index=4 count=1 cost=482 coins=12
+SAVE_SUCCESS revision=36 session=running coins=12 paidRB=12 supply=11
+GAME_HEARTBEAT wall=840.008 sim=838.150 td=402 coins=1047 roster=34
+QA_POLICY_HEARTBEAT policy=pass wall=841.8918069 online=840.049999999784 league=3 td=402 coins=1047 spent=11542
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Upgrade3
+PURCHASE kind=Upgrade index=3 count=1 cost=545 coins=502
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Upgrade1
+PURCHASE kind=Upgrade index=1 count=1 cost=363 coins=139
+SAVE_SUCCESS revision=37 session=running coins=139 paidRB=12 supply=11
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire3
+PURCHASE kind=Hire index=3 count=1 cost=615 coins=514
+QA_POLICY_INPUT automatic-ui-event EquipmentTab
+QA_POLICY_INPUT automatic-ui-event Upgrade5
+PURCHASE kind=Upgrade index=5 count=1 cost=513 coins=1
+SAVE_SUCCESS revision=38 session=running coins=1 paidRB=12 supply=11
+GAME_HEARTBEAT wall=900.006 sim=898.100 td=447 coins=1105 roster=35
+QA_POLICY_HEARTBEAT policy=pass wall=901.9566208 online=900.049999999729 league=3 td=449 coins=1201 spent=13578
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Upgrade2
+PURCHASE kind=Upgrade index=2 count=1 cost=526 coins=675
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire1
+PURCHASE kind=Hire index=1 count=1 cost=419 coins=256
+QA_POLICY_INPUT automatic-ui-event TeamTab
+SAVE_SUCCESS revision=39 session=running coins=256 paidRB=12 supply=11
+QA_POLICY_INPUT automatic-ui-event Hire0
+PURCHASE kind=Hire index=0 count=1 cost=161 coins=95
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire3
+PURCHASE kind=Hire index=3 count=1 cost=713 coins=534
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire1
+PURCHASE kind=Hire index=1 count=1 cost=495 coins=39
+SAVE_SUCCESS revision=40 session=running coins=39 paidRB=13 supply=11
+GAME_HEARTBEAT wall=960.006 sim=958.000 td=490 coins=855 roster=39
+QA_POLICY_HEARTBEAT policy=pass wall=962.0379395 online=960.049999999675 league=3 td=491 coins=903 spent=15892
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Upgrade3
+PURCHASE kind=Upgrade index=3 count=1 cost=751 coins=248
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire0
+PURCHASE kind=Hire index=0 count=1 cost=185 coins=111
+SAVE_SUCCESS revision=41 session=running coins=111 paidRB=14 supply=11
+QA_POLICY_INPUT automatic-ui-event EquipmentTab
+QA_POLICY_INPUT automatic-ui-event Upgrade4
+PURCHASE kind=Upgrade index=4 count=1 cost=636 coins=531
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire2
+PURCHASE kind=Hire index=2 count=1 cost=500 coins=31
+SAVE_SUCCESS revision=42 session=running coins=31 paidRB=14 supply=12
+GAME_HEARTBEAT wall=1020.003 sim=1017.900 td=546 coins=1471 roster=41
+QA_POLICY_HEARTBEAT policy=pass wall=1022.136141 online=1020.04999999962 league=3 td=550 coins=1663 spent=17964
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire3
+PURCHASE kind=Hire index=3 count=1 cost=827 coins=884
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Upgrade1
+PURCHASE kind=Upgrade index=1 count=1 cost=501 coins=383
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Upgrade0
+PURCHASE kind=Upgrade index=0 count=1 cost=191 coins=192
+SAVE_SUCCESS revision=43 session=running coins=192 paidRB=14 supply=12
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Upgrade2
+PURCHASE kind=Upgrade index=2 count=1 cost=726 coins=714
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire1
+PURCHASE kind=Hire index=1 count=1 cost=584 coins=130
+SAVE_SUCCESS revision=44 session=running coins=178 paidRB=14 supply=12
+GAME_HEARTBEAT wall=1080.001 sim=1077.800 td=604 coins=1426 roster=43
+QA_POLICY_HEARTBEAT policy=pass wall=1082.2348751 online=1080.04999999957 league=3 td=605 coins=1474 spent=20793
+QA_POLICY_INPUT automatic-ui-event EquipmentTab
+QA_POLICY_INPUT automatic-ui-event Upgrade5
+PURCHASE kind=Upgrade index=5 count=1 cost=744 coins=778
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire0
+PURCHASE kind=Hire index=0 count=1 cost=213 coins=565
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire0
+PURCHASE kind=Hire index=0 count=1 cost=245 coins=320
+QA_POLICY_INPUT automatic-ui-event TeamTab
+SAVE_SUCCESS revision=45 session=running coins=320 paidRB=16 supply=12
+QA_POLICY_INPUT automatic-ui-event Upgrade0
+PURCHASE kind=Upgrade index=0 count=1 cost=263 coins=57
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire3
+PURCHASE kind=Hire index=3 count=1 cost=959 coins=628
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire0
+PURCHASE kind=Hire index=0 count=1 cost=281 coins=347
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire0
+PURCHASE kind=Hire index=0 count=1 cost=323 coins=24
+SAVE_SUCCESS revision=46 session=running coins=24 paidRB=18 supply=12
+GAME_HEARTBEAT wall=1140.016 sim=1137.750 td=662 coins=1350 roster=48
+QA_POLICY_HEARTBEAT policy=pass wall=1142.3161418 online=1140.04999999951 league=3 td=663 coins=1401 spent=23821
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Upgrade3
+PURCHASE kind=Upgrade index=3 count=1 cost=1037 coins=364
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Upgrade0
+PURCHASE kind=Upgrade index=0 count=1 cost=363 coins=52
+SAVE_SUCCESS revision=47 session=running coins=52 paidRB=18 supply=12
+QA_POLICY_INPUT automatic-ui-event EquipmentTab
+QA_POLICY_INPUT automatic-ui-event Upgrade4
+PURCHASE kind=Upgrade index=4 count=1 cost=840 coins=589
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire0
+PURCHASE kind=Hire index=0 count=1 cost=372 coins=268
+SAVE_SUCCESS revision=48 session=running coins=268 paidRB=19 supply=13
+GAME_HEARTBEAT wall=1200.014 sim=1197.650 td=721 coins=1747 roster=49
+QA_POLICY_HEARTBEAT policy=pass wall=1202.3975591 online=1200.04999999946 league=3 td=723 coins=1849 spent=26433
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire2
+PURCHASE kind=Hire index=2 count=1 cost=640 coins=1209
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire3
+PURCHASE kind=Hire index=3 count=1 cost=1112 coins=148
+SAVE_SUCCESS revision=49 session=running coins=199 paidRB=19 supply=13
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire1
+PURCHASE kind=Hire index=1 count=1 cost=688 coins=1245
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Upgrade1
+PURCHASE kind=Upgrade index=1 count=1 cost=691 coins=605
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire0
+PURCHASE kind=Hire index=0 count=1 cost=427 coins=229
+SAVE_SUCCESS revision=50 session=running coins=280 paidRB=20 supply=13
+GAME_HEARTBEAT wall=1260.012 sim=1257.550 td=794 coins=1912 roster=53
+QA_POLICY_HEARTBEAT policy=pass wall=1262.4795194 online=1260.0499999994 league=3 td=797 coins=2065 spent=29991
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Upgrade2
+PURCHASE kind=Upgrade index=2 count=1 cost=1001 coins=1064
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire1
+PURCHASE kind=Hire index=1 count=1 cost=812 coins=252
+SAVE_SUCCESS revision=51 session=running coins=303 paidRB=20 supply=13
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire3
+PURCHASE kind=Hire index=3 count=1 cost=1290 coins=900
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire2
+PURCHASE kind=Hire index=2 count=1 cost=820 coins=131
+SAVE_SUCCESS revision=52 session=running coins=131 paidRB=20 supply=13
+GAME_HEARTBEAT wall=1320.011 sim=1317.450 td=873 coins=2018 roster=56
+QA_POLICY_HEARTBEAT policy=pass wall=1322.5772254 online=1320.04999999935 league=3 td=875 coins=2120 spent=33914
+QA_POLICY_INPUT automatic-ui-event EquipmentTab
+QA_POLICY_INPUT automatic-ui-event Upgrade5
+PURCHASE kind=Upgrade index=5 count=1 cost=1079 coins=1092
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Upgrade1
+PURCHASE kind=Upgrade index=1 count=1 cost=954 coins=138
+SAVE_SUCCESS revision=53 session=running coins=192 paidRB=20 supply=13
+QA_POLICY_INPUT automatic-ui-event EquipmentTab
+QA_POLICY_INPUT automatic-ui-event Upgrade4
+PURCHASE kind=Upgrade index=4 count=1 cost=1109 coins=865
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire0
+PURCHASE kind=Hire index=0 count=1 cost=491 coins=428
+SAVE_SUCCESS revision=54 session=running coins=536 paidRB=21 supply=14
+GAME_HEARTBEAT wall=1380.009 sim=1377.350 td=951 coins=2588 roster=57
+QA_POLICY_HEARTBEAT policy=pass wall=1382.6765279 online=1380.04999999929 league=3 td=954 coins=2750 spent=37547
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Upgrade3
+PURCHASE kind=Upgrade index=3 count=1 cost=1430 coins=1374
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire1
+PURCHASE kind=Hire index=1 count=1 cost=958 coins=470
+SAVE_SUCCESS revision=55 session=running coins=524 paidRB=21 supply=14
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire3
+PURCHASE kind=Hire index=3 count=1 cost=1497 coins=1457
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Upgrade2
+PURCHASE kind=Upgrade index=2 count=1 cost=1382 coins=129
+SAVE_SUCCESS revision=56 session=running coins=129 paidRB=21 supply=14
+GAME_HEARTBEAT wall=1440.008 sim=1437.300 td=1041 coins=2181 roster=59
+QA_POLICY_HEARTBEAT policy=pass wall=1442.7578627 online=1440.04999999924 league=3 td=1044 coins=2343 spent=42814
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire3
+PURCHASE kind=Hire index=3 count=1 cost=1736 coins=607
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Upgrade0
+PURCHASE kind=Upgrade index=0 count=1 cost=501 coins=160
+SAVE_SUCCESS revision=57 session=running coins=376 paidRB=21 supply=14
+QA_POLICY_INPUT automatic-ui-event LeagueTab
+QA_POLICY_INPUT automatic-ui-event MoveLeague4
+SAVE_SUCCESS revision=58 session=running coins=2536 paidRB=21 supply=14
+LEAGUE_MOVED target=4 coins=2536 defenses=9
+QA_POLICY_LEAGUE league=4 online=1470.19999999921 wall=1473.0571673
+SAVE_SUCCESS revision=59 session=running coins=2536 paidRB=21 supply=14
+GAME_HEARTBEAT wall=1500.006 sim=1497.150 td=1115 coins=4876 roster=60
+QA_POLICY_HEARTBEAT policy=pass wall=1502.9054702 online=1500.04999999918 league=4 td=1118 coins=5146 spent=45051
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire2
+PURCHASE kind=Hire index=2 count=1 cost=1049 coins=4097
+QA_POLICY_INPUT automatic-ui-event EquipmentTab
+QA_POLICY_INPUT automatic-ui-event Upgrade4
+PURCHASE kind=Upgrade index=4 count=1 cost=1463 coins=2724
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire1
+PURCHASE kind=Hire index=1 count=1 cost=1131 coins=1683
+QA_POLICY_INPUT automatic-ui-event EquipmentTab
+QA_POLICY_INPUT automatic-ui-event Upgrade5
+PURCHASE kind=Upgrade index=5 count=1 cost=1564 coins=209
+SAVE_SUCCESS revision=60 session=running coins=304 paidRB=21 supply=15
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Upgrade3
+PURCHASE kind=Upgrade index=3 count=1 cost=1973 coins=2036
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire3
+PURCHASE kind=Hire index=3 count=1 cost=2014 coins=117
+SAVE_SUCCESS revision=61 session=running coins=402 paidRB=21 supply=15
+GAME_HEARTBEAT wall=1560.004 sim=1557.050 td=1199 coins=3632 roster=63
+QA_POLICY_HEARTBEAT policy=pass wall=1562.9708087 online=1560.04999999913 league=4 td=1202 coins=3917 spent=54245
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Upgrade1
+PURCHASE kind=Upgrade index=1 count=1 cost=1316 coins=2601
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire1
+PURCHASE kind=Hire index=1 count=1 cost=1334 coins=1267
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire0
+PURCHASE kind=Hire index=0 count=1 cost=565 coins=702
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire0
+PURCHASE kind=Hire index=0 count=1 cost=650 coins=147
+SAVE_SUCCESS revision=62 session=running coins=147 paidRB=23 supply=15
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire2
+PURCHASE kind=Hire index=2 count=1 cost=1343 coins=2794
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire3
+PURCHASE kind=Hire index=3 count=1 cost=2336 coins=458
+SAVE_SUCCESS revision=63 session=running coins=553 paidRB=23 supply=15
+GAME_HEARTBEAT wall=1620.002 sim=1617.000 td=1281 coins=3878 roster=68
+QA_POLICY_HEARTBEAT policy=pass wall=1623.0519585 online=1620.04999999907 league=4 td=1284 coins=4163 spent=61789
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Upgrade2
+PURCHASE kind=Upgrade index=2 count=1 cost=1907 coins=2256
+QA_POLICY_INPUT automatic-ui-event EquipmentTab
+QA_POLICY_INPUT automatic-ui-event Upgrade4
+PURCHASE kind=Upgrade index=4 count=1 cost=1931 coins=420
+SAVE_SUCCESS revision=64 session=running coins=420 paidRB=23 supply=16
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire1
+PURCHASE kind=Hire index=1 count=1 cost=1574 coins=3311
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire3
+PURCHASE kind=Hire index=3 count=1 cost=2709 coins=697
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Upgrade0
+PURCHASE kind=Upgrade index=0 count=1 cost=691 coins=101
+SAVE_SUCCESS revision=65 session=running coins=386 paidRB=23 supply=16
+GAME_HEARTBEAT wall=1680.001 sim=1676.900 td=1383 coins=4756 roster=70
+QA_POLICY_HEARTBEAT policy=pass wall=1683.1338732 online=1680.04999999902 league=4 td=1385 coins=4946 spent=70601
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Upgrade3
+PURCHASE kind=Upgrade index=3 count=1 cost=2723 coins=2223
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire2
+PURCHASE kind=Hire index=2 count=1 cost=1718 coins=505
+SAVE_SUCCESS revision=66 session=running coins=600 paidRB=23 supply=16
+QA_POLICY_INPUT automatic-ui-event EquipmentTab
+QA_POLICY_INPUT automatic-ui-event Upgrade5
+PURCHASE kind=Upgrade index=5 count=1 cost=2267 coins=2988
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Upgrade1
+PURCHASE kind=Upgrade index=1 count=1 cost=1816 coins=1172
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire0
+PURCHASE kind=Hire index=0 count=1 cost=747 coins=425
+SAVE_SUCCESS revision=67 session=running coins=625 paidRB=24 supply=16
+GAME_HEARTBEAT wall=1740.015 sim=1736.850 td=1478 coins=4725 roster=72
+QA_POLICY_HEARTBEAT policy=pass wall=1743.2153289 online=1740.04999999897 league=4 td=1485 coins=5425 spent=79872
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire1
+PURCHASE kind=Hire index=1 count=1 cost=1858 coins=3567
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire3
+PURCHASE kind=Hire index=3 count=1 cost=3143 coins=424
+SAVE_SUCCESS revision=68 session=running coins=824 paidRB=24 supply=16
+QA_POLICY_INPUT automatic-ui-event EquipmentTab
+QA_POLICY_INPUT automatic-ui-event Upgrade4
+PURCHASE kind=Upgrade index=4 count=1 cost=2549 coins=3375
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Upgrade2
+PURCHASE kind=Upgrade index=2 count=1 cost=2631 coins=844
+SAVE_SUCCESS revision=69 session=running coins=1244 paidRB=24 supply=17
+GAME_HEARTBEAT wall=1800.014 sim=1796.750 td=1588 coins=5544 roster=74
+QA_POLICY_HEARTBEAT policy=pass wall=1803.2974019 online=1800.04999999891 league=4 td=1594 coins=6144 spent=90053
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire3
+PURCHASE kind=Hire index=3 count=1 cost=3646 coins=2498
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire1
+PURCHASE kind=Hire index=1 count=1 cost=2192 coins=306
+SAVE_SUCCESS revision=70 session=running coins=906 paidRB=24 supply=17
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire2
+PURCHASE kind=Hire index=2 count=1 cost=2200 coins=3406
+QA_POLICY_INPUT automatic-ui-event EquipmentTab
+QA_POLICY_INPUT automatic-ui-event Upgrade5
+PURCHASE kind=Upgrade index=5 count=1 cost=3287 coins=219
+SAVE_SUCCESS revision=71 session=running coins=954 paidRB=24 supply=17
+GAME_HEARTBEAT wall=1860.012 sim=1856.700 td=1706 coins=6309 roster=77
+QA_POLICY_HEARTBEAT policy=pass wall=1863.3622123 online=1860.04999999886 league=4 td=1714 coins=7149 spent=101378
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Upgrade3
+PURCHASE kind=Upgrade index=3 count=1 cost=3758 coins=3391
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Upgrade1
+PURCHASE kind=Upgrade index=1 count=1 cost=2505 coins=991
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire0
+PURCHASE kind=Hire index=0 count=1 cost=859 coins=132
+SAVE_SUCCESS revision=72 session=running coins=342 paidRB=25 supply=17
+QA_POLICY_INPUT automatic-ui-event EquipmentTab
+QA_POLICY_INPUT automatic-ui-event Upgrade4
+PURCHASE kind=Upgrade index=4 count=1 cost=3365 coins=3277
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire1
+PURCHASE kind=Hire index=1 count=1 cost=2586 coins=796
+SAVE_SUCCESS revision=73 session=running coins=1426 paidRB=25 supply=18
+GAME_HEARTBEAT wall=1920.010 sim=1916.600 td=1845 coins=7831 roster=79
+QA_POLICY_HEARTBEAT policy=pass wall=1923.4442379 online=1920.0499999988 league=4 td=1853 coins=8671 spent=114451
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire3
+PURCHASE kind=Hire index=3 count=1 cost=4229 coins=4442
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Upgrade2
+PURCHASE kind=Upgrade index=2 count=1 cost=3631 coins=811
+SAVE_SUCCESS revision=74 session=running coins=1021 paidRB=25 supply=18
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire2
+PURCHASE kind=Hire index=2 count=1 cost=2815 coins=4821
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Upgrade0
+PURCHASE kind=Upgrade index=0 count=1 cost=954 coins=3867
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire0
+PURCHASE kind=Hire index=0 count=1 cost=988 coins=2984
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire1
+PURCHASE kind=Hire index=1 count=1 cost=3052 coins=37
+SAVE_SUCCESS revision=75 session=running coins=247 paidRB=26 supply=18
+GAME_HEARTBEAT wall=1980.008 sim=1976.500 td=1981 coins=6442 roster=83
+QA_POLICY_HEARTBEAT policy=pass wall=1983.5417357 online=1980.04999999875 league=4 td=1990 coins=7387 spent=130120
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire3
+PURCHASE kind=Hire index=3 count=1 cost=4905 coins=2482
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire0
+PURCHASE kind=Hire index=0 count=1 cost=1136 coins=1451
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire0
+PURCHASE kind=Hire index=0 count=1 cost=1307 coins=249
+SAVE_SUCCESS revision=76 session=running coins=669 paidRB=28 supply=18
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Upgrade3
+PURCHASE kind=Upgrade index=3 count=1 cost=5186 coins=2518
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Upgrade0
+PURCHASE kind=Upgrade index=0 count=1 cost=1316 coins=1307
+SAVE_SUCCESS revision=77 session=running coins=2147 paidRB=28 supply=18
+GAME_HEARTBEAT wall=2040.007 sim=2036.450 td=2137 coins=8972 roster=86
+QA_POLICY_HEARTBEAT policy=pass wall=2043.6066202 online=2040.04999999869 league=4 td=2145 coins=9812 spent=143970
+QA_POLICY_INPUT automatic-ui-event EquipmentTab
+QA_POLICY_INPUT automatic-ui-event Upgrade4
+PURCHASE kind=Upgrade index=4 count=1 cost=4441 coins=5371
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Upgrade1
+PURCHASE kind=Upgrade index=1 count=1 cost=3457 coins=2019
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire0
+PURCHASE kind=Hire index=0 count=1 cost=1502 coins=622
+SAVE_SUCCESS revision=78 session=running coins=1462 paidRB=29 supply=19
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire3
+PURCHASE kind=Hire index=3 count=1 cost=5690 coins=3962
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire1
+PURCHASE kind=Hire index=1 count=1 cost=3601 coins=361
+SAVE_SUCCESS revision=79 session=running coins=1201 paidRB=29 supply=19
+GAME_HEARTBEAT wall=2100.006 sim=2096.350 td=2304 coins=7816 roster=89
+QA_POLICY_HEARTBEAT policy=pass wall=2103.6883093 online=2100.04999999887 league=4 td=2311 coins=8551 spent=162661
+QA_POLICY_INPUT automatic-ui-event EquipmentTab
+QA_POLICY_INPUT automatic-ui-event Upgrade5
+PURCHASE kind=Upgrade index=5 count=1 cost=4766 coins=3890
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire2
+PURCHASE kind=Hire index=2 count=1 cost=3603 coins=507
+SAVE_SUCCESS revision=80 session=running coins=837 paidRB=29 supply=19
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Upgrade2
+PURCHASE kind=Upgrade index=2 count=1 cost=5010 coins=4737
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire1
+PURCHASE kind=Hire index=1 count=1 cost=4249 coins=598
+SAVE_SUCCESS revision=81 session=running coins=1148 paidRB=29 supply=19
+GAME_HEARTBEAT wall=2160.003 sim=2156.300 td=2484 coins=9948 roster=91
+QA_POLICY_HEARTBEAT policy=pass wall=2163.7532094 online=2160.04999999909 league=4 td=2498 coins=11488 spent=180289
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire3
+PURCHASE kind=Hire index=3 count=1 cost=6601 coins=4887
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire2
+PURCHASE kind=Hire index=2 count=1 cost=4612 coins=385
+SAVE_SUCCESS revision=82 session=running coins=935 paidRB=29 supply=19
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Upgrade3
+PURCHASE kind=Upgrade index=3 count=1 cost=7156 coins=3129
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire0
+PURCHASE kind=Hire index=0 count=1 cost=1728 coins=1731
+SAVE_SUCCESS revision=83 session=running coins=2061 paidRB=30 supply=19
+GAME_HEARTBEAT wall=2220.002 sim=2216.200 td=2663 coins=9541 roster=94
+QA_POLICY_HEARTBEAT policy=pass wall=2223.8350512 online=2220.04999999931 league=4 td=2671 coins=10421 spent=200386
+QA_POLICY_INPUT automatic-ui-event EquipmentTab
+QA_POLICY_INPUT automatic-ui-event Upgrade4
+PURCHASE kind=Upgrade index=4 count=1 cost=5862 coins=4559
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Upgrade0
+PURCHASE kind=Upgrade index=0 count=1 cost=1816 coins=2963
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire0
+PURCHASE kind=Hire index=0 count=1 cost=1987 coins=1196
+SAVE_SUCCESS revision=84 session=running coins=2076 paidRB=31 supply=20
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire3
+PURCHASE kind=Hire index=3 count=1 cost=7657 coins=4759
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Upgrade1
+PURCHASE kind=Upgrade index=1 count=1 cost=4771 coins=98
+SAVE_SUCCESS revision=85 session=running coins=978 paidRB=31 supply=20
+GAME_HEARTBEAT wall=2280.000 sim=2276.100 td=2869 coins=10108 roster=96
+QA_POLICY_HEARTBEAT policy=pass wall=2283.9164788 online=2280.04999999953 league=4 td=2878 coins=11098 spent=222479
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire1
+PURCHASE kind=Hire index=1 count=1 cost=5014 coins=6304
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire2
+PURCHASE kind=Hire index=2 count=1 cost=5903 coins=511
+SAVE_SUCCESS revision=86 session=running coins=1391 paidRB=31 supply=20
+QA_POLICY_INPUT automatic-ui-event EquipmentTab
+QA_POLICY_INPUT automatic-ui-event Upgrade5
+PURCHASE kind=Upgrade index=5 count=1 cost=6911 coins=4490
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire0
+PURCHASE kind=Hire index=0 count=1 cost=2285 coins=2320
+SAVE_SUCCESS revision=87 session=running coins=2665 paidRB=32 supply=20
+GAME_HEARTBEAT wall=2340.015 sim=2336.050 td=3064 coins=11865 roster=99
+QA_POLICY_HEARTBEAT policy=pass wall=2343.9984054 online=2340.04999999975 league=4 td=3077 coins=13360 spent=242592
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Upgrade2
+PURCHASE kind=Upgrade index=2 count=1 cost=6914 coins=6446
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire1
+PURCHASE kind=Hire index=1 count=1 cost=5916 coins=645
+SAVE_SUCCESS revision=88 session=running coins=1335 paidRB=32 supply=20
+QA_POLICY_INPUT automatic-ui-event LeagueTab
+QA_POLICY_INPUT automatic-ui-event MoveLeague5
+SAVE_SUCCESS revision=89 session=running coins=12950 paidRB=32 supply=20
+LEAGUE_MOVED target=5 coins=12950 defenses=12
+QA_POLICY_LEAGUE league=5 online=2370.19999999986 wall=2374.2831515
+SAVE_SUCCESS revision=90 session=running coins=12950 paidRB=32 supply=20
+GAME_HEARTBEAT wall=2400.014 sim=2395.900 td=3250 coins=24910 roster=100
+QA_POLICY_HEARTBEAT policy=pass wall=2404.1297252 online=2400.04999999997 league=5 td=3261 coins=26934 spent=255422
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire3
+PURCHASE kind=Hire index=3 count=1 cost=8882 coins=18236
+QA_POLICY_INPUT automatic-ui-event EquipmentTab
+QA_POLICY_INPUT automatic-ui-event Upgrade4
+PURCHASE kind=Upgrade index=4 count=1 cost=7738 coins=10498
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Upgrade3
+PURCHASE kind=Upgrade index=3 count=1 cost=9875 coins=991
+SAVE_SUCCESS revision=91 session=running coins=2647 paidRB=32 supply=21
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire3
+PURCHASE kind=Hire index=3 count=1 cost=10302 coins=10193
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Upgrade1
+PURCHASE kind=Upgrade index=1 count=1 cost=6584 coins=3977
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Upgrade0
+PURCHASE kind=Upgrade index=0 count=1 cost=2505 coins=1656
+SAVE_SUCCESS revision=92 session=running coins=2208 paidRB=32 supply=21
+GAME_HEARTBEAT wall=2460.012 sim=2455.850 td=3462 coins=18032 roster=102
+QA_POLICY_HEARTBEAT policy=pass wall=2464.1455561 online=2460.00000000018 league=5 td=3480 coins=21344 spent=301308
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire1
+PURCHASE kind=Hire index=1 count=1 cost=6981 coins=14363
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Upgrade2
+PURCHASE kind=Upgrade index=2 count=1 cost=9541 coins=5006
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire0
+PURCHASE kind=Hire index=0 count=1 cost=2627 coins=2563
+SAVE_SUCCESS revision=93 session=running coins=3483 paidRB=33 supply=21
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire3
+PURCHASE kind=Hire index=3 count=1 cost=11951 coins=11220
+QA_POLICY_INPUT automatic-ui-event EquipmentTab
+QA_POLICY_INPUT automatic-ui-event Upgrade5
+PURCHASE kind=Upgrade index=5 count=1 cost=10021 coins=1383
+SAVE_SUCCESS revision=94 session=running coins=3687 paidRB=33 supply=21
+GAME_HEARTBEAT wall=2520.010 sim=2515.750 td=3694 coins=20391 roster=105
+QA_POLICY_HEARTBEAT policy=pass wall=2524.2262508 online=2520.0000000004 league=5 td=3710 coins=23463 spent=342429
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire2
+PURCHASE kind=Hire index=2 count=1 cost=7556 coins=15907
+QA_POLICY_INPUT automatic-ui-event EquipmentTab
+QA_POLICY_INPUT automatic-ui-event Upgrade4
+PURCHASE kind=Upgrade index=4 count=1 cost=10214 coins=5885
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire0
+PURCHASE kind=Hire index=0 count=1 cost=3021 coins=2864
+SAVE_SUCCESS revision=95 session=running coins=4400 paidRB=34 supply=22
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Upgrade3
+PURCHASE kind=Upgrade index=3 count=1 cost=13627 coins=12277
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire1
+PURCHASE kind=Hire index=1 count=1 cost=8238 coins=4423
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Upgrade0
+PURCHASE kind=Upgrade index=0 count=1 cost=3457 coins=1158
+SAVE_SUCCESS revision=96 session=running coins=3078 paidRB=34 supply=22
+GAME_HEARTBEAT wall=2580.008 sim=2575.650 td=3934 coins=20358 roster=108
+QA_POLICY_HEARTBEAT policy=pass wall=2584.3245131 online=2580.00000000062 league=5 td=3953 coins=24006 spent=388542
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire3
+PURCHASE kind=Hire index=3 count=1 cost=13863 coins=10143
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Upgrade1
+PURCHASE kind=Upgrade index=1 count=1 cost=9085 coins=1826
+SAVE_SUCCESS revision=97 session=running coins=2594 paidRB=34 supply=22
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire3
+PURCHASE kind=Hire index=3 count=1 cost=16081 coins=7825
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire0
+PURCHASE kind=Hire index=0 count=1 cost=3475 coins=4542
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire0
+PURCHASE kind=Hire index=0 count=1 cost=3996 coins=1122
+SAVE_SUCCESS revision=98 session=running coins=3042 paidRB=36 supply=22
+GAME_HEARTBEAT wall=2640.006 sim=2635.600 td=4183 coins=21666 roster=112
+QA_POLICY_HEARTBEAT policy=pass wall=2644.4062693 online=2640.00000000084 league=5 td=4202 coins=25314 spent=435042
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire2
+PURCHASE kind=Hire index=2 count=1 cost=9672 coins=16026
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire1
+PURCHASE kind=Hire index=1 count=1 cost=9721 coins=6689
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire0
+PURCHASE kind=Hire index=0 count=1 cost=4595 coins=2286
+SAVE_SUCCESS revision=99 session=running coins=3630 paidRB=37 supply=22
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Upgrade2
+PURCHASE kind=Upgrade index=2 count=1 cost=13167 coins=12735
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire1
+PURCHASE kind=Hire index=1 count=1 cost=11470 coins=1649
+SAVE_SUCCESS revision=100 session=running coins=3377 paidRB=37 supply=22
+GAME_HEARTBEAT wall=2700.004 sim=2695.500 td=4443 coins=22961 roster=116
+QA_POLICY_HEARTBEAT policy=pass wall=2704.5050735 online=2700.00000000106 league=5 td=4462 coins=26609 spent=483667
+QA_POLICY_INPUT automatic-ui-event EquipmentTab
+QA_POLICY_INPUT automatic-ui-event Upgrade4
+PURCHASE kind=Upgrade index=4 count=1 cost=13482 coins=13319
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire2
+PURCHASE kind=Hire index=2 count=1 cost=12380 coins=1323
+SAVE_SUCCESS revision=101 session=running coins=2283 paidRB=37 supply=23
+QA_POLICY_INPUT automatic-ui-event EquipmentTab
+QA_POLICY_INPUT automatic-ui-event Upgrade5
+PURCHASE kind=Upgrade index=5 count=1 cost=14530 coins=14633
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Upgrade1
+PURCHASE kind=Upgrade index=1 count=1 cost=12537 coins=2296
+SAVE_SUCCESS revision=102 session=running coins=4496 paidRB=37 supply=23
+GAME_HEARTBEAT wall=2760.003 sim=2755.400 td=4734 coins=26896 roster=117
+QA_POLICY_HEARTBEAT policy=pass wall=2764.5865196 online=2760.00000000128 league=5 td=4757 coins=31496 spent=536596
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire3
+PURCHASE kind=Hire index=3 count=1 cost=18654 coins=13042
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Upgrade0
+PURCHASE kind=Upgrade index=0 count=1 cost=4771 coins=8671
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire0
+PURCHASE kind=Hire index=0 count=1 cost=5284 coins=3787
+SAVE_SUCCESS revision=103 session=running coins=5787 paidRB=38 supply=23
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Upgrade3
+PURCHASE kind=Upgrade index=3 count=1 cost=18806 coins=14381
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire1
+PURCHASE kind=Hire index=1 count=1 cost=13535 coins=1246
+SAVE_SUCCESS revision=104 session=running coins=3646 paidRB=38 supply=23
+GAME_HEARTBEAT wall=2820.001 sim=2815.300 td=5041 coins=27246 roster=120
+QA_POLICY_HEARTBEAT policy=pass wall=2824.684605 online=2820.00000000149 league=5 td=5067 coins=32446 spent=597646
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire3
+PURCHASE kind=Hire index=3 count=1 cost=21638 coins=10808
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire0
+PURCHASE kind=Hire index=0 count=1 cost=6077 coins=5331
+SAVE_SUCCESS revision=105 session=running coins=8131 paidRB=39 supply=23
+QA_POLICY_INPUT automatic-ui-event EquipmentTab
+QA_POLICY_INPUT automatic-ui-event Upgrade4
+PURCHASE kind=Upgrade index=4 count=1 cost=17796 coins=17535
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire2
+PURCHASE kind=Hire index=2 count=1 cost=15846 coins=2089
+SAVE_SUCCESS revision=106 session=running coins=4289 paidRB=39 supply=24
+GAME_HEARTBEAT wall=2880.016 sim=2875.200 td=5371 coins=31889 roster=123
+QA_POLICY_HEARTBEAT policy=pass wall=2884.7826193 online=2880.00000000171 league=5 td=5397 coins=37089 spent=659003
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Upgrade2
+PURCHASE kind=Upgrade index=2 count=1 cost=18170 coins=19319
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire1
+PURCHASE kind=Hire index=1 count=1 cost=15971 coins=3348
+SAVE_SUCCESS revision=107 session=running coins=5948 paidRB=39 supply=24
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire3
+PURCHASE kind=Hire index=3 count=1 cost=25100 coins=11448
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Upgrade0
+PURCHASE kind=Upgrade index=0 count=1 cost=6584 coins=5464
+SAVE_SUCCESS revision=108 session=running coins=7064 paidRB=39 supply=24
+GAME_HEARTBEAT wall=2940.014 sim=2935.150 td=5716 coins=35064 roster=125
+QA_POLICY_HEARTBEAT policy=pass wall=2944.8644544 online=2940.00000000193 league=5 td=5740 coins=39864 spent=724828
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Upgrade3
+PURCHASE kind=Upgrade index=3 count=1 cost=25952 coins=13912
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire0
+PURCHASE kind=Hire index=0 count=1 cost=6988 coins=7124
+SAVE_SUCCESS revision=109 session=running coins=9524 paidRB=40 supply=24
+QA_POLICY_INPUT automatic-ui-event EquipmentTab
+QA_POLICY_INPUT automatic-ui-event Upgrade5
+PURCHASE kind=Upgrade index=5 count=1 cost=21068 coins=20256
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Upgrade1
+PURCHASE kind=Upgrade index=1 count=1 cost=17301 coins=3371
+SAVE_SUCCESS revision=110 session=running coins=5659 paidRB=40 supply=24
+GAME_HEARTBEAT wall=3000.013 sim=2995.050 td=6059 coins=33531 roster=126
+QA_POLICY_HEARTBEAT policy=pass wall=3004.9627901 online=3000.00000000215 league=5 td=6086 coins=39147 spent=796137
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire3
+PURCHASE kind=Hire index=3 count=1 cost=29116 coins=10031
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire0
+PURCHASE kind=Hire index=0 count=1 cost=8036 coins=2411
+SAVE_SUCCESS revision=111 session=running coins=5947 paidRB=41 supply=24
+QA_POLICY_INPUT automatic-ui-event EquipmentTab
+QA_POLICY_INPUT automatic-ui-event Upgrade4
+PURCHASE kind=Upgrade index=4 count=1 cost=23491 coins=15528
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Upgrade0
+PURCHASE kind=Upgrade index=0 count=1 cost=9085 coins=6443
+SAVE_SUCCESS revision=112 session=running coins=9355 paidRB=41 supply=25
+GAME_HEARTBEAT wall=3060.011 sim=3054.950 td=6425 coins=39931 roster=128
+QA_POLICY_HEARTBEAT policy=pass wall=3065.0612678 online=3060.00000000237 league=5 td=6459 coins=47003 spent=865865
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Upgrade2
+PURCHASE kind=Upgrade index=2 count=1 cost=25074 coins=22345
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire1
+PURCHASE kind=Hire index=1 count=1 cost=18846 coins=3915
+SAVE_SUCCESS revision=113 session=running coins=6411 paidRB=41 supply=25
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire3
+PURCHASE kind=Hire index=3 count=1 cost=33775 coins=9452
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire0
+PURCHASE kind=Hire index=0 count=1 cost=9242 coins=626
+SAVE_SUCCESS revision=114 session=running coins=3954 paidRB=42 supply=25
+GAME_HEARTBEAT wall=3120.009 sim=3114.850 td=6827 coins=36610 roster=131
+QA_POLICY_HEARTBEAT policy=pass wall=3125.1430098 online=3120.00000000258 league=5 td=6859 coins=43266 spent=952802
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire2
+PURCHASE kind=Hire index=2 count=1 cost=20283 coins=23399
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire1
+PURCHASE kind=Hire index=1 count=1 cost=22238 coins=1577
+SAVE_SUCCESS revision=115 session=running coins=4905 paidRB=42 supply=25
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Upgrade3
+PURCHASE kind=Upgrade index=3 count=1 cost=35813 coins=9028
+SAVE_SUCCESS revision=116 session=running coins=12772 paidRB=42 supply=25
+GAME_HEARTBEAT wall=3180.008 sim=3174.750 td=7242 coins=44596 roster=133
+QA_POLICY_HEARTBEAT policy=pass wall=3185.2420908 online=3180.0000000028 league=5 td=7281 coins=52708 spent=1031136
+QA_POLICY_INPUT automatic-ui-event EquipmentTab
+QA_POLICY_INPUT automatic-ui-event Upgrade5
+PURCHASE kind=Upgrade index=5 count=1 cost=30548 coins=22368
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire0
+PURCHASE kind=Hire index=0 count=1 cost=10628 coins=12172
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire0
+PURCHASE kind=Hire index=0 count=1 cost=12222 coins=166
+SAVE_SUCCESS revision=117 session=running coins=3190 paidRB=44 supply=25
+QA_POLICY_INPUT automatic-ui-event EquipmentTab
+QA_POLICY_INPUT automatic-ui-event Upgrade4
+PURCHASE kind=Upgrade index=4 count=1 cost=31008 coins=12574
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Upgrade0
+PURCHASE kind=Upgrade index=0 count=1 cost=12537 coins=685
+SAVE_SUCCESS revision=118 session=running coins=4573 paidRB=44 supply=26
+GAME_HEARTBEAT wall=3240.006 sim=3234.650 td=7678 coins=41509 roster=135
+QA_POLICY_HEARTBEAT policy=pass wall=3245.3394262 online=3240.00000000302 league=5 td=7720 coins=50581 spent=1128079
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire3
+PURCHASE kind=Hire index=3 count=1 cost=39179 coins=11834
+SAVE_SUCCESS revision=119 session=running coins=15290 paidRB=44 supply=26
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Upgrade1
+PURCHASE kind=Upgrade index=1 count=1 cost=23876 coins=40014
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Upgrade2
+PURCHASE kind=Upgrade index=2 count=1 cost=34602 coins=5628
+SAVE_SUCCESS revision=120 session=running coins=9732 paidRB=44 supply=26
+GAME_HEARTBEAT wall=3300.004 sim=3294.550 td=8164 coins=48828 roster=136
+QA_POLICY_HEARTBEAT policy=pass wall=3305.4377711 online=3300.00000000324 league=5 td=8204 coins=57468 spent=1225736
+QA_POLICY_INPUT automatic-ui-event LeagueTab
+QA_POLICY_INPUT automatic-ui-event MoveLeague6
+SAVE_SUCCESS revision=121 session=running coins=57900 paidRB=44 supply=26
+LEAGUE_MOVED target=6 coins=57900 defenses=18
+QA_POLICY_LEAGUE league=6 online=3300.15000000324 wall=3305.6816784
+SAVE_SUCCESS revision=122 session=running coins=57900 paidRB=44 supply=26
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire2
+PURCHASE kind=Hire index=2 count=1 cost=25962 coins=90906
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire1
+PURCHASE kind=Hire index=1 count=1 cost=26240 coins=65314
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire3
+PURCHASE kind=Hire index=3 count=1 cost=45447 coins=20839
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire0
+PURCHASE kind=Hire index=0 count=1 cost=14055 coins=7756
+SAVE_SUCCESS revision=123 session=running coins=10024 paidRB=45 supply=26
+GAME_HEARTBEAT wall=3360.003 sim=3354.450 td=8545 coins=56032 roster=140
+QA_POLICY_HEARTBEAT policy=pass wall=3365.5525842 online=3360.00000000346 league=6 td=8581 coins=67696 spent=1337440
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Upgrade3
+PURCHASE kind=Upgrade index=3 count=1 cost=49422 coins=18274
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire0
+PURCHASE kind=Hire index=0 count=1 cost=16164 coins=2434
+SAVE_SUCCESS revision=124 session=running coins=7942 paidRB=46 supply=26
+QA_POLICY_INPUT automatic-ui-event EquipmentTab
+QA_POLICY_INPUT automatic-ui-event Upgrade4
+PURCHASE kind=Upgrade index=4 count=1 cost=40931 coins=32783
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire1
+PURCHASE kind=Hire index=1 count=1 cost=30963 coins=3116
+SAVE_SUCCESS revision=125 session=running coins=8300 paidRB=46 supply=27
+GAME_HEARTBEAT wall=3420.001 sim=3414.350 td=8990 coins=62732 roster=142
+QA_POLICY_HEARTBEAT policy=pass wall=3425.6507769 online=3420.00000000368 league=6 td=9038 coins=78284 spent=1474920
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire3
+PURCHASE kind=Hire index=3 count=1 cost=52718 coins=26214
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Upgrade0
+PURCHASE kind=Upgrade index=0 count=1 cost=17301 coins=9561
+SAVE_SUCCESS revision=126 session=running coins=14421 paidRB=46 supply=27
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Upgrade1
+PURCHASE kind=Upgrade index=1 count=1 cost=32948 coins=54049
+QA_POLICY_INPUT automatic-ui-event EquipmentTab
+QA_POLICY_INPUT automatic-ui-event Upgrade5
+PURCHASE kind=Upgrade index=5 count=1 cost=44295 coins=10726
+SAVE_SUCCESS revision=127 session=running coins=17446 paidRB=46 supply=27
+GAME_HEARTBEAT wall=3480.016 sim=3474.250 td=9484 coins=77926 roster=143
+QA_POLICY_HEARTBEAT policy=pass wall=3485.7491297 online=3480.00000000389 league=6 td=9526 coins=92038 spent=1622182
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire2
+PURCHASE kind=Hire index=2 count=1 cost=33231 coins=59143
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Upgrade2
+PURCHASE kind=Upgrade index=2 count=1 cost=47751 coins=12736
+SAVE_SUCCESS revision=128 session=running coins=19456 paidRB=46 supply=27
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire1
+PURCHASE kind=Hire index=1 count=1 cost=36537 coins=62551
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire3
+PURCHASE kind=Hire index=3 count=1 cost=61153 coins=2406
+SAVE_SUCCESS revision=129 session=running coins=8118 paidRB=46 supply=27
+GAME_HEARTBEAT wall=3540.015 sim=3534.150 td=9988 coins=68598 roster=146
+QA_POLICY_HEARTBEAT policy=pass wall=3545.8307493 online=3540.00000000411 league=6 td=10037 coins=85062 spent=1800854
+QA_POLICY_INPUT automatic-ui-event EquipmentTab
+QA_POLICY_INPUT automatic-ui-event Upgrade4
+PURCHASE kind=Upgrade index=4 count=1 cost=54028 coins=32042
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire0
+PURCHASE kind=Hire index=0 count=1 cost=18588 coins=15134
+SAVE_SUCCESS revision=130 session=running coins=17822 paidRB=47 supply=28
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Upgrade3
+PURCHASE kind=Upgrade index=3 count=1 cost=68202 coins=37652
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire0
+PURCHASE kind=Hire index=0 count=1 cost=21376 coins=16948
+SAVE_SUCCESS revision=131 session=running coins=22996 paidRB=48 supply=28
+GAME_HEARTBEAT wall=3600.013 sim=3594.100 td=10544 coins=93220 roster=148
+QA_POLICY_HEARTBEAT policy=pass wall=3605.9131602 online=3600.00000000433 league=6 td=10591 coins=109012 spent=1963048
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire2
+PURCHASE kind=Hire index=2 count=1 cost=42536 coins=67148
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire1
+PURCHASE kind=Hire index=1 count=1 cost=43113 coins=25715
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Upgrade0
+PURCHASE kind=Upgrade index=0 count=1 cost=23876 coins=2847
+SAVE_SUCCESS revision=132 session=running coins=10239 paidRB=48 supply=28
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire3
+PURCHASE kind=Hire index=3 count=1 cost=70938 coins=24981
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire0
+PURCHASE kind=Hire index=0 count=1 cost=24583 coins=2414
+SAVE_SUCCESS revision=133 session=running coins=9470 paidRB=49 supply=28
+GAME_HEARTBEAT wall=3660.012 sim=3654.000 td=11107 coins=77342 roster=152
+QA_POLICY_HEARTBEAT policy=pass wall=3666.0110675 online=3660.00000000455 league=6 td=11171 coins=98846 spent=2168094
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Upgrade1
+PURCHASE kind=Upgrade index=1 count=1 cost=45468 coins=53714
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire1
+PURCHASE kind=Hire index=1 count=1 cost=50874 coins=3512
+SAVE_SUCCESS revision=134 session=running coins=9896 paidRB=49 supply=28
+QA_POLICY_INPUT automatic-ui-event EquipmentTab
+QA_POLICY_INPUT automatic-ui-event Upgrade5
+PURCHASE kind=Upgrade index=5 count=1 cost=64227 coins=35717
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire0
+PURCHASE kind=Hire index=0 count=1 cost=28270 coins=8839
+SAVE_SUCCESS revision=135 session=running coins=18235 paidRB=50 supply=28
+GAME_HEARTBEAT wall=3720.009 sim=3713.900 td=11680 coins=83659 roster=154
+QA_POLICY_HEARTBEAT policy=pass wall=3726.0924353 online=3720.00000000477 league=6 td=11736 coins=103147 spent=2356933
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire3
+PURCHASE kind=Hire index=3 count=1 cost=82288 coins=21555
+SAVE_SUCCESS revision=136 session=running coins=30951 paidRB=50 supply=28
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Upgrade2
+PURCHASE kind=Upgrade index=2 count=1 cost=65896 coins=60407
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire2
+PURCHASE kind=Hire index=2 count=1 cost=54446 coins=8049
+SAVE_SUCCESS revision=137 session=running coins=13965 paidRB=50 supply=28
+GAME_HEARTBEAT wall=3780.008 sim=3773.800 td=12259 coins=82521 roster=156
+QA_POLICY_HEARTBEAT policy=pass wall=3786.1757726 online=3780.00000000499 league=6 td=12324 coins=105141 spent=2559563
+QA_POLICY_INPUT automatic-ui-event EquipmentTab
+QA_POLICY_INPUT automatic-ui-event Upgrade4
+PURCHASE kind=Upgrade index=4 count=1 cost=71317 coins=34520
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire0
+PURCHASE kind=Hire index=0 count=1 cost=32510 coins=2706
+SAVE_SUCCESS revision=138 session=running coins=10014 paidRB=51 supply=29
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Upgrade3
+PURCHASE kind=Upgrade index=3 count=1 cost=94119 coins=20991
+SAVE_SUCCESS revision=139 session=running coins=31431 paidRB=51 supply=29
+GAME_HEARTBEAT wall=3840.006 sim=3833.700 td=12905 coins=109383 roster=157
+QA_POLICY_HEARTBEAT policy=pass wall=3846.272358 online=3840.0000000052 league=6 td=12980 coins=135483 spent=2757509
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire3
+PURCHASE kind=Hire index=3 count=1 cost=95454 coins=40377
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Upgrade0
+PURCHASE kind=Upgrade index=0 count=1 cost=32948 coins=8821
+SAVE_SUCCESS revision=140 session=running coins=16477 paidRB=51 supply=29
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Upgrade1
+PURCHASE kind=Upgrade index=1 count=1 cost=62746 coins=64047
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire0
+PURCHASE kind=Hire index=0 count=1 cost=37387 coins=28052
+SAVE_SUCCESS revision=141 session=running coins=37100 paidRB=52 supply=29
+GAME_HEARTBEAT wall=3900.004 sim=3893.650 td=13585 coins=117488 roster=159
+QA_POLICY_HEARTBEAT policy=pass wall=3906.3540185 online=3900.00000000542 league=6 td=13660 coins=143588 spent=2986044
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire3
+PURCHASE kind=Hire index=3 count=1 cost=110726 coins=33210
+SAVE_SUCCESS revision=142 session=running coins=44346 paidRB=52 supply=29
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Upgrade2
+PURCHASE kind=Upgrade index=2 count=1 cost=90936 coins=59898
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire0
+PURCHASE kind=Hire index=0 count=1 cost=42995 coins=19339
+SAVE_SUCCESS revision=143 session=running coins=26299 paidRB=53 supply=29
+GAME_HEARTBEAT wall=3960.002 sim=3953.550 td=14255 coins=105991 roster=161
+QA_POLICY_HEARTBEAT policy=pass wall=3966.4355196 online=3960.00000000564 league=6 td=14320 coins=128611 spent=3230701
+QA_POLICY_INPUT automatic-ui-event EquipmentTab
+QA_POLICY_INPUT automatic-ui-event Upgrade5
+PURCHASE kind=Upgrade index=5 count=1 cost=93129 coins=36526
+SAVE_SUCCESS revision=144 session=running coins=48766 paidRB=53 supply=29
+QA_POLICY_INPUT automatic-ui-event EquipmentTab
+QA_POLICY_INPUT automatic-ui-event Upgrade4
+PURCHASE kind=Upgrade index=4 count=1 cost=94139 coins=65507
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Upgrade0
+PURCHASE kind=Upgrade index=0 count=1 cost=45468 coins=21119
+SAVE_SUCCESS revision=145 session=running coins=33359 paidRB=53 supply=30
+GAME_HEARTBEAT wall=4020.001 sim=4013.450 td=14963 coins=127319 roster=161
+QA_POLICY_HEARTBEAT policy=pass wall=4026.53429 online=4020.00000000586 league=6 td=15046 coins=157199 spent=3463437
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire3
+PURCHASE kind=Hire index=3 count=1 cost=128442 coins=29477
+SAVE_SUCCESS revision=146 session=running coins=41357 paidRB=53 supply=30
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Upgrade3
+PURCHASE kind=Upgrade index=3 count=1 cost=129883 coins=36754
+SAVE_SUCCESS revision=147 session=running coins=48274 paidRB=53 supply=30
+GAME_HEARTBEAT wall=4080.016 sim=4073.400 td=15723 coins=142594 roster=162
+QA_POLICY_HEARTBEAT policy=pass wall=4086.6155392 online=4080.00000000608 league=6 td=15806 coins=172474 spent=3721762
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Upgrade1
+PURCHASE kind=Upgrade index=1 count=1 cost=86589 coins=87685
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire0
+PURCHASE kind=Hire index=0 count=1 cost=49444 coins=38961
+SAVE_SUCCESS revision=148 session=running coins=49401 paidRB=54 supply=30
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire3
+PURCHASE kind=Hire index=3 count=1 cost=148993 coins=30368
+SAVE_SUCCESS revision=149 session=running coins=41168 paidRB=54 supply=30
+GAME_HEARTBEAT wall=4140.014 sim=4133.300 td=16501 coins=137648 roster=164
+QA_POLICY_HEARTBEAT policy=pass wall=4146.7146648 online=4140.0000000063 league=6 td=16593 coins=170768 spent=4006788
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Upgrade2
+PURCHASE kind=Upgrade index=2 count=1 cost=125491 coins=45277
+SAVE_SUCCESS revision=150 session=running coins=61837 paidRB=54 supply=30
+QA_POLICY_INPUT automatic-ui-event EquipmentTab
+QA_POLICY_INPUT automatic-ui-event Upgrade5
+PURCHASE kind=Upgrade index=5 count=1 cost=135037 coins=51720
+SAVE_SUCCESS revision=151 session=running coins=67716 paidRB=54 supply=30
+GAME_HEARTBEAT wall=4200.012 sim=4193.200 td=17284 coins=162576 roster=164
+QA_POLICY_HEARTBEAT policy=pass wall=4206.7962138 online=4200.00000000651 league=6 td=17375 coins=196428 spent=4267316
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire3
+PURCHASE kind=Hire index=3 count=1 cost=172832 coins=23968
+SAVE_SUCCESS revision=152 session=running coins=38848 paidRB=54 supply=30
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Upgrade1
+PURCHASE kind=Upgrade index=1 count=1 cost=119493 coins=52531
+SAVE_SUCCESS revision=153 session=running coins=66667 paidRB=54 supply=30
+GAME_HEARTBEAT wall=4260.010 sim=4253.100 td=18071 coins=163015 roster=165
+QA_POLICY_HEARTBEAT policy=pass wall=4266.893854 online=4260.00000000673 league=6 td=18162 coins=196867 spent=4559641
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Upgrade3
+PURCHASE kind=Upgrade index=3 count=1 cost=179239 coins=18000
+SAVE_SUCCESS revision=154 session=running coins=31392 paidRB=54 supply=30
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire0
+PURCHASE kind=Hire index=0 count=1 cost=56860 coins=103988
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Upgrade0
+PURCHASE kind=Upgrade index=0 count=1 cost=62746 coins=42730
+SAVE_SUCCESS revision=155 session=running coins=54634 paidRB=55 supply=30
+GAME_HEARTBEAT wall=4320.010 sim=4313.000 td=18840 coins=150238 roster=166
+QA_POLICY_HEARTBEAT policy=pass wall=4326.9919685 online=4320.00000000695 league=6 td=18934 coins=185206 spent=4858486
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Upgrade2
+PURCHASE kind=Upgrade index=2 count=1 cost=173178 coins=12028
+SAVE_SUCCESS revision=156 session=running coins=25048 paidRB=55 supply=30
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire0
+PURCHASE kind=Hire index=0 count=1 cost=65389 coins=95439
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire0
+PURCHASE kind=Hire index=0 count=1 cost=75197 coins=21358
+SAVE_SUCCESS revision=157 session=running coins=31402 paidRB=57 supply=30
+GAME_HEARTBEAT wall=4380.007 sim=4372.900 td=19626 coins=128866 roster=168
+QA_POLICY_HEARTBEAT policy=pass wall=4387.073988 online=4380.00000000717 league=6 td=19719 coins=163462 spent=5172250
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire0
+PURCHASE kind=Hire index=0 count=1 cost=86477 coins=77357
+SAVE_SUCCESS revision=158 session=running coins=88517 paidRB=58 supply=30
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire3
+PURCHASE kind=Hire index=3 count=1 cost=200485 coins=21208
+SAVE_SUCCESS revision=159 session=running coins=31624 paidRB=58 supply=30
+GAME_HEARTBEAT wall=4440.006 sim=4432.850 td=20415 coins=135412 roster=170
+QA_POLICY_HEARTBEAT policy=pass wall=4447.1552772 online=4440.00000000739 league=6 td=20511 coins=171124 spent=5459212
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Upgrade1
+PURCHASE kind=Upgrade index=1 count=1 cost=164900 coins=6596
+SAVE_SUCCESS revision=160 session=running coins=16640 paidRB=58 supply=30
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Upgrade0
+PURCHASE kind=Upgrade index=0 count=1 cost=86589 coins=65459
+SAVE_SUCCESS revision=161 session=running coins=78479 paidRB=58 supply=30
+GAME_HEARTBEAT wall=4500.004 sim=4492.750 td=21190 coins=172223 roster=170
+QA_POLICY_HEARTBEAT policy=pass wall=4507.2535412 online=4500.00000000761 league=6 td=21283 coins=206819 spent=5710701
+QA_POLICY_INPUT automatic-ui-event LeagueTab
+QA_POLICY_INPUT automatic-ui-event MoveLeague7
+SAVE_SUCCESS revision=162 session=running coins=207563 paidRB=58 supply=30
+LEAGUE_MOVED target=7 coins=207563 defenses=24
+QA_POLICY_LEAGUE league=7 online=4500.15000000761 wall=4507.5088471
+SAVE_SUCCESS revision=163 session=running coins=207563 paidRB=58 supply=30
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire3
+PURCHASE kind=Hire index=3 count=1 cost=232562 coins=151887
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire0
+PURCHASE kind=Hire index=0 count=1 cost=99448 coins=55229
+SAVE_SUCCESS revision=164 session=running coins=74759 paidRB=59 supply=30
+GAME_HEARTBEAT wall=4560.002 sim=4552.600 td=21887 coins=211469 roster=172
+QA_POLICY_HEARTBEAT policy=pass wall=4567.4019873 online=4560.00000000782 league=7 td=21982 coins=264479 spent=6042711
+QA_POLICY_INPUT automatic-ui-event EquipmentTab
+QA_POLICY_INPUT automatic-ui-event Upgrade5
+PURCHASE kind=Upgrade index=5 count=1 cost=195803 coins=69792
+SAVE_SUCCESS revision=165 session=running coins=85344 paidRB=59 supply=30
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Upgrade3
+PURCHASE kind=Upgrade index=3 count=1 cost=247350 coins=37290
+SAVE_SUCCESS revision=166 session=running coins=54570 paidRB=59 supply=30
+GAME_HEARTBEAT wall=4620.000 sim=4612.500 td=22630 coins=194538 roster=172
+QA_POLICY_HEARTBEAT policy=pass wall=4627.5001662 online=4620.00000000804 league=7 td=22730 coins=252138 spent=6485864
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Upgrade2
+PURCHASE kind=Upgrade index=2 count=1 cost=238985 coins=14881
+SAVE_SUCCESS revision=167 session=running coins=31585 paidRB=59 supply=30
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Upgrade1
+PURCHASE kind=Upgrade index=1 count=1 cost=227562 coins=5623
+SAVE_SUCCESS revision=168 session=running coins=24055 paidRB=59 supply=30
+GAME_HEARTBEAT wall=4680.017 sim=4672.400 td=23380 coins=159991 roster=172
+QA_POLICY_HEARTBEAT policy=pass wall=4687.5985286 online=4680.00000000826 league=7 td=23475 coins=214711 spent=6952411
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire0
+PURCHASE kind=Hire index=0 count=1 cost=114366 coins=101497
+SAVE_SUCCESS revision=169 session=running coins=124537 paidRB=60 supply=30
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire3
+PURCHASE kind=Hire index=3 count=1 cost=269772 coins=52333
+SAVE_SUCCESS revision=170 session=running coins=71917 paidRB=60 supply=30
+GAME_HEARTBEAT wall=4740.013 sim=4732.300 td=24143 coins=215341 roster=174
+QA_POLICY_HEARTBEAT policy=pass wall=4747.6806816 online=4740.00000000848 league=7 td=24233 coins=267181 spent=7336549
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Upgrade0
+PURCHASE kind=Upgrade index=0 count=1 cost=119493 coins=149416
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire0
+PURCHASE kind=Hire index=0 count=1 cost=131520 coins=20776
+SAVE_SUCCESS revision=171 session=running coins=36904 paidRB=61 supply=30
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire0
+PURCHASE kind=Hire index=0 count=1 cost=151248 coins=89560
+SAVE_SUCCESS revision=172 session=running coins=108568 paidRB=62 supply=30
+GAME_HEARTBEAT wall=4800.012 sim=4792.250 td=24903 coins=250840 roster=176
+QA_POLICY_HEARTBEAT policy=pass wall=4807.7616328 online=4800.0000000087 league=7 td=24995 coins=303832 spent=7738810
+QA_POLICY_INPUT automatic-ui-event EquipmentTab
+QA_POLICY_INPUT automatic-ui-event Upgrade5
+PURCHASE kind=Upgrade index=5 count=1 cost=283914 coins=20494
+SAVE_SUCCESS revision=173 session=running coins=40096 paidRB=62 supply=30
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Upgrade0
+PURCHASE kind=Upgrade index=0 count=1 cost=164900 coins=79532
+SAVE_SUCCESS revision=174 session=running coins=96164 paidRB=62 supply=30
+GAME_HEARTBEAT wall=4860.010 sim=4852.150 td=25647 coins=242288 roster=176
+QA_POLICY_HEARTBEAT policy=pass wall=4867.8598693 online=4860.00000000891 league=7 td=25751 coins=304064 spent=8187624
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire0
+PURCHASE kind=Hire index=0 count=1 cost=173936 coins=130128
+SAVE_SUCCESS revision=175 session=running coins=150324 paidRB=63 supply=30
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire3
+PURCHASE kind=Hire index=3 count=1 cost=312936 coins=39942
+SAVE_SUCCESS revision=176 session=running coins=60138 paidRB=63 supply=30
+GAME_HEARTBEAT wall=4920.008 sim=4912.050 td=26405 coins=205668 roster=178
+QA_POLICY_HEARTBEAT policy=pass wall=4927.9416392 online=4920.00000000913 league=7 td=26513 coins=269820 spent=8674496
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire0
+PURCHASE kind=Hire index=0 count=1 cost=200026 coins=71576
+SAVE_SUCCESS revision=177 session=running coins=91178 paidRB=64 supply=30
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Upgrade0
+PURCHASE kind=Upgrade index=0 count=1 cost=227562 coins=74486
+SAVE_SUCCESS revision=178 session=running coins=95870 paidRB=64 supply=30
+GAME_HEARTBEAT wall=4980.007 sim=4971.950 td=27195 coins=247340 roster=179
+QA_POLICY_HEARTBEAT policy=pass wall=4988.0236255 online=4980.00000000935 league=7 td=27293 coins=305552 spent=9102084
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire0
+PURCHASE kind=Hire index=0 count=1 cost=230030 coins=76710
+SAVE_SUCCESS revision=179 session=running coins=97500 paidRB=65 supply=30
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire0
+PURCHASE kind=Hire index=0 count=1 cost=264534 coins=42054
+SAVE_SUCCESS revision=180 session=running coins=61062 paidRB=66 supply=30
+GAME_HEARTBEAT wall=5040.005 sim=5031.900 td=27970 coins=213126 roster=181
+QA_POLICY_HEARTBEAT policy=pass wall=5048.1054067 online=5040.00000000957 league=7 td=28080 coins=278466 spent=9596648
+SAVE_SUCCESS revision=181 session=running coins=298662 paidRB=66 supply=30
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Upgrade3
+PURCHASE kind=Upgrade index=3 count=1 cost=341342 coins=168190
+SAVE_SUCCESS revision=182 session=running coins=188980 paidRB=66 supply=30
+GAME_HEARTBEAT wall=5100.003 sim=5091.750 td=28744 coins=331540 roster=181
+QA_POLICY_HEARTBEAT policy=pass wall=5108.2196714 online=5100.00000000979 league=7 td=28847 coins=392722 spent=9937990
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire3
+PURCHASE kind=Hire index=3 count=1 cost=363006 coins=32092
+SAVE_SUCCESS revision=183 session=running coins=52882 paidRB=66 supply=30
+SAVE_SUCCESS revision=184 session=running coins=275632 paidRB=66 supply=30
+GAME_HEARTBEAT wall=5160.001 sim=5151.700 td=29501 coins=418192 roster=182
+QA_POLICY_HEARTBEAT policy=pass wall=5168.3012992 online=5160.00000001001 league=7 td=29605 coins=479968 spent=10300996
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Upgrade2
+PURCHASE kind=Upgrade index=2 count=1 cost=329799 coins=151951
+SAVE_SUCCESS revision=185 session=running coins=169771 paidRB=66 supply=30
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Upgrade1
+PURCHASE kind=Upgrade index=1 count=1 cost=314035 coins=60666
+SAVE_SUCCESS revision=186 session=running coins=77892 paidRB=66 supply=30
+GAME_HEARTBEAT wall=5220.016 sim=5211.600 td=30263 coins=226986 roster=182
+QA_POLICY_HEARTBEAT policy=pass wall=5228.3827255 online=5220.00000001022 league=7 td=30372 coins=291732 spent=10944830
+SAVE_SUCCESS revision=187 session=running coins=309552 paidRB=66 supply=30
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire3
+PURCHASE kind=Hire index=3 count=1 cost=421086 coins=102306
+SAVE_SUCCESS revision=188 session=running coins=121908 paidRB=66 supply=30
+GAME_HEARTBEAT wall=5280.014 sim=5271.550 td=31045 coins=270408 roster=183
+QA_POLICY_HEARTBEAT policy=pass wall=5288.4644316 online=5280.00000001044 league=7 td=31157 coins=336936 spent=11365916
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire0
+PURCHASE kind=Hire index=0 count=1 cost=304214 coins=34504
+SAVE_SUCCESS revision=189 session=running coins=55888 paidRB=67 supply=30
+SAVE_SUCCESS revision=190 session=running coins=294082 paidRB=67 supply=30
+GAME_HEARTBEAT wall=5340.013 sim=5331.450 td=31831 coins=433078 roster=184
+QA_POLICY_HEARTBEAT policy=pass wall=5348.5462953 online=5340.00000001066 league=7 td=31934 coins=494260 spent=11670130
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Upgrade3
+PURCHASE kind=Upgrade index=3 count=1 cost=471052 coins=24396
+SAVE_SUCCESS revision=191 session=running coins=40434 paidRB=67 supply=30
+SAVE_SUCCESS revision=192 session=running coins=263184 paidRB=67 supply=30
+GAME_HEARTBEAT wall=5400.011 sim=5391.350 td=32574 coins=403368 roster=184
+QA_POLICY_HEARTBEAT policy=pass wall=5408.6273497 online=5400.00000001088 league=7 td=32687 coins=470490 spent=12141182
+QA_POLICY_INPUT automatic-ui-event EquipmentTab
+QA_POLICY_INPUT automatic-ui-event Upgrade5
+PURCHASE kind=Upgrade index=5 count=1 cost=411675 coins=60003
+SAVE_SUCCESS revision=193 session=running coins=79587 paidRB=67 supply=30
+SAVE_SUCCESS revision=194 session=running coins=321327 paidRB=67 supply=30
+GAME_HEARTBEAT wall=5460.009 sim=5451.250 td=33354 coins=466983 roster=184
+QA_POLICY_HEARTBEAT policy=pass wall=5468.7256871 online=5460.0000000111 league=7 td=33473 coins=539811 spent=12552857
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire3
+PURCHASE kind=Hire index=3 count=1 cost=488460 coins=52575
+SAVE_SUCCESS revision=195 session=running coins=72159 paidRB=67 supply=30
+SAVE_SUCCESS revision=196 session=running coins=304719 paidRB=67 supply=30
+GAME_HEARTBEAT wall=5520.008 sim=5511.200 td=34129 coins=452823 roster=185
+QA_POLICY_HEARTBEAT policy=pass wall=5528.8073633 online=5520.00000001132 league=7 td=34240 coins=520755 spent=13041317
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Upgrade2
+PURCHASE kind=Upgrade index=2 count=1 cost=455123 coins=66856
+SAVE_SUCCESS revision=197 session=running coins=86440 paidRB=67 supply=30
+SAVE_SUCCESS revision=198 session=running coins=323284 paidRB=67 supply=30
+GAME_HEARTBEAT wall=5580.006 sim=5571.100 td=34906 coins=473224 roster=185
+QA_POLICY_HEARTBEAT policy=pass wall=5588.8895405 online=5580.00000001153 league=7 td=35020 coins=542992 spent=13496440
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Upgrade1
+PURCHASE kind=Upgrade index=1 count=1 cost=433368 coins=110848
+SAVE_SUCCESS revision=199 session=running coins=133492 paidRB=67 supply=30
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Upgrade0
+PURCHASE kind=Upgrade index=0 count=1 cost=314035 coins=43449
+SAVE_SUCCESS revision=200 session=running coins=64257 paidRB=67 supply=30
+GAME_HEARTBEAT wall=5640.004 sim=5631.000 td=35694 coins=208077 roster=185
+QA_POLICY_HEARTBEAT policy=pass wall=5648.970341 online=5640.00000001175 league=7 td=35818 coins=283965 spent=14243843
+SAVE_SUCCESS revision=201 session=running coins=308445 paidRB=67 supply=30
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire0
+PURCHASE kind=Hire index=0 count=1 cost=349846 coins=173411
+SAVE_SUCCESS revision=202 session=running coins=194219 paidRB=68 supply=30
+GAME_HEARTBEAT wall=5700.002 sim=5690.950 td=36492 coins=346607 roster=186
+QA_POLICY_HEARTBEAT policy=pass wall=5709.0530571 online=5700.00000001197 league=7 td=36611 coins=419435 spent=14593689
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire0
+PURCHASE kind=Hire index=0 count=1 cost=402323 coins=18336
+SAVE_SUCCESS revision=203 session=running coins=39144 paidRB=69 supply=30
+SAVE_SUCCESS revision=204 session=running coins=280884 paidRB=69 supply=30
+GAME_HEARTBEAT wall=5760.000 sim=5750.850 td=37274 coins=422868 roster=187
+QA_POLICY_HEARTBEAT policy=pass wall=5769.1339312 online=5760.00000001219 league=7 td=37387 coins=492024 spent=14996012
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Upgrade0
+PURCHASE kind=Upgrade index=0 count=1 cost=433368 coins=59880
+SAVE_SUCCESS revision=205 session=running coins=81300 paidRB=69 supply=30
+SAVE_SUCCESS revision=206 session=running coins=319368 paidRB=69 supply=30
+GAME_HEARTBEAT wall=5820.015 sim=5810.800 td=38050 coins=464412 roster=187
+QA_POLICY_HEARTBEAT policy=pass wall=5829.2159037 online=5820.00000001241 league=7 td=38172 coins=539076 spent=15429380
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire0
+PURCHASE kind=Hire index=0 count=1 cost=462671 coins=76405
+SAVE_SUCCESS revision=207 session=running coins=96601 paidRB=70 supply=30
+SAVE_SUCCESS revision=208 session=running coins=337117 paidRB=70 supply=30
+GAME_HEARTBEAT wall=5880.014 sim=5870.700 td=38829 coins=478489 roster=188
+QA_POLICY_HEARTBEAT policy=pass wall=5889.2968673 online=5880.00000001263 league=7 td=38956 coins=556213 spent=15892051
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire0
+PURCHASE kind=Hire index=0 count=1 cost=532072 coins=24753
+SAVE_SUCCESS revision=209 session=running coins=44949 paidRB=71 supply=30
+SAVE_SUCCESS revision=210 session=running coins=284853 paidRB=71 supply=30
+GAME_HEARTBEAT wall=5940.012 sim=5930.600 td=39615 coins=427449 roster=189
+QA_POLICY_HEARTBEAT policy=pass wall=5949.3782942 online=5940.00000001284 league=7 td=39738 coins=502725 spent=16424123
+SAVE_SUCCESS revision=211 session=running coins=524757 paidRB=71 supply=30
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire3
+PURCHASE kind=Hire index=3 count=1 cost=566614 coins=175403
+SAVE_SUCCESS revision=212 session=running coins=196823 paidRB=71 supply=30
+GAME_HEARTBEAT wall=6000.010 sim=5990.550 td=40399 coins=340643 roster=190
+QA_POLICY_HEARTBEAT policy=pass wall=6009.4602464 online=6000.00000001306 league=7 td=40523 coins=416531 spent=16990737
+SAVE_SUCCESS revision=213 session=running coins=436727 paidRB=71 supply=30
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Upgrade3
+PURCHASE kind=Upgrade index=3 count=1 cost=650052 coins=6995
+SAVE_SUCCESS revision=214 session=running coins=27191 paidRB=71 supply=30
+GAME_HEARTBEAT wall=6060.009 sim=6050.450 td=41181 coins=169175 roster=190
+QA_POLICY_HEARTBEAT policy=pass wall=6069.5582452 online=6060.00000001328 league=7 td=41303 coins=243839 spent=17640789
+SAVE_SUCCESS revision=215 session=running coins=265871 paidRB=71 supply=30
+SAVE_SUCCESS revision=216 session=running coins=500267 paidRB=71 supply=30
+GAME_HEARTBEAT wall=6120.007 sim=6110.350 td=41953 coins=641639 roster=190
+QA_POLICY_HEARTBEAT policy=pass wall=6129.6398697 online=6120.0000000135 league=7 td=42085 coins=722423 spent=17640789
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire3
+PURCHASE kind=Hire index=3 count=1 cost=657272 coins=65763
+SAVE_SUCCESS revision=217 session=running coins=85959 paidRB=71 supply=30
+SAVE_SUCCESS revision=218 session=running coins=322191 paidRB=71 supply=30
+GAME_HEARTBEAT wall=6180.005 sim=6170.250 td=42731 coins=460503 roster=191
+QA_POLICY_HEARTBEAT policy=pass wall=6189.7214492 online=6180.00000001372 league=7 td=42854 coins=535779 spent=18298061
+SAVE_SUCCESS revision=219 session=running coins=556587 paidRB=71 supply=30
+QA_POLICY_INPUT automatic-ui-event EquipmentTab
+QA_POLICY_INPUT automatic-ui-event Upgrade5
+PURCHASE kind=Upgrade index=5 count=1 cost=596929 coins=181202
+SAVE_SUCCESS revision=220 session=running coins=203882 paidRB=71 supply=30
+GAME_HEARTBEAT wall=6240.004 sim=6230.200 td=43515 coins=348152 roster=191
+QA_POLICY_HEARTBEAT policy=pass wall=6249.8031382 online=6240.00000001394 league=7 td=43654 coins=435722 spent=18894990
+SAVE_SUCCESS revision=221 session=running coins=456512 paidRB=71 supply=30
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Upgrade2
+PURCHASE kind=Upgrade index=2 count=1 cost=628069 coins=64063
+SAVE_SUCCESS revision=222 session=running coins=86743 paidRB=71 supply=30
+GAME_HEARTBEAT wall=6300.002 sim=6290.100 td=44327 coins=231643 roster=191
+QA_POLICY_HEARTBEAT policy=pass wall=6309.8850425 online=6300.00000001415 league=7 td=44450 coins=309133 spent=19523059
+SAVE_SUCCESS revision=223 session=running coins=330553 paidRB=71 supply=30
+SAVE_SUCCESS revision=224 session=running coins=578143 paidRB=71 supply=30
+GAME_HEARTBEAT wall=6360.017 sim=6350.050 td=45107 coins=723043 roster=191
+QA_POLICY_HEARTBEAT policy=pass wall=6369.9670935 online=6360.00000001437 league=7 td=45237 coins=804943 spent=19523059
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire3
+PURCHASE kind=Hire index=3 count=1 cost=762435 coins=43768
+SAVE_SUCCESS revision=225 session=running coins=65818 paidRB=71 supply=30
+SAVE_SUCCESS revision=226 session=running coins=315928 paidRB=71 supply=30
+GAME_HEARTBEAT wall=6420.015 sim=6409.950 td=45902 coins=461458 roster=192
+QA_POLICY_HEARTBEAT policy=pass wall=6430.0480664 online=6420.00000001459 league=7 td=46037 coins=546508 spent=20285494
+SAVE_SUCCESS revision=227 session=running coins=571078 paidRB=71 supply=30
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Upgrade1
+PURCHASE kind=Upgrade index=1 count=1 cost=598048 coins=201720
+SAVE_SUCCESS revision=228 session=running coins=223770 paidRB=71 supply=30
+GAME_HEARTBEAT wall=6480.013 sim=6469.850 td=46705 coins=369300 roster=192
+QA_POLICY_HEARTBEAT policy=pass wall=6490.1462198 online=6480.00000001481 league=7 td=46837 coins=452460 spent=20883542
+SAVE_SUCCESS revision=229 session=running coins=475770 paidRB=71 supply=30
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Upgrade0
+PURCHASE kind=Upgrade index=0 count=1 cost=598048 coins=100742
+SAVE_SUCCESS revision=230 session=running coins=125942 paidRB=71 supply=30
+GAME_HEARTBEAT wall=6540.011 sim=6529.750 td=47492 coins=267062 roster=192
+QA_POLICY_HEARTBEAT policy=pass wall=6550.2279467 online=6540.00000001503 league=7 td=47629 coins=353372 spent=21481590
+SAVE_SUCCESS revision=231 session=running coins=376052 paidRB=71 supply=30
+QA_POLICY_INPUT automatic-ui-event LeagueTab
+QA_POLICY_INPUT automatic-ui-event MoveLeague8
+SAVE_SUCCESS revision=232 session=running coins=603482 paidRB=71 supply=30
+LEAGUE_MOVED target=8 coins=603482 defenses=30
+QA_POLICY_LEAGUE league=8 online=6570.15000001514 wall=6580.5318734
+SAVE_SUCCESS revision=233 session=running coins=603482 paidRB=71 supply=30
+GAME_HEARTBEAT wall=6600.010 sim=6589.600 td=48224 coins=790592 roster=192
+QA_POLICY_HEARTBEAT policy=pass wall=6610.3763049 online=6600.00000001524 league=8 td=48350 coins=909662 spent=21481590
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Upgrade3
+PURCHASE kind=Upgrade index=3 count=1 cost=897071 coins=14481
+SAVE_SUCCESS revision=234 session=running coins=44721 paidRB=71 supply=30
+SAVE_SUCCESS revision=235 session=running coins=399096 paidRB=71 supply=30
+GAME_HEARTBEAT wall=6660.008 sim=6649.550 td=48965 coins=593766 roster=192
+QA_POLICY_HEARTBEAT policy=pass wall=6670.4577088 online=6660.00000001546 league=8 td=49088 coins=710001 spent=22378661
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire0
+PURCHASE kind=Hire index=0 count=1 cost=611883 coins=99063
+SAVE_SUCCESS revision=236 session=running coins=131193 paidRB=72 supply=30
+SAVE_SUCCESS revision=237 session=running coins=479898 paidRB=72 supply=30
+GAME_HEARTBEAT wall=6720.006 sim=6709.450 td=49696 coins=672678 roster=193
+QA_POLICY_HEARTBEAT policy=pass wall=6730.5393558 online=6720.00000001568 league=8 td=49825 coins=794583 spent=22990544
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire0
+PURCHASE kind=Hire index=0 count=1 cost=703665 coins=92808
+SAVE_SUCCESS revision=238 session=running coins=120213 paidRB=73 supply=30
+SAVE_SUCCESS revision=239 session=running coins=482148 paidRB=73 supply=30
+GAME_HEARTBEAT wall=6780.005 sim=6769.350 td=50438 coins=670203 roster=194
+QA_POLICY_HEARTBEAT policy=pass wall=6790.6381036 online=6780.0000000159 league=8 td=50571 coins=795888 spent=23694209
+SAVE_SUCCESS revision=240 session=running coins=824238 paidRB=73 supply=30
+QA_POLICY_INPUT automatic-ui-event EquipmentTab
+QA_POLICY_INPUT automatic-ui-event Upgrade5
+PURCHASE kind=Upgrade index=5 count=1 cost=865546 coins=271487
+SAVE_SUCCESS revision=241 session=running coins=305507 paidRB=73 supply=30
+GAME_HEARTBEAT wall=6840.003 sim=6829.250 td=51175 coins=507683 roster=194
+QA_POLICY_HEARTBEAT policy=pass wall=6850.7360938 online=6840.00000001612 league=8 td=51311 coins=639875 spent=24559755
+SAVE_SUCCESS revision=242 session=running coins=669035 paidRB=73 supply=30
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Upgrade2
+PURCHASE kind=Upgrade index=2 count=1 cost=866735 coins=134724
+SAVE_SUCCESS revision=243 session=running coins=159996 paidRB=73 supply=30
+GAME_HEARTBEAT wall=6900.002 sim=6889.150 td=51901 coins=346620 roster=194
+QA_POLICY_HEARTBEAT policy=pass wall=6910.8344644 online=6900.00000001634 league=8 td=52036 coins=477840 spent=25426490
+SAVE_SUCCESS revision=244 session=running coins=521580 paidRB=73 supply=30
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Upgrade1
+PURCHASE kind=Upgrade index=1 count=1 cost=825305 coins=30643
+SAVE_SUCCESS revision=245 session=running coins=61747 paidRB=73 supply=30
+GAME_HEARTBEAT wall=6960.000 sim=6949.050 td=52659 coins=258091 roster=194
+QA_POLICY_HEARTBEAT policy=pass wall=6970.9326191 online=6960.00000001655 league=8 td=52804 coins=399031 spent=26251795
+SAVE_SUCCESS revision=246 session=running coins=429163 paidRB=73 supply=30
+SAVE_SUCCESS revision=247 session=running coins=795607 paidRB=73 supply=30
+GAME_HEARTBEAT wall=7020.015 sim=7008.950 td=53408 coins=986119 roster=194
+QA_POLICY_HEARTBEAT policy=pass wall=7031.031294 online=7020.00000001677 league=8 td=53541 coins=1115395 spent=26251795
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire0
+PURCHASE kind=Hire index=0 count=1 cost=809215 coins=309096
+SAVE_SUCCESS revision=248 session=running coins=339228 paidRB=74 supply=30
+SAVE_SUCCESS revision=249 session=running coins=706644 paidRB=74 supply=30
+GAME_HEARTBEAT wall=7080.013 sim=7068.850 td=54152 coins=900072 roster=195
+QA_POLICY_HEARTBEAT policy=pass wall=7091.1459284 online=7080.00000001699 league=8 td=54291 coins=1035180 spent=27061010
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Upgrade0
+PURCHASE kind=Upgrade index=0 count=1 cost=825305 coins=210847
+SAVE_SUCCESS revision=250 session=running coins=243895 paidRB=74 supply=30
+SAVE_SUCCESS revision=251 session=running coins=621031 paidRB=74 supply=30
+GAME_HEARTBEAT wall=7140.011 sim=7128.750 td=54913 coins=814459 roster=195
+QA_POLICY_HEARTBEAT policy=pass wall=7151.244296 online=7140.00000001721 league=8 td=55057 coins=954427 spent=27886315
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire0
+PURCHASE kind=Hire index=0 count=1 cost=930597 coins=23830
+SAVE_SUCCESS revision=252 session=running coins=59794 paidRB=75 supply=30
+SAVE_SUCCESS revision=253 session=running coins=416518 paidRB=75 supply=30
+GAME_HEARTBEAT wall=7200.009 sim=7188.650 td=55666 coins=615778 roster=196
+QA_POLICY_HEARTBEAT policy=pass wall=7211.3425834 online=7200.00000001743 league=8 td=55809 coins=754774 spent=28816912
+SAVE_SUCCESS revision=254 session=running coins=787822 paidRB=75 supply=30
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire0
+PURCHASE kind=Hire index=0 count=1 cost=1070187 coins=50059
+SAVE_SUCCESS revision=255 session=running coins=82135 paidRB=76 supply=30
+GAME_HEARTBEAT wall=7260.008 sim=7248.550 td=56420 coins=278479 roster=197
+QA_POLICY_HEARTBEAT policy=pass wall=7271.4412162 online=7260.00000001765 league=8 td=56563 coins=417475 spent=29887099
+SAVE_SUCCESS revision=256 session=running coins=447607 paidRB=76 supply=30
+SAVE_SUCCESS revision=257 session=running coins=809191 paidRB=76 supply=30
+GAME_HEARTBEAT wall=7320.006 sim=7308.450 td=57167 coins=1004563 roster=197
+QA_POLICY_HEARTBEAT policy=pass wall=7331.5392025 online=7320.00000001786 league=8 td=57308 coins=1141615 spent=29887099
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Upgrade1
+PURCHASE kind=Upgrade index=1 count=1 cost=1138921 coins=2694
+SAVE_SUCCESS revision=258 session=running coins=35742 paidRB=76 supply=30
+SAVE_SUCCESS revision=259 session=running coins=395382 paidRB=76 supply=30
+GAME_HEARTBEAT wall=7380.004 sim=7368.350 td=57911 coins=588810 roster=197
+QA_POLICY_HEARTBEAT policy=pass wall=7391.6376014 online=7380.00000001808 league=8 td=58048 coins=721974 spent=31026020
+SAVE_SUCCESS revision=260 session=running coins=757938 paidRB=76 supply=30
+SAVE_SUCCESS revision=261 session=running coins=1137990 paidRB=76 supply=30
+GAME_HEARTBEAT wall=7440.003 sim=7428.250 td=58678 coins=1334334 roster=197
+QA_POLICY_HEARTBEAT policy=pass wall=7451.7525956 online=7440.0000000183 league=8 td=58836 coins=1487910 spent=31026020
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Upgrade3
+PURCHASE kind=Upgrade index=3 count=1 cost=1237958 coins=252868
+SAVE_SUCCESS revision=262 session=running coins=285916 paidRB=76 supply=30
+SAVE_SUCCESS revision=263 session=running coins=648472 paidRB=76 supply=30
+GAME_HEARTBEAT wall=7500.002 sim=7488.100 td=59438 coins=835096 roster=197
+QA_POLICY_HEARTBEAT policy=pass wall=7511.8673979 online=7500.00000001852 league=8 td=59588 coins=980896 spent=32263978
+SAVE_SUCCESS revision=264 session=running coins=1012972 paidRB=76 supply=30
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Upgrade2
+PURCHASE kind=Upgrade index=2 count=1 cost=1196095 coins=161937
+SAVE_SUCCESS revision=265 session=running coins=192069 paidRB=76 supply=30
+GAME_HEARTBEAT wall=7560.016 sim=7548.050 td=60208 coins=387441 roster=197
+QA_POLICY_HEARTBEAT policy=pass wall=7571.965897 online=7560.00000001874 league=8 td=60364 coins=539073 spent=33460073
+SAVE_SUCCESS revision=266 session=running coins=574065 paidRB=76 supply=30
+SAVE_SUCCESS revision=267 session=running coins=940509 paidRB=76 supply=30
+GAME_HEARTBEAT wall=7620.014 sim=7607.950 td=60967 coins=1125189 roster=197
+QA_POLICY_HEARTBEAT policy=pass wall=7632.047409 online=7620.00000001896 league=8 td=61130 coins=1283625 spent=33460073
+QA_POLICY_INPUT automatic-ui-event EquipmentTab
+QA_POLICY_INPUT automatic-ui-event Upgrade5
+PURCHASE kind=Upgrade index=5 count=1 cost=1255042 coins=31499
+SAVE_SUCCESS revision=268 session=running coins=60470 paidRB=76 supply=30
+SAVE_SUCCESS revision=269 session=running coins=460070 paidRB=76 supply=30
+GAME_HEARTBEAT wall=7680.012 sim=7667.850 td=61751 coins=648881 roster=197
+QA_POLICY_HEARTBEAT policy=pass wall=7692.1463154 online=7680.00000001917 league=8 td=61909 coins=806723 spent=34715115
+SAVE_SUCCESS revision=270 session=running coins=838691 paidRB=76 supply=30
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Upgrade0
+PURCHASE kind=Upgrade index=0 count=1 cost=1138921 coins=45424
+SAVE_SUCCESS revision=271 session=running coins=75394 paidRB=76 supply=30
+GAME_HEARTBEAT wall=7740.011 sim=7727.750 td=62507 coins=265204 roster=197
+QA_POLICY_HEARTBEAT policy=pass wall=7752.2276136 online=7740.00000001939 league=8 td=62657 coins=415054 spent=35854036
+SAVE_SUCCESS revision=272 session=running coins=451018 paidRB=76 supply=30
+SAVE_SUCCESS revision=273 session=running coins=843625 paidRB=76 supply=30
+GAME_HEARTBEAT wall=7800.010 sim=7787.650 td=63280 coins=1037431 roster=197
+QA_POLICY_HEARTBEAT policy=pass wall=7812.3616183 online=7800.00000001961 league=8 td=63439 coins=1196272 spent=35854036
+SAVE_SUCCESS revision=274 session=running coins=1229239 paidRB=76 supply=30
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire0
+PURCHASE kind=Hire index=0 count=1 cost=1230714 coins=339184
+SAVE_SUCCESS revision=275 session=running coins=377146 paidRB=77 supply=30
+GAME_HEARTBEAT wall=7860.008 sim=7847.550 td=64045 coins=570952 roster=198
+QA_POLICY_HEARTBEAT policy=pass wall=7872.4571046 online=7860.00000001983 league=8 td=64202 coins=727795 spent=37084750
+SAVE_SUCCESS revision=276 session=running coins=765757 paidRB=77 supply=30
+SAVE_SUCCESS revision=277 session=running coins=1164358 paidRB=77 supply=30
+GAME_HEARTBEAT wall=7920.006 sim=7907.450 td=64838 coins=1363159 roster=198
+QA_POLICY_HEARTBEAT policy=pass wall=7932.5558752 online=7920.00000002005 league=8 td=64996 coins=1521001 spent=37084750
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire0
+PURCHASE kind=Hire index=0 count=1 cost=1415322 coins=106678
+SAVE_SUCCESS revision=278 session=running coins=142642 paidRB=78 supply=30
+SAVE_SUCCESS revision=279 session=running coins=524260 paidRB=78 supply=30
+GAME_HEARTBEAT wall=7980.004 sim=7967.350 td=65610 coins=719065 roster=199
+QA_POLICY_HEARTBEAT policy=pass wall=7992.6537862 online=7980.00000002027 league=8 td=65774 coins=882901 spent=38500072
+SAVE_SUCCESS revision=280 session=running coins=920863 paidRB=78 supply=30
+SAVE_SUCCESS revision=281 session=running coins=1297486 paidRB=78 supply=30
+GAME_HEARTBEAT wall=8040.003 sim=8027.200 td=66371 coins=1479304 roster=199
+QA_POLICY_HEARTBEAT policy=pass wall=8052.7688045 online=8040.00000002048 league=8 td=66536 coins=1644139 spent=38500072
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Hire0
+PURCHASE kind=Hire index=0 count=1 cost=1627620 coins=17518
+SAVE_SUCCESS revision=282 session=running coins=55480 paidRB=79 supply=30
+SAVE_SUCCESS revision=283 session=running coins=436099 paidRB=79 supply=30
+GAME_HEARTBEAT wall=8100.001 sim=8087.100 td=67147 coins=626908 roster=200
+QA_POLICY_HEARTBEAT policy=pass wall=8112.8670396 online=8100.0000000207 league=8 td=67321 coins=800734 spent=40127692
+SAVE_SUCCESS revision=284 session=running coins=832702 paidRB=79 supply=30
+SAVE_SUCCESS revision=285 session=running coins=1226308 paidRB=79 supply=30
+GAME_HEARTBEAT wall=8160.015 sim=8147.050 td=67929 coins=1408126 roster=200
+QA_POLICY_HEARTBEAT policy=pass wall=8172.9653657 online=8160.00000002092 league=8 td=68097 coins=1575958 spent=40127692
+SAVE_SUCCESS revision=286 session=running coins=1611922 paidRB=79 supply=30
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Upgrade3
+PURCHASE kind=Upgrade index=3 count=1 cost=1708382 coins=254189
+SAVE_SUCCESS revision=287 session=running coins=287156 paidRB=79 supply=30
+GAME_HEARTBEAT wall=8220.014 sim=8206.950 td=68701 coins=470972 roster=200
+QA_POLICY_HEARTBEAT policy=pass wall=8233.0645567 online=8220.00000002063 league=8 td=68876 coins=645797 spent=41836074
+SAVE_SUCCESS revision=288 session=running coins=680762 paidRB=79 supply=30
+SAVE_SUCCESS revision=289 session=running coins=1067375 paidRB=79 supply=30
+GAME_HEARTBEAT wall=8280.012 sim=8266.800 td=69482 coins=1251191 roster=200
+QA_POLICY_HEARTBEAT policy=pass wall=8293.1789261 online=8280.00000001976 league=8 td=69646 coins=1415027 spent=41836074
+SAVE_SUCCESS revision=290 session=running coins=1450991 paidRB=79 supply=30
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Upgrade2
+PURCHASE kind=Upgrade index=2 count=1 cost=1650610 coins=152029
+SAVE_SUCCESS revision=291 session=running coins=185995 paidRB=79 supply=30
+GAME_HEARTBEAT wall=8340.010 sim=8326.700 td=70248 coins=365815 roster=200
+QA_POLICY_HEARTBEAT policy=pass wall=8353.2769939 online=8340.00000001888 league=8 td=70420 coins=537643 spent=43486684
+SAVE_SUCCESS revision=292 session=running coins=575605 paidRB=79 supply=30
+SAVE_SUCCESS revision=293 session=running coins=979201 paidRB=79 supply=30
+GAME_HEARTBEAT wall=8400.009 sim=8386.600 td=71040 coins=1157023 roster=200
+QA_POLICY_HEARTBEAT policy=pass wall=8413.3755325 online=8400.00000001801 league=8 td=71209 coins=1325854 spent=43486684
+SAVE_SUCCESS revision=294 session=running coins=1365814 paidRB=79 supply=30
+SAVE_SUCCESS revision=295 session=running coins=1753426 paidRB=79 supply=30
+GAME_HEARTBEAT wall=8460.007 sim=8446.500 td=71808 coins=1924255 roster=200
+QA_POLICY_HEARTBEAT policy=pass wall=8473.473776 online=8460.00000001714 league=8 td=71983 coins=2099080 spent=43486684
+QA_POLICY_INPUT automatic-ui-event EquipmentTab
+QA_POLICY_INPUT automatic-ui-event Upgrade5
+PURCHASE kind=Upgrade index=5 count=1 cost=1819811 coins=281267
+SAVE_SUCCESS revision=296 session=running coins=322307 paidRB=79 supply=30
+SAVE_SUCCESS revision=297 session=running coins=713213 paidRB=79 supply=30
+GAME_HEARTBEAT wall=8520.006 sim=8506.400 td=72573 coins=884555 roster=200
+QA_POLICY_HEARTBEAT policy=pass wall=8533.5885153 online=8520.00000001626 league=8 td=72753 coins=1069235 spent=45306495
+SAVE_SUCCESS revision=298 session=running coins=1113353 paidRB=79 supply=30
+SAVE_SUCCESS revision=299 session=running coins=1509389 paidRB=79 supply=30
+GAME_HEARTBEAT wall=8580.003 sim=8566.300 td=73352 coins=1683809 roster=200
+QA_POLICY_HEARTBEAT policy=pass wall=8593.687245 online=8580.00000001539 league=8 td=73523 coins=1859255 spent=45306495
+SAVE_SUCCESS revision=300 session=running coins=1903373 paidRB=79 supply=30
+SAVE_SUCCESS revision=301 session=running coins=2295305 paidRB=79 supply=30
+GAME_HEARTBEAT wall=8640.003 sim=8626.200 td=74107 coins=2458439 roster=200
+QA_POLICY_HEARTBEAT policy=pass wall=8653.8015801 online=8640.00000001452 league=8 td=74292 coins=2648249 spent=45306495
+QA_POLICY_INPUT automatic-ui-event TeamTab
+QA_POLICY_INPUT automatic-ui-event Upgrade2
+PURCHASE kind=Upgrade index=2 count=1 cost=2277842 coins=371433
+SAVE_SUCCESS revision=302 session=running coins=416577 paidRB=79 supply=30
+SAVE_SUCCESS revision=303 session=running coins=808509 paidRB=79 supply=30
+GAME_HEARTBEAT wall=8700.001 sim=8686.100 td=74874 coins=967539 roster=200
+QA_POLICY_HEARTBEAT policy=pass wall=8713.9006258 online=8700.00000001364 league=8 td=75058 coins=1156323 spent=47584337
+SAVE_SUCCESS revision=304 session=running coins=1203519 paidRB=79 supply=30
+SAVE_SUCCESS revision=305 session=running coins=1608789 paidRB=79 supply=30
+GAME_HEARTBEAT wall=8760.015 sim=8746.000 td=75662 coins=1776027 roster=200
+QA_POLICY_HEARTBEAT policy=pass wall=8774.0147181 online=8760.00000001277 league=8 td=75840 coins=1958655 spent=47584337
+SAVE_SUCCESS revision=306 session=running coins=2007903 paidRB=79 supply=30
+SAVE_SUCCESS revision=307 session=running coins=2395731 paidRB=79 supply=30
+GAME_HEARTBEAT wall=8820.013 sim=8805.850 td=76419 coins=2552709 roster=200
+QA_POLICY_HEARTBEAT policy=pass wall=8834.1298376 online=8820.0000000119 league=8 td=76601 coins=2739441 spent=47584337
+QA_POLICY_INPUT automatic-ui-event EquipmentTab
+QA_POLICY_INPUT automatic-ui-event Upgrade5
+PURCHASE kind=Upgrade index=5 count=1 cost=2638725 coins=103794
+SAVE_SUCCESS revision=308 session=running coins=150126 paidRB=79 supply=30
+SAVE_SUCCESS revision=309 session=running coins=568167 paidRB=79 supply=30
+GAME_HEARTBEAT wall=8880.012 sim=8865.750 td=77204 coins=735594 roster=200
+QA_POLICY_HEARTBEAT policy=pass wall=8894.2451739 online=8880.00000001102 league=8 td=77390 coins=931452 spent=50223062
+SAVE_SUCCESS revision=310 session=running coins=984102 paidRB=79 supply=30
+SAVE_SUCCESS revision=311 session=running coins=1398984 paidRB=79 supply=30
+GAME_HEARTBEAT wall=8940.010 sim=8925.650 td=77978 coins=1550616 roster=200
+QA_POLICY_HEARTBEAT policy=pass wall=8954.3598668 online=8940.00000001015 league=8 td=78152 coins=1733838 spent=50223062
+SAVE_SUCCESS revision=312 session=running coins=1782276 paidRB=79 supply=30
+SAVE_SUCCESS revision=313 session=running coins=2204529 paidRB=79 supply=30
+GAME_HEARTBEAT wall=9000.008 sim=8985.500 td=78738 coins=2350896 roster=200
+QA_POLICY_HEARTBEAT policy=pass wall=9014.4748307 online=9000.00000000928 league=8 td=78929 coins=2552019 spent=50223062
+SAVE_SUCCESS revision=314 session=running coins=2605722 paidRB=79 supply=30
+SAVE_SUCCESS revision=315 session=running coins=3014286 paidRB=79 supply=30
+GAME_HEARTBEAT wall=9060.006 sim=9045.450 td=79511 coins=3164865 roster=200
+QA_POLICY_HEARTBEAT policy=pass wall=9074.5571125 online=9060.00000000841 league=8 td=79700 coins=3363882 spent=50223062
+SAVE_SUCCESS revision=316 session=running coins=3424956 paidRB=79 supply=30
+SAVE_SUCCESS revision=317 session=running coins=3839838 paidRB=79 supply=30
+GAME_HEARTBEAT wall=9120.005 sim=9105.350 td=80297 coins=3992523 roster=200
+QA_POLICY_HEARTBEAT policy=pass wall=9134.6549379 online=9120.00000000753 league=8 td=80496 coins=4202070 spent=50223062
+QA_POLICY_INPUT automatic-ui-event EquipmentTab
+QA_POLICY_INPUT automatic-ui-event Upgrade5
+PURCHASE kind=Upgrade index=5 count=1 cost=3826151 coins=376972
+SAVE_SUCCESS revision=318 session=running coins=435292 paidRB=79 supply=30
+SAVE_SUCCESS revision=319 session=running coins=856492 paidRB=79 supply=30
+GAME_HEARTBEAT wall=9180.003 sim=9165.200 td=81073 coins=999052 roster=200
+QA_POLICY_HEARTBEAT policy=pass wall=9194.7704011 online=9180.00000000666 league=8 td=81266 coins=1207492 spent=54049213
+SAVE_SUCCESS revision=320 session=running coins=1269052 paidRB=79 supply=30
+SAVE_SUCCESS revision=321 session=running coins=1689172 paidRB=79 supply=30
+GAME_HEARTBEAT wall=9240.001 sim=9225.100 td=81848 coins=1836052 roster=200
+QA_POLICY_HEARTBEAT policy=pass wall=9254.8844041 online=9240.00000000579 league=8 td=82032 coins=2034772 spent=54049213
+SAVE_SUCCESS revision=322 session=running coins=2098492 paidRB=79 supply=30
+SAVE_SUCCESS revision=323 session=running coins=2506732 paidRB=79 supply=30
+GAME_HEARTBEAT wall=9300.016 sim=9285.000 td=82602 coins=2650372 roster=200
+QA_POLICY_HEARTBEAT policy=pass wall=9314.9828117 online=9300.00000000491 league=8 td=82806 coins=2870692 spent=54049213
+SAVE_SUCCESS revision=324 session=running coins=2936572 paidRB=79 supply=30
+SAVE_SUCCESS revision=325 session=running coins=3349132 paidRB=79 supply=30
+GAME_HEARTBEAT wall=9360.015 sim=9344.900 td=83393 coins=3504652 roster=200
+QA_POLICY_HEARTBEAT policy=pass wall=9375.0809701 online=9360.00000000404 league=8 td=83589 coins=3716332 spent=54049213
+SAVE_SUCCESS revision=326 session=running coins=3783292 paidRB=79 supply=30
+SAVE_SUCCESS revision=327 session=running coins=4187212 paidRB=79 supply=30
+GAME_HEARTBEAT wall=9420.013 sim=9404.800 td=84156 coins=4328692 roster=200
+QA_POLICY_HEARTBEAT policy=pass wall=9435.1795105 online=9420.00000000317 league=8 td=84362 coins=4551172 spent=54049213
+SAVE_SUCCESS revision=328 session=running coins=4619212 paidRB=79 supply=30
+SAVE_SUCCESS revision=329 session=running coins=5028532 paidRB=79 supply=30
+GAME_HEARTBEAT wall=9480.011 sim=9464.700 td=84931 coins=5165692 roster=200
+QA_POLICY_HEARTBEAT policy=pass wall=9495.2774976 online=9480.00000000229 league=8 td=85127 coins=5377372 spent=54049213
+SAVE_SUCCESS revision=330 session=running coins=5442172 paidRB=79 supply=30
+SAVE_SUCCESS revision=331 session=running coins=5854732 paidRB=79 supply=30
+GAME_HEARTBEAT wall=9540.009 sim=9524.600 td=85701 coins=5997292 roster=200
+QA_POLICY_HEARTBEAT policy=pass wall=9555.3922784 online=9540.00000000142 league=8 td=85903 coins=6215452 spent=54049213
+SAVE_SUCCESS revision=332 session=running coins=6275932 paidRB=79 supply=30
+SAVE_SUCCESS revision=333 session=running coins=6701452 paidRB=79 supply=30
+GAME_HEARTBEAT wall=9600.008 sim=9584.500 td=86468 coins=6825652 roster=200
+QA_POLICY_HEARTBEAT policy=pass wall=9615.4905938 online=9600.00000000055 league=8 td=86662 coins=7035172 spent=54049213
+SAVE_SUCCESS revision=334 session=running coins=7108612 paidRB=79 supply=30
+SAVE_SUCCESS revision=335 session=running coins=7522252 paidRB=79 supply=30
+GAME_HEARTBEAT wall=9660.006 sim=9644.400 td=87248 coins=7668052 roster=200
+QA_POLICY_HEARTBEAT policy=pass wall=9675.63914 online=9660.04999999967 league=8 td=87456 coins=7892692 spent=54049213
+SAVE_SUCCESS revision=336 session=running coins=7968292 paidRB=79 supply=30
+SAVE_SUCCESS revision=337 session=running coins=8380852 paidRB=79 supply=30
+GAME_HEARTBEAT wall=9720.004 sim=9704.300 td=88033 coins=8515852 roster=200
+QA_POLICY_HEARTBEAT policy=pass wall=9735.737213 online=9720.0499999988 league=8 td=88232 coins=8730772 spent=54049213
+SAVE_SUCCESS revision=338 session=running coins=8807452 paidRB=79 supply=30
+SAVE_SUCCESS revision=339 session=running coins=9210292 paidRB=79 supply=30
+GAME_HEARTBEAT wall=9780.002 sim=9764.150 td=88791 coins=9334492 roster=200
+QA_POLICY_HEARTBEAT policy=pass wall=9795.8700051 online=9780.04999999793 league=8 td=88997 coins=9556972 spent=54049213
+SAVE_SUCCESS revision=340 session=running coins=9632572 paidRB=79 supply=30
+SAVE_SUCCESS revision=341 session=running coins=10048372 paidRB=79 supply=30
+GAME_HEARTBEAT wall=9840.001 sim=9824.050 td=89562 coins=10167172 roster=200
+QA_POLICY_HEARTBEAT policy=pass wall=9856.0008127 online=9840.04999999705 league=8 td=89768 coins=10389652 spent=54049213
+SAVE_SUCCESS revision=342 session=running coins=10464172 paidRB=79 supply=30
+SAVE_SUCCESS revision=343 session=running coins=10882132 paidRB=79 supply=30
+GAME_HEARTBEAT wall=9900.017 sim=9883.950 td=90339 coins=11006332 roster=200
+QA_POLICY_HEARTBEAT policy=pass wall=9916.0982899 online=9900.04999999618 league=8 td=90549 coins=11233132 spent=54049213
+SAVE_SUCCESS revision=344 session=running coins=11307652 paidRB=79 supply=30
+SAVE_SUCCESS revision=345 session=running coins=11723452 paidRB=79 supply=30
+GAME_HEARTBEAT wall=9960.014 sim=9943.850 td=91120 coins=11849812 roster=200
+QA_POLICY_HEARTBEAT policy=pass wall=9976.2134984 online=9960.04999999531 league=8 td=91322 coins=12067972 spent=54049213
+SAVE_SUCCESS revision=346 session=running coins=12147892 paidRB=79 supply=30
+SAVE_SUCCESS revision=347 session=running coins=12570172 paidRB=79 supply=30
+GAME_HEARTBEAT wall=10020.012 sim=10003.750 td=91888 coins=12679252 roster=200
+QA_POLICY_HEARTBEAT policy=pass wall=10036.31226 online=10020.0499999944 league=8 td=92096 coins=12903892 spent=54049213
+SAVE_SUCCESS revision=348 session=running coins=12977332 paidRB=79 supply=30
+SAVE_SUCCESS revision=349 session=running coins=13403932 paidRB=79 supply=30
+GAME_HEARTBEAT wall=10080.011 sim=10063.600 td=92668 coins=13521652 roster=200
+QA_POLICY_HEARTBEAT policy=pass wall=10096.4265774 online=10080.0499999936 league=8 td=92875 coins=13745212 spent=54049213
+SAVE_SUCCESS revision=350 session=running coins=13822972 paidRB=79 supply=30
+SAVE_SUCCESS revision=351 session=running coins=14240932 paidRB=79 supply=30
+GAME_HEARTBEAT wall=10140.009 sim=10123.500 td=93436 coins=14351092 roster=200
+QA_POLICY_HEARTBEAT policy=pass wall=10156.5438282 online=10140.0499999927 league=8 td=93657 coins=14589772 spent=54049213
+SAVE_SUCCESS revision=352 session=running coins=14669692 paidRB=79 supply=30
+SAVE_SUCCESS revision=353 session=running coins=15098452 paidRB=79 supply=30
+GAME_HEARTBEAT wall=10200.008 sim=10183.400 td=94218 coins=15195652 roster=200
+QA_POLICY_HEARTBEAT policy=pass wall=10216.6563189 online=10200.0499999918 league=8 td=94439 coins=15434332 spent=54049213
+SAVE_SUCCESS revision=354 session=running coins=15511012 paidRB=79 supply=30
+SAVE_SUCCESS revision=355 session=running coins=15922492 paidRB=79 supply=30
+GAME_HEARTBEAT wall=10260.006 sim=10243.300 td=94985 coins=16024012 roster=200
+QA_POLICY_HEARTBEAT policy=pass wall=10276.7381409 online=10260.0499999909 league=8 td=95196 coins=16251892 spent=54049213
+SAVE_SUCCESS revision=356 session=running coins=16332892 paidRB=79 supply=30
+SAVE_SUCCESS revision=357 session=running coins=16747612 paidRB=79 supply=30
+GAME_HEARTBEAT wall=10320.003 sim=10303.200 td=95743 coins=16842652 roster=200
+QA_POLICY_HEARTBEAT policy=pass wall=10336.8364865 online=10320.0499999901 league=8 td=95959 coins=17075932 spent=54049213
+SAVE_SUCCESS revision=358 session=running coins=17161252 paidRB=79 supply=30
+SAVE_SUCCESS revision=359 session=running coins=17580292 paidRB=79 supply=30
+GAME_HEARTBEAT wall=10380.002 sim=10363.100 td=96517 coins=17678572 roster=200
+QA_POLICY_HEARTBEAT policy=pass wall=10396.9513668 online=10380.0499999892 league=8 td=96737 coins=17916172 spent=54049213
+SAVE_SUCCESS revision=360 session=running coins=18004732 paidRB=79 supply=30
+SAVE_SUCCESS revision=361 session=running coins=18422692 paidRB=79 supply=30
+GAME_HEARTBEAT wall=10440.017 sim=10423.000 td=97291 coins=18514492 roster=200
+QA_POLICY_HEARTBEAT policy=pass wall=10457.0339385 online=10440.0499999883 league=8 td=97512 coins=18753172 spent=54049213
+SAVE_SUCCESS revision=362 session=running coins=18843892 paidRB=79 supply=30
+SAVE_SUCCESS revision=363 session=running coins=19264012 paidRB=79 supply=30
+SAVE_SUCCESS revision=364 session=paused coins=19309372 paidRB=79 supply=30
+RESULT_OPEN season=a3c17a6a5d2a4477bae005103b3252f7 p=0 first=True
+QA_POLICY_INPUT automatic-ui-event EndingContinue
+SAVE_SUCCESS revision=365 session=paused coins=19309372 paidRB=79 supply=30
+SAVE_SUCCESS revision=366 session=running coins=19309372 paidRB=79 supply=30
+QA_POLICY_INPUT automatic-ui-event Pause
+SAVE_SUCCESS revision=367 session=paused coins=19310452 paidRB=79 supply=30
+QA_POLICY_COMPLETE policy=pass failures=0 unscriptedInputs=0 champion=True firstClear=10479.1999999878
+QA_POLICY_INPUT automatic-ui-event QuitGame
+SAVE_SUCCESS revision=368 session=exited coins=19310452 paidRB=79 supply=30
+GAME_EXIT wall=10499.154 sim=10479.350 td=98028 coins=19310452 roster=200
+[Physics::Module] Cleanup current backend.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input Polling Thread exited.
+Input System module state changed to: Shutdown.
+CodeReloadManager destroyed

@@ -1,0 +1,10 @@
+{
+  "build": "M7.14",
+  "sourceRun": "M7Menu-20261116235427",
+  "profileTag": "M7Menu-20261116235427",
+  "profile": "C:\\Users\\einn\\AppData\\LocalLow\\LazyKickersProject\\アメフト放置ゲーム\\Verification\\M7Menu-20261116235427",
+  "pid": 83472,
+  "exitCode": 0,
+  "finishedUtc": "2026-11-17T00:00:05.5069085Z",
+  "input": "normal UI events; separate native process; actual elapsed UTC; no clock fixture"
+}

@@ -1,0 +1,41 @@
+{
+  "build": "M7.4",
+  "verdict": "合格",
+  "seed": 1,
+  "fixture": "all league goals 1 TD / 1 coin; defense counts 0; production master unchanged; boundary progression only",
+  "input": "automatic normal UI events",
+  "seasons": [
+    {
+      "prestigeCount": 0,
+      "td": 8,
+      "income": 760,
+      "seasonId": "3a208975bf474f229af7c17cf1ca6e70"
+    },
+    {
+      "prestigeCount": 1,
+      "td": 8,
+      "income": 948,
+      "seasonId": "9e69f39da0204b00b4e33dbfb55982df"
+    },
+    {
+      "prestigeCount": 2,
+      "td": 8,
+      "income": 1140,
+      "seasonId": "7066b04339a148758098ed3ba5d86f02"
+    },
+    {
+      "prestigeCount": 3,
+      "td": 8,
+      "income": 1328,
+      "seasonId": "ed82202f606342ada19f58351baa5771"
+    }
+  ],
+  "prestigeCount": 3,
+  "uniqueSeasonIds": 4,
+  "finalTD": 32,
+  "finalIncome": 4176,
+  "finalCoins": 1328,
+  "fixtureFirstClearSeconds": 79.19999999999764,
+  "checkpoints": 7,
+  "limits": "Shortened boundary configuration; not normal-value progression, first-clear timing, defense, performance or physical-click evidence. All checkpoint saves separately decoded by production SaveCodec."
+}

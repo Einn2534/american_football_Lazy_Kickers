@@ -1,0 +1,22 @@
+{
+  "build": "M7.10",
+  "profileTag": "M7Menu-20261116224116",
+  "pid": 86576,
+  "startedUtc": "2026-11-16T22:41:19.9506970Z",
+  "otherPlayers": [
+    {
+      "Id": 82476,
+      "Path": "F:\\Unity\\american_football_Lazy_Kickers\\Builds\\M7.8-1.0.0\\FootballIdle-1.0.0.exe"
+    },
+    {
+      "Id": 82500,
+      "Path": "F:\\Unity\\american_football_Lazy_Kickers\\Builds\\M7.8-1.0.0\\FootballIdle-1.0.0.exe"
+    },
+    {
+      "Id": 84904,
+      "Path": "F:\\Unity\\american_football_Lazy_Kickers\\Builds\\M7.8-1.0.0\\FootballIdle-1.0.0.exe"
+    }
+  ],
+  "input": "ordinary UI events for close/resume/ending/exit; actual 60s warmup, 600s frame window, >=3600s active workload; no simulated clock",
+  "seed": 1
+}

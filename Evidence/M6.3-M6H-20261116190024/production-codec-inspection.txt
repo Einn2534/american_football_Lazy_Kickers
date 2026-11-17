@@ -1,0 +1,1 @@
+PASS SaveCodec checksum/schema/state validation; revision=122 wallet=3420 income=3420 TD=342 offline=0 session=exited

@@ -4,7 +4,7 @@
     {
       "asset": "Assets\\Resources\\Art\\RB.png",
       "frames": 8,
-      "sha256": "cf7ef0416232f01e1d8ed80e6878664eb4c21c9a3bb247b2db077fceb69ef3da"
+      "sha256": "785d0bd89feab703413795601c14916168236e6f1f716874b8bb61f7b7db8291"
     },
     {
       "asset": "Assets\\Resources\\Art\\OL.png",
@@ -40,6 +40,21 @@
       "asset": "Assets\\Resources\\Art\\Effects.png",
       "frames": 5,
       "sha256": "5d7068f7b71a6d3d277b2a0465d4e86d995f24303feddcba42ddfff2fe7925ef"
+    },
+    {
+      "asset": "Assets\\Resources\\Art\\RBHolding.png",
+      "frames": 8,
+      "sha256": "f679ca70e3d54f580ce43a2b8b095bd7ae95bd0d67c0f708088830177d3db993"
+    },
+    {
+      "asset": "Assets\\Resources\\Art\\QBHolding.png",
+      "frames": 8,
+      "sha256": "d0cbe17b5a025a2fb336e4c751774e4d1f4527365535f663af178d8d039a45ed"
+    },
+    {
+      "asset": "Assets\\Resources\\Art\\WRHolding.png",
+      "frames": 8,
+      "sha256": "4ae5cf4702ffe1fb3ff41c0b19b1edec63446d724db15e8ffa9612f6b8c882a3"
     },
     {
       "asset": "Assets\\Resources\\Audio\\Bgm1.wav",

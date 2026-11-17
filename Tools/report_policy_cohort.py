@@ -5,6 +5,7 @@ import hashlib
 import json
 import math
 import statistics
+from decimal import Decimal
 from pathlib import Path
 
 p = argparse.ArgumentParser()
@@ -41,7 +42,15 @@ for directory in a.directories:
     purchases = list(csv.DictReader((directory / 'screens' / 'purchases.csv').open(encoding='utf-8-sig', newline='')))
     moments = [float(row['seconds']) for row in purchases]
     assert len(moments) == 379 and sum(int(row['cost']) for row in purchases) == 54049213
-    gaps = [b-begin for begin, b in zip([0]+moments, moments)]
+    exact_moments = [Decimal(row['seconds']) for row in purchases]
+    gaps = [b-begin for begin, b in zip([Decimal(0)]+exact_moments, exact_moments)]
+    long_waits = []
+    for index, gap in enumerate(gaps):
+        if gap >= 300:
+            paid, levels = [0]*4, [0]*6
+            for bought in purchases[:index]:
+                (paid if bought['kind'] == 'Hire' else levels)[int(bought['index'])] += int(bought['count'])
+            long_waits.append(dict(seconds=float(gap), previous=purchases[index-1] if index else None, next=purchases[index], paidHiresBeforeNext=paid, levelsBeforeNext=levels))
     slots = sorted(set(math.floor(moment/30) for moment in moments))
     slot_gaps = [30*(b-begin) for begin, b in zip(slots, slots[1:])]
     inputs = [directory / 'run.json', directory / 'save.json', directory / 'production-master.json', directory / 'verification.json', directory / 'screens' / 'purchases.csv']
@@ -49,7 +58,7 @@ for directory in a.directories:
     cohort.append(dict(policy=run['policy'], build=run['build'], seed=run['seed'], supplyGrowth=master['rules']['supplyGrowth'],
                        firstClearSeconds=state['firstClearSeconds'], hostSeconds=run['hostElapsedSeconds'],
                        firstHireSeconds=moments[0], lastPurchaseSeconds=moments[-1],
-                       maxPurchaseGapSeconds=max(gaps), purchaseGapsOver300Seconds=[gap for gap in gaps if gap > 300],
+                       maxPurchaseGapSeconds=float(max(gaps)), purchaseWaitsAtLeast300Seconds=long_waits,
                        thirtySecondSlotsWithPurchases=len(slots), medianPurchasedSlotGapSeconds=statistics.median(slot_gaps),
                        maxPurchasedSlotGapSeconds=max(slot_gaps), allMaxToFirstClearSeconds=state['firstClearSeconds']-moments[-1],
                        l1Through3OnlineSeconds=checkpoints[2]['onlineSeconds'], leagues=leagues,
@@ -71,7 +80,7 @@ lines = ['# 通常値3購入方針の実測記録', '',
          '|---|---:|---:|---:|---:|---:|']
 for row in cohort:
     lines.append('|%s|%.3f|%.2f|%.2f|%.2f|%.2f|' % (names[row['policy']], row['firstClearSeconds']/3600, row['l1Through3OnlineSeconds']/60, row['firstHireSeconds'], row['maxPurchaseGapSeconds'], row['allMaxToFirstClearSeconds']))
-lines += ['', '各方針とも379購入、支出54,049,213コイン。購入間隔は最初の待ちを含む実CSVの差。全購入が上限に達した後の待ちは資金不足と区別した。', '',
+lines += ['', '各方針とも379購入、支出54,049,213コイン。購入間隔は最初の待ちを含む実CSVの差。全購入が上限に達した後の待ちは資金不足と区別した。5分以上はDecimalの実CSV差で判定し、内訳をcohort.jsonへ残す。', '',
           '| 方針 | リーグ | 滞在オンライン分 | TD | TD/分 | 獲得コイン |', '|---|---:|---:|---:|---:|---:|']
 for row in cohort:
     for league in row['leagues']:

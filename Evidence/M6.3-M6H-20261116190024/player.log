@@ -1,0 +1,255 @@
+Mono path[0] = 'F:/Unity/american_football_Lazy_Kickers/Builds/M6.3-1.0.0/FootballIdle-1.0.0_Data/Managed'
+Mono config path = 'F:/Unity/american_football_Lazy_Kickers/Builds/M6.3-1.0.0/MonoBleedingEdge/etc'
+CodeReloadManager initialized
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.6.9f1 (8c45277fb9c5)
+[EntityIdStore] init: VM path (explicit commit), pageSize=4096, blockCount=262144, entitiesPerBlock=1024, blocksPerSlotPage=0, slots reserved=4294967296 bytes
+[Subsystems] Discovering subsystems at path F:/Unity/american_football_Lazy_Kickers/Builds/M6.3-1.0.0/FootballIdle-1.0.0_Data/UnitySubsystems
+[D3D12 Device Filter] Vendor Name: NVIDIA
+[D3D12 Device Filter] Device Name: NVIDIA GeForce RTX 3080
+[D3D12 Device Filter] Driver Version: 32.0.16.1088
+[D3D12 Device Filter] Feature Level: 12.2
+[D3D12 Device Filter] Graphics Memory: 10051 MB
+[D3D12 Device Filter] Processor Count: 20
+[D3D12 Device Filter] Device Type: Discrete
+GfxDevice: creating device client; kGfxThreadingModeSplitJobs
+d3d12: failed to query info queue interface (0x80004002).
+Direct3D:
+    Version:         Direct3D 12 [level 12.2]
+    Renderer:        NVIDIA GeForce RTX 3080 (ID=0x2216)
+    Vendor:          NVIDIA
+    VRAM:            10051 MB
+    App VRAM Budget: 9283 MB
+    Driver:          32.0.16.1088
+Begin MonoManager ReloadAssembly
+- Finished resetting the current domain, in  0.015 seconds
+[Physics::Module] Selected backend (deferred post-plugins).
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+<RI> Input initialized.
+Direct3D: detected that IDXGISwapChain::GetFrameStatistics is broken (it does not return proper timestamps). Delta time will now be calculated using cpu-side time stampling until the game window is moved.
+UnloadTime: 1.208400 ms
+PROFILE_PATH C:\Users\einn\AppData\LocalLow\LazyKickersProject\アメフト放置ゲーム\Verification\M6H-20261116190024
+BOOT_OK content=1.0.0 build=M6.3 editor=6000.6.9f1
+Unloading 6 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 0.724800 ms
+Unloading 4 unused Assets to reduce memory usage. Loaded Objects now: 284.
+Total: 0.848600 ms (FindLiveObjects: 0.030600 ms CreateObjectMapping: 0.003800 ms MarkObjects: 0.784700 ms  DeleteObjects: 0.011400 ms)
+
+BOOT_OK content=1.0.0 build=M6.3 editor=6000.6.9f1
+QA_INPUT source=automatic-ui-event action=NewGame
+Unloading 5 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 3.533600 ms
+Unloading 2 unused Assets to reduce memory usage. Loaded Objects now: 308.
+Total: 0.933100 ms (FindLiveObjects: 0.035600 ms CreateObjectMapping: 0.005600 ms MarkObjects: 0.869200 ms  DeleteObjects: 0.006400 ms)
+
+BOOT_OK content=1.0.0 build=M6.3 editor=6000.6.9f1
+GAME_SESSION build=M6.3 coins=0 paidRB=0 supply=0
+QA_INITIAL_STATE mode=new coins=0 paidRB=0 supply=0 td=0 runtimeStock=0
+QA_FIRST_BALL wall=2.033 sim=2.000
+GAME_FIRST_TD wall=9.918 sim=9.900 td=1 coins=10 roster=1
+FIRST_TD_FROM_UI_ACTION seconds=10.192 build=M6.3
+QA_SCREENSHOT path=F:\Unity\american_football_Lazy_Kickers\Evidence\M6.3-M6H-20261116190024\screens\first-td.png
+SAVE_SUCCESS revision=2 session=running coins=20 paidRB=0 supply=0
+GAME_HEARTBEAT wall=60.014 sim=59.950 td=5 coins=50 roster=1
+SAVE_SUCCESS revision=3 session=running coins=50 paidRB=0 supply=0
+SAVE_SUCCESS revision=4 session=running coins=80 paidRB=0 supply=0
+Direct3D: detected that IDXGISwapChain::GetFrameStatistics is broken (it does not return proper timestamps). Delta time will now be calculated using cpu-side time stampling until the game window is moved.
+GAME_HEARTBEAT wall=120.013 sim=119.850 td=11 coins=110 roster=1
+SAVE_SUCCESS revision=5 session=running coins=110 paidRB=0 supply=0
+SAVE_SUCCESS revision=6 session=running coins=140 paidRB=0 supply=0
+GAME_HEARTBEAT wall=180.011 sim=179.800 td=17 coins=170 roster=1
+SAVE_SUCCESS revision=7 session=running coins=170 paidRB=0 supply=0
+SAVE_SUCCESS revision=8 session=running coins=200 paidRB=0 supply=0
+GAME_HEARTBEAT wall=240.009 sim=239.700 td=22 coins=220 roster=1
+SAVE_SUCCESS revision=9 session=running coins=220 paidRB=0 supply=0
+SAVE_SUCCESS revision=10 session=running coins=250 paidRB=0 supply=0
+GAME_HEARTBEAT wall=300.007 sim=299.350 td=28 coins=280 roster=1
+SAVE_SUCCESS revision=11 session=running coins=280 paidRB=0 supply=0
+SAVE_SUCCESS revision=12 session=running coins=310 paidRB=0 supply=0
+GAME_HEARTBEAT wall=360.005 sim=359.300 td=34 coins=340 roster=1
+SAVE_SUCCESS revision=13 session=running coins=340 paidRB=0 supply=0
+SAVE_SUCCESS revision=14 session=running coins=370 paidRB=0 supply=0
+GAME_HEARTBEAT wall=420.004 sim=419.250 td=39 coins=390 roster=1
+SAVE_SUCCESS revision=15 session=running coins=400 paidRB=0 supply=0
+SAVE_SUCCESS revision=16 session=running coins=420 paidRB=0 supply=0
+GAME_HEARTBEAT wall=480.002 sim=479.200 td=45 coins=450 roster=1
+SAVE_SUCCESS revision=17 session=running coins=450 paidRB=0 supply=0
+SAVE_SUCCESS revision=18 session=running coins=480 paidRB=0 supply=0
+GAME_HEARTBEAT wall=540.000 sim=539.150 td=51 coins=510 roster=1
+SAVE_SUCCESS revision=19 session=running coins=510 paidRB=0 supply=0
+SAVE_SUCCESS revision=20 session=running coins=540 paidRB=0 supply=0
+GAME_HEARTBEAT wall=600.015 sim=599.050 td=57 coins=570 roster=1
+SAVE_SUCCESS revision=21 session=running coins=570 paidRB=0 supply=0
+QA_SCREENSHOT path=F:\Unity\american_football_Lazy_Kickers\Evidence\M6.3-M6H-20261116190024\screens\ten-minutes.png
+SAVE_SUCCESS revision=22 session=running coins=600 paidRB=0 supply=0
+GAME_HEARTBEAT wall=660.013 sim=659.000 td=62 coins=620 roster=1
+SAVE_SUCCESS revision=23 session=running coins=620 paidRB=0 supply=0
+SAVE_SUCCESS revision=24 session=running coins=650 paidRB=0 supply=0
+GAME_HEARTBEAT wall=720.012 sim=718.900 td=68 coins=680 roster=1
+SAVE_SUCCESS revision=25 session=running coins=680 paidRB=0 supply=0
+SAVE_SUCCESS revision=26 session=running coins=710 paidRB=0 supply=0
+GAME_HEARTBEAT wall=780.010 sim=778.850 td=74 coins=740 roster=1
+SAVE_SUCCESS revision=27 session=running coins=740 paidRB=0 supply=0
+SAVE_SUCCESS revision=28 session=running coins=770 paidRB=0 supply=0
+GAME_HEARTBEAT wall=840.008 sim=838.750 td=79 coins=790 roster=1
+SAVE_SUCCESS revision=29 session=running coins=800 paidRB=0 supply=0
+Direct3D: detected that IDXGISwapChain::GetFrameStatistics is broken (it does not return proper timestamps). Delta time will now be calculated using cpu-side time stampling until the game window is moved.
+Direct3D: detected that IDXGISwapChain::GetFrameStatistics is broken (it does not return proper timestamps). Delta time will now be calculated using cpu-side time stampling until the game window is moved.
+SAVE_SUCCESS revision=30 session=running coins=820 paidRB=0 supply=0
+Direct3D: detected that IDXGISwapChain::GetFrameStatistics is broken (it does not return proper timestamps). Delta time will now be calculated using cpu-side time stampling until the game window is moved.
+GAME_HEARTBEAT wall=900.007 sim=898.700 td=85 coins=850 roster=1
+SAVE_SUCCESS revision=31 session=running coins=850 paidRB=0 supply=0
+SAVE_SUCCESS revision=32 session=running coins=880 paidRB=0 supply=0
+GAME_HEARTBEAT wall=960.005 sim=958.600 td=91 coins=910 roster=1
+SAVE_SUCCESS revision=33 session=running coins=910 paidRB=0 supply=0
+SAVE_SUCCESS revision=34 session=running coins=940 paidRB=0 supply=0
+GAME_HEARTBEAT wall=1020.003 sim=1018.550 td=97 coins=970 roster=1
+SAVE_SUCCESS revision=35 session=running coins=970 paidRB=0 supply=0
+SAVE_SUCCESS revision=36 session=running coins=1000 paidRB=0 supply=0
+GAME_HEARTBEAT wall=1080.002 sim=1078.500 td=102 coins=1020 roster=1
+SAVE_SUCCESS revision=37 session=running coins=1030 paidRB=0 supply=0
+SAVE_SUCCESS revision=38 session=running coins=1050 paidRB=0 supply=0
+GAME_HEARTBEAT wall=1140.017 sim=1138.450 td=108 coins=1080 roster=1
+SAVE_SUCCESS revision=39 session=running coins=1080 paidRB=0 supply=0
+SAVE_SUCCESS revision=40 session=running coins=1110 paidRB=0 supply=0
+GAME_HEARTBEAT wall=1200.015 sim=1198.350 td=114 coins=1140 roster=1
+SAVE_SUCCESS revision=41 session=running coins=1140 paidRB=0 supply=0
+SAVE_SUCCESS revision=42 session=running coins=1170 paidRB=0 supply=0
+GAME_HEARTBEAT wall=1260.013 sim=1258.300 td=119 coins=1190 roster=1
+SAVE_SUCCESS revision=43 session=running coins=1200 paidRB=0 supply=0
+SAVE_SUCCESS revision=44 session=running coins=1230 paidRB=0 supply=0
+GAME_HEARTBEAT wall=1320.011 sim=1318.250 td=125 coins=1250 roster=1
+SAVE_SUCCESS revision=45 session=running coins=1250 paidRB=0 supply=0
+SAVE_SUCCESS revision=46 session=running coins=1280 paidRB=0 supply=0
+GAME_HEARTBEAT wall=1380.009 sim=1378.200 td=131 coins=1310 roster=1
+SAVE_SUCCESS revision=47 session=running coins=1310 paidRB=0 supply=0
+SAVE_SUCCESS revision=48 session=running coins=1340 paidRB=0 supply=0
+GAME_HEARTBEAT wall=1440.008 sim=1438.100 td=137 coins=1370 roster=1
+SAVE_SUCCESS revision=49 session=running coins=1370 paidRB=0 supply=0
+SAVE_SUCCESS revision=50 session=running coins=1400 paidRB=0 supply=0
+GAME_HEARTBEAT wall=1500.006 sim=1498.000 td=142 coins=1420 roster=1
+SAVE_SUCCESS revision=51 session=running coins=1430 paidRB=0 supply=0
+SAVE_SUCCESS revision=52 session=running coins=1450 paidRB=0 supply=0
+GAME_HEARTBEAT wall=1560.005 sim=1557.950 td=148 coins=1480 roster=1
+SAVE_SUCCESS revision=53 session=running coins=1480 paidRB=0 supply=0
+SAVE_SUCCESS revision=54 session=running coins=1510 paidRB=0 supply=0
+GAME_HEARTBEAT wall=1620.003 sim=1617.850 td=154 coins=1540 roster=1
+SAVE_SUCCESS revision=55 session=running coins=1540 paidRB=0 supply=0
+SAVE_SUCCESS revision=56 session=running coins=1570 paidRB=0 supply=0
+GAME_HEARTBEAT wall=1680.001 sim=1677.800 td=159 coins=1590 roster=1
+SAVE_SUCCESS revision=57 session=running coins=1600 paidRB=0 supply=0
+SAVE_SUCCESS revision=58 session=running coins=1630 paidRB=0 supply=0
+GAME_HEARTBEAT wall=1740.016 sim=1737.750 td=165 coins=1650 roster=1
+SAVE_SUCCESS revision=59 session=running coins=1650 paidRB=0 supply=0
+SAVE_SUCCESS revision=60 session=running coins=1680 paidRB=0 supply=0
+GAME_HEARTBEAT wall=1800.014 sim=1797.700 td=171 coins=1710 roster=1
+SAVE_SUCCESS revision=61 session=running coins=1710 paidRB=0 supply=0
+SAVE_SUCCESS revision=62 session=running coins=1740 paidRB=0 supply=0
+GAME_HEARTBEAT wall=1860.013 sim=1857.550 td=176 coins=1760 roster=1
+SAVE_SUCCESS revision=63 session=running coins=1770 paidRB=0 supply=0
+SAVE_SUCCESS revision=64 session=running coins=1800 paidRB=0 supply=0
+GAME_HEARTBEAT wall=1920.012 sim=1917.450 td=182 coins=1820 roster=1
+SAVE_SUCCESS revision=65 session=running coins=1830 paidRB=0 supply=0
+SAVE_SUCCESS revision=66 session=running coins=1860 paidRB=0 supply=0
+GAME_HEARTBEAT wall=1980.010 sim=1977.350 td=188 coins=1880 roster=1
+SAVE_SUCCESS revision=67 session=running coins=1880 paidRB=0 supply=0
+SAVE_SUCCESS revision=68 session=running coins=1910 paidRB=0 supply=0
+GAME_HEARTBEAT wall=2040.008 sim=2037.250 td=194 coins=1940 roster=1
+SAVE_SUCCESS revision=69 session=running coins=1940 paidRB=0 supply=0
+SAVE_SUCCESS revision=70 session=running coins=1970 paidRB=0 supply=0
+GAME_HEARTBEAT wall=2100.006 sim=2097.150 td=199 coins=1990 roster=1
+SAVE_SUCCESS revision=71 session=running coins=2000 paidRB=0 supply=0
+SAVE_SUCCESS revision=72 session=running coins=2030 paidRB=0 supply=0
+GAME_HEARTBEAT wall=2160.004 sim=2157.000 td=205 coins=2050 roster=1
+SAVE_SUCCESS revision=73 session=running coins=2060 paidRB=0 supply=0
+SAVE_SUCCESS revision=74 session=running coins=2080 paidRB=0 supply=0
+GAME_HEARTBEAT wall=2220.003 sim=2216.900 td=211 coins=2110 roster=1
+SAVE_SUCCESS revision=75 session=running coins=2110 paidRB=0 supply=0
+SAVE_SUCCESS revision=76 session=running coins=2140 paidRB=0 supply=0
+GAME_HEARTBEAT wall=2280.001 sim=2276.800 td=216 coins=2160 roster=1
+SAVE_SUCCESS revision=77 session=running coins=2170 paidRB=0 supply=0
+SAVE_SUCCESS revision=78 session=running coins=2200 paidRB=0 supply=0
+GAME_HEARTBEAT wall=2340.016 sim=2336.700 td=222 coins=2220 roster=1
+SAVE_SUCCESS revision=79 session=running coins=2230 paidRB=0 supply=0
+SAVE_SUCCESS revision=80 session=running coins=2260 paidRB=0 supply=0
+GAME_HEARTBEAT wall=2400.014 sim=2396.600 td=228 coins=2280 roster=1
+SAVE_SUCCESS revision=81 session=running coins=2280 paidRB=0 supply=0
+SAVE_SUCCESS revision=82 session=running coins=2310 paidRB=0 supply=0
+GAME_HEARTBEAT wall=2460.012 sim=2456.500 td=234 coins=2340 roster=1
+SAVE_SUCCESS revision=83 session=running coins=2340 paidRB=0 supply=0
+SAVE_SUCCESS revision=84 session=running coins=2370 paidRB=0 supply=0
+GAME_HEARTBEAT wall=2520.011 sim=2516.400 td=239 coins=2390 roster=1
+SAVE_SUCCESS revision=85 session=running coins=2400 paidRB=0 supply=0
+SAVE_SUCCESS revision=86 session=running coins=2430 paidRB=0 supply=0
+GAME_HEARTBEAT wall=2580.009 sim=2576.300 td=245 coins=2450 roster=1
+SAVE_SUCCESS revision=87 session=running coins=2460 paidRB=0 supply=0
+SAVE_SUCCESS revision=88 session=running coins=2480 paidRB=0 supply=0
+GAME_HEARTBEAT wall=2640.007 sim=2636.250 td=251 coins=2510 roster=1
+SAVE_SUCCESS revision=89 session=running coins=2510 paidRB=0 supply=0
+SAVE_SUCCESS revision=90 session=running coins=2540 paidRB=0 supply=0
+GAME_HEARTBEAT wall=2700.005 sim=2696.200 td=256 coins=2560 roster=1
+SAVE_SUCCESS revision=91 session=running coins=2570 paidRB=0 supply=0
+SAVE_SUCCESS revision=92 session=running coins=2600 paidRB=0 supply=0
+GAME_HEARTBEAT wall=2760.003 sim=2756.100 td=262 coins=2620 roster=1
+SAVE_SUCCESS revision=93 session=running coins=2630 paidRB=0 supply=0
+SAVE_SUCCESS revision=94 session=running coins=2660 paidRB=0 supply=0
+GAME_HEARTBEAT wall=2820.002 sim=2816.050 td=268 coins=2680 roster=1
+SAVE_SUCCESS revision=95 session=running coins=2680 paidRB=0 supply=0
+SAVE_SUCCESS revision=96 session=running coins=2710 paidRB=0 supply=0
+GAME_HEARTBEAT wall=2880.017 sim=2876.000 td=273 coins=2730 roster=1
+SAVE_SUCCESS revision=97 session=running coins=2740 paidRB=0 supply=0
+SAVE_SUCCESS revision=98 session=running coins=2770 paidRB=0 supply=0
+GAME_HEARTBEAT wall=2940.015 sim=2935.950 td=279 coins=2790 roster=1
+SAVE_SUCCESS revision=99 session=running coins=2800 paidRB=0 supply=0
+SAVE_SUCCESS revision=100 session=running coins=2830 paidRB=0 supply=0
+GAME_HEARTBEAT wall=3000.013 sim=2995.850 td=285 coins=2850 roster=1
+SAVE_SUCCESS revision=101 session=running coins=2860 paidRB=0 supply=0
+SAVE_SUCCESS revision=102 session=running coins=2880 paidRB=0 supply=0
+GAME_HEARTBEAT wall=3060.011 sim=3055.800 td=291 coins=2910 roster=1
+SAVE_SUCCESS revision=103 session=running coins=2910 paidRB=0 supply=0
+SAVE_SUCCESS revision=104 session=running coins=2940 paidRB=0 supply=0
+GAME_HEARTBEAT wall=3120.010 sim=3115.750 td=296 coins=2960 roster=1
+SAVE_SUCCESS revision=105 session=running coins=2970 paidRB=0 supply=0
+SAVE_SUCCESS revision=106 session=running coins=3000 paidRB=0 supply=0
+GAME_HEARTBEAT wall=3180.008 sim=3175.650 td=302 coins=3020 roster=1
+SAVE_SUCCESS revision=107 session=running coins=3030 paidRB=0 supply=0
+SAVE_SUCCESS revision=108 session=running coins=3060 paidRB=0 supply=0
+GAME_HEARTBEAT wall=3240.006 sim=3235.600 td=308 coins=3080 roster=1
+SAVE_SUCCESS revision=109 session=running coins=3080 paidRB=0 supply=0
+SAVE_SUCCESS revision=110 session=running coins=3110 paidRB=0 supply=0
+GAME_HEARTBEAT wall=3300.005 sim=3295.550 td=313 coins=3130 roster=1
+SAVE_SUCCESS revision=111 session=running coins=3140 paidRB=0 supply=0
+SAVE_SUCCESS revision=112 session=running coins=3170 paidRB=0 supply=0
+GAME_HEARTBEAT wall=3360.003 sim=3355.500 td=319 coins=3190 roster=1
+SAVE_SUCCESS revision=113 session=running coins=3200 paidRB=0 supply=0
+SAVE_SUCCESS revision=114 session=running coins=3230 paidRB=0 supply=0
+GAME_HEARTBEAT wall=3420.001 sim=3415.450 td=325 coins=3250 roster=1
+SAVE_SUCCESS revision=115 session=running coins=3260 paidRB=0 supply=0
+SAVE_SUCCESS revision=116 session=running coins=3280 paidRB=0 supply=0
+GAME_HEARTBEAT wall=3480.016 sim=3475.400 td=331 coins=3310 roster=1
+SAVE_SUCCESS revision=117 session=running coins=3310 paidRB=0 supply=0
+SAVE_SUCCESS revision=118 session=running coins=3340 paidRB=0 supply=0
+GAME_HEARTBEAT wall=3540.014 sim=3535.350 td=336 coins=3360 roster=1
+SAVE_SUCCESS revision=119 session=running coins=3370 paidRB=0 supply=0
+SAVE_SUCCESS revision=120 session=running coins=3400 paidRB=0 supply=0
+GAME_HEARTBEAT wall=3600.013 sim=3595.250 td=342 coins=3420 roster=1
+QA_HOUR_REACHED wall=3604.829 sim=3600.000 td=342 coins=3420
+QA_SCREENSHOT path=F:\Unity\american_football_Lazy_Kickers\Evidence\M6.3-M6H-20261116190024\screens\one-hour.png
+QA_INPUT source=automatic-ui-event action=Pause
+SAVE_SUCCESS revision=121 session=paused coins=3420 paidRB=0 supply=0
+QA_INPUT source=automatic-ui-event action=QuitGame
+SAVE_SUCCESS revision=122 session=exited coins=3420 paidRB=0 supply=0
+GAME_EXIT wall=3605.836 sim=3600.700 td=342 coins=3420 roster=1
+[Physics::Module] Cleanup current backend.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input Polling Thread exited.
+Input System module state changed to: Shutdown.
+CodeReloadManager destroyed

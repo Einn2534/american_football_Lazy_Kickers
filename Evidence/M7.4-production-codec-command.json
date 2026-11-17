@@ -1,0 +1,18 @@
+{
+  "success": true,
+  "command": "command script eval",
+  "data": {
+    "command": "script eval",
+    "parameters": {
+      "code": "var config=LazyKickers.Core.GameConfig.Load();var count=0;foreach(var folder in new[]{\"Evidence/M7.4-M7Menu-20261116210429\",\"Evidence/M7.4-continue-202611162109\"}){foreach(var file in System.IO.Directory.GetFiles(folder,\"*-save.json\",System.IO.SearchOption.AllDirectories)){LazyKickers.Save.SaveCodec.Decode(System.IO.File.ReadAllText(file),config);count++;}LazyKickers.Save.SaveCodec.Decode(System.IO.File.ReadAllText(folder+\"/save.json\"),config);count++;}System.IO.File.WriteAllText(\"Evidence/M7.4-production-codec-inspection.txt\",\"PASS checksum/schema/state validation of \"+count+\" captured financial saves\");"
+    },
+    "result": null,
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "F:\\Unity\\american_football_Lazy_Kickers"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

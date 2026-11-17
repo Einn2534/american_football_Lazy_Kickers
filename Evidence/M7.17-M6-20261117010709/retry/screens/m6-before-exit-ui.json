@@ -1,0 +1,261 @@
+{
+  "build": "M7.17",
+  "width": 1280,
+  "height": 720,
+  "uiScale": 150,
+  "selected": "Resume",
+  "text": [
+    {
+      "name": "Label",
+      "text": "L1 練習場　2.3K コイン",
+      "pixels": 42.0,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "コイン詳細",
+      "pixels": 20.2,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "0.50 コイン/秒　3 TD/分\n4人　在庫1/50　更新0/3",
+      "pixels": 19.85,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "TD 123 / 30\n累計収益 1.2K / 400 コイン",
+      "pixels": 23.85,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "保存済み 10:08:28 · 30秒ごとに自動保存",
+      "pixels": 19.85,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "RB 運ぶ 4/80人\n能力 Lv0/30\n速さ 12.00 → 12.48\n突破 45.0 → 47.0%",
+      "pixels": 26.75,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "説明",
+      "pixels": 19.85,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "増員 1件\n合計 46コイン",
+      "pixels": 34.0,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "強化 1件\n合計 100コイン",
+      "pixels": 34.0,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "OL 道を開ける 0/40人\n能力 Lv0/30\n速さ 10.00 → 10.20\n封鎖 1.50 → 1.60秒\nL2入場で解放",
+      "pixels": 24.35,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "説明",
+      "pixels": 19.85,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "未解放\nL2に入ると解放",
+      "pixels": 34.0,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "未解放\nL2に入ると解放",
+      "pixels": 34.0,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "QB 投げる 0/20人\n能力 Lv0/30\n投球距離 45 → 46\n待ち 2.00 → 1.82秒\nL3入場で解放",
+      "pixels": 26.5,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "説明",
+      "pixels": 19.85,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "未解放\nL3に入ると解放",
+      "pixels": 34.0,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "未解放\nL3に入ると解放",
+      "pixels": 34.0,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "WR 受け取る 0/60人\n能力 Lv0/30\n速さ 15.00 → 15.60\n捕球 90.0 → 90.3%\nL3入場で解放",
+      "pixels": 25.15,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "説明",
+      "pixels": 19.85,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "未解放\nL3に入ると解放",
+      "pixels": 34.0,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "未解放\nL3に入ると解放",
+      "pixels": 34.0,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "チーム",
+      "pixels": 24.85,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "設備",
+      "pixels": 24.85,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "リーグ",
+      "pixels": 24.85,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "1",
+      "pixels": 27.3,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "10",
+      "pixels": 27.3,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "MAX",
+      "pixels": 27.3,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "メニュー",
+      "pixels": 30.0,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "応援 [Space]\n3秒間 +25%",
+      "pixels": 27.3,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "案内 3/8\n供給か報酬を強化しましょう。\n球待ちと1回の収入を改善できます。",
+      "pixels": 22.85,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "全スキップ",
+      "pixels": 28.15,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "案内を閉じる",
+      "pixels": 23.45,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "一時停止中",
+      "pixels": 42.0,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "再開",
+      "pixels": 30.0,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "記録と実績",
+      "pixels": 30.0,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "遊び方",
+      "pixels": 30.0,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "設定",
+      "pixels": 30.0,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "8リーグ優勝でシーズン更新",
+      "pixels": 30.0,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "保存してタイトルへ",
+      "pixels": 30.0,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "保存して終了",
+      "pixels": 30.0,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "保存を再試行",
+      "pixels": 30.0,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "保存場所を開く",
+      "pixels": 30.0,
+      "overflow": false
+    }
+  ]
+}

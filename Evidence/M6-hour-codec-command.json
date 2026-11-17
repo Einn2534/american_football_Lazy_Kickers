@@ -1,0 +1,18 @@
+{
+  "success": true,
+  "command": "command script eval",
+  "data": {
+    "command": "script eval",
+    "parameters": {
+      "code": "var e=LazyKickers.Save.SaveCodec.Decode(System.IO.File.ReadAllText(\"Evidence/M6.3-M6H-20261116190024/save.json\"),LazyKickers.Core.GameConfig.Load());if(e.payload.coins!=3420||e.payload.lifetimeTD!=342||e.payload.lifetimeOfflineIncome!=0)throw new System.Exception(\"Hour save totals mismatch\");System.IO.File.WriteAllText(\"Evidence/M6.3-M6H-20261116190024/production-codec-inspection.txt\",\"PASS SaveCodec checksum/schema/state validation; revision=\"+e.saveRevision+\" wallet=3420 income=3420 TD=342 offline=0 session=\"+e.payload.lastSessionState);"
+    },
+    "result": null,
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "F:\\Unity\\american_football_Lazy_Kickers"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

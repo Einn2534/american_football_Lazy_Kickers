@@ -1,0 +1,18 @@
+{
+  "success": true,
+  "command": "command script eval",
+  "data": {
+    "command": "script eval",
+    "parameters": {
+      "code": "var config=LazyKickers.Core.GameConfig.Load();var results=new System.Collections.Generic.List<object>();\nforeach(var dir in new[]{\"Evidence/M7.8-Policy-run-20261116214047\",\"Evidence/M7.8-Policy-pass-20261116214047\",\"Evidence/M7.8-Policy-balanced-20261116214047\",\"Evidence/M7.16-retained-seasons-M5-20261117003059\"})\n{\n var p=dir+\"/save.json\";var snapshot=new LazyKickers.Save.PhysicalSaveFiles().ReadSnapshot(p);var decoded=LazyKickers.Save.SaveCodec.Decode(snapshot.text,config);\n Newtonsoft.Json.Linq.JObject original;using(var reader=new Newtonsoft.Json.JsonTextReader(new System.IO.StringReader(snapshot.text)){DateParseHandling=Newtonsoft.Json.DateParseHandling.None})original=Newtonsoft.Json.Linq.JObject.Load(reader);\n var expected=(Newtonsoft.Json.Linq.JObject)original[\"payload\"];foreach(var k in new[]{\"masterVolume\",\"musicVolume\",\"effectsVolume\"})expected[\"settings\"][k]=new Newtonsoft.Json.Linq.JValue((float)expected[\"settings\"][k]);\n var actual=Newtonsoft.Json.Linq.JObject.FromObject(decoded.payload);\n bool equal=Newtonsoft.Json.Linq.JToken.DeepEquals(expected,actual);if(!equal)throw new System.Exception(\"Legacy payload changed on decode: \"+p);\n results.Add(new{path=p,sha256=snapshot.hash,financialPayloadEqual=equal,coins=decoded.payload.coins,td=decoded.payload.lifetimeTD,readerBuild=config.buildNumber,readerLevel=config.saveReaderLevel});\n}\nSystem.IO.File.WriteAllText(\"Evidence/M7.17-legacy-preservation.json\",Newtonsoft.Json.JsonConvert.SerializeObject(new{verdict=\"PASS\",results},Newtonsoft.Json.Formatting.Indented));"
+    },
+    "result": null,
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "F:\\Unity\\american_football_Lazy_Kickers"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

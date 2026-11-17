@@ -1,0 +1,125 @@
+Mono path[0] = 'F:/Unity/american_football_Lazy_Kickers/Builds/M7.2-1.0.0/FootballIdle-1.0.0_Data/Managed'
+Mono config path = 'F:/Unity/american_football_Lazy_Kickers/Builds/M7.2-1.0.0/MonoBleedingEdge/etc'
+CodeReloadManager initialized
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.6.9f1 (8c45277fb9c5)
+[EntityIdStore] init: VM path (explicit commit), pageSize=4096, blockCount=262144, entitiesPerBlock=1024, blocksPerSlotPage=0, slots reserved=4294967296 bytes
+[Subsystems] Discovering subsystems at path F:/Unity/american_football_Lazy_Kickers/Builds/M7.2-1.0.0/FootballIdle-1.0.0_Data/UnitySubsystems
+[D3D12 Device Filter] Vendor Name: NVIDIA
+[D3D12 Device Filter] Device Name: NVIDIA GeForce RTX 3080
+[D3D12 Device Filter] Driver Version: 32.0.16.1088
+[D3D12 Device Filter] Feature Level: 12.2
+[D3D12 Device Filter] Graphics Memory: 10051 MB
+[D3D12 Device Filter] Processor Count: 20
+[D3D12 Device Filter] Device Type: Discrete
+GfxDevice: creating device client; kGfxThreadingModeSplitJobs
+d3d12: failed to query info queue interface (0x80004002).
+Direct3D:
+    Version:         Direct3D 12 [level 12.2]
+    Renderer:        NVIDIA GeForce RTX 3080 (ID=0x2216)
+    Vendor:          NVIDIA
+    VRAM:            10051 MB
+    App VRAM Budget: 9283 MB
+    Driver:          32.0.16.1088
+Begin MonoManager ReloadAssembly
+- Finished resetting the current domain, in  0.010 seconds
+[Physics::Module] Selected backend (deferred post-plugins).
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+<RI> Input initialized.
+UnloadTime: 1.014100 ms
+PROFILE_PATH C:\Users\einn\AppData\LocalLow\LazyKickersProject\アメフト放置ゲーム\Verification\M7Menu-20261116201457
+BOOT_OK content=1.0.0 build=M7.2 editor=6000.6.9f1
+Unloading 6 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 0.598900 ms
+Unloading 4 unused Assets to reduce memory usage. Loaded Objects now: 292.
+Total: 0.723900 ms (FindLiveObjects: 0.027900 ms CreateObjectMapping: 0.003500 ms MarkObjects: 0.672700 ms  DeleteObjects: 0.006200 ms)
+
+BOOT_OK content=1.0.0 build=M7.2 editor=6000.6.9f1
+QA_INPUT source=automatic-ui-event action=NewGame
+Unloading 5 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 3.079900 ms
+Unloading 17 unused Assets to reduce memory usage. Loaded Objects now: 332.
+Total: 10.958100 ms (FindLiveObjects: 0.034100 ms CreateObjectMapping: 0.004100 ms MarkObjects: 0.830400 ms  DeleteObjects: 10.068500 ms)
+
+BOOT_OK content=1.0.0 build=M7.2 editor=6000.6.9f1
+GAME_SESSION build=M7.2 coins=0 paidRB=0 supply=0
+QA_INITIAL_STATE mode=new coins=0 paidRB=0 supply=0 td=0 runtimeStock=0
+QA_FIRST_BALL wall=2.023 sim=2.000
+GAME_FIRST_TD wall=9.907 sim=9.900 td=1 coins=10 roster=1
+FIRST_TD_FROM_UI_ACTION seconds=10.136 build=M7.2
+QA_SCREENSHOT path=F:\Unity\american_football_Lazy_Kickers\Evidence\M7.2-M7Menu-20261116201457\screens\first-td.png
+Direct3D: detected that IDXGISwapChain::GetFrameStatistics is broken (it does not return proper timestamps). Delta time will now be calculated using cpu-side time stampling until the game window is moved.
+QA_MENU_INPUT automatic-ui-event Cheer
+SAVE_SUCCESS revision=2 session=running coins=22 paidRB=0 supply=0
+QA_MENU_INPUT automatic-ui-event Hire0
+PURCHASE kind=Hire index=0 count=1 cost=30 coins=2
+QA_MENU_INPUT automatic-ui-event Pause
+SAVE_SUCCESS revision=3 session=paused coins=2 paidRB=1 supply=0
+QA_MENU_INPUT automatic-ui-event OpenSettings
+SAVE_SUCCESS revision=4 session=paused coins=2 paidRB=1 supply=0
+QA_MENU_INPUT automatic-ui-event CycleResolution
+SAVE_SUCCESS revision=5 session=paused coins=2 paidRB=1 supply=0
+Direct3D: detected that IDXGISwapChain::GetFrameStatistics is broken (it does not return proper timestamps). Delta time will now be calculated using cpu-side time stampling until the game window is moved.
+QA_MENU_INPUT automatic-ui-event CycleResolution
+SAVE_SUCCESS revision=6 session=paused coins=2 paidRB=1 supply=0
+Direct3D: detected that IDXGISwapChain::GetFrameStatistics is broken (it does not return proper timestamps). Delta time will now be calculated using cpu-side time stampling until the game window is moved.
+QA_MENU_INPUT automatic-ui-event CycleUiScale
+SAVE_SUCCESS revision=7 session=paused coins=2 paidRB=1 supply=0
+QA_MENU_INPUT automatic-ui-event CycleUiScale
+SAVE_SUCCESS revision=8 session=paused coins=2 paidRB=1 supply=0
+QA_FAILURE: Text overflow: UI/Background/Label TD 3 / 30
+累計収益 32 / 400 コイン
+SAVE_SUCCESS revision=9 session=paused coins=2 paidRB=1 supply=0
+QA_MENU_INPUT automatic-ui-event ToggleReducedEffects
+SAVE_SUCCESS revision=10 session=paused coins=2 paidRB=1 supply=0
+QA_FAILURE: Text overflow: UI/Background/Label TD 3 / 30
+累計収益 32 / 400 コイン
+SAVE_SUCCESS revision=11 session=paused coins=2 paidRB=1 supply=0
+QA_MENU_INPUT automatic-ui-event ToggleReducedEffects
+SAVE_SUCCESS revision=12 session=paused coins=2 paidRB=1 supply=0
+QA_MENU_INPUT automatic-ui-event CloseSettings
+SAVE_SUCCESS revision=13 session=paused coins=2 paidRB=1 supply=0
+QA_MENU_INPUT automatic-ui-event OpenRecords
+SAVE_SUCCESS revision=14 session=running coins=2 paidRB=1 supply=0
+QA_FAILURE: Text overflow: UI/Background/Label TD 3 / 30
+累計収益 32 / 400 コイン
+QA_MENU_INPUT automatic-ui-event CloseUtility
+SAVE_SUCCESS revision=15 session=paused coins=2 paidRB=1 supply=0
+QA_MENU_INPUT automatic-ui-event OpenHelp
+SAVE_SUCCESS revision=16 session=paused coins=2 paidRB=1 supply=0
+QA_FAILURE: Text overflow: UI/Background/Label TD 3 / 30
+累計収益 32 / 400 コイン
+QA_MENU_INPUT automatic-ui-event CloseUtility
+SAVE_SUCCESS revision=17 session=paused coins=2 paidRB=1 supply=0
+QA_MENU_INPUT automatic-ui-event Resume
+SAVE_SUCCESS revision=18 session=running coins=2 paidRB=1 supply=0
+QA_MENU_INPUT automatic-ui-event TeamTab
+QA_FAILURE: Text overflow: UI/Background/Label TD 3 / 30
+累計収益 32 / 400 コイン
+QA_MENU_INPUT automatic-ui-event EquipmentTab
+QA_FAILURE: Text overflow: UI/Background/Label TD 3 / 30
+累計収益 32 / 400 コイン
+QA_MENU_INPUT automatic-ui-event LeagueTab
+QA_FAILURE: Text overflow: UI/Background/Label TD 3 / 30
+累計収益 32 / 400 コイン
+QA_MENU_INPUT automatic-ui-event Pause
+SAVE_SUCCESS revision=19 session=paused coins=2 paidRB=1 supply=0
+QA_FAILURE: Text overflow: UI/Background/Label TD 3 / 30
+累計収益 32 / 400 コイン
+QA_MENU_SWEEP_COMPLETE failures=8
+QA_MENU_INPUT automatic-ui-event QuitGame
+SAVE_SUCCESS revision=20 session=exited coins=2 paidRB=1 supply=0
+GAME_EXIT wall=45.946 sim=38.600 td=3 coins=2 roster=2
+[Physics::Module] Cleanup current backend.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input Polling Thread exited.
+Input System module state changed to: Shutdown.
+CodeReloadManager destroyed

@@ -1,0 +1,323 @@
+Mono path[0] = 'F:/Unity/american_football_Lazy_Kickers/Builds/M7.12-1.0.0/FootballIdle-1.0.0_Data/Managed'
+Mono config path = 'F:/Unity/american_football_Lazy_Kickers/Builds/M7.12-1.0.0/MonoBleedingEdge/etc'
+CodeReloadManager initialized
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.6.9f1 (8c45277fb9c5)
+[EntityIdStore] init: VM path (explicit commit), pageSize=4096, blockCount=262144, entitiesPerBlock=1024, blocksPerSlotPage=0, slots reserved=4294967296 bytes
+[Subsystems] Discovering subsystems at path F:/Unity/american_football_Lazy_Kickers/Builds/M7.12-1.0.0/FootballIdle-1.0.0_Data/UnitySubsystems
+[D3D12 Device Filter] Vendor Name: NVIDIA
+[D3D12 Device Filter] Device Name: NVIDIA GeForce RTX 3080
+[D3D12 Device Filter] Driver Version: 32.0.16.1088
+[D3D12 Device Filter] Feature Level: 12.2
+[D3D12 Device Filter] Graphics Memory: 10051 MB
+[D3D12 Device Filter] Processor Count: 20
+[D3D12 Device Filter] Device Type: Discrete
+GfxDevice: creating device client; kGfxThreadingModeSplitJobs
+d3d12: failed to query info queue interface (0x80004002).
+Direct3D:
+    Version:         Direct3D 12 [level 12.2]
+    Renderer:        NVIDIA GeForce RTX 3080 (ID=0x2216)
+    Vendor:          NVIDIA
+    VRAM:            10051 MB
+    App VRAM Budget: 9283 MB
+    Driver:          32.0.16.1088
+Begin MonoManager ReloadAssembly
+- Finished resetting the current domain, in  0.012 seconds
+[Physics::Module] Selected backend (deferred post-plugins).
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+<RI> Input initialized.
+UnloadTime: 1.685400 ms
+PROFILE_PATH C:\Users\einn\AppData\LocalLow\LazyKickersProject\アメフト放置ゲーム\Verification\M7Menu-20261116232913
+BOOT_OK content=1.0.0 build=M7.12 editor=6000.6.9f1
+Unloading 6 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 1.014900 ms
+Unloading 4 unused Assets to reduce memory usage. Loaded Objects now: 298.
+Total: 1.142300 ms (FindLiveObjects: 0.047800 ms CreateObjectMapping: 0.005300 ms MarkObjects: 0.975200 ms  DeleteObjects: 0.030800 ms)
+
+BOOT_OK content=1.0.0 build=M7.12 editor=6000.6.9f1
+QA_INPUT source=automatic-ui-event action=Continue
+Unloading 5 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 3.921800 ms
+Unloading 17 unused Assets to reduce memory usage. Loaded Objects now: 338.
+Total: 1.945500 ms (FindLiveObjects: 0.053200 ms CreateObjectMapping: 0.012900 ms MarkObjects: 1.778200 ms  DeleteObjects: 0.071600 ms)
+
+BOOT_OK content=1.0.0 build=M7.12 editor=6000.6.9f1
+OFFLINE_PANEL origin=2026-11-16T23:29:15.4543869Z end=2026-11-16T23:29:21.6210629Z coins=0 committed=True
+GAME_SESSION build=M7.12 coins=8999998945950787 paidRB=79 supply=30
+QA_INITIAL_STATE mode=continue coins=8999998945950787 paidRB=79 supply=30 td=46030 runtimeStock=0
+QA_PERFORMANCE_INPUT automatic-ui-event CloseOffline
+SAVE_SUCCESS revision=3 session=paused coins=8999998945950787 paidRB=79 supply=30
+QA_PERFORMANCE_INPUT automatic-ui-event Resume
+SAVE_SUCCESS revision=4 session=running coins=8999998945950787 paidRB=79 supply=30
+QA_FIRST_BALL wall=0.344 sim=0.100
+QA_SCREENSHOT path=F:\Unity\american_football_Lazy_Kickers\Evidence\M7.12-Performance-M7Menu-20261116232913\screens\resumed-initial.png
+QA_PERFORMANCE_MEMORY_ONLY background=true frame_acceptance=false
+GAME_FIRST_TD wall=3.929 sim=3.700 td=46031 coins=8999998945951867 roster=200
+FIRST_TD_FROM_UI_ACTION seconds=4.093 build=M7.12
+QA_SCREENSHOT path=F:\Unity\american_football_Lazy_Kickers\Evidence\M7.12-Performance-M7Menu-20261116232913\screens\first-td.png
+SAVE_SUCCESS revision=5 session=running coins=8999998946332027 paidRB=79 supply=30
+GAME_HEARTBEAT wall=60.009 sim=59.700 td=46750 coins=8999998946728387 roster=200
+SAVE_SUCCESS revision=6 session=running coins=8999998946733787 paidRB=79 supply=30
+QA_PERFORMANCE_BEGIN actualSeconds=3600 frameSeconds=600
+QA_PERFORMANCE_MEMORY wall=0.0166721000000081 private=839917568 objects=2274 ids=145 bits=13
+Direct3D: detected that IDXGISwapChain::GetFrameStatistics is broken (it does not return proper timestamps). Delta time will now be calculated using cpu-side time stampling until the game window is moved.
+SAVE_SUCCESS revision=7 session=running coins=8999998947156067 paidRB=79 supply=30
+GAME_HEARTBEAT wall=120.007 sim=119.600 td=47522 coins=8999998947562147 roster=200
+SAVE_SUCCESS revision=8 session=running coins=8999998947569707 paidRB=79 supply=30
+QA_PERFORMANCE_MEMORY wall=60.014923 private=816656384 objects=2274 ids=142 bits=12
+SAVE_SUCCESS revision=9 session=running coins=8999998948004947 paidRB=79 supply=30
+GAME_HEARTBEAT wall=180.005 sim=179.500 td=48302 coins=8999998948404547 roster=200
+SAVE_SUCCESS revision=10 session=running coins=8999998948412107 paidRB=79 supply=30
+QA_PERFORMANCE_MEMORY wall=120.0132313 private=816689152 objects=2274 ids=145 bits=10
+SAVE_SUCCESS revision=11 session=running coins=8999998948824667 paidRB=79 supply=30
+GAME_HEARTBEAT wall=240.004 sim=239.400 td=49068 coins=8999998949231827 roster=200
+SAVE_SUCCESS revision=12 session=running coins=8999998949245867 paidRB=79 supply=30
+QA_PERFORMANCE_MEMORY wall=180.0115763 private=820133888 objects=2274 ids=144 bits=13
+SAVE_SUCCESS revision=13 session=running coins=8999998949668147 paidRB=79 supply=30
+GAME_HEARTBEAT wall=300.002 sim=299.300 td=49843 coins=8999998950068827 roster=200
+SAVE_SUCCESS revision=14 session=running coins=8999998950086107 paidRB=79 supply=30
+QA_PERFORMANCE_MEMORY wall=240.0099154 private=820068352 objects=2274 ids=142 bits=18
+SAVE_SUCCESS revision=15 session=running coins=8999998950507307 paidRB=79 supply=30
+GAME_HEARTBEAT wall=360.001 sim=359.200 td=50638 coins=8999998950927427 roster=200
+SAVE_SUCCESS revision=16 session=running coins=8999998950942547 paidRB=79 supply=30
+QA_PERFORMANCE_MEMORY wall=300.0083616 private=820068352 objects=2274 ids=143 bits=15
+SAVE_SUCCESS revision=17 session=running coins=8999998951359427 paidRB=79 supply=30
+GAME_HEARTBEAT wall=420.016 sim=419.100 td=51409 coins=8999998951760107 roster=200
+SAVE_SUCCESS revision=18 session=running coins=8999998951774147 paidRB=79 supply=30
+QA_PERFORMANCE_MEMORY wall=360.0065769 private=820006912 objects=2274 ids=145 bits=11
+SAVE_SUCCESS revision=19 session=running coins=8999998952198587 paidRB=79 supply=30
+GAME_HEARTBEAT wall=480.014 sim=479.000 td=52196 coins=8999998952610067 roster=200
+SAVE_SUCCESS revision=20 session=running coins=8999998952626267 paidRB=79 supply=30
+QA_PERFORMANCE_MEMORY wall=420.0048631 private=820137984 objects=2274 ids=143 bits=15
+SAVE_SUCCESS revision=21 session=running coins=8999998953049627 paidRB=79 supply=30
+GAME_HEARTBEAT wall=540.012 sim=538.850 td=52974 coins=8999998953450307 roster=200
+QA_PERFORMANCE_MEMORY wall=480.0031536 private=820043776 objects=2274 ids=145 bits=17
+SAVE_SUCCESS revision=22 session=running coins=8999998953471907 paidRB=79 supply=30
+SAVE_SUCCESS revision=23 session=running coins=8999998953901747 paidRB=79 supply=30
+GAME_HEARTBEAT wall=600.011 sim=598.750 td=53759 coins=8999998954298107 roster=200
+QA_PERFORMANCE_MEMORY wall=540.0019515 private=820105216 objects=2274 ids=145 bits=10
+SAVE_SUCCESS revision=24 session=running coins=8999998954321867 paidRB=79 supply=30
+SAVE_SUCCESS revision=25 session=running coins=8999998954738747 paidRB=79 supply=30
+GAME_HEARTBEAT wall=660.009 sim=658.650 td=54530 coins=8999998955130787 roster=200
+QA_PERFORMANCE_MEMORY wall=600.000267 private=820105216 objects=2274 ids=143 bits=20
+SAVE_SUCCESS revision=26 session=running coins=8999998955161027 paidRB=79 supply=30
+QA_PERFORMANCE_TEN_MINUTES samples=36027 p95ms=17.4590999999964 foreground=0 failures=0
+SAVE_SUCCESS revision=27 session=running coins=8999998955582227 paidRB=79 supply=30
+GAME_HEARTBEAT wall=720.007 sim=718.550 td=55313 coins=8999998955976427 roster=200
+QA_PERFORMANCE_MEMORY wall=660.0151228 private=827596800 objects=2274 ids=143 bits=16
+SAVE_SUCCESS revision=28 session=running coins=8999998956007747 paidRB=79 supply=30
+SAVE_SUCCESS revision=29 session=running coins=8999998956424627 paidRB=79 supply=30
+GAME_HEARTBEAT wall=780.006 sim=778.450 td=56092 coins=8999998956817747 roster=200
+QA_PERFORMANCE_MEMORY wall=720.0134395 private=827596800 objects=2274 ids=144 bits=11
+SAVE_SUCCESS revision=30 session=running coins=8999998956847987 paidRB=79 supply=30
+SAVE_SUCCESS revision=31 session=running coins=8999998957265947 paidRB=79 supply=30
+GAME_HEARTBEAT wall=840.004 sim=838.300 td=56868 coins=8999998957655827 roster=200
+QA_PERFORMANCE_MEMORY wall=780.0114863 private=827658240 objects=2274 ids=143 bits=14
+SAVE_SUCCESS revision=32 session=running coins=8999998957687147 paidRB=79 supply=30
+SAVE_SUCCESS revision=33 session=running coins=8999998958107267 paidRB=79 supply=30
+GAME_HEARTBEAT wall=900.002 sim=898.200 td=57628 coins=8999998958476627 roster=200
+QA_PERFORMANCE_MEMORY wall=840.0099761 private=827658240 objects=2274 ids=145 bits=13
+SAVE_SUCCESS revision=34 session=running coins=8999998958514427 paidRB=79 supply=30
+SAVE_SUCCESS revision=35 session=running coins=8999998958918347 paidRB=79 supply=30
+GAME_HEARTBEAT wall=960.001 sim=958.100 td=58390 coins=8999998959299587 roster=200
+QA_PERFORMANCE_MEMORY wall=900.0083699 private=827658240 objects=2274 ids=143 bits=15
+SAVE_SUCCESS revision=36 session=running coins=8999998959331987 paidRB=79 supply=30
+SAVE_SUCCESS revision=37 session=running coins=8999998959741307 paidRB=79 supply=30
+GAME_HEARTBEAT wall=1020.016 sim=1018.000 td=59148 coins=8999998960118227 roster=200
+QA_PERFORMANCE_MEMORY wall=960.0069831 private=827658240 objects=2274 ids=146 bits=17
+SAVE_SUCCESS revision=38 session=running coins=8999998960158187 paidRB=79 supply=30
+SAVE_SUCCESS revision=39 session=running coins=8999998960565347 paidRB=79 supply=30
+GAME_HEARTBEAT wall=1080.013 sim=1077.900 td=59907 coins=8999998960937947 roster=200
+QA_PERFORMANCE_MEMORY wall=1020.004719 private=828153856 objects=2274 ids=144 bits=14
+SAVE_SUCCESS revision=40 session=running coins=8999998960984387 paidRB=79 supply=30
+SAVE_SUCCESS revision=41 session=running coins=8999998961407747 paidRB=79 supply=30
+GAME_HEARTBEAT wall=1140.012 sim=1137.750 td=60684 coins=8999998961777107 roster=200
+QA_PERFORMANCE_MEMORY wall=1080.0028403 private=828444672 objects=2274 ids=143 bits=18
+SAVE_SUCCESS revision=42 session=running coins=8999998961825707 paidRB=79 supply=30
+SAVE_SUCCESS revision=43 session=running coins=8999998962223147 paidRB=79 supply=30
+GAME_HEARTBEAT wall=1200.010 sim=1197.650 td=61433 coins=8999998962586027 roster=200
+QA_PERFORMANCE_MEMORY wall=1140.0018796 private=828477440 objects=2274 ids=144 bits=14
+SAVE_SUCCESS revision=44 session=running coins=8999998962636787 paidRB=79 supply=30
+SAVE_SUCCESS revision=45 session=running coins=8999998963062307 paidRB=79 supply=30
+GAME_HEARTBEAT wall=1260.009 sim=1257.550 td=62211 coins=8999998963426267 roster=200
+QA_PERFORMANCE_MEMORY wall=1200.0002348 private=828477440 objects=2274 ids=144 bits=11
+SAVE_SUCCESS revision=46 session=running coins=8999998963468387 paidRB=79 supply=30
+SAVE_SUCCESS revision=47 session=running coins=8999998963874467 paidRB=79 supply=30
+GAME_HEARTBEAT wall=1320.006 sim=1317.450 td=62962 coins=8999998964237347 roster=200
+QA_PERFORMANCE_MEMORY wall=1260.0145715 private=828448768 objects=2274 ids=145 bits=11
+SAVE_SUCCESS revision=48 session=running coins=8999998964293507 paidRB=79 supply=30
+SAVE_SUCCESS revision=49 session=running coins=8999998964721187 paidRB=79 supply=30
+GAME_HEARTBEAT wall=1380.005 sim=1377.350 td=63734 coins=8999998965071107 roster=200
+QA_PERFORMANCE_MEMORY wall=1320.0128338 private=828379136 objects=2274 ids=145 bits=17
+SAVE_SUCCESS revision=50 session=running coins=8999998965133747 paidRB=79 supply=30
+SAVE_SUCCESS revision=51 session=running coins=8999998965557107 paidRB=79 supply=30
+GAME_HEARTBEAT wall=1440.003 sim=1437.250 td=64508 coins=8999998965907027 roster=200
+QA_PERFORMANCE_MEMORY wall=1380.0110821 private=828444672 objects=2274 ids=143 bits=14
+SAVE_SUCCESS revision=52 session=running coins=8999998965973987 paidRB=79 supply=30
+SAVE_SUCCESS revision=53 session=running coins=8999998966401667 paidRB=79 supply=30
+GAME_HEARTBEAT wall=1500.002 sim=1497.150 td=65285 coins=8999998966746187 roster=200
+QA_PERFORMANCE_MEMORY wall=1440.0098757 private=828444672 objects=2274 ids=145 bits=15
+SAVE_SUCCESS revision=54 session=running coins=8999998966805587 paidRB=79 supply=30
+SAVE_SUCCESS revision=55 session=running coins=8999998967228947 paidRB=79 supply=30
+GAME_HEARTBEAT wall=1560.000 sim=1557.000 td=66067 coins=8999998967590747 roster=200
+QA_PERFORMANCE_MEMORY wall=1500.0075885 private=828444672 objects=2274 ids=143 bits=15
+SAVE_SUCCESS revision=56 session=running coins=8999998967654467 paidRB=79 supply=30
+SAVE_SUCCESS revision=57 session=running coins=8999998968077827 paidRB=79 supply=30
+GAME_HEARTBEAT wall=1620.015 sim=1616.900 td=66834 coins=8999998968419107 roster=200
+QA_PERFORMANCE_MEMORY wall=1560.0059023 private=828416000 objects=2274 ids=144 bits=14
+SAVE_SUCCESS revision=58 session=running coins=8999998968489307 paidRB=79 supply=30
+SAVE_SUCCESS revision=59 session=running coins=8999998968918067 paidRB=79 supply=30
+GAME_HEARTBEAT wall=1680.013 sim=1676.800 td=67622 coins=8999998969270147 roster=200
+QA_PERFORMANCE_MEMORY wall=1620.0041659 private=828444672 objects=2274 ids=144 bits=18
+SAVE_SUCCESS revision=60 session=running coins=8999998969346827 paidRB=79 supply=30
+SAVE_SUCCESS revision=61 session=running coins=8999998969759387 paidRB=79 supply=30
+GAME_HEARTBEAT wall=1740.011 sim=1736.700 td=68404 coins=8999998970114707 roster=200
+QA_PERFORMANCE_MEMORY wall=1680.0026517 private=828444672 objects=2274 ids=142 bits=19
+SAVE_SUCCESS revision=62 session=running coins=8999998970190307 paidRB=79 supply=30
+SAVE_SUCCESS revision=63 session=running coins=8999998970601787 paidRB=79 supply=30
+GAME_HEARTBEAT wall=1800.010 sim=1796.600 td=69176 coins=8999998970948467 roster=200
+QA_PERFORMANCE_MEMORY wall=1740.0009224 private=828444672 objects=2274 ids=144 bits=22
+SAVE_SUCCESS revision=64 session=running coins=8999998971029467 paidRB=79 supply=30
+SAVE_SUCCESS revision=65 session=running coins=8999998971445267 paidRB=79 supply=30
+GAME_HEARTBEAT wall=1860.008 sim=1856.450 td=69954 coins=8999998971788707 roster=200
+QA_PERFORMANCE_MEMORY wall=1800.015933 private=828583936 objects=2274 ids=144 bits=13
+SAVE_SUCCESS revision=66 session=running coins=8999998971871867 paidRB=79 supply=30
+SAVE_SUCCESS revision=67 session=running coins=8999998972294147 paidRB=79 supply=30
+GAME_HEARTBEAT wall=1920.006 sim=1916.350 td=70727 coins=8999998972623547 roster=200
+QA_PERFORMANCE_MEMORY wall=1860.0138297 private=828583936 objects=2274 ids=144 bits=18
+SAVE_SUCCESS revision=68 session=running coins=8999998972711027 paidRB=79 supply=30
+SAVE_SUCCESS revision=69 session=running coins=8999998973137627 paidRB=79 supply=30
+GAME_HEARTBEAT wall=1980.005 sim=1976.250 td=71508 coins=8999998973467027 roster=200
+QA_PERFORMANCE_MEMORY wall=1920.0133159 private=828583936 objects=2274 ids=145 bits=15
+SAVE_SUCCESS revision=70 session=running coins=8999998973555587 paidRB=79 supply=30
+SAVE_SUCCESS revision=71 session=running coins=8999998973964907 paidRB=79 supply=30
+GAME_HEARTBEAT wall=2040.004 sim=2036.150 td=72278 coins=8999998974298627 roster=200
+QA_PERFORMANCE_MEMORY wall=1980.0110376 private=828583936 objects=2274 ids=144 bits=11
+SAVE_SUCCESS revision=72 session=running coins=8999998974388267 paidRB=79 supply=30
+SAVE_SUCCESS revision=73 session=running coins=8999998974807307 paidRB=79 supply=30
+GAME_HEARTBEAT wall=2100.001 sim=2096.000 td=73053 coins=8999998975135627 roster=200
+QA_PERFORMANCE_MEMORY wall=2040.0090494 private=828583936 objects=2274 ids=144 bits=15
+SAVE_SUCCESS revision=74 session=running coins=8999998975236067 paidRB=79 supply=30
+SAVE_SUCCESS revision=75 session=running coins=8999998975652947 paidRB=79 supply=30
+GAME_HEARTBEAT wall=2160.016 sim=2155.950 td=73830 coins=8999998975974787 roster=200
+QA_PERFORMANCE_MEMORY wall=2100.0089199 private=828583936 objects=2274 ids=145 bits=18
+SAVE_SUCCESS revision=76 session=running coins=8999998976066587 paidRB=79 supply=30
+SAVE_SUCCESS revision=77 session=running coins=8999998976480227 paidRB=79 supply=30
+GAME_HEARTBEAT wall=2220.014 sim=2215.850 td=74604 coins=8999998976810707 roster=200
+QA_PERFORMANCE_MEMORY wall=2160.0053337 private=828583936 objects=2274 ids=144 bits=14
+SAVE_SUCCESS revision=78 session=running coins=8999998976911147 paidRB=79 supply=30
+SAVE_SUCCESS revision=79 session=running coins=8999998977335587 paidRB=79 supply=30
+GAME_HEARTBEAT wall=2280.013 sim=2275.700 td=75395 coins=8999998977664987 roster=200
+QA_PERFORMANCE_MEMORY wall=2220.0039381 private=828583936 objects=2274 ids=143 bits=14
+SAVE_SUCCESS revision=80 session=running coins=8999998977762187 paidRB=79 supply=30
+SAVE_SUCCESS revision=81 session=running coins=8999998978177987 paidRB=79 supply=30
+GAME_HEARTBEAT wall=2340.011 sim=2335.600 td=76166 coins=8999998978497667 roster=200
+QA_PERFORMANCE_MEMORY wall=2280.0025243 private=828555264 objects=2274 ids=145 bits=13
+SAVE_SUCCESS revision=82 session=running coins=8999998978585147 paidRB=79 supply=30
+SAVE_SUCCESS revision=83 session=running coins=8999998979000947 paidRB=79 supply=30
+GAME_HEARTBEAT wall=2400.009 sim=2395.450 td=76928 coins=8999998979320627 roster=200
+QA_PERFORMANCE_MEMORY wall=2340.0005484 private=828616704 objects=2274 ids=144 bits=12
+SAVE_SUCCESS revision=84 session=running coins=8999998979423227 paidRB=79 supply=30
+SAVE_SUCCESS revision=85 session=running coins=8999998979839027 paidRB=79 supply=30
+GAME_HEARTBEAT wall=2460.007 sim=2455.350 td=77700 coins=8999998980154387 roster=200
+QA_PERFORMANCE_MEMORY wall=2400.0153543 private=828616704 objects=2274 ids=145 bits=14
+SAVE_SUCCESS revision=86 session=running coins=8999998980255907 paidRB=79 supply=30
+SAVE_SUCCESS revision=87 session=running coins=8999998980680347 paidRB=79 supply=30
+GAME_HEARTBEAT wall=2520.005 sim=2515.250 td=78480 coins=8999998980996787 roster=200
+QA_PERFORMANCE_MEMORY wall=2460.0135132 private=828588032 objects=2274 ids=145 bits=19
+SAVE_SUCCESS revision=88 session=running coins=8999998981103707 paidRB=79 supply=30
+SAVE_SUCCESS revision=89 session=running coins=8999998981544347 paidRB=79 supply=30
+GAME_HEARTBEAT wall=2580.004 sim=2575.150 td=79266 coins=8999998981845667 roster=200
+QA_PERFORMANCE_MEMORY wall=2520.0118228 private=828588032 objects=2274 ids=143 bits=16
+SAVE_SUCCESS revision=90 session=running coins=8999998981951507 paidRB=79 supply=30
+SAVE_SUCCESS revision=91 session=running coins=8999998982369467 paidRB=79 supply=30
+GAME_HEARTBEAT wall=2640.002 sim=2635.050 td=80029 coins=8999998982669707 roster=200
+QA_PERFORMANCE_MEMORY wall=2580.01013 private=828583936 objects=2274 ids=145 bits=15
+SAVE_SUCCESS revision=92 session=running coins=8999998982764747 paidRB=79 supply=30
+SAVE_SUCCESS revision=93 session=running coins=8999998983185947 paidRB=79 supply=30
+GAME_HEARTBEAT wall=2700.000 sim=2694.950 td=80800 coins=8999998983502387 roster=200
+QA_PERFORMANCE_MEMORY wall=2640.0083725 private=828583936 objects=2274 ids=146 bits=15
+SAVE_SUCCESS revision=94 session=running coins=8999998983609307 paidRB=79 supply=30
+SAVE_SUCCESS revision=95 session=running coins=8999998984024027 paidRB=79 supply=30
+GAME_HEARTBEAT wall=2760.016 sim=2754.900 td=81581 coins=8999998984345867 roster=200
+QA_PERFORMANCE_MEMORY wall=2700.0065039 private=828583936 objects=2274 ids=144 bits=11
+SAVE_SUCCESS revision=96 session=running coins=8999998984447387 paidRB=79 supply=30
+SAVE_SUCCESS revision=97 session=running coins=8999998984880467 paidRB=79 supply=30
+GAME_HEARTBEAT wall=2820.014 sim=2814.800 td=82363 coins=8999998985190427 roster=200
+QA_PERFORMANCE_MEMORY wall=2760.0048145 private=828583936 objects=2274 ids=145 bits=18
+SAVE_SUCCESS revision=98 session=running coins=8999998985300587 paidRB=79 supply=30
+SAVE_SUCCESS revision=99 session=running coins=8999998985706667 paidRB=79 supply=30
+GAME_HEARTBEAT wall=2880.012 sim=2874.700 td=83123 coins=8999998986011227 roster=200
+QA_PERFORMANCE_MEMORY wall=2820.0049656 private=828555264 objects=2274 ids=143 bits=17
+SAVE_SUCCESS revision=100 session=running coins=8999998986124627 paidRB=79 supply=30
+SAVE_SUCCESS revision=101 session=running coins=8999998986544747 paidRB=79 supply=30
+GAME_HEARTBEAT wall=2940.011 sim=2934.600 td=83900 coins=8999998986850387 roster=200
+QA_PERFORMANCE_MEMORY wall=2880.0016536 private=828583936 objects=2274 ids=144 bits=15
+SAVE_SUCCESS revision=102 session=running coins=8999998986963787 paidRB=79 supply=30
+SAVE_SUCCESS revision=103 session=running coins=8999998987388227 paidRB=79 supply=30
+GAME_HEARTBEAT wall=3000.009 sim=2994.500 td=84678 coins=8999998987690627 roster=200
+QA_PERFORMANCE_MEMORY wall=2940.0166268 private=828616704 objects=2274 ids=144 bits=11
+SAVE_SUCCESS revision=104 session=running coins=8999998987804027 paidRB=79 supply=30
+SAVE_SUCCESS revision=105 session=running coins=8999998988213347 paidRB=79 supply=30
+GAME_HEARTBEAT wall=3060.008 sim=3054.400 td=85441 coins=8999998988514667 roster=200
+QA_PERFORMANCE_MEMORY wall=3000.0151133 private=828616704 objects=2274 ids=143 bits=14
+SAVE_SUCCESS revision=106 session=running coins=8999998988632387 paidRB=79 supply=30
+SAVE_SUCCESS revision=107 session=running coins=8999998989061147 paidRB=79 supply=30
+GAME_HEARTBEAT wall=3120.005 sim=3114.300 td=86222 coins=8999998989358147 roster=200
+QA_PERFORMANCE_MEMORY wall=3060.012855 private=828588032 objects=2274 ids=144 bits=15
+SAVE_SUCCESS revision=108 session=running coins=8999998989479107 paidRB=79 supply=30
+SAVE_SUCCESS revision=109 session=running coins=8999998989903547 paidRB=79 supply=30
+GAME_HEARTBEAT wall=3180.003 sim=3174.200 td=87018 coins=8999998990217827 roster=200
+QA_PERFORMANCE_MEMORY wall=3120.0110409 private=828583936 objects=2274 ids=143 bits=13
+SAVE_SUCCESS revision=110 session=running coins=8999998990339867 paidRB=79 supply=30
+SAVE_SUCCESS revision=111 session=running coins=8999998990768627 paidRB=79 supply=30
+GAME_HEARTBEAT wall=3240.002 sim=3234.100 td=87806 coins=8999998991068867 roster=200
+QA_PERFORMANCE_MEMORY wall=3180.0096843 private=828583936 objects=2274 ids=145 bits=13
+SAVE_SUCCESS revision=112 session=running coins=8999998991187667 paidRB=79 supply=30
+SAVE_SUCCESS revision=113 session=running coins=8999998991607787 paidRB=79 supply=30
+GAME_HEARTBEAT wall=3300.017 sim=3294.000 td=88578 coins=8999998991902627 roster=200
+QA_PERFORMANCE_MEMORY wall=3240.0086128 private=828616704 objects=2274 ids=142 bits=15
+SAVE_SUCCESS revision=114 session=running coins=8999998992020347 paidRB=79 supply=30
+SAVE_SUCCESS revision=115 session=running coins=8999998992441547 paidRB=79 supply=30
+GAME_HEARTBEAT wall=3360.015 sim=3353.950 td=89351 coins=8999998992737467 roster=200
+QA_PERFORMANCE_MEMORY wall=3300.0057981 private=828616704 objects=2274 ids=144 bits=10
+SAVE_SUCCESS revision=116 session=running coins=8999998992862747 paidRB=79 supply=30
+SAVE_SUCCESS revision=117 session=running coins=8999998993289347 paidRB=79 supply=30
+GAME_HEARTBEAT wall=3420.013 sim=3413.800 td=90134 coins=8999998993583107 roster=200
+QA_PERFORMANCE_MEMORY wall=3360.0042006 private=828555264 objects=2274 ids=144 bits=16
+SAVE_SUCCESS revision=118 session=running coins=8999998993709467 paidRB=79 supply=30
+SAVE_SUCCESS revision=119 session=running coins=8999998994127427 paidRB=79 supply=30
+GAME_HEARTBEAT wall=3480.011 sim=3473.700 td=90908 coins=8999998994419027 roster=200
+QA_PERFORMANCE_MEMORY wall=3420.0022497 private=828583936 objects=2274 ids=144 bits=15
+SAVE_SUCCESS revision=120 session=running coins=8999998994538907 paidRB=79 supply=30
+SAVE_SUCCESS revision=121 session=running coins=8999998994946067 paidRB=79 supply=30
+GAME_HEARTBEAT wall=3540.010 sim=3533.600 td=91661 coins=8999998995232267 roster=200
+QA_PERFORMANCE_MEMORY wall=3480.0006811 private=828583936 objects=2274 ids=144 bits=15
+SAVE_SUCCESS revision=122 session=running coins=8999998995358627 paidRB=79 supply=30
+SAVE_SUCCESS revision=123 session=running coins=8999998995769027 paidRB=79 supply=30
+GAME_HEARTBEAT wall=3600.008 sim=3593.500 td=92423 coins=8999998996055227 roster=200
+QA_PERFORMANCE_MEMORY wall=3540.0155943 private=828583936 objects=2274 ids=142 bits=15
+SAVE_SUCCESS revision=124 session=running coins=8999998996190227 paidRB=79 supply=30
+SAVE_SUCCESS revision=125 session=running coins=8999998996608187 paidRB=79 supply=30
+GAME_HEARTBEAT wall=3660.006 sim=3653.400 td=93191 coins=8999998996884667 roster=200
+QA_PERFORMANCE_MEMORY wall=3600.0138003 private=828583936 objects=2274 ids=145 bits=10
+QA_PERFORMANCE_MEMORY wall=3606.2311664 private=828583936 objects=2274 ids=142 bits=12
+QA_PERFORMANCE_INPUT automatic-ui-event Pause
+SAVE_SUCCESS revision=126 session=paused coins=8999998996988347 paidRB=79 supply=30
+QA_PERFORMANCE_COMPLETE failures=0 wall=3606.2311664 online=3600.00000000455
+QA_PERFORMANCE_INPUT automatic-ui-event QuitGame
+SAVE_SUCCESS revision=127 session=exited coins=8999998996988347 paidRB=79 supply=30
+GAME_EXIT wall=3668.244 sim=3660.900 td=93287 coins=8999998996988347 roster=200
+[Physics::Module] Cleanup current backend.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input Polling Thread exited.
+Input System module state changed to: Shutdown.
+CodeReloadManager destroyed

@@ -1,0 +1,17 @@
+{
+  "build": "M7.16",
+  "verdict": "合格",
+  "sourceNormalPolicy": "F:\\Unity\\american_football_Lazy_Kickers\\Evidence\\M7.8-Policy-run-20261116214047",
+  "normalFirstClearSeconds": 9966.79999999521,
+  "earnedContinuationTD": 2313,
+  "milestoneTD": 100000,
+  "continuationOfflineCoins": 230219,
+  "seasonBoundaryOfflineCoins": 61573,
+  "discardedWalletAtResets": 21839064,
+  "shortSeasonIncome": 3416,
+  "finalCoins": 1328,
+  "finalTD": 100024,
+  "uniqueSeasonIds": 4,
+  "all15": true,
+  "limits": "First clear and 100k TD derive from normal values/actual clock. Only the later three season reset boundaries use short 1TD/1coin/zero-defense goals. Actual continuation offline credits are separately accounted; they do not belong to the earlier no-offline initial-clear timing cohort. Production SaveCodec confirmation is separate."
+}
