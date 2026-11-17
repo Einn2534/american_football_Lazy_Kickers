@@ -89,6 +89,7 @@ namespace LazyKickers.UI
             var args=Environment.GetCommandLineArgs(); int index=Array.IndexOf(args,"-qaEvidenceDirectory");
             directory=index>=0 && index+1<args.Length?args[index+1]:Path.Combine(Application.persistentDataPath,"qa-evidence");
             Directory.CreateDirectory(directory);
+            if(Flag("-qaMilestoneContinue")||Flag("-qaM5Retained"))File.WriteAllText(Path.Combine(directory,"runtime-config.json"),JsonUtility.ToJson(game.Simulation.Config,true));
             Debug.Log("QA_INITIAL_STATE mode="+(ContinueRequested?"continue":"new")+" coins="+game.Session.State.coins+" paidRB="+game.Session.State.paidHires[0]+" supply="+game.Session.State.levels[4]+" td="+initialTD+" runtimeStock="+game.Simulation.Supply.Inventory);
             if(ContinueRequested)StartCoroutine(CaptureAfterUiRefresh("resumed-initial.png"));
             if(ModeM5){game.Session.PrestigeChanged+=SnapshotPrestige;game.Session.ResultConfirmed+=SnapshotResult;if(Flag("-qaM5Ui150")){preparingM5Ui=true;StartCoroutine(PrepareM5Ui());}}
@@ -207,7 +208,7 @@ namespace LazyKickers.UI
         {
             if(preparingM5Ui)return;
             if(Flag("-qaM5Retained")&&game.Session.OfflineActive)
-            {if(game.Session.OfflineResultReady)TryInvoke("CloseOffline");return;}
+            {if(game.Session.OfflineResultReady){CaptureM6Claim();TryInvoke("CloseOffline");}return;}
             if(finalSeasonDone)
             {
                 if(!pauseRequested && game.WallSeconds>=quitAt){pauseRequested=true;quitAt=game.WallSeconds+.3;Invoke("Pause");}
@@ -256,7 +257,7 @@ namespace LazyKickers.UI
         }
         void UpdateMilestoneContinue()
         {
-            if(game.Session.OfflineActive){if(game.Session.OfflineResultReady)TryInvoke("CloseOffline");return;}
+            if(game.Session.OfflineActive){if(game.Session.OfflineResultReady){CaptureM6Claim();TryInvoke("CloseOffline");}return;}
             if(game.Session.Frozen||game.Session.SaveError!=null)return;
             if(pauseRequested){if(!quitRequested&&game.WallSeconds>=quitAt){quitRequested=true;Invoke("QuitGame");}return;}
             if(GameObject.Find("ResultPanel")!=null){TryInvoke("EndingContinue");return;}
