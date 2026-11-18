@@ -1,0 +1,29 @@
+{
+  "recordedUtc": "2026-11-18T00:27:30.359711+00:00",
+  "previousGoalTurn": "progress: UI/art, tests, builds, comparison and packages",
+  "thisGoalTurn": "progress: owned-process cleanup, six AST paths in each of PowerShell 7/5, read-only review, updated snapshot",
+  "goalStatus": "active; not complete",
+  "blockingCondition": "User-agreed visible Player/input/audio time window not received",
+  "consecutiveGoalTurnsWithCondition": 2,
+  "verifiedLivePlayerWait": false,
+  "playerProcessesObserved": 0,
+  "gameBuildInputsAndArtifacts": "unchanged and verified against both M8.2 origins",
+  "snapshot": {
+    "capturedUtc": "2026-11-18T00:26:15.374446+00:00",
+    "archive": "Artifacts/LazyKickers-project-evidence-20261118T002606Z.zip",
+    "bytes": 159761684,
+    "sha256": "5071df83036c7e718945552605ad918e40fddfc4e41079ab8200d873ffe27f62",
+    "files": 4018,
+    "zipCrcAndAllPayloadHashes": "PASS",
+    "status": "制作中・全QA未完了",
+    "limits": "Builds, caches, virtual environments and git history are omitted. Windows candidate is a separate zip. This snapshot is not a completed release or a new test result."
+  },
+  "pendingRequired": [
+    "Actual Player normal new -> TD -> hire/upgrade -> defense/block -> pass",
+    "All named screen operations and focus/Japanese/money/conditions at target sizes",
+    "Save, exit and reopen",
+    "Moving maximum-roster identification and rendering regression",
+    "Final independent review of Player evidence"
+  ],
+  "limits": "No game Player, foreground, audio or OS sleep performed. No elapsed-time inference of permission. No old unverified item promoted to pass."
+}
