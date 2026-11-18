@@ -6,7 +6,7 @@ $taskSource=[IO.Path]::GetFullPath((Join-Path $taskRoot $Menus))
 $taskAllowed=[IO.Path]::GetFullPath((Join-Path $taskRoot 'Evidence'))+[IO.Path]::DirectorySeparatorChar
 if(-not $taskSource.StartsWith($taskAllowed,[StringComparison]::OrdinalIgnoreCase)){throw 'Source evidence outside workspace'}
 $taskRun=Get-Content (Join-Path $taskSource 'run.json') -Raw|ConvertFrom-Json
-if($taskRun.build -notmatch '^M7\.\d+$' -or $taskRun.profileTag -notmatch '^M7Menu-[0-9]{14}$'){throw 'Invalid source run'}
+if($taskRun.build -notmatch '^M[78]\.\d+$' -or $taskRun.profileTag -notmatch '^M7Menu-[0-9]{14}$'){throw 'Invalid source run'}
 $taskProfile=[IO.Path]::GetFullPath($taskRun.profile)
 $taskProfileAllowed=[IO.Path]::GetFullPath((Join-Path $env:USERPROFILE 'AppData/LocalLow/LazyKickersProject/アメフト放置ゲーム/Verification'))+[IO.Path]::DirectorySeparatorChar
 if(-not $taskProfile.StartsWith($taskProfileAllowed,[StringComparison]::OrdinalIgnoreCase) -or (Split-Path -Leaf $taskProfile) -ne $taskRun.profileTag){throw 'Unexpected profile'}

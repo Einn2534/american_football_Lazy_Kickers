@@ -14,11 +14,14 @@ namespace LazyKickers.UI
         public override Texture mainTexture=>background==null?Texture2D.whiteTexture:background;
         public Rect PlayArea
         {
-            get{Rect r=rectTransform.rect;float w=Mathf.Min(r.width,Mathf.Max(1,r.height-30)*5/3),h=w*.6f;return new Rect(r.center.x-w/2,r.center.y-(h+30)/2,w,h);}
+            get{Rect r=rectTransform.rect;return new Rect(r.xMin,r.yMin,r.width,Mathf.Max(1,r.height-30));}
         }
         public Vector2 Position(double x,int lane,float offset=0)
         {
-            Rect r=PlayArea;return new Vector2(r.xMin+(float)x/100*r.width,r.yMin+(Simulation.Config.rules.lanes[lane]+offset)/60*r.height);
+            Rect r=PlayArea;
+            float inset=Mathf.Clamp(r.height*.075f,18,32);
+            return new Vector2(r.xMin+inset+(float)x/100*Mathf.Max(1,r.width-2*inset),
+                r.yMin+inset+(Simulation.Config.rules.lanes[lane]+offset)/60*Mathf.Max(1,r.height-2*inset));
         }
         void CreateLayers()
         {
@@ -28,7 +31,7 @@ namespace LazyKickers.UI
         void AddActors(int role,bool holding)=>Layer<FieldActorLayer>("Actors"+role+(holding?"Holding":"")).Configure(this,role,holding);
         T Layer<T>(string name) where T:UnityEngine.UI.Graphic
         {
-            var go=new GameObject(name,typeof(RectTransform),typeof(T));var r=go.GetComponent<RectTransform>();r.SetParent(transform,false);
+            var go=new GameObject(name,typeof(RectTransform),typeof(CanvasRenderer),typeof(T));var r=go.GetComponent<RectTransform>();r.SetParent(transform,false);
             r.anchorMin=Vector2.zero;r.anchorMax=Vector2.one;r.offsetMin=r.offsetMax=Vector2.zero;
             var layer=go.GetComponent<T>();layer.raycastTarget=false;layers.Add(layer);return layer;
         }
@@ -72,7 +75,7 @@ namespace LazyKickers.UI
                 {
                     var d=sim.Defenders[i];var p=owner.Position(d.previousX+(d.x-d.previousX)*owner.Interpolation,d.lane);
                     int frame=d.blockRemaining>0?5+(int)(sim.Tick/4%2):System.Math.Abs(d.x-d.previousX)<1e-8?4:(int)(sim.Tick/3%4);
-                    Draw(mesh,p,frame,d.x<=d.previousX);
+                    Draw(mesh,p,frame,d.x<=d.previousX,Size);
                 }
                 return;
             }
@@ -91,11 +94,13 @@ namespace LazyKickers.UI
                     case AgentState.Waiting:case AgentState.QbCooldown:frame=4;break;
                     default:frame=(int)((sim.Tick/3+a.id)%4);break;
                 }
-                Draw(mesh,owner.Position(a.previousX+(a.x-a.previousX)*owner.Interpolation,a.lane,((a.id-1)%7-3)*.65f),frame,a.x<a.previousX);
+                Draw(mesh,owner.Position(a.previousX+(a.x-a.previousX)*owner.Interpolation,a.lane,DisplayOffset(a.id)),frame,a.x<a.previousX,Size);
             }
         }
-        static void Draw(UnityEngine.UI.VertexHelper mesh,Vector2 p,int frame,bool flip)
-            =>FieldGraphic.Quad(mesh,new Rect(p.x-34,p.y-31,68,68),new Rect(frame/8f,0,1/8f,1),Color.white,flip);
+        float Size=>Mathf.Clamp(owner.PlayArea.height*.15f,36,64);
+        internal static float DisplayOffset(int id)=>((id-1)%11-5)*1.1f;
+        static void Draw(UnityEngine.UI.VertexHelper mesh,Vector2 p,int frame,bool flip,float size)
+            =>FieldGraphic.Quad(mesh,new Rect(p.x-size/2,p.y-size*.46f,size,size),new Rect(frame/8f,0,1/8f,1),Color.white,flip);
     }
     public sealed class FieldBallLayer : UnityEngine.UI.MaskableGraphic
     {
@@ -108,8 +113,9 @@ namespace LazyKickers.UI
             for(int i=0;i<sim.AgentCount;i++)
             {
                 var a=sim.Agents[i];if(a.state!=AgentState.Carrying&&a.state!=AgentState.Preparing)continue;
-                var p=Owner.Position(a.previousX+(a.x-a.previousX)*Owner.Interpolation,a.lane,((a.id-1)%7-3)*.65f);
-                FieldGraphic.Quad(mesh,new Rect(p.x+1,p.y-9,34,34),new Rect(0,0,.25f,1),Color.white);
+                var p=Owner.Position(a.previousX+(a.x-a.previousX)*Owner.Interpolation,a.lane,FieldActorLayer.DisplayOffset(a.id));
+                float size=Mathf.Clamp(Owner.PlayArea.height*.075f,18,32);
+                FieldGraphic.Quad(mesh,new Rect(p.x+1,p.y-size*.3f,size,size),new Rect(0,0,.25f,1),Color.white);
             }
             foreach(var b in sim.Balls)
             {

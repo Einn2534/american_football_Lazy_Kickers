@@ -1,5 +1,14 @@
 {
   "name": "LazyKickers.FocusedPlayMode",
-  "references": ["LazyKickers.Core", "LazyKickers.UI", "Unity.ugui", "Unity.TextMeshPro"],
-  "optionalUnityReferences": ["TestAssemblies"]
+  "references": [
+    "LazyKickers.Core",
+    "LazyKickers.UI",
+    "Unity.ugui",
+    "Unity.TextMeshPro",
+    "LazyKickers.Simulation",
+    "LazyKickers.Save"
+  ],
+  "optionalUnityReferences": [
+    "TestAssemblies"
+  ]
 }

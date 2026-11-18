@@ -67,7 +67,13 @@ namespace LazyKickers.UI
             foreach(var selectable in scope.GetComponentsInChildren<UnityEngine.UI.Selectable>())if(selectable.IsInteractable())count++;
             for(int i=0;i<count;i++)
             {
-                nav.MoveFocus(1);yield return null;var selected=EventSystem.current.currentSelectedGameObject;
+                nav.MoveFocus(1);yield return null;yield return null;var selected=EventSystem.current.currentSelectedGameObject;
+                var closeDetails=GameObject.Find("CloseRoleDetails");
+                if(closeDetails!=null)
+                {
+                    Check(selected==closeDetails,"Role explanation did not retain an active return control");
+                    yield return Press("CloseRoleDetails");selected=EventSystem.current.currentSelectedGameObject;
+                }
                 Check(selected!=null&&selected.transform.IsChildOf(scope),"Focus escaped front screen");if(selected==null)continue;
                 var scroll=selected.GetComponentInParent<UnityEngine.UI.ScrollRect>();
                 if(scroll!=null)
@@ -116,7 +122,7 @@ namespace LazyKickers.UI
             for(int role=0;role<4;role++)
             {
                 var info=GameObject.Find("RoleInfo"+role);EventSystem.current.SetSelectedGameObject(info);UiNavigation.Reveal(info.transform);
-                yield return Capture("role"+role+"-focus-150");
+                yield return Capture("role"+role+"-focus-150");yield return Press("CloseRoleDetails");
             }
             yield return Press("EquipmentTab");yield return Capture("equipment-150");yield return Traverse();
             yield return Press("LeagueTab");yield return Capture("league-150");yield return Traverse();
@@ -139,6 +145,7 @@ namespace LazyKickers.UI
         {
             var info=GameObject.Find("RoleInfo"+role);EventSystem.current.SetSelectedGameObject(info);UiNavigation.Reveal(info.transform);
             yield return Capture("role"+role+"-focus-150");
+            yield return Press("CloseRoleDetails");
         }
         IEnumerator Polish()
         {

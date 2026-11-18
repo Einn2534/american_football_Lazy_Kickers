@@ -30,10 +30,10 @@ namespace LazyKickers.UI
         };
         void BuildGuidance(Transform parent)
         {
-            var panel=ui.Panel("Guidance",parent,new Color(.08f,.17f,.23f),new Vector2(.74f,.65f),new Vector2(.99f,.84f));guidancePanel=panel.gameObject;
-            guidanceText=ui.Label(panel,"",28,new Vector2(.04f,.28f),new Vector2(.96f,.97f));
-            guidanceAction=MainButton(panel,"GuidanceAction","",new Vector2(.04f,.04f),new Vector2(.48f,.25f),GuidanceAction);
-            guidanceClose=MainButton(panel,"CloseGuidance","",new Vector2(.52f,.04f),new Vector2(.96f,.25f),DismissGuidance);
+            var panel=ui.Panel("Guidance",parent,UiFactory.Surface,new Vector2(.68f,.60f),new Vector2(.985f,.84f));guidancePanel=panel.gameObject;
+            guidanceText=ui.Label(panel,"",28,new Vector2(.04f,.34f),new Vector2(.96f,.97f));
+            guidanceAction=MainButton(panel,"GuidanceAction","",new Vector2(.04f,.02f),new Vector2(.48f,.29f),GuidanceAction);
+            guidanceClose=MainButton(panel,"CloseGuidance","",new Vector2(.52f,.02f),new Vector2(.96f,.29f),DismissGuidance);
             Session.AchievementUnlocked+=OnAchievement;Session.LeagueCleared+=OnLeagueCleared;
             ResetVisit();
         }
@@ -71,10 +71,11 @@ namespace LazyKickers.UI
             bool visible=notices.Count>0||currentGuide>=0;
             guidancePanel.SetActive(visible);
             var canvasRect=(RectTransform)ui.Root;
-            float bottom=.84f-240/Mathf.Max(1,canvasRect.rect.height);
-            var guideRect=(RectTransform)guidancePanel.transform;guideRect.anchorMin=new Vector2(.74f,bottom);
-            foreach(var page in new[]{teamPage,equipmentPage,leaguePage})
-            {var rect=(RectTransform)page.transform;rect.anchorMax=new Vector2(.99f,visible?bottom-.01f:.84f);}
+            float canvasHeight=Mathf.Max(1,canvasRect.rect.height);
+            float top=fieldFrame.anchorMax.y;
+            float bottom=Mathf.Max(fieldFrame.anchorMin.y,top-190/canvasHeight);
+            var guideRect=(RectTransform)guidancePanel.transform;
+            guideRect.anchorMin=new Vector2(canvasRect.rect.width<1500?.52f:.64f,bottom);guideRect.anchorMax=new Vector2(.985f,top);
             if(!visible)return;
             if(notices.Count>0)
             {

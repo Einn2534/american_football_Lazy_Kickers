@@ -12,10 +12,49 @@ namespace LazyKickers.UI
         readonly TMP_FontAsset font;
         static TMP_FontAsset sharedFont;
         static Sprite[] icons;
+        static Sprite bevel;
+        static Sprite titleStadium;
+        public static readonly Color Surface=new Color(.23f,.27f,.28f);
+        public static readonly Color ButtonSurface=new Color(.50f,.57f,.59f);
+        public static readonly Color SelectedSurface=new Color(1f,.78f,.24f);
+        static Sprite Bevel
+        {
+            get
+            {
+                if(bevel!=null)return bevel;
+                var texture=new Texture2D(12,12,TextureFormat.RGBA32,false){name="Original UI bevel",filterMode=FilterMode.Point,wrapMode=TextureWrapMode.Clamp};
+                for(int y=0;y<12;y++)for(int x=0;x<12;x++)
+                {
+                    int edge=Mathf.Min(x,Mathf.Min(y,Mathf.Min(11-x,11-y)));
+                    var tint=edge==0?new Color(.10f,.12f,.13f):edge<=2?(y>8||x<3?Color.white:new Color(.36f,.40f,.42f)):new Color(.73f,.77f,.78f);
+                    texture.SetPixel(x,y,tint);
+                }
+                texture.Apply(false,true);bevel=Sprite.Create(texture,new Rect(0,0,12,12),new Vector2(.5f,.5f),100,0,SpriteMeshType.FullRect,new Vector4(4,4,4,4));
+                bevel.name="Original silver frame";return bevel;
+            }
+        }
+        public static void Select(UnityEngine.UI.Button button,bool selected)
+        {
+            button.GetComponent<UnityEngine.UI.Image>().color=selected?SelectedSurface:ButtonSurface;
+            var label=button.GetComponentInChildren<TextMeshProUGUI>();if(label!=null)label.color=selected?new Color(.10f,.13f,.13f):Color.white;
+        }
         readonly System.Collections.Generic.List<TextMeshProUGUI> labels=new System.Collections.Generic.List<TextMeshProUGUI>();
         readonly System.Collections.Generic.HashSet<TextMeshProUGUI> important=new System.Collections.Generic.HashSet<TextMeshProUGUI>();
         int scalePercent=100;
         public Transform Root => Canvas.transform;
+        public void TitleArtwork(Transform parent)
+        {
+            if(titleStadium==null)
+            {
+                var texture=Resources.Load<Texture2D>("Art/Field1");
+                titleStadium=Sprite.Create(texture,new Rect(0,0,texture.width,texture.height),new Vector2(.5f,.5f));
+            }
+            var art=Panel("TitleStadium",parent,Color.white,new Vector2(.025f,.17f),new Vector2(.57f,.72f));
+            art.GetComponent<UnityEngine.UI.Image>().sprite=titleStadium;
+            for(int i=0;i<4;i++)Icon(art,i,new Vector2(.08f+i*.22f,.28f),new Vector2(.25f+i*.22f,.64f));
+            Label(art,"運ぶ ・ 道を開ける ・ 投げる ・ 受け取る",28,new Vector2(.03f,.05f),new Vector2(.97f,.24f));
+            Label(parent,"選手を集め、タッチダウンを重ねよう。",30,new Vector2(.025f,.08f),new Vector2(.57f,.16f));
+        }
         public UiFactory()
         {
             if(sharedFont==null)sharedFont=Resources.Load<TMP_FontAsset>("Fonts/UI-Japanese");
@@ -28,6 +67,12 @@ namespace LazyKickers.UI
             if(EventSystem.current==null)new GameObject("EventSystem", typeof(EventSystem), typeof(ForegroundInputModule));
             EventSystem.current.sendNavigationEvents=false;
             Navigation=go.AddComponent<UiNavigation>();
+            var version=new GameObject("VersionOverlay",typeof(RectTransform),typeof(Canvas));
+            var versionRect=version.GetComponent<RectTransform>();versionRect.SetParent(Root,false);
+            versionRect.anchorMin=Vector2.zero;versionRect.anchorMax=Vector2.one;versionRect.offsetMin=versionRect.offsetMax=Vector2.zero;
+            var versionCanvas=version.GetComponent<Canvas>();versionCanvas.overrideSorting=true;versionCanvas.sortingOrder=50;
+            var tag=Panel("VersionTag",versionRect,new Color(.06f,.09f,.07f,.75f),new Vector2(.81f,0),new Vector2(1,.07f));
+            Label(tag,"1.0.0 / "+LazyKickers.Core.GameConfig.Load().buildNumber,27,Vector2.zero,Vector2.one);
         }
         public void ApplyScale(int percent)
         {
@@ -52,28 +97,36 @@ namespace LazyKickers.UI
             Icon(button.transform,index,new Vector2(.03f,.15f),new Vector2(.16f,.85f));
             var text=button.GetComponentInChildren<TextMeshProUGUI>();text.rectTransform.anchorMin=new Vector2(.18f,0);
         }
-        public RectTransform ScrollContent(string name,Transform parent,Vector2 min,Vector2 max)
+        public RectTransform ScrollContent(string name,Transform parent,Vector2 min,Vector2 max,bool grid=false)
         {
             var root=Panel(name,parent,Color.clear,min,max);var scroll=root.gameObject.AddComponent<UnityEngine.UI.ScrollRect>();
-            var viewport=Panel("Viewport",root,new Color(.04f,.08f,.13f),Vector2.zero,new Vector2(.95f,1));
+            var viewport=Panel("Viewport",root,new Color(.13f,.17f,.17f),Vector2.zero,new Vector2(.98f,1));
             viewport.GetComponent<UnityEngine.UI.Image>().raycastTarget=true;
             viewport.gameObject.AddComponent<UnityEngine.UI.Mask>().showMaskGraphic=true;
-            var go=new GameObject("Content",typeof(RectTransform),typeof(UnityEngine.UI.VerticalLayoutGroup),typeof(UnityEngine.UI.ContentSizeFitter));
+            var go=new GameObject("Content",typeof(RectTransform),typeof(UnityEngine.UI.ContentSizeFitter));
             var content=go.GetComponent<RectTransform>();content.SetParent(viewport,false);content.anchorMin=new Vector2(0,1);content.anchorMax=Vector2.one;content.pivot=new Vector2(.5f,1);content.sizeDelta=Vector2.zero;
-            var layout=go.GetComponent<UnityEngine.UI.VerticalLayoutGroup>();layout.padding=new RectOffset(10,10,10,10);layout.spacing=10;
-            layout.childControlWidth=layout.childControlHeight=true;layout.childForceExpandWidth=true;layout.childForceExpandHeight=false;
+            if(grid)
+            {
+                var layout=go.AddComponent<UnityEngine.UI.GridLayoutGroup>();layout.padding=new RectOffset(8,8,8,8);layout.spacing=new Vector2(8,8);
+                layout.constraint=UnityEngine.UI.GridLayoutGroup.Constraint.FixedColumnCount;layout.constraintCount=4;
+            }
+            else
+            {
+                var layout=go.AddComponent<UnityEngine.UI.VerticalLayoutGroup>();layout.padding=new RectOffset(10,10,10,10);layout.spacing=10;
+                layout.childControlWidth=layout.childControlHeight=true;layout.childForceExpandWidth=true;layout.childForceExpandHeight=false;
+            }
             var fitter=go.GetComponent<UnityEngine.UI.ContentSizeFitter>();fitter.horizontalFit=UnityEngine.UI.ContentSizeFitter.FitMode.Unconstrained;fitter.verticalFit=UnityEngine.UI.ContentSizeFitter.FitMode.PreferredSize;
             scroll.content=content;scroll.viewport=viewport;scroll.horizontal=false;scroll.vertical=true;scroll.movementType=UnityEngine.UI.ScrollRect.MovementType.Clamped;scroll.inertia=false;scroll.scrollSensitivity=45;
-            var barRect=Panel("Scrollbar",root,new Color(.08f,.15f,.22f),new Vector2(.955f,0),Vector2.one);
+            var barRect=Panel("Scrollbar",root,new Color(.12f,.16f,.17f),new Vector2(.983f,0),Vector2.one);
             var bar=barRect.gameObject.AddComponent<UnityEngine.UI.Scrollbar>();bar.direction=UnityEngine.UI.Scrollbar.Direction.BottomToTop;
-            var handle=Panel("Handle",barRect,new Color(.36f,.66f,.77f),Vector2.zero,Vector2.one);handle.GetComponent<UnityEngine.UI.Image>().raycastTarget=true;
+            var handle=Panel("Handle",barRect,ButtonSurface,Vector2.zero,Vector2.one);handle.GetComponent<UnityEngine.UI.Image>().raycastTarget=true;
             bar.targetGraphic=handle.GetComponent<UnityEngine.UI.Image>();bar.handleRect=handle;bar.navigation=new UnityEngine.UI.Navigation{mode=UnityEngine.UI.Navigation.Mode.None};
             barRect.gameObject.AddComponent<UiFocusOutline>().Initialize();scroll.verticalScrollbar=bar;
             return content;
         }
         public RectTransform FlowCard(string name,Transform content,float height)
         {
-            var card=Panel(name,content,new Color(.055f,.11f,.17f),Vector2.zero,Vector2.one);
+            var card=Panel(name,content,Surface,Vector2.zero,Vector2.one);
             card.gameObject.AddComponent<UnityEngine.UI.LayoutElement>().preferredHeight=height;return card;
         }
         public UnityEngine.UI.Slider VolumeSlider(Transform parent,string name,float value,Action<float> changed)
@@ -95,6 +148,15 @@ namespace LazyKickers.UI
             var rect = obj.GetComponent<RectTransform>(); rect.SetParent(parent, false);
             rect.anchorMin = min; rect.anchorMax = max; rect.offsetMin = rect.offsetMax = Vector2.zero;
             var image = obj.GetComponent<UnityEngine.UI.Image>(); image.color = color; image.raycastTarget = false;
+            if(color.a>.8f && color!=Color.white)
+            {
+                if(name=="Background")image.color=new Color(.10f,.16f,.13f);
+                else
+                {
+                    if(name.EndsWith("Panel",StringComparison.Ordinal)||name=="TitleInformation"||name=="NewGameConfirmation")image.color=Surface;
+                    image.sprite=Bevel;image.type=UnityEngine.UI.Image.Type.Sliced;
+                }
+            }
             return rect;
         }
         public TextMeshProUGUI Label(Transform parent, string value, int size, Vector2 min, Vector2 max)
@@ -105,15 +167,16 @@ namespace LazyKickers.UI
             var text = obj.GetComponent<TextMeshProUGUI>(); text.font = font; text.text = value;
             text.fontSize = size; text.alignment = TextAlignmentOptions.Center; text.color = Color.white; text.raycastTarget = false;
             text.enableAutoSizing=true;text.fontSizeMax=size;labels.Add(text);UpdateTextFloor(text);
+            text.margin=new Vector4(8,4,8,4);
             return text;
         }
         public UnityEngine.UI.Button Button(Transform parent, string name, string value, Vector2 min, Vector2 max, Action action)
         {
-            var rect = Panel(name, parent, new Color(.09f,.40f,.50f), min, max);
+            var rect = Panel(name, parent, ButtonSurface, min, max);
             var image = rect.GetComponent<UnityEngine.UI.Image>(); image.raycastTarget = true;
             var button = rect.gameObject.AddComponent<UnityEngine.UI.Button>(); button.targetGraphic = image;
             button.navigation=new UnityEngine.UI.Navigation {mode=UnityEngine.UI.Navigation.Mode.None};
-            var colors=button.colors;colors.highlightedColor=new Color(.65f,.9f,1);colors.selectedColor=new Color(.65f,.9f,1);colors.disabledColor=new Color(.56f,.64f,.7f,.7f);button.colors=colors;
+            var colors=button.colors;colors.highlightedColor=new Color(1,.94f,.72f);colors.selectedColor=new Color(1,.94f,.72f);colors.pressedColor=new Color(.70f,.76f,.68f);colors.disabledColor=new Color(.54f,.58f,.58f,.85f);button.colors=colors;
             rect.gameObject.AddComponent<UiFocusOutline>().Initialize();
             button.onClick.AddListener(() => {GameAudio.Current?.Play(GameSound.Button);action();});Label(rect,value,30,Vector2.zero,Vector2.one);
             if(value=="戻る")ButtonIcon(button,13);return button;

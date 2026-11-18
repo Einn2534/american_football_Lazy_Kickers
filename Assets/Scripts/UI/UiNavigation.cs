@@ -9,6 +9,13 @@ namespace LazyKickers.UI
     {
         public Func<Transform> ScopeProvider;
         readonly List<UnityEngine.UI.Selectable> items=new List<UnityEngine.UI.Selectable>(64);
+        GameObject pendingSelection;
+        public void RequestFocus(GameObject target)
+        {
+            if(EventSystem.current==null)return;
+            if(EventSystem.current.alreadySelecting)pendingSelection=target;
+            else EventSystem.current.SetSelectedGameObject(target);
+        }
         Transform Scope=>ScopeProvider?.Invoke()??transform;
         void Collect()
         {
@@ -38,6 +45,12 @@ namespace LazyKickers.UI
         void LateUpdate()
         {
             if(EventSystem.current==null)return;
+            if(pendingSelection!=null)
+            {
+                var target=pendingSelection;pendingSelection=null;
+                if(target.activeInHierarchy&&target.transform.IsChildOf(Scope))
+                {EventSystem.current.SetSelectedGameObject(target);Reveal(target.transform);}
+            }
             EventSystem.current.sendNavigationEvents=false;
             if(!WindowInput.Active)return;
             if(Input.GetKeyDown(KeyCode.Tab)){MoveFocus(Input.GetKey(KeyCode.LeftShift)||Input.GetKey(KeyCode.RightShift)?-1:1);return;}

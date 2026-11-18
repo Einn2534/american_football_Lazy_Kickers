@@ -4,6 +4,8 @@
 
 画像は64pxのピクセル表現。味方は青、守備は赤。各役割に走行4・待機・専用動作2・転倒の8枚。共通フィールドの観客・旗・配色を8リーグで変更する。球4枚、UIアイコン14、主要VFX5。Unity側はArtImporter.Importを明示実行し、Sprite Editor Data Providerの編集能力を確認して分割する。既存のspriteIDは再生成しない。
 
+M8.1の改修では、同じシート寸法とSprite IDを維持してキャラクターを独自32px座標から64pxへ拡大し、大きなヘルメットと役割別の肩/記号/背番号を描き直した。芝の粒・縞・観客・エンドゾーン8枚とTDコインも同じ原稿から自作。UIの銀色枠はUiFactory内の12pxの9-sliceをコードで制作する。公式Steam/itch/動画はEvidence/UIRefresh/reference内の比較資料のみで、Assets/Resourcesへ一切取り込まない。音の原稿/ファイル/再生仕様は変更しない。
+
 音は22050Hz/monoのオリジナルPCMを生成。通常BGM2曲、優勝ジングル、効果音12。BGMはUnityのVorbis/Streaming、それ以外はPCM/DecompressOnLoad。GameAudioは同種0.1秒の集約、固定12音源、TDの3音程交替を持つ。全12音源とBGMが同位相でも全体上限内となる音量係数を使う。
 
 Tools/verify_art_audio.pyはフレーム数・別画像・PCMの非無音/非クリップを検査する。構造検査だけで完成扱いしない。ゲーム内の見た目、アニメーション、試聴、音量0・演出軽減はM7の実Playerで検証する。

@@ -36,7 +36,7 @@ namespace LazyKickers.UI
             {
                 float angle=(n*90+45)*Mathf.Deg2Rad;
                 particles[i]=new Particle{life=.45f,total=.45f,type=type,lane=message.lane,x=message.x,
-                    offset=new Vector2(Mathf.Cos(angle)*8,Mathf.Sin(angle)*8),velocity=new Vector2(Mathf.Cos(angle)*28,Mathf.Sin(angle)*28)};break;
+                    offset=new Vector2(Mathf.Cos(angle)*8,Mathf.Sin(angle)*8),velocity=type==0?new Vector2(Mathf.Cos(angle)*20,42+n*8):new Vector2(Mathf.Cos(angle)*28,Mathf.Sin(angle)*28)};break;
             }
             if(message.kind==FeedbackKind.Touchdown)
             {pending[message.lane]+=message.coins;if(settings.shake&&!settings.reducedEffects)shakeUntil=Time.unscaledTime+.12f;}
@@ -68,7 +68,7 @@ namespace LazyKickers.UI
                     if(settings.numbers&&pending[lane]>0)for(int i=0;i<limit;i++)if(numbers[i].life<=0)
                     {
                         var number=numbers[i];number.life=.7f;number.position=owner.Position(100,lane);
-                        number.position.x-=125;number.text.text="＋"+pending[lane].ToString("N0");number.text.alpha=1;
+                        number.position.x-=125;number.text.text="TD ＋"+pending[lane].ToString("N0");number.text.alpha=1;
                         number.text.rectTransform.anchoredPosition=number.position;number.text.gameObject.SetActive(true);break;
                     }
                     pending[lane]=0;

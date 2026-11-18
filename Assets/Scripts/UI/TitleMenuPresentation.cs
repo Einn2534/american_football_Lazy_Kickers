@@ -17,9 +17,9 @@ namespace LazyKickers.UI
         void BuildTitleMenus(Transform parent,GameConfig config)
         {
             titleAudio=gameObject.AddComponent<GameAudio>();titleAudio.Initialize(host.Preferences,1);
-            titleSettingsButton=ui.Button(parent,"TitleSettings","設定",new Vector2(.30f,.30f),new Vector2(.70f,.39f),()=>{
+            titleSettingsButton=ui.Button(parent,"TitleSettings","設定",new Vector2(.61f,.30f),new Vector2(.96f,.39f),()=>{
                 titleSettings.Root.SetActive(true);titleSettings.Refresh();EventSystem.current.SetSelectedGameObject(GameObject.Find("CloseSettings"));});
-            titleCreditsButton=ui.Button(parent,"TitleCredits","クレジット",new Vector2(.30f,.19f),new Vector2(.70f,.28f),()=>ShowTitleInformation(false,false));
+            titleCreditsButton=ui.Button(parent,"TitleCredits","クレジット",new Vector2(.61f,.19f),new Vector2(.96f,.28f),()=>ShowTitleInformation(false,false));
             titleSettings=new SettingsView(ui,parent,()=>host.Preferences,edit=>{
                 bool saved=host.ChangeTitleSettings(edit);if(saved)titleAudio.SetPreferences(host.Preferences);return saved;
             },()=>"設定は進行の再開前にも保存できます。\n最大8時間・基準収益の50%を不在時に精算。\n"+(host.SettingsError??host.Error??host.Loaded?.message)+"\n内容 1.0.0 / "+config.buildNumber,CloseTitleUtility,()=>ShowTitleInformation(true,true),()=>{});

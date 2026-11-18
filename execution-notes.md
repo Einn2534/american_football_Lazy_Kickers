@@ -1,5 +1,23 @@
 # 実行ノート
 
+## 2026-11-18 UI・アート改修（新目標、進行中）
+
+- 現目標はUI/アートの本家公開画面への接近とWindows配布。旧目標の未確認/不合格は以下に保全し、今回の合格に置き換えない。
+- 着手HEAD `cc974ca0ad0a12a1bf507b537ba9848d2bcbd4c8`、clean。F:/Unity/AGENTS.md、原仕様/承認反映仕様/spec-decisions/本ノートと現実装を確認。Unity6000.6.9f1/UPM固定。ゲーム/経済/進行/音/保存は不変。
+- **変更前に比較基準を記録**: `Docs/ui-refresh-comparison.md`。公式Steam画像11枚、公式動画の3秒間隔6フレーム、開発者itch HTML/APIを`Evidence/UIRefresh/reference`に保全。5観点の現状差/到達基準/対応画面と公開根拠のない画面を明示。本家素材は参考証拠のみ、Assets/配布へ転用禁止。
+- 可視Player/前面/音/スリープなし。headless Editor24884をHiddenで起動、audioMasterMute=true確認。最初の-noUpm起動はNewtonsoft未解決で失敗、ログ保全しUPM有効で復旧。manifest/lockは変更なし。
+- 非干渉のEditor offscreen比較取得を準備。実Presentationをメモリfixture/SaveStoreなしで描画する補助証拠。実Player/通常進行/保存検証の代替にはしない。
+- 実装中M8.1: 下部の購入帯/狭幅2列、選択タブ/1・10・MAXの明示、共通自作銀枠、スタジアム付きタイトル。選手4役割を自作32px原画から64pxへ、芝の縞/粒/密な観客/8配色/TDコインを制作。描画座標だけ余白と個体ずれを調整、ロジック座標は不変。masterはbuildNumberのみM7.20→M8.1（UIRefresh/M8.1-master-metadata-change.json）。
+- M8.1-UIFirstは既存24Edit+4Play=28/28、Console0/0。ただし後続変更前の限定結果。art構造検査は87frame/8field/15audioを通過（UIRefreshへ新記録を保全、旧Evidence/art-audio-structure.jsonは元バイトへ戻した）。
+- 独立read-only reviewerからP2三件: 720/UI100の価格欄、説明展開で全カード巨大化、説明Enter時のフォーカス欠落。物理最小寸法/2列判定を補正し、説明を購入帯内の独立スクロール面＋戻るへ変更、選択イベント中のフォーカス移送は次フレームへ遅延。回帰テスト1件追加（計29、50件以下）。
+- 初回29件runは追加testがCanvasRenderer欠落例外で失敗。native結果をM8.1-RoleNavigation-native-test-status.jsonへ保全。失敗時にCLI statusがsuccess=falseとなり既存observerが待機し続けたため、テスト終了を確認してobserver32324だけ停止。Actor layers/FieldEffects生成にCanvasRendererを明示し再試験中。**失敗を合格として数えない**。
+- draft6までにタイトル/設定/credits/新規確認、チーム/設備/league/記録/help/pause/4説明と戻り/案内/優勝/更新確認/不在/保存エラー・再試行をEditor描画。最後のタイトル版表示1件のあふれを補正。各JSONのfixture/保存失敗条件を明記。draft画像はPlayerや完成版の証拠ではなく、後続変更後の最終確認も未実施。
+- **現候補M8.2**: M8.1のゲームUI/アートを維持し、Editorタイトル収集コードのprofile.lock/quit delegate解放を明示化。Edit modeではOnDestroyが保証されずロックが残ったため修正。M8.1ビルド/失敗/全draftは保全。M8.2タイトル2条件の収集後にFileShare.Noneで即座に開き直し、解放を確認。通常プロフィールには触れない。
+- M8.2-ReleaseCandidate-Bound: 24Edit+5Play=29/29、Console0/0、fresh recompile/コードconfig結合。UI/アートと版表示の補助Editorレンダーは`M8.2-r2-*`8条件78画像/JSON、全寸法/本文18/重要22px/あふれ0/版表示を検算（M8.2-editor-render-verification.json）。protected104ファイルは着手版とraw一致、master差分はbuildNumberのみ。実Player/物理入力/動作中識別/保存再開/性能は未確認。
+- 本家/改修前/後の17比較群: `Evidence/UIRefresh/M8.2-comparison/index.html`と対応JPG/manifest。公式同一画面が未確認の補助画面は枠/配色の参照のみと明記。改修前タイトル/結果/不在/エラーは着手commitの隔離worktreeをHidden Editorで描画、元ゲームcode/art/data/PackagesのGit差分なし。baseline-origin/helper条件を保全。baseline Editor12284は終了。
+- read-only独立再レビューでは前回3P2の修正/29件試験と78画像SHA/全codeconfig/protected104一致を確認、新たに成立するP1/P2なし。全画面プレビューでのタブ遮蔽疑いは同一画像の拡大で撤回。`M8.1-independent-review.md`に履歴。Player完了判定には使わない。
+- 残: M8.2 Windows候補の梱包/指紋とプロジェクトsnapshot→実Playerの時間合意→通常導線/全画面/保存終了再開/動作中最大構成と描画退行→証拠レビューと最終判定。旧目標の実時間/実S3/別Windows未確認を合格へ変更しない。全条件確認まで未完成。
+
 更新: 2026-11-17 13:11 JST。**制作継続中。完成判定なし**。経緯はDocs/execution-history-20261117.md、工程verdict、Git履歴へ保全。
 
 ## 確定・保全

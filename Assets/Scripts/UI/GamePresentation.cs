@@ -24,6 +24,10 @@ namespace LazyKickers.UI
         public SimulationClock Clock { get; private set; }
         public double WallSeconds => wall.Elapsed.TotalSeconds;
         UiFactory ui;
+        RectTransform fieldFrame;
+        readonly UnityEngine.UI.Button[] tabButtons=new UnityEngine.UI.Button[3],amountButtons=new UnityEngine.UI.Button[3];
+        int selectedTab;
+        float dockTop;
         TextMeshProUGUI header,saveStatus,pauseHeading,stageInfo,leagueInfo;
         TextMeshProUGUI metrics;
         RectTransform teamContent,equipmentContent,leagueContent,leagueActions;
@@ -39,7 +43,10 @@ namespace LazyKickers.UI
         readonly List<UnityEngine.UI.Button> controls=new List<UnityEngine.UI.Button>();
         readonly List<PurchaseView> purchases=new List<PurchaseView>();
         readonly List<TextMeshProUGUI> roleLabels=new List<TextMeshProUGUI>();
-        readonly bool[] roleExpanded=new bool[4];
+        GameObject roleSummaryRoot,roleDetailRoot;
+        TextMeshProUGUI roleDetailText;
+        UnityEngine.UI.Button roleDetailBack;
+        int detailRole=-1;
         readonly UnityEngine.UI.Image[] stockImages=new UnityEngine.UI.Image[8];
         GameObject stockRack;
         TextMeshProUGUI supplyLabel,rewardLabel;
@@ -67,27 +74,28 @@ namespace LazyKickers.UI
             presentedSettings=Session.State.settings;
             var bg=ui.Panel("Background",ui.Root,new Color(.035f,.065f,.10f),Vector2.zero,Vector2.one);
             ui.ApplyScale(Session.State.settings.uiScale);
-            header=ui.Label(bg,"",42,new Vector2(.01f,.91f),new Vector2(.64f,.995f));ui.Important(header);
-            MainButton(bg,"OpenAmounts","コイン詳細",new Vector2(.65f,.915f),new Vector2(.729f,.99f),()=>OpenUtility(0));
-            metrics=ui.Label(bg,"",30,new Vector2(.74f,.915f),new Vector2(.99f,.995f));
-            var frame=ui.Panel("FieldArea",bg,Color.clear,new Vector2(.01f,.139f),new Vector2(.729f,.907f));
+            var scoreBar=ui.Panel("Scoreboard",bg,UiFactory.Surface,new Vector2(.008f,.925f),new Vector2(.992f,.995f));
+            header=ui.Label(scoreBar,"",40,new Vector2(.05f,0),new Vector2(.52f,1));ui.Important(header);
+            MainButton(scoreBar,"OpenAmounts","記録・金額詳細",new Vector2(.52f,.12f),new Vector2(.66f,.88f),()=>OpenUtility(0));
+            metrics=ui.Label(scoreBar,"",28,new Vector2(.67f,0),new Vector2(.99f,1));
+            var frame=ui.Panel("FieldArea",bg,Color.clear,new Vector2(.008f,.40f),new Vector2(.992f,.85f));fieldFrame=frame;
             frame.gameObject.AddComponent<UnityEngine.UI.RectMask2D>();
-            var fieldGo=new GameObject("Field",typeof(RectTransform),typeof(CanvasRenderer),typeof(FieldGraphic),typeof(UnityEngine.UI.AspectRatioFitter));
+            var fieldGo=new GameObject("Field",typeof(RectTransform),typeof(CanvasRenderer),typeof(FieldGraphic));
             fieldGo.transform.SetParent(frame,false);
-            var aspect=fieldGo.GetComponent<UnityEngine.UI.AspectRatioFitter>(); aspect.aspectMode=UnityEngine.UI.AspectRatioFitter.AspectMode.FitInParent; aspect.aspectRatio=100f/60;
+            var fieldRect=fieldGo.GetComponent<RectTransform>();fieldRect.anchorMin=Vector2.zero;fieldRect.anchorMax=Vector2.one;fieldRect.offsetMin=fieldRect.offsetMax=Vector2.zero;
             field=fieldGo.GetComponent<FieldGraphic>(); field.raycastTarget=false; field.Simulation=Simulation;
-            var effectsGo=new GameObject("FieldEffects",typeof(RectTransform),typeof(FieldEffects));effectsGo.transform.SetParent(field.transform,false);
+            var effectsGo=new GameObject("FieldEffects",typeof(RectTransform),typeof(CanvasRenderer),typeof(FieldEffects));effectsGo.transform.SetParent(field.transform,false);
             var effectsRect=effectsGo.GetComponent<RectTransform>();effectsRect.anchorMin=Vector2.zero;effectsRect.anchorMax=Vector2.one;effectsRect.offsetMin=effectsRect.offsetMax=Vector2.zero;
             effects=effectsGo.GetComponent<FieldEffects>();effects.Initialize(field,ui);
             BuildStockRack(field.transform);
-            stageInfo=ui.Label(bg,"",34,new Vector2(.01f,.045f),new Vector2(.56f,.139f));ui.Important(stageInfo);
+            stageInfo=ui.Label(bg,"",30,new Vector2(.01f,.855f),new Vector2(.73f,.922f));ui.Important(stageInfo);
             stageInfo.lineSpacing=-6;
-            saveStatus=ui.Label(bg,"",27,new Vector2(.01f,.005f),new Vector2(.56f,.045f));
-            teamPage=ui.Panel("TeamPage",bg,Color.clear,new Vector2(.74f,.15f),new Vector2(.99f,.84f)).gameObject;
-            equipmentPage=ui.Panel("EquipmentPage",bg,Color.clear,new Vector2(.74f,.15f),new Vector2(.99f,.84f)).gameObject;
-            leaguePage=ui.Panel("LeaguePage",bg,Color.clear,new Vector2(.74f,.15f),new Vector2(.99f,.84f)).gameObject;
-            teamContent=ui.ScrollContent("TeamScroll",teamPage.transform,Vector2.zero,Vector2.one);
-            equipmentContent=ui.ScrollContent("EquipmentScroll",equipmentPage.transform,Vector2.zero,Vector2.one);
+            saveStatus=ui.Label(bg,"",27,new Vector2(.01f,0),new Vector2(.80f,.055f));
+            teamPage=ui.Panel("TeamPage",bg,Color.clear,new Vector2(.008f,.035f),new Vector2(.992f,.32f)).gameObject;
+            equipmentPage=ui.Panel("EquipmentPage",bg,Color.clear,new Vector2(.008f,.035f),new Vector2(.992f,.32f)).gameObject;
+            leaguePage=ui.Panel("LeaguePage",bg,Color.clear,new Vector2(.008f,.035f),new Vector2(.992f,.32f)).gameObject;
+            teamContent=ui.ScrollContent("TeamScroll",teamPage.transform,Vector2.zero,Vector2.one,true);
+            equipmentContent=ui.ScrollContent("EquipmentScroll",equipmentPage.transform,Vector2.zero,Vector2.one,true);
             leagueContent=ui.ScrollContent("LeagueScroll",leaguePage.transform,Vector2.zero,Vector2.one);
             leagueInfo=ui.Label(ui.FlowCard("LeagueSummary",leagueContent,200),"",28,Vector2.zero,Vector2.one);
             for(int n=1;n<=config.availableLeagues;n++)
@@ -98,20 +106,28 @@ namespace LazyKickers.UI
             }
             leagueActions=ui.FlowCard("SeasonActions",leagueContent,150);
             for(int i=0;i<4;i++)BuildRoleCard(teamContent,i,config);
+            roleSummaryRoot=teamContent.parent.parent.gameObject;
+            var detail=ui.Panel("RoleDetailPanel",teamPage.transform,UiFactory.Surface,Vector2.zero,Vector2.one);
+            roleDetailRoot=detail.gameObject;
+            var detailContent=ui.ScrollContent("RoleDetailScroll",detail,new Vector2(.01f,.20f),new Vector2(.99f,.99f));
+            roleDetailText=ui.Label(ui.FlowCard("RoleDescription",detailContent,740),"",28,new Vector2(.03f,.03f),new Vector2(.97f,.97f));
+            roleDetailText.alignment=TextAlignmentOptions.TopLeft;
+            roleDetailBack=ui.Button(detail,"CloseRoleDetails","購入一覧へ戻る",new Vector2(.25f,.02f),new Vector2(.75f,.18f),CloseRoleDetails);
+            roleDetailRoot.SetActive(false);
             BuildEquipmentCard(equipmentContent,4,0,config);BuildEquipmentCard(equipmentContent,5,0,config);
             equipmentPage.SetActive(false);
             leaguePage.SetActive(false);
-            MainButton(bg,"TeamTab","チーム",new Vector2(.74f,.85f),new Vector2(.82f,.90f),()=>ShowTab(0));
-            MainButton(bg,"EquipmentTab","設備",new Vector2(.825f,.85f),new Vector2(.905f,.90f),()=>ShowTab(1));
-            MainButton(bg,"LeagueTab","リーグ",new Vector2(.91f,.85f),new Vector2(.99f,.90f),()=>ShowTab(2));
-            MainButton(bg,"BuyOne","1",new Vector2(.74f,.085f),new Vector2(.82f,.14f),()=>SetAmount(PurchaseAmount.One));
-            MainButton(bg,"BuyTen","10",new Vector2(.825f,.085f),new Vector2(.905f,.14f),()=>SetAmount(PurchaseAmount.Ten));
-            MainButton(bg,"BuyMax","MAX",new Vector2(.91f,.085f),new Vector2(.99f,.14f),()=>SetAmount(PurchaseAmount.Max));
-            MainButton(bg,"Pause","メニュー",new Vector2(.74f,.01f),new Vector2(.99f,.075f),()=>SetPaused(true));
-            cheerButton=MainButton(bg,"Cheer","応援 [Space]",new Vector2(.57f,.015f),new Vector2(.729f,.125f),()=>Session.TryCheer());
+            var dockControls=ui.Panel("PurchaseControls",bg,Color.clear,new Vector2(.008f,.325f),new Vector2(.992f,.385f));
+            tabButtons[0]=MainButton(dockControls,"TeamTab","チーム",new Vector2(0,0),new Vector2(.145f,1),()=>ShowTab(0));
+            tabButtons[1]=MainButton(dockControls,"EquipmentTab","設備",new Vector2(.15f,0),new Vector2(.295f,1),()=>ShowTab(1));
+            tabButtons[2]=MainButton(dockControls,"LeagueTab","リーグ",new Vector2(.30f,0),new Vector2(.445f,1),()=>ShowTab(2));
+            amountButtons[0]=MainButton(dockControls,"BuyOne","1",new Vector2(.48f,0),new Vector2(.56f,1),()=>SetAmount(PurchaseAmount.One));
+            amountButtons[1]=MainButton(dockControls,"BuyTen","10",new Vector2(.565f,0),new Vector2(.645f,1),()=>SetAmount(PurchaseAmount.Ten));
+            amountButtons[2]=MainButton(dockControls,"BuyMax","MAX",new Vector2(.65f,0),new Vector2(.75f,1),()=>SetAmount(PurchaseAmount.Max));
+            MainButton(dockControls,"Pause","メニュー",new Vector2(.80f,0),new Vector2(1,1),()=>SetPaused(true));
+            cheerButton=MainButton(bg,"Cheer","応援 [Space]",new Vector2(.74f,.855f),new Vector2(.992f,.922f),()=>Session.TryCheer());
             ui.ButtonIcon(cheerButton,11);
-            ui.Icon(bg,6,new Vector2(.01f,.95f),new Vector2(.04f,.99f));
-            ui.Icon(bg,7,new Vector2(.01f,.085f),new Vector2(.035f,.125f));
+            ui.Icon(scoreBar,6,new Vector2(.01f,.20f),new Vector2(.035f,.80f));
             ui.ButtonIcon(GameObject.Find("LeagueTab").GetComponent<UnityEngine.UI.Button>(),8);
             BuildGuidance(bg);
             var overlay=ui.Panel("PausePanel",bg,new Color(.015f,.035f,.06f,.97f),Vector2.zero,Vector2.one);
@@ -155,15 +171,15 @@ namespace LazyKickers.UI
         }
         void BuildRoleCard(Transform parent,int role,GameConfig config)
         {
-            var card=ui.FlowCard("Role"+role,parent,460);
-            roleLabels.Add(ui.Label(card,"",28,new Vector2(.18f,.52f),new Vector2(.98f,.98f)));
-            ui.Icon(card,role,new Vector2(.02f,.80f),new Vector2(.16f,.96f));
-            void Open(){if(Blocked)return;roleExpanded[role]=true;card.GetComponent<UnityEngine.UI.LayoutElement>().preferredHeight=920;Refresh();UiNavigation.Reveal(roleLabels[role].transform);}
-            var info=MainButton(card,"RoleInfo"+role,"説明",new Vector2(.02f,.54f),new Vector2(.16f,.74f),Open);
+            var card=ui.FlowCard("Role"+role,parent,300);
+            roleLabels.Add(ui.Label(card,"",28,new Vector2(.15f,.49f),new Vector2(.98f,.98f)));
+            ui.Icon(card,role,new Vector2(.015f,.79f),new Vector2(.15f,.96f));
+            void Open(){if(Blocked)return;ShowRoleDetails(role);}
+            var info=MainButton(card,"RoleInfo"+role,"説明",new Vector2(.02f,.51f),new Vector2(.15f,.72f),Open);
             info.GetComponentInChildren<TextMeshProUGUI>().textWrappingMode=TextWrappingModes.NoWrap;
             info.gameObject.AddComponent<FocusExplanation>().Open=Open;
-            PurchaseButton(card,"Hire"+role,PurchaseKind.Hire,role,new Vector2(.03f,.27f),new Vector2(.97f,.50f));
-            PurchaseButton(card,"Upgrade"+role,PurchaseKind.Upgrade,role,new Vector2(.03f,.02f),new Vector2(.97f,.25f));
+            PurchaseButton(card,"Hire"+role,PurchaseKind.Hire,role,new Vector2(.03f,.255f),new Vector2(.97f,.47f));
+            PurchaseButton(card,"Upgrade"+role,PurchaseKind.Upgrade,role,new Vector2(.03f,.025f),new Vector2(.97f,.24f));
         }
         void BuildStockRack(Transform parent)
         {
@@ -179,7 +195,7 @@ namespace LazyKickers.UI
         }
         void BuildEquipmentCard(Transform parent,int upgrade,float bottom,GameConfig config)
         {
-            var card=ui.FlowCard("Equipment"+upgrade,parent,360);
+            var card=ui.FlowCard("Equipment"+upgrade,parent,300);
             ui.Icon(card,upgrade,new Vector2(.02f,.75f),new Vector2(.18f,.95f));
             var label=ui.Label(card,"",30,new Vector2(.20f,.40f),new Vector2(.96f,.98f));
             if(upgrade==4)supplyLabel=label; else rewardLabel=label;
@@ -191,8 +207,74 @@ namespace LazyKickers.UI
             var text=button.GetComponentInChildren<TextMeshProUGUI>();text.fontSize=text.fontSizeMax=34;ui.Important(text);
             purchases.Add(new PurchaseView {kind=kind,index=index,button=button,text=text});
         }
-        void ShowTab(int tab) { teamPage.SetActive(tab==0); equipmentPage.SetActive(tab==1);leaguePage.SetActive(tab==2);Refresh(); }
+        void ShowTab(int tab) { selectedTab=tab;teamPage.SetActive(tab==0); equipmentPage.SetActive(tab==1);leaguePage.SetActive(tab==2);Refresh(); }
+        void ShowRoleDetails(int role)
+        {
+            detailRole=role;roleDetailText.text=RoleDescription(role,true);
+            roleSummaryRoot.SetActive(false);roleDetailRoot.SetActive(true);
+            var scroll=roleDetailText.GetComponentInParent<UnityEngine.UI.ScrollRect>();scroll.verticalNormalizedPosition=1;
+            ui.Navigation.RequestFocus(roleDetailBack.gameObject);
+        }
+        void CloseRoleDetails()
+        {
+            roleDetailRoot.SetActive(false);roleSummaryRoot.SetActive(true);
+            // Return to the original role without re-opening its explanation on focus.
+            var info=roleLabels[Mathf.Max(0,detailRole)].transform.parent.Find("RoleInfo"+Mathf.Max(0,detailRole));
+            var explanation=info.GetComponent<FocusExplanation>();explanation.enabled=false;
+            EventSystem.current.SetSelectedGameObject(info.gameObject);explanation.enabled=true;
+            UiNavigation.Reveal(info);detailRole=-1;
+        }
         void SetAmount(PurchaseAmount value) { amount=value; Refresh(); }
+        void LayoutPurchases()
+        {
+            var root=(RectTransform)ui.Root;
+            float height=Mathf.Max(1,root.rect.height),width=Mathf.Max(1,root.rect.width);
+            float unit=1/Mathf.Max(.1f,ui.Canvas.scaleFactor);
+            int columns=width<1500||width*ui.Canvas.scaleFactor<1500?2:4;
+            float footer=Mathf.Max(.07f,36*unit/height);
+            dockTop=(columns==2?286:350)*unit/height+footer;
+            foreach(var page in new[]{teamPage,equipmentPage,leaguePage})
+            {var rect=(RectTransform)page.transform;rect.anchorMin=new Vector2(.008f,footer);rect.anchorMax=new Vector2(.992f,dockTop);}
+            var score=(RectTransform)header.transform.parent;score.anchorMin=new Vector2(.008f,1-80*unit/height);
+            var progress=(RectTransform)stageInfo.transform;progress.anchorMin=new Vector2(.01f,1-126*unit/height);progress.anchorMax=new Vector2(.73f,1-82*unit/height);
+            var cheer=(RectTransform)cheerButton.transform;cheer.anchorMin=new Vector2(.74f,1-126*unit/height);cheer.anchorMax=new Vector2(.992f,1-82*unit/height);
+            var saved=(RectTransform)saveStatus.transform;saved.anchorMax=new Vector2(.80f,footer);
+            var bar=(RectTransform)tabButtons[0].transform.parent;
+            bar.anchorMin=new Vector2(.008f,dockTop+.005f);bar.anchorMax=new Vector2(.992f,dockTop+50*unit/height);
+            fieldFrame.anchorMin=new Vector2(.008f,dockTop+58*unit/height);
+            fieldFrame.anchorMax=new Vector2(.992f,1-130*unit/height);
+            float roleHeight=(columns==2?270:330)*unit;
+            SetGrid(teamContent,columns,roleHeight);
+            for(int role=0;role<4;role++)
+            {
+                Vertical(roleLabels[role].rectTransform,(columns==2?112:176)*unit,roleHeight-10*unit);
+                var card=roleLabels[role].transform.parent;
+                Vertical((RectTransform)card.Find("Icon"+role),roleHeight-75*unit,roleHeight-12*unit);
+                Vertical((RectTransform)card.Find("RoleInfo"+role),roleHeight-150*unit,roleHeight-85*unit);
+                var hire=(RectTransform)card.Find("Hire"+role);var upgrade=(RectTransform)card.Find("Upgrade"+role);
+                hire.anchorMin=new Vector2(.025f,0);hire.anchorMax=new Vector2(columns==2?.49f:.975f,0);
+                upgrade.anchorMin=new Vector2(columns==2?.51f:.025f,0);upgrade.anchorMax=new Vector2(.975f,0);
+                Vertical(hire,(columns==2?8:90)*unit,(columns==2?104:168)*unit);
+                Vertical(upgrade,8*unit,(columns==2?104:86)*unit);
+            }
+            SetGrid(equipmentContent,2,300*unit);
+            for(int i=0;i<3;i++)
+            {
+                UiFactory.Select(tabButtons[i],i==selectedTab);
+                UiFactory.Select(amountButtons[i],i==(amount==PurchaseAmount.One?0:amount==PurchaseAmount.Ten?1:2));
+            }
+        }
+        static void SetGrid(RectTransform content,int columns,float height)
+        {
+            var grid=content.GetComponent<UnityEngine.UI.GridLayoutGroup>();
+            grid.constraintCount=columns;
+            grid.cellSize=new Vector2(Mathf.Max(1,(content.rect.width-grid.padding.horizontal-grid.spacing.x*(columns-1))/columns),height);
+        }
+        static void Vertical(RectTransform rect,float bottom,float top)
+        {
+            rect.anchorMin=new Vector2(rect.anchorMin.x,0);rect.anchorMax=new Vector2(rect.anchorMax.x,0);
+            rect.offsetMin=new Vector2(rect.offsetMin.x,bottom);rect.offsetMax=new Vector2(rect.offsetMax.x,top);
+        }
         void Update()
         {
             if(Session==null)return;
@@ -207,7 +289,7 @@ namespace LazyKickers.UI
                 if(!Session.OfflineActive)lastProcessedUtc=utc;
                 if(inputActive && Input.GetKeyDown(KeyCode.Escape) && !Session.Frozen)
                 {
-                    if(OfflineModalOpen)CloseOffline();else if(ProgressionModalOpen)ProgressionBack();else if(UtilityOpen)CloseUtility();else SetPaused(!Clock.Paused);
+                    if(OfflineModalOpen)CloseOffline();else if(ProgressionModalOpen)ProgressionBack();else if(UtilityOpen)CloseUtility();else if(roleDetailRoot.activeInHierarchy)CloseRoleDetails();else SetPaused(!Clock.Paused);
                     elapsed=0;
                 }
                 if(inputActive && !Blocked)
@@ -232,6 +314,7 @@ namespace LazyKickers.UI
         }
         void Refresh()
         {
+            LayoutPurchases();
             if(Session==null)return;
             var s=Session.State;var c=Simulation.Config;var league=c.leagues[s.currentLeague-1];var progress=s.leagues[s.currentLeague-1];
             if(presentedSettings!=s.settings)
@@ -240,12 +323,13 @@ namespace LazyKickers.UI
                 else ui.ApplyScale(s.settings.uiScale);
                 presentedSettings=s.settings;
             }
-            stageInfo.text=$"TD {progress.td:N0} / {league.requiredTD:N0}\n累計収益 {MoneyText.Compact(progress.earnedCoins)} / {MoneyText.Compact(league.requiredCoins)} コイン";
+            stageInfo.text=$"TD {progress.td:N0} / {league.requiredTD:N0}　累計収益 {MoneyText.Compact(progress.earnedCoins)} / {MoneyText.Compact(league.requiredCoins)} コイン";
             leagueInfo.text=$"L{s.currentLeague} {league.name}\n報酬{league.multiplier}倍・守備{Simulation.DefenseCount}人\n移動は無料。進捗は保持します。";
             header.text=verificationPrefix+$"L{s.currentLeague} {league.name}　{MoneyText.Compact(s.coins)} コイン";
             metrics.text=$"{MoneyText.Rate(Simulation.Recent.CoinsPerSecond)} コイン/秒　{Simulation.Recent.TouchdownsPerMinute} TD/分\n{Simulation.AgentCount}人　在庫{Simulation.Supply.Inventory}/50　更新{s.prestigeCount}/3";
             stockRack.SetActive(Simulation.Supply.Inventory>0);for(int i=0;i<8;i++)stockImages[i].gameObject.SetActive(i<Simulation.Supply.Inventory);
             for(int i=0;i<4;i++)roleLabels[i].text=RoleDescription(i);
+            if(detailRole>=0)roleDetailText.text=RoleDescription(detailRole,true);
             double supply=c.rules.baseSupply*Math.Pow(c.rules.supplyGrowth,s.levels[4]);
             double nextSupply=c.rules.baseSupply*Math.Pow(c.rules.supplyGrowth,Math.Min(c.upgrades[4].maxLevel,s.levels[4]+1));
             supplyLabel.text=$"ボール供給 Lv{s.levels[4]}/{c.upgrades[4].maxLevel}\n{supply:F2} → {nextSupply:F2} 球/秒\n在庫 {Simulation.Supply.Inventory}/{c.rules.inventoryCap}";
@@ -273,28 +357,30 @@ namespace LazyKickers.UI
             }
             saveStatus.text=Session.SaveError!=null?"保存できません。メニューから再試行してください。":Session.LastSuccessUtc==null?"保存待ち":"保存済み "+StateValidation.ParseUtc(Session.LastSuccessUtc).ToLocalTime().ToString("HH:mm:ss")+" · 30秒ごとに自動保存";
             saveStatus.color=Session.SaveError==null?Color.white:new Color(1,.65f,.50f);
-            cheerButton.GetComponentInChildren<TextMeshProUGUI>().text=Simulation.CheerRemaining>1e-9?$"応援中 {Simulation.CheerRemaining:F1}秒\n再使用 {s.cheerCooldownRemaining:F1}秒":s.cheerCooldownRemaining>1e-9?$"応援 [Space]\nあと {s.cheerCooldownRemaining:F1}秒":"応援 [Space]\n3秒間 +25%";
+            cheerButton.GetComponentInChildren<TextMeshProUGUI>().text=Simulation.CheerRemaining>1e-9?$"応援中 {Simulation.CheerRemaining:F1}秒・再使用 {s.cheerCooldownRemaining:F1}秒":s.cheerCooldownRemaining>1e-9?$"応援 [Space] あと {s.cheerCooldownRemaining:F1}秒":"応援 [Space] 3秒間 +25%";
             cheerButton.interactable=!Blocked&&s.cheerCooldownRemaining<=1e-9;
             audio?.SetPreferences(s.settings);
             RefreshProgressionPanels();RefreshOfflinePanel();RefreshUtility();RefreshGuidance();
         }
-        string RoleDescription(int role)
+        string RoleDescription(int role,bool details=false)
         {
             var s=Session.State;var c=Simulation.Config;var r=c.rules;int level=s.levels[role],next=Math.Min(c.upgrades[role].maxLevel,level+1);
             double defense=c.leagues[s.currentLeague-1].defenseRating;
             double Speed(int lv)=>c.roles[role].baseSpeed*(1+(role==1?r.olSpeedPerLevel:r.rbSpeedPerLevel)*lv);
             double Block(int lv)=>Math.Max(r.blockMin,Math.Min(r.blockMax,r.blockBase+r.blockPerLevel*lv-r.blockPerDefense*defense));
             double Break(int lv)=>100*Math.Max(r.breakthroughMin,Math.Min(r.breakthroughMax,r.breakthroughBase+r.breakthroughPerLevel*lv-r.breakthroughPerDefense*defense));
-            string text=$"{c.roles[role].name} {c.roles[role].freeCount+s.paidHires[role]}/{c.roles[role].maxCount}人\n能力 Lv{level}/{c.upgrades[role].maxLevel}\n";
+            string text=$"{c.roles[role].name} {c.roles[role].freeCount+s.paidHires[role]}/{c.roles[role].maxCount}人\n能力 Lv{level}/{c.upgrades[role].maxLevel}";
+            if(!s.roleUnlocked[role])text+=$"\nL{c.roles[role].unlockLeague}入場で解放";
+            if(role>=2&&s.roleUnlocked[2]&&s.roleUnlocked[3]&&(s.paidHires[2]==0||s.paidHires[3]==0))text+="\nパスにはQBとWRが各1人必要";
+            if(!details)return text;
+            text+="\n";
             if(role==2)text+=$"投球距離 {r.qbBaseRange+level:F0} → {r.qbBaseRange+next:F0}\n待ち {r.qbCooldown/(1+r.qbCooldownPerLevel*level):F2} → {r.qbCooldown/(1+r.qbCooldownPerLevel*next):F2}秒";
             else
             {
                 text+=$"速さ {Speed(level):F2} → {Speed(next):F2}\n";
                 text+=role==1?$"封鎖 {Block(level):F2} → {Block(next):F2}秒":role==3?$"捕球 {100*(r.catchBase+r.catchPerLevel*level):F1} → {100*(r.catchBase+r.catchPerLevel*next):F1}%":$"突破 {Break(level):F1} → {Break(next):F1}%";
             }
-            if(!s.roleUnlocked[role])text+=$"\nL{c.roles[role].unlockLeague}入場で解放";
-            if(role>=2&&s.roleUnlocked[2]&&s.roleUnlocked[3]&&(s.paidHires[2]==0||s.paidHires[3]==0))text+="\nパスにはQBとWRが各1人必要";
-            if(roleExpanded[role])
+            if(details)
             {
                 text+="\n\n"+(role==0?"球を受け取り右端でTD。\n強化で速さと突破率が上がります。":role==1?"近い守備をブロックして道を開けます。\n強化で移動と封鎖時間が向上します。":role==2?"空いているWRへ投球します。\n強化で距離が増え、再投球が早まります。":"捕球後に右端へ走ってTD。\n強化で速さと捕球率が上がります。");
                 text+="\n"+PurchaseExplanation(PurchaseKind.Hire,role,"増員")+"\n"+PurchaseExplanation(PurchaseKind.Upgrade,role,"強化");

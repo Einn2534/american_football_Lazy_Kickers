@@ -32,9 +32,9 @@ namespace LazyKickers.UI
                 string name=config.roles[role].id.ToUpperInvariant();Sprite portrait=null;
                 foreach(var sprite in Resources.LoadAll<Sprite>("Art/"+name))if(sprite.name==name+"_05")portrait=sprite;
                 if(portrait==null)throw new System.InvalidOperationException("Ending portrait missing: "+name);
-                var rect=ui.Panel("EndingRole"+role,lineup,Color.white,new Vector2(role*.25f+.02f,.22f),new Vector2(role*.25f+.23f,1));
+                var rect=ui.Panel("EndingRole"+role,lineup,Color.white,new Vector2(role*.25f+.02f,.32f),new Vector2(role*.25f+.23f,1));
                 endingPortraits[role]=rect.GetComponent<UnityEngine.UI.Image>();endingPortraits[role].sprite=portrait;endingPortraits[role].preserveAspect=true;
-                endingCounts[role]=ui.Label(lineup,"",27,new Vector2(role*.25f,0),new Vector2((role+1)*.25f,.23f));
+                endingCounts[role]=ui.Label(lineup,"",27,new Vector2(role*.25f,0),new Vector2((role+1)*.25f,.31f));
             }
             resultContinue=ui.Button(result,"EndingContinue","続ける",new Vector2(.10f,.10f),new Vector2(.45f,.20f),ContinueAfterResult);
             resultNext=ui.Button(result,"EndingNextSeason","シーズン更新を見る",new Vector2(.55f,.10f),new Vector2(.90f,.20f),()=>ShowPrestige(true));

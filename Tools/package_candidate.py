@@ -70,7 +70,7 @@ if archive.exists():
 shutil.copytree(ROOT / 'Docs' / 'Licenses', build / 'Licenses', dirs_exist_ok=True)
 documentation = build / 'Documentation'
 documentation.mkdir(exist_ok=True)
-for name in ['操作と保存.md', '配布候補の状態.md', '別Windows確認手順.md', 'american_football_idle_spec_v1.txt', 'spec-decisions.md', 'change-log.md', 'art-audio-source.md']:
+for name in ['操作と保存.md', '配布候補の状態.md', '別Windows確認手順.md', 'american_football_idle_spec_v1.txt', 'spec-decisions.md', 'change-log.md', 'art-audio-source.md', 'ui-refresh-comparison.md']:
     shutil.copy2(ROOT / 'Docs' / name, documentation / name)
 shutil.copytree(reference, documentation / 'ReleaseReference', dirs_exist_ok=True)
 records = documentation / '確認記録'

@@ -1,6 +1,6 @@
 {
   "contentVersion": "1.0.0",
-  "buildNumber": "M7.20",
+  "buildNumber": "M8.2",
   "schemaVersion": 1,
   "saveReaderLevel": 8,
   "availableLeagues": 8,
@@ -708,7 +708,7 @@
     "allyCap": 200,
     "defenseCap": 30,
     "baseSupply": 0.5,
-    "supplyGrowth": 1.10,
+    "supplyGrowth": 1.1,
     "baseReward": 10,
     "celebrationSeconds": 0.6,
     "recoverySeconds": 2,
