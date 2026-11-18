@@ -86,5 +86,6 @@ namespace LazyKickers.UI
         }
         public void OnSelect(BaseEventData data){if(outline!=null)outline.enabled=true;UiNavigation.Reveal(transform);}
         public void OnDeselect(BaseEventData data){if(outline!=null)outline.enabled=false;}
+        void OnDisable(){if(outline!=null)outline.enabled=false;}
     }
 }

@@ -30,10 +30,10 @@ namespace LazyKickers.UI
         };
         void BuildGuidance(Transform parent)
         {
-            var panel=ui.Panel("Guidance",parent,UiFactory.Surface,new Vector2(.68f,.60f),new Vector2(.985f,.84f));guidancePanel=panel.gameObject;
-            guidanceText=ui.Label(panel,"",28,new Vector2(.04f,.34f),new Vector2(.96f,.97f));
-            guidanceAction=MainButton(panel,"GuidanceAction","",new Vector2(.04f,.02f),new Vector2(.48f,.29f),GuidanceAction);
-            guidanceClose=MainButton(panel,"CloseGuidance","",new Vector2(.52f,.02f),new Vector2(.96f,.29f),DismissGuidance);
+            var panel=ui.Panel("Guidance",parent,UiFactory.Surface,Vector2.zero,Vector2.one);guidancePanel=panel.gameObject;
+            guidanceText=ui.Label(panel,"",28,new Vector2(.01f,.02f),new Vector2(.59f,.98f));
+            guidanceAction=MainButton(panel,"GuidanceAction","",new Vector2(.60f,.15f),new Vector2(.79f,.85f),GuidanceAction);
+            guidanceClose=MainButton(panel,"CloseGuidance","",new Vector2(.80f,.15f),new Vector2(.99f,.85f),DismissGuidance);
             Session.AchievementUnlocked+=OnAchievement;Session.LeagueCleared+=OnLeagueCleared;
             ResetVisit();
         }
@@ -70,12 +70,6 @@ namespace LazyKickers.UI
             currentGuide=notices.Count>0?-1:MilestoneTracker.NextGuide(s);
             bool visible=notices.Count>0||currentGuide>=0;
             guidancePanel.SetActive(visible);
-            var canvasRect=(RectTransform)ui.Root;
-            float canvasHeight=Mathf.Max(1,canvasRect.rect.height);
-            float top=fieldFrame.anchorMax.y;
-            float bottom=Mathf.Max(fieldFrame.anchorMin.y,top-190/canvasHeight);
-            var guideRect=(RectTransform)guidancePanel.transform;
-            guideRect.anchorMin=new Vector2(canvasRect.rect.width<1500?.52f:.64f,bottom);guideRect.anchorMax=new Vector2(.985f,top);
             if(!visible)return;
             if(notices.Count>0)
             {

@@ -44,6 +44,7 @@ namespace LazyKickers.UI
         readonly List<PurchaseView> purchases=new List<PurchaseView>();
         readonly List<TextMeshProUGUI> roleLabels=new List<TextMeshProUGUI>();
         GameObject roleSummaryRoot,roleDetailRoot;
+        RectTransform roleDetailScroll;
         TextMeshProUGUI roleDetailText;
         UnityEngine.UI.Button roleDetailBack;
         int detailRole=-1;
@@ -110,6 +111,7 @@ namespace LazyKickers.UI
             var detail=ui.Panel("RoleDetailPanel",teamPage.transform,UiFactory.Surface,Vector2.zero,Vector2.one);
             roleDetailRoot=detail.gameObject;
             var detailContent=ui.ScrollContent("RoleDetailScroll",detail,new Vector2(.01f,.20f),new Vector2(.99f,.99f));
+            roleDetailScroll=(RectTransform)detailContent.parent.parent;
             roleDetailText=ui.Label(ui.FlowCard("RoleDescription",detailContent,740),"",28,new Vector2(.03f,.03f),new Vector2(.97f,.97f));
             roleDetailText.alignment=TextAlignmentOptions.TopLeft;
             roleDetailBack=ui.Button(detail,"CloseRoleDetails","購入一覧へ戻る",new Vector2(.25f,.02f),new Vector2(.75f,.18f),CloseRoleDetails);
@@ -233,8 +235,10 @@ namespace LazyKickers.UI
             int columns=width<1500||width*ui.Canvas.scaleFactor<1500?2:4;
             float footer=Mathf.Max(.07f,36*unit/height);
             dockTop=(columns==2?286:350)*unit/height+footer;
-            foreach(var page in new[]{teamPage,equipmentPage,leaguePage})
-            {var rect=(RectTransform)page.transform;rect.anchorMin=new Vector2(.008f,footer);rect.anchorMax=new Vector2(.992f,dockTop);}
+            LayoutPurchasePages(footer,unit/height);
+            roleDetailScroll.anchorMin=new Vector2(.01f,0);
+            roleDetailScroll.offsetMin=new Vector2(0,57*unit);
+            Vertical((RectTransform)roleDetailBack.transform,4*unit,51*unit);
             var score=(RectTransform)header.transform.parent;score.anchorMin=new Vector2(.008f,1-80*unit/height);
             var progress=(RectTransform)stageInfo.transform;progress.anchorMin=new Vector2(.01f,1-126*unit/height);progress.anchorMax=new Vector2(.73f,1-82*unit/height);
             var cheer=(RectTransform)cheerButton.transform;cheer.anchorMin=new Vector2(.74f,1-126*unit/height);cheer.anchorMax=new Vector2(.992f,1-82*unit/height);
@@ -243,25 +247,43 @@ namespace LazyKickers.UI
             bar.anchorMin=new Vector2(.008f,dockTop+.005f);bar.anchorMax=new Vector2(.992f,dockTop+50*unit/height);
             fieldFrame.anchorMin=new Vector2(.008f,dockTop+58*unit/height);
             fieldFrame.anchorMax=new Vector2(.992f,1-130*unit/height);
-            float roleHeight=(columns==2?270:330)*unit;
+            bool narrow=columns==2;
+            float roleHeight=(narrow?270:330)*unit;
             SetGrid(teamContent,columns,roleHeight);
             for(int role=0;role<4;role++)
             {
-                Vertical(roleLabels[role].rectTransform,(columns==2?112:176)*unit,roleHeight-10*unit);
+                Vertical(roleLabels[role].rectTransform,(narrow?112:176)*unit,roleHeight-10*unit);
                 var card=roleLabels[role].transform.parent;
                 Vertical((RectTransform)card.Find("Icon"+role),roleHeight-75*unit,roleHeight-12*unit);
                 Vertical((RectTransform)card.Find("RoleInfo"+role),roleHeight-150*unit,roleHeight-85*unit);
                 var hire=(RectTransform)card.Find("Hire"+role);var upgrade=(RectTransform)card.Find("Upgrade"+role);
-                hire.anchorMin=new Vector2(.025f,0);hire.anchorMax=new Vector2(columns==2?.49f:.975f,0);
-                upgrade.anchorMin=new Vector2(columns==2?.51f:.025f,0);upgrade.anchorMax=new Vector2(.975f,0);
-                Vertical(hire,(columns==2?8:90)*unit,(columns==2?104:168)*unit);
-                Vertical(upgrade,8*unit,(columns==2?104:86)*unit);
+                hire.anchorMin=new Vector2(.025f,0);hire.anchorMax=new Vector2(narrow?.49f:.975f,0);
+                upgrade.anchorMin=new Vector2(narrow?.51f:.025f,0);upgrade.anchorMax=new Vector2(.975f,0);
+                Vertical(hire,(narrow?8:90)*unit,(narrow?104:168)*unit);
+                Vertical(upgrade,8*unit,(narrow?104:86)*unit);
             }
             SetGrid(equipmentContent,2,300*unit);
             for(int i=0;i<3;i++)
             {
                 UiFactory.Select(tabButtons[i],i==selectedTab);
                 UiFactory.Select(amountButtons[i],i==(amount==PurchaseAmount.One?0:amount==PurchaseAmount.Ten?1:2));
+            }
+        }
+        void LayoutPurchasePages(float footer,float pixelToAnchor)
+        {
+            bool showGuidance=guidancePanel.activeSelf;
+            float top=showGuidance?dockTop-98*pixelToAnchor:dockTop;
+            SetPage(teamPage);SetPage(equipmentPage);SetPage(leaguePage);
+            if(showGuidance)
+            {
+                var guide=(RectTransform)guidancePanel.transform;
+                guide.anchorMin=new Vector2(.008f,top+4*pixelToAnchor);
+                guide.anchorMax=new Vector2(.992f,dockTop);
+            }
+            void SetPage(GameObject page)
+            {
+                var rect=(RectTransform)page.transform;
+                rect.anchorMin=new Vector2(.008f,footer);rect.anchorMax=new Vector2(.992f,top);
             }
         }
         static void SetGrid(RectTransform content,int columns,float height)
@@ -314,7 +336,6 @@ namespace LazyKickers.UI
         }
         void Refresh()
         {
-            LayoutPurchases();
             if(Session==null)return;
             var s=Session.State;var c=Simulation.Config;var league=c.leagues[s.currentLeague-1];var progress=s.leagues[s.currentLeague-1];
             if(presentedSettings!=s.settings)
@@ -323,6 +344,7 @@ namespace LazyKickers.UI
                 else ui.ApplyScale(s.settings.uiScale);
                 presentedSettings=s.settings;
             }
+            RefreshGuidance();LayoutPurchases();
             stageInfo.text=$"TD {progress.td:N0} / {league.requiredTD:N0}　累計収益 {MoneyText.Compact(progress.earnedCoins)} / {MoneyText.Compact(league.requiredCoins)} コイン";
             leagueInfo.text=$"L{s.currentLeague} {league.name}\n報酬{league.multiplier}倍・守備{Simulation.DefenseCount}人\n移動は無料。進捗は保持します。";
             header.text=verificationPrefix+$"L{s.currentLeague} {league.name}　{MoneyText.Compact(s.coins)} コイン";
@@ -360,7 +382,7 @@ namespace LazyKickers.UI
             cheerButton.GetComponentInChildren<TextMeshProUGUI>().text=Simulation.CheerRemaining>1e-9?$"応援中 {Simulation.CheerRemaining:F1}秒・再使用 {s.cheerCooldownRemaining:F1}秒":s.cheerCooldownRemaining>1e-9?$"応援 [Space] あと {s.cheerCooldownRemaining:F1}秒":"応援 [Space] 3秒間 +25%";
             cheerButton.interactable=!Blocked&&s.cheerCooldownRemaining<=1e-9;
             audio?.SetPreferences(s.settings);
-            RefreshProgressionPanels();RefreshOfflinePanel();RefreshUtility();RefreshGuidance();
+            RefreshProgressionPanels();RefreshOfflinePanel();RefreshUtility();
         }
         string RoleDescription(int role,bool details=false)
         {
