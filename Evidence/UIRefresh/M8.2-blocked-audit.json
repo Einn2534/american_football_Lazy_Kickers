@@ -1,0 +1,45 @@
+{
+  "recordedUtc": "2026-11-18T00:28:55.898007+00:00",
+  "verdict": "BLOCKED_AUDIT_PASSED; incomplete",
+  "previousGoalTurn": "progress: runner cleanup, dual-shell probes, independent review and snapshot",
+  "currentGoalTurn": "authoritative-state revalidation; no live Player or Editor to wait on",
+  "consecutiveGoalTurnsWithSameBlock": 3,
+  "block": "Prior agreement on visible Player/input/audio time window still absent; latest user message is goal continuation only",
+  "buildVerification": [
+    {
+      "directory": "M8.2-ReleaseCandidate-1.0.0",
+      "inputs": 340,
+      "artifacts": 178,
+      "result": "PASS"
+    },
+    {
+      "directory": "M8.2-1.0.0",
+      "inputs": 340,
+      "artifacts": 178,
+      "result": "PASS"
+    }
+  ],
+  "archiveVerification": [
+    {
+      "path": "Artifacts/FootballIdle-1.0.0-M8.2-ReleaseCandidate.zip",
+      "sha256": "a63d448f4099e8a64a771dce0a13c81970519ea667ff6331d4ff428e77dd0e71",
+      "result": "PASS"
+    },
+    {
+      "path": "Artifacts/LazyKickers-project-evidence-20261118T002606Z.zip",
+      "sha256": "5071df83036c7e718945552605ad918e40fddfc4e41079ab8200d873ffe27f62",
+      "result": "PASS"
+    }
+  ],
+  "worktree": "clean before this audit",
+  "newImplementationWorkJustifiedWithoutUserInput": false,
+  "requiredUnverified": [
+    "Normal actual Player new start -> first TD -> hire/upgrade -> defense/block -> pass",
+    "All named screen operations, Japanese/money/conditions/focus and control reachability at both target sizes",
+    "Save, normal exit and restart with saved state",
+    "Maximum roster/defense moving readability and rendering regression",
+    "Final review of actual Player evidence"
+  ],
+  "minimumUserAction": "Specify the start date/time of an approximately 90-minute PC-unused window allowing visible Player/input/audio. No sleep requested.",
+  "limits": "No substitute accepted as Player completion. Historical unverified and failed items remain unchanged. No game process was started."
+}

@@ -1,6 +1,6 @@
 # 実行ノート
 
-## 2026-11-18 UI・アート改修（新目標、進行中）
+## 2026-11-18 UI・アート改修（時間合意待ち・未完成）
 
 - 現目標はUI/アートの本家公開画面への接近とWindows配布。旧目標の未確認/不合格は以下に保全し、今回の合格に置き換えない。
 - 着手HEAD `cc974ca0ad0a12a1bf507b537ba9848d2bcbd4c8`、clean。F:/Unity/AGENTS.md、原仕様/承認反映仕様/spec-decisions/本ノートと現実装を確認。Unity6000.6.9f1/UPM固定。ゲーム/経済/進行/音/保存は不変。
@@ -21,6 +21,7 @@
 - 所有headless Editor24884/12284は終了。quitコマンドの接続終了応答はinvalid responseだったが、両PIDの終了を確認。可視Player/前面化/音/OSsleepなし。実Player用に連続約90分の開始日時をasync質問し回答待ち。無回答/経過を許可にしない。旧目標の阻害履歴とは区別し、今回目標は未完成・activeのまま。
 - 配布・証拠checkpointを梱包済み。`Artifacts/LazyKickers-project-evidence-20261118T001640Z.zip`、159753951bytes/4012files、SHA `3df486123a057d09767ec16e16eb36f63f15ce701ad5dabb9aca7f2235d202cf`、全CRC/各payload SHA PASS。09:16 JST頃の作業ツリー/証拠で、後から生成した自分自身のsnapshot報告やpre-player auditは元プロジェクト側に置く。Builds/cache/Git履歴を含めない。Windows候補は別ZIP。現残項目は`Evidence/UIRefresh/M8.2-pre-player-audit.json`、最新配布参照はArtifacts/README.md。
 - 自動継続1: 前回turnは改修/実装/証拠/梱包を進めたprogress。現在のclean状態とPlayer0を再確認。実Player時間合意は未取得で、会話への回答待ちを実行中processのverified waitとは扱わない。追加の非干渉作業として、メニュー/再開runnerのtimeout時Player残留を修正。元Process/SafeHandleを保持するfinallyを追加し、PowerShell7/5それぞれで実finally ASTの実行中例外/終了済み/起動前失敗を各2runner・計6ケース検証。所有子のみ終了、対照子生存、起動前時間guardを確認。新規`Tools/Test-UiRunnerCleanup.ps1`、証拠`M8.2-runner-cleanup-20261118002329`/`20261118002403`。ゲームは起動していない。read-only reviewerも成立する指摘なし、340入力/178成果物不変を再照合。
+- 自動継続2の阻害監査: 最初の改修turn/自動継続1/今回の連続3 goal turnで、実Player用の時間合意未取得が継続。前回はrunner是正のprogress、今回はclean作業ツリー・Player/所有Editor0・両M8.2 buildの340入力/178成果物・配布ZIPと最新project ZIPのSHA/サイズを再確認。未阻害の必要実装や実行中jobはなく、残る通常導線/各画面操作/保存終了再開/動作中最大構成と描画/その証拠レビューは実Player新観測に依存する。`M8.2-blocked-audit.json`に証拠/未確認/判定。最小ユーザー対応は、前面表示・入力・音を伴う検証へ使える約90分のPC非使用枠の開始日時。無回答を許可にせず、blocked判定で未完成を保全する。最新project checkpointは`LazyKickers-project-evidence-20261118T002606Z.zip`（159761684bytes/4018files、SHA5071df83036c7e718945552605ad918e40fddfc4e41079ab8200d873ffe27f62）。
 - 残: 実Playerの時間合意→通常導線/全画面/保存終了再開/動作中最大構成と描画退行→証拠レビューと最終判定。Windows候補/比較/プロジェクトcheckpointは作成済み。旧目標の実時間/実S3/別Windows未確認を合格へ変更しない。全条件確認まで未完成。
 
 更新: 2026-11-17 13:11 JST。**制作継続中。完成判定なし**。経緯はDocs/execution-history-20261117.md、工程verdict、Git履歴へ保全。
