@@ -1,0 +1,22 @@
+[
+  {
+    "withoutTimeAgreement": "REJECTED before launch",
+    "script": "Tools/Run-M7Menus.ps1",
+    "parse": "PASS"
+  },
+  {
+    "withoutTimeAgreement": "REJECTED before launch",
+    "script": "Tools/Run-M7Reopen.ps1",
+    "parse": "PASS"
+  },
+  {
+    "withoutTimeAgreement": "REJECTED before launch",
+    "script": "Tools/Run-M5Validation.ps1",
+    "parse": "PASS"
+  },
+  {
+    "withoutTimeAgreement": "REJECTED before launch",
+    "script": "Tools/Run-M6Validation.ps1",
+    "parse": "PASS"
+  }
+]

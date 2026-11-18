@@ -1,0 +1,12 @@
+{
+  "baselineCommit": "cc974ca0ad0a12a1bf507b537ba9848d2bcbd4c8",
+  "baselineBuild": "M7.20",
+  "helperOnlyAdded": "Assets/Editor/UiRefreshEvidence.cs + Unity-generated meta; optional closing adapts to old explanation UI",
+  "captures": [
+    "before-full-1080",
+    "before-full-720-150",
+    "before-title-1080",
+    "before-title-720-150"
+  ],
+  "limits": "Hidden offscreen Editor comparison, not Player. No original game source/art/data/package changes. Title profile locks remained until owned baseline Editor12284 exited; image/JSON files copied successfully; lock files are not state proof."
+}

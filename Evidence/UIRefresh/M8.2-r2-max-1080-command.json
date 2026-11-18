@@ -1,0 +1,18 @@
+{
+  "success": true,
+  "command": "command script eval",
+  "data": {
+    "command": "script eval",
+    "parameters": {
+      "code": "return LazyKickers.Editor.UiRefreshEvidence.Capture(\"M8.2-r2-max-1080\",1920,1080,100,true,false);"
+    },
+    "result": "F:\\Unity\\american_football_Lazy_Kickers\\Evidence\\UIRefresh\\M8.2-r2-max-1080",
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "F:\\Unity\\american_football_Lazy_Kickers"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

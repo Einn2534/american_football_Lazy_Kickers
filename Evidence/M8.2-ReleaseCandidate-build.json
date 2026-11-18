@@ -1,0 +1,10 @@
+{
+    "output": "Builds/M8.2-ReleaseCandidate-1.0.0/FootballIdle-1.0.0.exe",
+    "result": "Succeeded",
+    "unityVersion": "6000.6.9f1",
+    "contentVersion": "1.0.0",
+    "buildNumber": "M8.2",
+    "size": "134699327",
+    "seconds": 13.982136299999999,
+    "qaHarness": false
+}

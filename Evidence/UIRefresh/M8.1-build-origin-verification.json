@@ -1,0 +1,16 @@
+[
+  {
+    "build": "M8.1-ReleaseCandidate-1.0.0",
+    "qa": false,
+    "sourceFiles": 340,
+    "artifacts": 178,
+    "result": "PASS"
+  },
+  {
+    "build": "M8.1-1.0.0",
+    "qa": true,
+    "sourceFiles": 340,
+    "artifacts": 178,
+    "result": "PASS"
+  }
+]

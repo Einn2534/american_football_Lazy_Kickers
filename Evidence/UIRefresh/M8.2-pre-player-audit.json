@@ -1,0 +1,53 @@
+{
+  "recordedUtc": "2026-11-18T00:19:22.091265+00:00",
+  "build": "M8.2",
+  "status": "INCOMPLETE; waiting for user-agreed real Player window",
+  "sourceRef": "c8a35378e841bd54eda036ed8d696c1718555bb7",
+  "completedEvidence": {
+    "editorTests": "29/29; fresh code/config binding; not Player",
+    "console": "0 errors / 0 warnings, post-build",
+    "supplementaryEditorScreens": 78,
+    "comparisonGroups": 17,
+    "protectedRawInputsUnchanged": 104,
+    "masterChangedKeys": [
+      "buildNumber"
+    ],
+    "windowsCandidate": {
+      "recordedUtc": "2026-11-18T00:15:37.686295+00:00",
+      "archive": "Artifacts/FootballIdle-1.0.0-M8.2-ReleaseCandidate.zip",
+      "bytes": 52519364,
+      "sha256": "a63d448f4099e8a64a771dce0a13c81970519ea667ff6331d4ff428e77dd0e71",
+      "files": 217,
+      "sourceRef": "c8a35378e841bd54eda036ed8d696c1718555bb7",
+      "build": "M8.2",
+      "qaHarness": false,
+      "packageRevision": 1,
+      "zipCrcAndAllPayloadHashes": "PASS",
+      "status": "配布候補・受入未完了",
+      "limits": "Build and package only; Player was not started. Final acceptance/performance/separate Windows remain unproven."
+    },
+    "projectEvidenceCheckpoint": {
+      "capturedUtc": "2026-11-18T00:17:33.058312+00:00",
+      "archive": "Artifacts/LazyKickers-project-evidence-20261118T001640Z.zip",
+      "bytes": 159753951,
+      "sha256": "3df486123a057d09767ec16e16eb36f63f15ce701ad5dabb9aca7f2235d202cf",
+      "files": 4012,
+      "zipCrcAndAllPayloadHashes": "PASS",
+      "status": "制作中・全QA未完了",
+      "limits": "Builds, caches, virtual environments and git history are omitted. Windows candidate is a separate zip. This snapshot is not a completed release or a new test result."
+    },
+    "independentReview": "No new established P1/P2; Player limitations retained"
+  },
+  "unverified": [
+    "Actual Player new start -> first TD -> hire/upgrade -> defense/block -> pass with normal values",
+    "All screen/control reachability, focus and Japanese in actual Player",
+    "Save, normal exit and reopen with saved state",
+    "Moving maximum roster/defense identification and rendering regression at target sizes",
+    "Final review of actual Player evidence"
+  ],
+  "userTimeAgreement": {
+    "requested": "start date/time and approximately 90-minute PC-unused window with visible Player/input/audio; no OS sleep",
+    "received": false
+  },
+  "oldGoal": "Historical unverified/failing performance, real sleep, policy timing and separate Windows acceptance remain unchanged."
+}

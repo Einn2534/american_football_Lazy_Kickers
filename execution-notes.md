@@ -16,6 +16,10 @@
 - M8.2-ReleaseCandidate-Bound: 24Edit+5Play=29/29、Console0/0、fresh recompile/コードconfig結合。UI/アートと版表示の補助Editorレンダーは`M8.2-r2-*`8条件78画像/JSON、全寸法/本文18/重要22px/あふれ0/版表示を検算（M8.2-editor-render-verification.json）。protected104ファイルは着手版とraw一致、master差分はbuildNumberのみ。実Player/物理入力/動作中識別/保存再開/性能は未確認。
 - 本家/改修前/後の17比較群: `Evidence/UIRefresh/M8.2-comparison/index.html`と対応JPG/manifest。公式同一画面が未確認の補助画面は枠/配色の参照のみと明記。改修前タイトル/結果/不在/エラーは着手commitの隔離worktreeをHidden Editorで描画、元ゲームcode/art/data/PackagesのGit差分なし。baseline-origin/helper条件を保全。baseline Editor12284は終了。
 - read-only独立再レビューでは前回3P2の修正/29件試験と78画像SHA/全codeconfig/protected104一致を確認、新たに成立するP1/P2なし。全画面プレビューでのタブ遮蔽疑いは同一画像の拡大で撤回。`M8.1-independent-review.md`に履歴。Player完了判定には使わない。
+- M8.2非QA/QA Windowsビルド成功（134699327/134788927bytes）、6 DLL静的検査/340入力/178成果物の照合PASS、post-build Console0/0、Player未起動。非QA ZIP `Artifacts/FootballIdle-1.0.0-M8.2-ReleaseCandidate.zip`、52519364bytes/217files、SHA `a63d448f4099e8a64a771dce0a13c81970519ea667ff6331d4ff428e77dd0e71`、全CRC/SHA・source/test binding照合。source commit `c8a35378e841bd54eda036ed8d696c1718555bb7`、branch codex/ui-art-refresh。
+- 最終M8.2のread-only再監査も新P1/P2なし。17比較群のリンク/SHA、78画像/全描画入力/29試験結合、非QA指紋を独立照合。`M8.2-independent-review.md`。4本の画面/結果/不在runnerをM8版にも適用できる識別子へ拡張し、構文と時間合意なしの起動前拒否を実測。再開runnerの検査呼び出し2回は引数名の誤指定で失敗し、-Menusで正しくguardを確認。Playerは起動していない。
+- 所有headless Editor24884/12284は終了。quitコマンドの接続終了応答はinvalid responseだったが、両PIDの終了を確認。可視Player/前面化/音/OSsleepなし。実Player用に連続約90分の開始日時をasync質問し回答待ち。無回答/経過を許可にしない。旧目標の阻害履歴とは区別し、今回目標は未完成・activeのまま。
+- 配布・証拠checkpointを梱包済み。`Artifacts/LazyKickers-project-evidence-20261118T001640Z.zip`、159753951bytes/4012files、SHA `3df486123a057d09767ec16e16eb36f63f15ce701ad5dabb9aca7f2235d202cf`、全CRC/各payload SHA PASS。09:16 JST頃の作業ツリー/証拠で、後から生成した自分自身のsnapshot報告やpre-player auditは元プロジェクト側に置く。Builds/cache/Git履歴を含めない。Windows候補は別ZIP。現残項目は`Evidence/UIRefresh/M8.2-pre-player-audit.json`、最新配布参照はArtifacts/README.md。
 - 残: M8.2 Windows候補の梱包/指紋とプロジェクトsnapshot→実Playerの時間合意→通常導線/全画面/保存終了再開/動作中最大構成と描画退行→証拠レビューと最終判定。旧目標の実時間/実S3/別Windows未確認を合格へ変更しない。全条件確認まで未完成。
 
 更新: 2026-11-17 13:11 JST。**制作継続中。完成判定なし**。経緯はDocs/execution-history-20261117.md、工程verdict、Git履歴へ保全。

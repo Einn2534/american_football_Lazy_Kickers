@@ -1,0 +1,310 @@
+{
+  "type": "game",
+  "name": "Lazy Kickers",
+  "steam_appid": 4613890,
+  "required_age": 0,
+  "is_free": false,
+  "detailed_description": "<p class=\"bb_paragraph\" >In Lazy Kickers you manage a soccer team to help them score million, trillions and quadrillions of points to help them climb differnt leagues.</p><h2 class=\"bb_tag\" >Grow balls, score goals!</h2><p class=\"bb_paragraph\" ><span class=\"bb_img_ctn\"><img class=\"bb_img\" src=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4613890/extras/f43684af2fa7b11a6be3c311c65caf7c.avif?t=1784645547\" width=1280 height=240 /></span></p><p class=\"bb_paragraph\" >You have to grow your own balls from plants and shoot them into the goal to get coins which can be used to hire new players or upgrade existing inventory and abilities. Starts small and finish the match with a bang, plunging the entire playign field into chaos.</p><h2 class=\"bb_tag\" >Hire players, buy upgrades!</h2><p class=\"bb_paragraph\" ><span class=\"bb_img_ctn\"><img class=\"bb_img\" src=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4613890/extras/0d821a22e24889a48301f8245d36eeb7.avif?t=1784645547\" width=1280 height=240 /></span></p><p class=\"bb_paragraph\" >Use the collected coins to buy upgrades for your team to help them earn their deserved position in the leaderboards faster. Ether play actively or let the team work by itself while the game runs in the background! </p><p class=\"bb_paragraph\" >Manage your team! Assign roles!</p><p class=\"bb_paragraph\" ><span class=\"bb_img_ctn\"><img class=\"bb_img\" src=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4613890/extras/4a6a9c8489ab3f6126b0e2c780f45eca.avif?t=1784645547\" width=1280 height=240 /></span></p><p class=\"bb_paragraph\" >Assign roles to your players to make them score goals and earn points more effectively! Unlock new roles and abilities as you go and try different strategies to maximise your income!</p><h2 class=\"bb_tag\" >Start small, grow big!</h2><p class=\"bb_paragraph\" ><span class=\"bb_img_ctn\"><img class=\"bb_img\" src=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4613890/extras/bc34428f352545c94e858a0418507325.avif?t=1784645547\" width=1280 height=240 /></span></p><p class=\"bb_paragraph\" >Your team starts small but they will progressively get better. Your team will grow from jsut a handful of players, to an entire horde and you will be able to get tons of coins really fast!</p><h2 class=\"bb_tag\" >Climb your way up!</h2><p class=\"bb_paragraph\" ><span class=\"bb_img_ctn\"><img class=\"bb_img\" src=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4613890/extras/257008ccf3bf6684a622ed9ba9a01b4f.avif?t=1784645547\" width=1280 height=240 /></span></p><p class=\"bb_paragraph\" >As you progress you will make your way up the leaderboards! Eradicate teams by surpassng their net worth and ear Match Points to get ultra-powerful upgrades! </p><h2 class=\"bb_tag\" >Waitch out for the enemies!</h2><p class=\"bb_paragraph\" ><span class=\"bb_img_ctn\"><img class=\"bb_img\" src=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4613890/extras/f2e9387f24bb93d3c7575bda686e23e0.avif?t=1784645547\" width=1280 height=240 /></span></p><p class=\"bb_paragraph\" >Your foes will try to sabotage your work by sending enemy units and planting obstacles on the playing field to disrupt your effort! Use available tools, upgrades and roles to mitigate the threat and keep climbing those charts!</p><h2 class=\"bb_tag\" >Unlock more upgrades!</h2><p class=\"bb_paragraph\" ><span class=\"bb_img_ctn\"><img class=\"bb_img\" src=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4613890/extras/5f1f737bb66de3db4da3cc9b7d407758.avif?t=1784645547\" width=1280 height=240 /></span></p><p class=\"bb_paragraph\" >As you climb the leaderboards, you will be able to unlock more even more powerful units and upgrades to help you on your way to become the ultimate lazy soccer champion!</p><h2 class=\"bb_tag\" >Embrace the chaos!</h2><p class=\"bb_paragraph\" ><span class=\"bb_img_ctn\"><img class=\"bb_img\" src=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4613890/extras/b443f3236c4e41c3fb53467c898f26ee.avif?t=1784645547\" width=1280 height=240 /></span></p><p class=\"bb_paragraph\" >Start with just one player and end up with hundreds of them, making you billions of coins every second! Embrace the joyful madness of Lazy Kickers and become the ultimate champion!</p>",
+  "about_the_game": "<p class=\"bb_paragraph\" >In Lazy Kickers you manage a soccer team to help them score million, trillions and quadrillions of points to help them climb differnt leagues.</p><h2 class=\"bb_tag\" >Grow balls, score goals!</h2><p class=\"bb_paragraph\" ><span class=\"bb_img_ctn\"><img class=\"bb_img\" src=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4613890/extras/f43684af2fa7b11a6be3c311c65caf7c.avif?t=1784645547\" width=1280 height=240 /></span></p><p class=\"bb_paragraph\" >You have to grow your own balls from plants and shoot them into the goal to get coins which can be used to hire new players or upgrade existing inventory and abilities. Starts small and finish the match with a bang, plunging the entire playign field into chaos.</p><h2 class=\"bb_tag\" >Hire players, buy upgrades!</h2><p class=\"bb_paragraph\" ><span class=\"bb_img_ctn\"><img class=\"bb_img\" src=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4613890/extras/0d821a22e24889a48301f8245d36eeb7.avif?t=1784645547\" width=1280 height=240 /></span></p><p class=\"bb_paragraph\" >Use the collected coins to buy upgrades for your team to help them earn their deserved position in the leaderboards faster. Ether play actively or let the team work by itself while the game runs in the background! </p><p class=\"bb_paragraph\" >Manage your team! Assign roles!</p><p class=\"bb_paragraph\" ><span class=\"bb_img_ctn\"><img class=\"bb_img\" src=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4613890/extras/4a6a9c8489ab3f6126b0e2c780f45eca.avif?t=1784645547\" width=1280 height=240 /></span></p><p class=\"bb_paragraph\" >Assign roles to your players to make them score goals and earn points more effectively! Unlock new roles and abilities as you go and try different strategies to maximise your income!</p><h2 class=\"bb_tag\" >Start small, grow big!</h2><p class=\"bb_paragraph\" ><span class=\"bb_img_ctn\"><img class=\"bb_img\" src=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4613890/extras/bc34428f352545c94e858a0418507325.avif?t=1784645547\" width=1280 height=240 /></span></p><p class=\"bb_paragraph\" >Your team starts small but they will progressively get better. Your team will grow from jsut a handful of players, to an entire horde and you will be able to get tons of coins really fast!</p><h2 class=\"bb_tag\" >Climb your way up!</h2><p class=\"bb_paragraph\" ><span class=\"bb_img_ctn\"><img class=\"bb_img\" src=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4613890/extras/257008ccf3bf6684a622ed9ba9a01b4f.avif?t=1784645547\" width=1280 height=240 /></span></p><p class=\"bb_paragraph\" >As you progress you will make your way up the leaderboards! Eradicate teams by surpassng their net worth and ear Match Points to get ultra-powerful upgrades! </p><h2 class=\"bb_tag\" >Waitch out for the enemies!</h2><p class=\"bb_paragraph\" ><span class=\"bb_img_ctn\"><img class=\"bb_img\" src=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4613890/extras/f2e9387f24bb93d3c7575bda686e23e0.avif?t=1784645547\" width=1280 height=240 /></span></p><p class=\"bb_paragraph\" >Your foes will try to sabotage your work by sending enemy units and planting obstacles on the playing field to disrupt your effort! Use available tools, upgrades and roles to mitigate the threat and keep climbing those charts!</p><h2 class=\"bb_tag\" >Unlock more upgrades!</h2><p class=\"bb_paragraph\" ><span class=\"bb_img_ctn\"><img class=\"bb_img\" src=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4613890/extras/5f1f737bb66de3db4da3cc9b7d407758.avif?t=1784645547\" width=1280 height=240 /></span></p><p class=\"bb_paragraph\" >As you climb the leaderboards, you will be able to unlock more even more powerful units and upgrades to help you on your way to become the ultimate lazy soccer champion!</p><h2 class=\"bb_tag\" >Embrace the chaos!</h2><p class=\"bb_paragraph\" ><span class=\"bb_img_ctn\"><img class=\"bb_img\" src=\"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4613890/extras/b443f3236c4e41c3fb53467c898f26ee.avif?t=1784645547\" width=1280 height=240 /></span></p><p class=\"bb_paragraph\" >Start with just one player and end up with hundreds of them, making you billions of coins every second! Embrace the joyful madness of Lazy Kickers and become the ultimate champion!</p>",
+  "short_description": "Lazy Kickers is an incremental soccer manager! Manage your team, grow balls from plants and shoot goals for coins! Start small and climb the leaderboards, unlocking new upgrades! Score millions and plunge the playing field into total chaos.",
+  "supported_languages": "English",
+  "header_image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4613890/bba3f77e868a0e174b33a8ce178aaf111a485897/header.jpg?t=1784645547",
+  "capsule_image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4613890/ae6a636e7a097fb2c76a56ed95bb90048a7a4073/capsule_231x87.jpg?t=1784645547",
+  "capsule_imagev5": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4613890/ae6a636e7a097fb2c76a56ed95bb90048a7a4073/capsule_184x69.jpg?t=1784645547",
+  "website": null,
+  "pc_requirements": {
+    "minimum": "<strong>Minimum:</strong><br><ul class=\"bb_ul\"><li>Requires a 64-bit processor and operating system<br></li><li><strong>OS:</strong> Windows 10<br></li><li><strong>Processor:</strong> Core 2 Duo 1.8Ghz / Athlon X2 2.0GHz<br></li><li><strong>Memory:</strong> 512 MB RAM<br></li><li><strong>Graphics:</strong> DirectX 9 compatible graphics adapter<br></li><li><strong>DirectX:</strong> Version 9.0<br></li><li><strong>Storage:</strong> 200 MB available space<br></li><li><strong>Sound Card:</strong> AC'97 compliant sound card</li></ul>",
+    "recommended": "<strong>Recommended:</strong><br><ul class=\"bb_ul\"><li>Requires a 64-bit processor and operating system<br></li><li><strong>OS:</strong> Windows 11<br></li><li><strong>Processor:</strong> Core i5-2500K / AMD Ryzen 5 1600X<br></li><li><strong>Memory:</strong> 1 GB RAM<br></li><li><strong>Graphics:</strong> DirectX 10 compatible graphics adapter<br></li><li><strong>DirectX:</strong> Version 10<br></li><li><strong>Storage:</strong> 500 MB available space<br></li><li><strong>Sound Card:</strong> HD Audio compliant sound card</li></ul>"
+  },
+  "mac_requirements": {
+    "minimum": "<strong>Minimum:</strong><br><ul class=\"bb_ul\"></ul>",
+    "recommended": "<strong>Recommended:</strong><br><ul class=\"bb_ul\"></ul>"
+  },
+  "linux_requirements": {
+    "minimum": "<strong>Minimum:</strong><br><ul class=\"bb_ul\"></ul>",
+    "recommended": "<strong>Recommended:</strong><br><ul class=\"bb_ul\"></ul>"
+  },
+  "developers": [
+    "Sos Sosowski"
+  ],
+  "publishers": [
+    "Sos Sosowski"
+  ],
+  "price_overview": {
+    "currency": "JPY",
+    "initial": 39500,
+    "final": 39500,
+    "discount_percent": 0,
+    "initial_formatted": "",
+    "final_formatted": "¥ 395"
+  },
+  "packages": [
+    1607523
+  ],
+  "package_groups": [
+    {
+      "name": "default",
+      "title": "Buy Lazy Kickers",
+      "description": "",
+      "selection_text": "Select a purchase option",
+      "save_text": "",
+      "display_type": 0,
+      "is_recurring_subscription": "false",
+      "subs": [
+        {
+          "packageid": 1607523,
+          "percent_savings_text": " ",
+          "percent_savings": 0,
+          "option_text": "Lazy Kickers - ¥ 395",
+          "option_description": "",
+          "can_get_free_license": "0",
+          "is_free_license": false,
+          "price_in_cents_with_discount": 39500
+        }
+      ]
+    }
+  ],
+  "platforms": {
+    "windows": true,
+    "mac": false,
+    "linux": false
+  },
+  "categories": [
+    {
+      "id": 2,
+      "description": "Single-player"
+    },
+    {
+      "id": 22,
+      "description": "Steam Achievements"
+    },
+    {
+      "id": 23,
+      "description": "Steam Cloud"
+    },
+    {
+      "id": 15,
+      "description": "Stats"
+    },
+    {
+      "id": 62,
+      "description": "Family Sharing"
+    }
+  ],
+  "genres": [
+    {
+      "id": "4",
+      "description": "Casual"
+    },
+    {
+      "id": "23",
+      "description": "Indie"
+    },
+    {
+      "id": "18",
+      "description": "Sports"
+    }
+  ],
+  "screenshots": [
+    {
+      "id": 0,
+      "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4613890/b8c8e26c15536881d249c1f9b4446df837918d14/ss_b8c8e26c15536881d249c1f9b4446df837918d14.600x338.jpg?t=1784645547",
+      "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4613890/b8c8e26c15536881d249c1f9b4446df837918d14/ss_b8c8e26c15536881d249c1f9b4446df837918d14.1920x1080.jpg?t=1784645547"
+    },
+    {
+      "id": 1,
+      "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4613890/0cddfc2df0319f1d93fc8102452bf92a1e158126/ss_0cddfc2df0319f1d93fc8102452bf92a1e158126.600x338.jpg?t=1784645547",
+      "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4613890/0cddfc2df0319f1d93fc8102452bf92a1e158126/ss_0cddfc2df0319f1d93fc8102452bf92a1e158126.1920x1080.jpg?t=1784645547"
+    },
+    {
+      "id": 2,
+      "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4613890/13f29f277c6d8bc022cfc59d53c61a0d3f7fad67/ss_13f29f277c6d8bc022cfc59d53c61a0d3f7fad67.600x338.jpg?t=1784645547",
+      "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4613890/13f29f277c6d8bc022cfc59d53c61a0d3f7fad67/ss_13f29f277c6d8bc022cfc59d53c61a0d3f7fad67.1920x1080.jpg?t=1784645547"
+    },
+    {
+      "id": 3,
+      "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4613890/f9e15a15b7461cec0b52317df223e170c74ff944/ss_f9e15a15b7461cec0b52317df223e170c74ff944.600x338.jpg?t=1784645547",
+      "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4613890/f9e15a15b7461cec0b52317df223e170c74ff944/ss_f9e15a15b7461cec0b52317df223e170c74ff944.1920x1080.jpg?t=1784645547"
+    },
+    {
+      "id": 4,
+      "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4613890/0911a7e9a19636c2be62e33c63fc9ebdc85d388e/ss_0911a7e9a19636c2be62e33c63fc9ebdc85d388e.600x338.jpg?t=1784645547",
+      "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4613890/0911a7e9a19636c2be62e33c63fc9ebdc85d388e/ss_0911a7e9a19636c2be62e33c63fc9ebdc85d388e.1920x1080.jpg?t=1784645547"
+    },
+    {
+      "id": 5,
+      "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4613890/0b7bc775d946fb7fc224399611938ef82725b9ab/ss_0b7bc775d946fb7fc224399611938ef82725b9ab.600x338.jpg?t=1784645547",
+      "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4613890/0b7bc775d946fb7fc224399611938ef82725b9ab/ss_0b7bc775d946fb7fc224399611938ef82725b9ab.1920x1080.jpg?t=1784645547"
+    },
+    {
+      "id": 6,
+      "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4613890/25e6a7ae801e5a090c2b8898fd795fe5847ffe0f/ss_25e6a7ae801e5a090c2b8898fd795fe5847ffe0f.600x338.jpg?t=1784645547",
+      "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4613890/25e6a7ae801e5a090c2b8898fd795fe5847ffe0f/ss_25e6a7ae801e5a090c2b8898fd795fe5847ffe0f.1920x1080.jpg?t=1784645547"
+    },
+    {
+      "id": 7,
+      "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4613890/5e5497be3578d861f6c640b74f8295806682afad/ss_5e5497be3578d861f6c640b74f8295806682afad.600x338.jpg?t=1784645547",
+      "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4613890/5e5497be3578d861f6c640b74f8295806682afad/ss_5e5497be3578d861f6c640b74f8295806682afad.1920x1080.jpg?t=1784645547"
+    },
+    {
+      "id": 8,
+      "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4613890/3736b99d041902f4502844622ca51ed15349069e/ss_3736b99d041902f4502844622ca51ed15349069e.600x338.jpg?t=1784645547",
+      "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4613890/3736b99d041902f4502844622ca51ed15349069e/ss_3736b99d041902f4502844622ca51ed15349069e.1920x1080.jpg?t=1784645547"
+    },
+    {
+      "id": 9,
+      "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4613890/6c401acd5dc8d37c64f8894aa270f5e37431b987/ss_6c401acd5dc8d37c64f8894aa270f5e37431b987.600x338.jpg?t=1784645547",
+      "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4613890/6c401acd5dc8d37c64f8894aa270f5e37431b987/ss_6c401acd5dc8d37c64f8894aa270f5e37431b987.1920x1080.jpg?t=1784645547"
+    },
+    {
+      "id": 10,
+      "path_thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4613890/afb49eb12a9c6c4c621f36946343435675449abd/ss_afb49eb12a9c6c4c621f36946343435675449abd.600x338.jpg?t=1784645547",
+      "path_full": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4613890/afb49eb12a9c6c4c621f36946343435675449abd/ss_afb49eb12a9c6c4c621f36946343435675449abd.1920x1080.jpg?t=1784645547"
+    }
+  ],
+  "movies": [
+    {
+      "id": 257342771,
+      "name": "Ultrashort Demo Trailer",
+      "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/257342771/81da7c4c0bfbc3771de65cf83ab30a27000e8f94/movie_600x337.jpg?t=1779714423",
+      "dash_av1": "https://video.akamai.steamstatic.com/store_trailers/4613890/426439521/19ab44976fe05f108c602b69bcc284d591a6a829/1779714215/dash_av1.mpd?t=1779714423",
+      "dash_h264": "https://video.akamai.steamstatic.com/store_trailers/4613890/426439521/19ab44976fe05f108c602b69bcc284d591a6a829/1779714215/dash_h264.mpd?t=1779714423",
+      "hls_h264": "https://video.akamai.steamstatic.com/store_trailers/4613890/426439521/19ab44976fe05f108c602b69bcc284d591a6a829/1779714215/hls_264_master.m3u8?t=1779714423",
+      "highlight": true
+    },
+    {
+      "id": 257328632,
+      "name": "Short Teaser",
+      "thumbnail": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/257328632/0e54d0aede8feb31faa4a98f4fef23688d82d2c8/movie_600x337.jpg?t=1777448453",
+      "dash_av1": "https://video.akamai.steamstatic.com/store_trailers/4613890/348726241/edfbf6c2af13a11463504e914140c0e72b9eff16/1777448035/dash_av1.mpd?t=1777448453",
+      "dash_h264": "https://video.akamai.steamstatic.com/store_trailers/4613890/348726241/edfbf6c2af13a11463504e914140c0e72b9eff16/1777448035/dash_h264.mpd?t=1777448453",
+      "hls_h264": "https://video.akamai.steamstatic.com/store_trailers/4613890/348726241/edfbf6c2af13a11463504e914140c0e72b9eff16/1777448035/hls_264_master.m3u8?t=1777448453",
+      "highlight": true
+    }
+  ],
+  "achievements": {
+    "total": 53,
+    "highlighted": [
+      {
+        "icon": "4fa5f279fcddabfe2c935c7b74c56fc9843e9087.jpg",
+        "localized_name": "Who needs pants?",
+        "archived": 0,
+        "hidden": 1,
+        "name": "Who needs pants?",
+        "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/4613890/4fa5f279fcddabfe2c935c7b74c56fc9843e9087.jpg"
+      },
+      {
+        "icon": "c228deba919e984475b054206b5e9cc522f324d4.jpg",
+        "localized_name": "It's not much but it's honest work!",
+        "archived": 0,
+        "hidden": 0,
+        "name": "It's not much but it's honest work!",
+        "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/4613890/c228deba919e984475b054206b5e9cc522f324d4.jpg"
+      },
+      {
+        "icon": "a21b96885c419e55826b02b8ae1b345648d88b6a.jpg",
+        "localized_name": "Dime a dozen",
+        "archived": 0,
+        "hidden": 0,
+        "name": "Dime a dozen",
+        "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/4613890/a21b96885c419e55826b02b8ae1b345648d88b6a.jpg"
+      },
+      {
+        "icon": "5b69930a6858c5b0a688be70cb0162bc4223afc1.jpg",
+        "localized_name": "Who wants to be a hundreteer?",
+        "archived": 0,
+        "hidden": 0,
+        "name": "Who wants to be a hundreteer?",
+        "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/4613890/5b69930a6858c5b0a688be70cb0162bc4223afc1.jpg"
+      },
+      {
+        "icon": "53bffa8d530edd03c8756f3c5f5d22b02f792527.jpg",
+        "localized_name": "Ten hundred!",
+        "archived": 0,
+        "hidden": 0,
+        "name": "Ten hundred!",
+        "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/4613890/53bffa8d530edd03c8756f3c5f5d22b02f792527.jpg"
+      },
+      {
+        "icon": "87c01f04c7a01c9431c44462b317b646d5927276.jpg",
+        "localized_name": "My first million",
+        "archived": 0,
+        "hidden": 0,
+        "name": "My first million",
+        "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/4613890/87c01f04c7a01c9431c44462b317b646d5927276.jpg"
+      },
+      {
+        "icon": "25e0325b9743f4aa0938870167c3d2b6c11a0fc5.jpg",
+        "localized_name": "Too many billionaires!",
+        "archived": 0,
+        "hidden": 0,
+        "name": "Too many billionaires!",
+        "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/4613890/25e0325b9743f4aa0938870167c3d2b6c11a0fc5.jpg"
+      },
+      {
+        "icon": "42a1eb5e9216ffad5eeadc183645254bb455522b.jpg",
+        "localized_name": "Trillion is trivial",
+        "archived": 0,
+        "hidden": 0,
+        "name": "Trillion is trivial",
+        "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/4613890/42a1eb5e9216ffad5eeadc183645254bb455522b.jpg"
+      },
+      {
+        "icon": "8fc38b7496d91fc0bb5f0d7063311dc73b5d46b4.jpg",
+        "localized_name": "Quadrillion is the new trillion",
+        "archived": 0,
+        "hidden": 0,
+        "name": "Quadrillion is the new trillion",
+        "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/4613890/8fc38b7496d91fc0bb5f0d7063311dc73b5d46b4.jpg"
+      },
+      {
+        "icon": "c9d4595891bed7cec4a2ed916728a13d1ada961d.jpg",
+        "localized_name": "Quintillionize",
+        "archived": 0,
+        "hidden": 0,
+        "name": "Quintillionize",
+        "path": "https://shared.akamai.steamstatic.com/community_assets/images/apps/4613890/c9d4595891bed7cec4a2ed916728a13d1ada961d.jpg"
+      }
+    ]
+  },
+  "release_date": {
+    "coming_soon": false,
+    "date": "13 Jul, 2026"
+  },
+  "support_info": {
+    "url": "",
+    "email": "support@sos.gd"
+  },
+  "background": "https://store.akamai.steamstatic.com/images/storepagebackground/app/4613890?t=1784645547",
+  "background_raw": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4613890/7cf08a968230de6dab556f9a677e1ceba9a47aa0/page_bg_raw.jpg?t=1784645547",
+  "content_descriptors": {
+    "ids": [],
+    "notes": null
+  },
+  "ratings": {
+    "dejus": {
+      "rating_generated": "1",
+      "rating": "12",
+      "required_age": "12",
+      "banned": "0",
+      "use_age_gate": "0",
+      "descriptors": "Conteúdo sexual\nViolência fantasiosa"
+    },
+    "steam_germany": {
+      "rating_generated": "1",
+      "rating": "12",
+      "required_age": "12",
+      "banned": "0",
+      "use_age_gate": "0",
+      "descriptors": "Sexuelle Andeutungen\nFantasy-Gewalt"
+    },
+    "igrs": {
+      "rating_generated": "1",
+      "rating": "18",
+      "required_age": "18",
+      "banned": "0",
+      "use_age_gate": "0",
+      "descriptors": "Penampilan Tokoh\nKekerasan"
+    }
+  }
+}

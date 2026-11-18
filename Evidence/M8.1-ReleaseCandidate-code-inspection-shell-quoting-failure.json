@@ -1,0 +1,12 @@
+{
+  "success": false,
+  "command": "unity command script eval",
+  "data": null,
+  "errors": [
+    {
+      "code": "INVALID_COMMAND_ARGS",
+      "message": "script eval の引数が無効です:\n  --timeout には Double が必要ですが、\u0000label);\r\nvar ce=System.Array.Find(System.AppDomain.CurrentDomain.GetAssemblies(),x=>x.GetName().Name==Mono.Cecil);if(ce==null)throw new System.Exception(Metadata\u0002 が指定されました。\n  --dry-run には Boolean が必要ですが、reader が指定されました。\n  --auto-import には Boolean が必要ですが、\u0000unavailable);\r\nvar definition=ce.GetType(Mono.Cecil.AssemblyDefinition);var read=definition.GetMethod(ReadAssembly,new[]{typeof(string)});\r\nvar root=Builds/M8.1-ReleaseCandidate-1.0.0/FootballIdle-1.0.0_Data/Managed;var reports=new System.Collections.Generic.List<object>();\r\nforeach(var path in System.IO.Directory.GetFiles(root,LazyKickers*.dll)){\r\n var a=read.Invoke(null,new object[]{path});try{\r\n  var m=definition.GetProperty(MainModule).GetValue(a);var types=new System.Collections.Generic.List<string>();\r\n  foreach(var t in (System.Collections.IEnumerable)m.GetType().GetProperty(Types).GetValue(m)){\r\n   var full=(string)t.GetType().GetProperty(FullName).GetValue(t);types.Add(full);\r\n   if(full.StartsWith(LazyKickers.UI.Qa)||full.StartsWith(LazyKickers.Tests.)||full.StartsWith(LazyKickers.Editor.))throw new System.Exception(QA/editor/test\u0002 が指定されました。\n  --internals には Boolean が必要ですが、type が指定されました。\n  script eval が受け取る位置指定値は 5 個ですが、22 個が指定されました。leaked: に対応する位置がありません。追加の値はオプションで指定してください。"
+    }
+  ],
+  "warnings": []
+}

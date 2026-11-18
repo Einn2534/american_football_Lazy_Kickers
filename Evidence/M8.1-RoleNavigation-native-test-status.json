@@ -1,0 +1,216 @@
+{
+  "status": "completed",
+  "duration": 2.0,
+  "summary": {
+    "total": 29,
+    "passed": 28,
+    "failed": 1,
+    "skipped": 0,
+    "inconclusive": 0
+  },
+  "results": [
+    {
+      "fullName": "LazyKickers.Tests.CoreBoundaryTests.FieldRebuildCancelsFlyingPassWithoutRewardOrStaleReservation",
+      "status": "Passed",
+      "duration": 0.0256691,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "LazyKickers.Tests.CoreBoundaryTests.M3_QA08_BlockStartsBeforeTackleAndLocksBothParticipants",
+      "status": "Passed",
+      "duration": 0.0023162,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "LazyKickers.Tests.CoreBoundaryTests.QA02_DuplicateScoreAndOldGenerationCannotCredit",
+      "status": "Passed",
+      "duration": 0.0008471,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "LazyKickers.Tests.CoreBoundaryTests.QA03_GoalWinsEvenWhenFailureNotificationArrivesFirstAtBoundary",
+      "status": "Passed",
+      "duration": 0.0004234,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "LazyKickers.Tests.CoreBoundaryTests.QA04_FullStockCannotAccumulateBacklog",
+      "status": "Passed",
+      "duration": 0.0011407,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "LazyKickers.Tests.CoreBoundaryTests.QA05_AllWrReservedStillAllowsRbToTakeAndScore",
+      "status": "Passed",
+      "duration": 0.0032924,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "LazyKickers.Tests.CoreBoundaryTests.QA05_QbWithoutWrNeverOccupiesBallsAndRbKeepsScoring",
+      "status": "Passed",
+      "duration": 0.051033,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "LazyKickers.Tests.CoreBoundaryTests.QA06_TwoSameLaneQbsReserveOnlyOneWrAndOneBall",
+      "status": "Passed",
+      "duration": 0.001017,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "LazyKickers.Tests.CoreBoundaryTests.QA09_SameAttackCannotRerollSameDefenderAfterCooldown",
+      "status": "Passed",
+      "duration": 0.0012934,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "LazyKickers.Tests.CoreBoundaryTests.WalletCapCreditsOnlyActualMoneyButKeepsSpecifiedBaseRewardSample",
+      "status": "Passed",
+      "duration": 0.0005979,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "LazyKickers.Tests.PreferenceAndIncomeTests.ApprovedEconomyReadsOldSavesAndPreventsOldBuildsOverwritingNewOnes",
+      "status": "Passed",
+      "duration": 0.1672494,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "LazyKickers.Tests.PreferenceAndIncomeTests.CheerBonusIsExcludedFromOfflineRateAndCooldownSurvivesSaveRestart",
+      "status": "Passed",
+      "duration": 0.0459737,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "LazyKickers.Tests.PreferenceAndIncomeTests.CompactMoneyUsesOneDecimalWithoutRoundingUpTheWallet",
+      "status": "Passed",
+      "duration": 0.0029555,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "LazyKickers.Tests.PreferenceAndIncomeTests.FailedOfflineCommitKeepsItsQuoteAndWalletAcrossRetryWait",
+      "status": "Passed",
+      "duration": 0.0713327,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "LazyKickers.Tests.PreferenceAndIncomeTests.FailedSettingsNeverPublishAndRetryKeepsNewlyEarnedCoins",
+      "status": "Passed",
+      "duration": 0.0553529,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "LazyKickers.Tests.PreferenceAndIncomeTests.FutureAndBothCorruptFilesCannotBeAutomaticallyOverwritten",
+      "status": "Passed",
+      "duration": 0.1016379,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "LazyKickers.Tests.PreferenceAndIncomeTests.PendingTitlePreferencesRequireBothSaveIdentityAndRevisionAndAreConsumed",
+      "status": "Passed",
+      "duration": 0.0241229,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "LazyKickers.Tests.PreferenceAndIncomeTests.PrestigeSuppressesBasicAutoGuidesWithoutDiscardingHistory",
+      "status": "Passed",
+      "duration": 0.0021667,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "LazyKickers.Tests.PreferenceAndIncomeTests.RecoveringACorruptPrimaryKeepsTheValidBackupThroughTheNextSave",
+      "status": "Passed",
+      "duration": 0.091197,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "LazyKickers.Tests.PreferenceAndIncomeTests.ReducedMutedPresentationAndStandardHaveIdenticalOnlineIncome",
+      "status": "Passed",
+      "duration": 0.0087566,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "LazyKickers.Tests.PreferenceAndIncomeTests.RepeatedScoreDoesNotDuplicateTheNewHudWindowOrEconomy",
+      "status": "Passed",
+      "duration": 0.0019225,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "LazyKickers.Tests.PreferenceAndIncomeTests.ReversedExitAndTitlePreferencesSurviveUncertainResolutionTogether",
+      "status": "Passed",
+      "duration": 0.0666841,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "LazyKickers.Tests.PreferenceAndIncomeTests.UncertainSettingsResolveWithoutRebuildingAnActiveAttack",
+      "status": "Passed",
+      "duration": 0.0623492,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "LazyKickers.Tests.PreferenceAndIncomeTests.UnknownOfflineCommitReconcilesOnceAndCloseCannotCreditAgain",
+      "status": "Passed",
+      "duration": 0.0690869,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "LazyKickers.Tests.RoleExplanationTests.FocusingAndClosingEachRoleKeepsThePurchaseGridAndFocusUsable",
+      "status": "Failed",
+      "duration": 0.3431919,
+      "message": "Unhandled log message: '[Exception] MissingComponentException: There is no 'CanvasRenderer' attached to the \"Actors0\" game object, but a script is trying to access it.\nYou probably need to add a CanvasRenderer to the game object \"Actors0\". Or your script needs to check if the component is attached before using it.'. Use UnityEngine.TestTools.LogAssert.Expect\r\nTearDown : Unhandled log message: '[Exception] MissingComponentException: There is no 'CanvasRenderer' attached to the \"Actors0\" game object, but a script is trying to access it.\nYou probably need to add a CanvasRenderer to the game object \"Actors0\". Or your script needs to check if the component is attached before using it.'. Use UnityEngine.TestTools.LogAssert.Expect",
+      "stackTrace": "UnityEngine.Object+MarshalledUnityObject.TryThrowEditorNullExceptionObject (UnityEngine.Object unityObj, System.String parameterName) (at <6a3be24f609f4c7e856c987d6a26bd21>:0)\r\nUnityEngine.Bindings.ThrowHelper.ThrowNullReferenceException (System.Object obj) (at <6a3be24f609f4c7e856c987d6a26bd21>:0)\r\nUnityEngine.CanvasRenderer.DisableRectClipping () (at <f36838a3bfb84a1da235780f00c7ff39>:0)\r\nUnityEngine.UI.MaskableGraphic.SetClipRect (UnityEngine.Rect clipRect, System.Boolean validRect) (at ./Library/PackageCache/com.unity.ugui@ff4f88904a57/Runtime/UGUI/UI/Core/MaskableGraphic.cs:150)\r\nUnityEngine.UI.RectMask2D.RemoveClippable (UnityEngine.UI.IClippable clippable) (at ./Library/PackageCache/com.unity.ugui@ff4f88904a57/Runtime/UGUI/UI/Core/RectMask2D.cs:334)\r\nUnityEngine.UI.MaskableGraphic.UpdateClipParent () (at ./Library/PackageCache/com.unity.ugui@ff4f88904a57/Runtime/UGUI/UI/Core/MaskableGraphic.cs:258)\r\nUnityEngine.UI.MaskableGraphic.OnDisable () (at ./Library/PackageCache/com.unity.ugui@ff4f88904a57/Runtime/UGUI/UI/Core/MaskableGraphic.cs:176)\r\nUnityEngine.Object:Destroy(Object)\r\nLazyKickers.Tests.<Cleanup>d__1:MoveNext() (at Assets/Tests/FocusedPlayMode/RoleExplanationTests.cs:19)\r\nUnityEngine.SetupCoroutine:InvokeMoveNext(IEnumerator, IntPtr)\r\n\r\n"
+    },
+    {
+      "fullName": "LazyKickers.Tests.SettingsRetryTests.CancellingPointerDiscardsAStaleDragWithoutChangingSettings",
+      "status": "Passed",
+      "duration": 0.2001886,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "LazyKickers.Tests.SettingsRetryTests.FailedScaleChangeRetriesTheDesiredValueRatherThanTheOldValue",
+      "status": "Passed",
+      "duration": 0.1663576,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "LazyKickers.Tests.SettingsRetryTests.ResolvingAnUncertainToggleDoesNotToggleTheConfirmedSettingBack",
+      "status": "Passed",
+      "duration": 0.1665675,
+      "message": null,
+      "stackTrace": null
+    },
+    {
+      "fullName": "LazyKickers.Tests.SettingsRetryTests.SuccessfulTitleSettingClearsOnlyItsOwnFailure",
+      "status": "Passed",
+      "duration": 0.1332007,
+      "message": null,
+      "stackTrace": null
+    }
+  ]
+}

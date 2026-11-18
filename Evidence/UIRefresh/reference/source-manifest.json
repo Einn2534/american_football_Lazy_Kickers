@@ -1,0 +1,76 @@
+{
+  "retrievedDateJST": "2026-11-18",
+  "page": "https://store.steampowered.com/app/4613890/Lazy_Kickers/",
+  "developerPage": "https://sos.itch.io/lazy-kickers",
+  "screenshots": [
+    {
+      "path": "Evidence/UIRefresh/reference/steam-00.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4613890/b8c8e26c15536881d249c1f9b4446df837918d14/ss_b8c8e26c15536881d249c1f9b4446df837918d14.1920x1080.jpg?t=1784645547",
+      "sha256": "ed53230423dc145774827ff7e8bddcdec214907ae30483ca75d448552638bf4a"
+    },
+    {
+      "path": "Evidence/UIRefresh/reference/steam-01.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4613890/0cddfc2df0319f1d93fc8102452bf92a1e158126/ss_0cddfc2df0319f1d93fc8102452bf92a1e158126.1920x1080.jpg?t=1784645547",
+      "sha256": "2603c8c2dd2965c49447d5d7a5c2744094a4eb88aededf3cd48cc1d9a024a1c3"
+    },
+    {
+      "path": "Evidence/UIRefresh/reference/steam-02.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4613890/13f29f277c6d8bc022cfc59d53c61a0d3f7fad67/ss_13f29f277c6d8bc022cfc59d53c61a0d3f7fad67.1920x1080.jpg?t=1784645547",
+      "sha256": "1ed6a5fd7af7848ce83a5e240a93c504b1ff37daed0887b7d741a91269d3994d"
+    },
+    {
+      "path": "Evidence/UIRefresh/reference/steam-03.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4613890/f9e15a15b7461cec0b52317df223e170c74ff944/ss_f9e15a15b7461cec0b52317df223e170c74ff944.1920x1080.jpg?t=1784645547",
+      "sha256": "33beb6795517f452d3857488095c090585505254ae8fa20431edbe6a6053eb25"
+    },
+    {
+      "path": "Evidence/UIRefresh/reference/steam-04.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4613890/0911a7e9a19636c2be62e33c63fc9ebdc85d388e/ss_0911a7e9a19636c2be62e33c63fc9ebdc85d388e.1920x1080.jpg?t=1784645547",
+      "sha256": "3d9350ee639aa917a33a0583be4c8f6cc6b00110e92380a49c73bf11233ee0ae"
+    },
+    {
+      "path": "Evidence/UIRefresh/reference/steam-05.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4613890/0b7bc775d946fb7fc224399611938ef82725b9ab/ss_0b7bc775d946fb7fc224399611938ef82725b9ab.1920x1080.jpg?t=1784645547",
+      "sha256": "e811a09fae6c563c409e06e4f0a03bc610acfd69605fa0a32fde0e537e5acfbf"
+    },
+    {
+      "path": "Evidence/UIRefresh/reference/steam-06.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4613890/25e6a7ae801e5a090c2b8898fd795fe5847ffe0f/ss_25e6a7ae801e5a090c2b8898fd795fe5847ffe0f.1920x1080.jpg?t=1784645547",
+      "sha256": "f8fc33a802bb7fa31047bef9bb9b3a633a800a578d04c9947eb2977424e0b681"
+    },
+    {
+      "path": "Evidence/UIRefresh/reference/steam-07.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4613890/5e5497be3578d861f6c640b74f8295806682afad/ss_5e5497be3578d861f6c640b74f8295806682afad.1920x1080.jpg?t=1784645547",
+      "sha256": "a636eb3528faf40e2c7cd57be074d304a84e0d200e7a0bbe6c5ffb6700880f12"
+    },
+    {
+      "path": "Evidence/UIRefresh/reference/steam-08.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4613890/3736b99d041902f4502844622ca51ed15349069e/ss_3736b99d041902f4502844622ca51ed15349069e.1920x1080.jpg?t=1784645547",
+      "sha256": "6c06181c9a9a3d27711e6cbae3a8ed6daec1b845a36cf318f8cd8d4459d115f1"
+    },
+    {
+      "path": "Evidence/UIRefresh/reference/steam-09.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4613890/6c401acd5dc8d37c64f8894aa270f5e37431b987/ss_6c401acd5dc8d37c64f8894aa270f5e37431b987.1920x1080.jpg?t=1784645547",
+      "sha256": "121c6e2f697a0119a0f705026d8fdd7ff9266f904974579b56c49c1eed385943"
+    },
+    {
+      "path": "Evidence/UIRefresh/reference/steam-10.jpg",
+      "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4613890/afb49eb12a9c6c4c621f36946343435675449abd/ss_afb49eb12a9c6c4c621f36946343435675449abd.1920x1080.jpg?t=1784645547",
+      "sha256": "b57e26b367b9266f949d663412d551b0491c3e8ce0238eaa7904376d3fca2b4f"
+    }
+  ],
+  "movie": {
+    "name": "Ultrashort Demo Trailer",
+    "id": 257342771,
+    "url": "https://video.akamai.steamstatic.com/store_trailers/4613890/426439521/19ab44976fe05f108c602b69bcc284d591a6a829/1779714215/hls_264_master.m3u8?t=1779714423",
+    "frameSeconds": [
+      0,
+      3,
+      6,
+      9,
+      12,
+      15
+    ]
+  },
+  "limits": "Official visual reference only, not game assets. Extracted frames show composition; they do not prove original interactions."
+}

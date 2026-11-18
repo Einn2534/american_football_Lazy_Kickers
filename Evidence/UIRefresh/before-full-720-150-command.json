@@ -1,0 +1,18 @@
+{
+  "success": true,
+  "command": "command script eval",
+  "data": {
+    "command": "script eval",
+    "parameters": {
+      "code": "return LazyKickers.Editor.UiRefreshEvidence.Capture(\"before-full-720-150\",1280,720,150,false,true);"
+    },
+    "result": "F:\\Unity\\american_football_Lazy_Kickers\\Temp\\UIRefreshBaseline\\Evidence\\UIRefresh\\before-full-720-150",
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7801,
+      "projectPath": "F:\\Unity\\american_football_Lazy_Kickers\\Temp\\UIRefreshBaseline"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

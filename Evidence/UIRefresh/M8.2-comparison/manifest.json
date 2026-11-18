@@ -1,0 +1,431 @@
+{
+  "build": "M8.2",
+  "scope": "Supplementary sourced visual comparison; Player and final acceptance unverified",
+  "cases": [
+    {
+      "key": "main-1080",
+      "source": "reference/steam-08.jpg",
+      "before": "before-full-1080/team.png",
+      "after": "M8.2-r2-1080/team.png",
+      "note": "本家の通常メイン画面。競技と進行状態は異なる。",
+      "files": [
+        {
+          "path": "Evidence/UIRefresh/reference/steam-08.jpg",
+          "sha256": "6c06181c9a9a3d27711e6cbae3a8ed6daec1b845a36cf318f8cd8d4459d115f1"
+        },
+        {
+          "path": "Evidence/UIRefresh/before-full-1080/team.png",
+          "sha256": "2518f574e3a37169b41788b2771426461f934575fbe6405b613753116c4b11f8"
+        },
+        {
+          "path": "Evidence/UIRefresh/M8.2-r2-1080/team.png",
+          "sha256": "8b30857e7b72761d74e62a7655a54c19a2fe64beaa4175bd1ebce9c1e3b7d990"
+        },
+        {
+          "path": "Evidence/UIRefresh/M8.2-comparison/main-1080.jpg",
+          "sha256": "50edb3a078f6103ca67e25df32d714993ad437a3894e71cbbae1f5fa692ca731"
+        }
+      ]
+    },
+    {
+      "key": "team-720",
+      "source": "reference/steam-09.jpg",
+      "before": "before-full-720-150/team.png",
+      "after": "M8.2-r2-720-150/team.png",
+      "note": "本家の購入帯。720p/UI150%で4列から2列へ切り替える。",
+      "files": [
+        {
+          "path": "Evidence/UIRefresh/reference/steam-09.jpg",
+          "sha256": "121c6e2f697a0119a0f705026d8fdd7ff9266f904974579b56c49c1eed385943"
+        },
+        {
+          "path": "Evidence/UIRefresh/before-full-720-150/team.png",
+          "sha256": "34d2666f69a50e0bf51012352437a4fd713aacf9273654e612fe1dd847a3491a"
+        },
+        {
+          "path": "Evidence/UIRefresh/M8.2-r2-720-150/team.png",
+          "sha256": "418544ac1f0fb22b5384e0624592114e97eaa1e0a1d6a2ea06abed85e543b0be"
+        },
+        {
+          "path": "Evidence/UIRefresh/M8.2-comparison/team-720.jpg",
+          "sha256": "fa0b3263fa1d9c113b9c3aa45a26dee007f5286b0485ea774db7510c1dfaf257"
+        }
+      ]
+    },
+    {
+      "key": "league-720",
+      "source": "reference/steam-03.jpg",
+      "before": "before-full-720-150/league.png",
+      "after": "M8.2-r2-720-150/league.png",
+      "note": "本家のランキングと本作の8リーグは別仕様。見出しと行の階層を比較。",
+      "files": [
+        {
+          "path": "Evidence/UIRefresh/reference/steam-03.jpg",
+          "sha256": "33beb6795517f452d3857488095c090585505254ae8fa20431edbe6a6053eb25"
+        },
+        {
+          "path": "Evidence/UIRefresh/before-full-720-150/league.png",
+          "sha256": "5e66166d5da10ca7d52b9d8c4a97021022be8c3d4899f9dcf840054ef3879510"
+        },
+        {
+          "path": "Evidence/UIRefresh/M8.2-r2-720-150/league.png",
+          "sha256": "d95a48e2eed38b6c9f8f5b7fb4548c9b200dcd062439d065c0931e9601ae7e89"
+        },
+        {
+          "path": "Evidence/UIRefresh/M8.2-comparison/league-720.jpg",
+          "sha256": "c3239fd38e2c8520a6cfd163f3f35ebb75efcf6128137ce79118eb553a2eea40"
+        }
+      ]
+    },
+    {
+      "key": "maximum-720",
+      "source": "reference/steam-00.jpg",
+      "before": "before-M7.20-max-720-150/team.png",
+      "after": "M8.2-r2-max-720-150/team.png",
+      "note": "本作はL8/200味方/30守備/Lv30/財布上限を注入。本家の人数は未計数。動作中の識別/性能は未確認。",
+      "files": [
+        {
+          "path": "Evidence/UIRefresh/reference/steam-00.jpg",
+          "sha256": "ed53230423dc145774827ff7e8bddcdec214907ae30483ca75d448552638bf4a"
+        },
+        {
+          "path": "Evidence/UIRefresh/before-M7.20-max-720-150/team.png",
+          "sha256": "331fcc3f5e0cbbcdac4ec1ba4b0444aef0004b2d88a37b5d0ef25f5ac5eae648"
+        },
+        {
+          "path": "Evidence/UIRefresh/M8.2-r2-max-720-150/team.png",
+          "sha256": "2ebffb101fbfec15165683b9b87b6922a52768fd17422cb974cb7c8c530bd6bb"
+        },
+        {
+          "path": "Evidence/UIRefresh/M8.2-comparison/maximum-720.jpg",
+          "sha256": "e0b3214640c36b52f1a6bf5854fc0565f5670ad22e0beccec34ea875abe7f4f6"
+        }
+      ]
+    },
+    {
+      "key": "title-720",
+      "source": "reference/trailer-06.jpg",
+      "before": "before-title-720-150/title.png",
+      "after": "M8.2-r2-title-720-150/title.png",
+      "note": "公式動画のロゴ画面をスタイル参照。本家タイトルメニューと同じ画面という主張ではない。",
+      "files": [
+        {
+          "path": "Evidence/UIRefresh/reference/trailer-06.jpg",
+          "sha256": "79f1b57ce239880af24638099fb8e2709e2f7ee4b8f63256c9e670a4d155c7b9"
+        },
+        {
+          "path": "Evidence/UIRefresh/before-title-720-150/title.png",
+          "sha256": "f56bd0415404fd07e88f0e00c9663595e8419901037adf6125616b67482c0fff"
+        },
+        {
+          "path": "Evidence/UIRefresh/M8.2-r2-title-720-150/title.png",
+          "sha256": "dc59afe4ad8838fe34b80ae34ed801c68856a3f3d0358db88ac49b79857b6d69"
+        },
+        {
+          "path": "Evidence/UIRefresh/M8.2-comparison/title-720.jpg",
+          "sha256": "5f0820774b2c35ffb5dd697ad319912b3865d572f8ccfbd179335ea7c8e21ed3"
+        }
+      ]
+    },
+    {
+      "key": "equipment",
+      "source": "reference/steam-03.jpg",
+      "before": "before-full-720-150/equipment.png",
+      "after": "M8.2-r2-720-150/equipment.png",
+      "note": "本家の同一補助画面は公開一次資料で未確認。銀枠/見出し/配色のみのスタイル参照。優勝/不在/エラーは明示fixtureで通常進行ではない。",
+      "files": [
+        {
+          "path": "Evidence/UIRefresh/reference/steam-03.jpg",
+          "sha256": "33beb6795517f452d3857488095c090585505254ae8fa20431edbe6a6053eb25"
+        },
+        {
+          "path": "Evidence/UIRefresh/before-full-720-150/equipment.png",
+          "sha256": "2b1c40084a0906bbaae739766eba46f4a24aed8bf1df8f16e17944cba428ae97"
+        },
+        {
+          "path": "Evidence/UIRefresh/M8.2-r2-720-150/equipment.png",
+          "sha256": "a203eb78d7d1b6a79f32a0f46bb0edeec94c49413022f04dd3865f28ad994889"
+        },
+        {
+          "path": "Evidence/UIRefresh/M8.2-comparison/equipment.jpg",
+          "sha256": "b023f9e73cd4e5e5f2692e75e4db0a0c86211b7d515fa8cd6bee3548b844d59d"
+        }
+      ]
+    },
+    {
+      "key": "records",
+      "source": "reference/steam-03.jpg",
+      "before": "before-full-720-150/records.png",
+      "after": "M8.2-r2-720-150/records.png",
+      "note": "本家の同一補助画面は公開一次資料で未確認。銀枠/見出し/配色のみのスタイル参照。優勝/不在/エラーは明示fixtureで通常進行ではない。",
+      "files": [
+        {
+          "path": "Evidence/UIRefresh/reference/steam-03.jpg",
+          "sha256": "33beb6795517f452d3857488095c090585505254ae8fa20431edbe6a6053eb25"
+        },
+        {
+          "path": "Evidence/UIRefresh/before-full-720-150/records.png",
+          "sha256": "21c2baceab0682844ab785b819eda08814cbf648ef6aa485743fb149fab5c865"
+        },
+        {
+          "path": "Evidence/UIRefresh/M8.2-r2-720-150/records.png",
+          "sha256": "920e91e5ae0d2e0c6d21607f641dbffa4862af9ff85c0092d915e78b961ac5c0"
+        },
+        {
+          "path": "Evidence/UIRefresh/M8.2-comparison/records.jpg",
+          "sha256": "0aedc46b68ac66ac630f7e35fbad54dbcdfba83f7f40d71949d8643906c9fcd7"
+        }
+      ]
+    },
+    {
+      "key": "help",
+      "source": "reference/steam-03.jpg",
+      "before": "before-full-720-150/help.png",
+      "after": "M8.2-r2-720-150/help.png",
+      "note": "本家の同一補助画面は公開一次資料で未確認。銀枠/見出し/配色のみのスタイル参照。優勝/不在/エラーは明示fixtureで通常進行ではない。",
+      "files": [
+        {
+          "path": "Evidence/UIRefresh/reference/steam-03.jpg",
+          "sha256": "33beb6795517f452d3857488095c090585505254ae8fa20431edbe6a6053eb25"
+        },
+        {
+          "path": "Evidence/UIRefresh/before-full-720-150/help.png",
+          "sha256": "f5a0f97d864d839cad63b85b86524d5cffbff83bc475046c2360cf02876d73d2"
+        },
+        {
+          "path": "Evidence/UIRefresh/M8.2-r2-720-150/help.png",
+          "sha256": "a64d4fc5957e44609e86be7ed42bc4b792edf9b9b8143e5ce093441867387205"
+        },
+        {
+          "path": "Evidence/UIRefresh/M8.2-comparison/help.jpg",
+          "sha256": "8fb4d843d287ecadfadbc1cb2a7745fae13e6d092c83dbeee899e28ffa858241"
+        }
+      ]
+    },
+    {
+      "key": "settings",
+      "source": "reference/steam-03.jpg",
+      "before": "before-full-720-150/settings.png",
+      "after": "M8.2-r2-720-150/settings.png",
+      "note": "本家の同一補助画面は公開一次資料で未確認。銀枠/見出し/配色のみのスタイル参照。優勝/不在/エラーは明示fixtureで通常進行ではない。",
+      "files": [
+        {
+          "path": "Evidence/UIRefresh/reference/steam-03.jpg",
+          "sha256": "33beb6795517f452d3857488095c090585505254ae8fa20431edbe6a6053eb25"
+        },
+        {
+          "path": "Evidence/UIRefresh/before-full-720-150/settings.png",
+          "sha256": "2a5a88a934bc7b14307ad11058ddfc721a2fd0bd052bff4fb56a417f6880ab0b"
+        },
+        {
+          "path": "Evidence/UIRefresh/M8.2-r2-720-150/settings.png",
+          "sha256": "1e765aef7853204c99c26c397a86eae8d26da5482041945a7d033013e4e9b880"
+        },
+        {
+          "path": "Evidence/UIRefresh/M8.2-comparison/settings.jpg",
+          "sha256": "ac01f9b046b19c32ec48b979a96d8d9949bcbbd3fc2aa03a1f5ec1dcd1822c8f"
+        }
+      ]
+    },
+    {
+      "key": "pause",
+      "source": "reference/steam-03.jpg",
+      "before": "before-full-720-150/pause.png",
+      "after": "M8.2-r2-720-150/pause.png",
+      "note": "本家の同一補助画面は公開一次資料で未確認。銀枠/見出し/配色のみのスタイル参照。優勝/不在/エラーは明示fixtureで通常進行ではない。",
+      "files": [
+        {
+          "path": "Evidence/UIRefresh/reference/steam-03.jpg",
+          "sha256": "33beb6795517f452d3857488095c090585505254ae8fa20431edbe6a6053eb25"
+        },
+        {
+          "path": "Evidence/UIRefresh/before-full-720-150/pause.png",
+          "sha256": "42e1e89c3dda1da7d1210584e601be5de05e9a2f9a91791b873ddd2055bfedd9"
+        },
+        {
+          "path": "Evidence/UIRefresh/M8.2-r2-720-150/pause.png",
+          "sha256": "b56f0018474a13ebea25a7399dbb090faf54b7affb9bae41bef9dfa7c9d4633b"
+        },
+        {
+          "path": "Evidence/UIRefresh/M8.2-comparison/pause.jpg",
+          "sha256": "66c3c0ce22df13f42a5d0e4e9a0838db1ba59806a6bf8dfe4abf65ac1d98c6db"
+        }
+      ]
+    },
+    {
+      "key": "role0-explanation",
+      "source": "reference/steam-03.jpg",
+      "before": "before-full-720-150/role0-explanation.png",
+      "after": "M8.2-r2-720-150/role0-explanation.png",
+      "note": "本家の同一補助画面は公開一次資料で未確認。銀枠/見出し/配色のみのスタイル参照。優勝/不在/エラーは明示fixtureで通常進行ではない。",
+      "files": [
+        {
+          "path": "Evidence/UIRefresh/reference/steam-03.jpg",
+          "sha256": "33beb6795517f452d3857488095c090585505254ae8fa20431edbe6a6053eb25"
+        },
+        {
+          "path": "Evidence/UIRefresh/before-full-720-150/role0-explanation.png",
+          "sha256": "5b06fbaf978db33a2349e279c7b095f2309057b4e8b3ad4bdb7f1239904d1038"
+        },
+        {
+          "path": "Evidence/UIRefresh/M8.2-r2-720-150/role0-explanation.png",
+          "sha256": "b4ff05b8c13f0ae9b4cf6bad99531c72cdf89b0085daffe1d827a554bb25ab30"
+        },
+        {
+          "path": "Evidence/UIRefresh/M8.2-comparison/role0-explanation.jpg",
+          "sha256": "dc1469f10e1ffe66225f536e11d6a89404d37fb494a5189dafeb1a0181ca3c28"
+        }
+      ]
+    },
+    {
+      "key": "guidance",
+      "source": "reference/steam-03.jpg",
+      "before": "before-full-720-150/guidance.png",
+      "after": "M8.2-r2-720-150/guidance.png",
+      "note": "本家の同一補助画面は公開一次資料で未確認。銀枠/見出し/配色のみのスタイル参照。優勝/不在/エラーは明示fixtureで通常進行ではない。",
+      "files": [
+        {
+          "path": "Evidence/UIRefresh/reference/steam-03.jpg",
+          "sha256": "33beb6795517f452d3857488095c090585505254ae8fa20431edbe6a6053eb25"
+        },
+        {
+          "path": "Evidence/UIRefresh/before-full-720-150/guidance.png",
+          "sha256": "c2442929328188db9f0ceea96a6086fa8442ec92de4a75f5abb108d70d98fefa"
+        },
+        {
+          "path": "Evidence/UIRefresh/M8.2-r2-720-150/guidance.png",
+          "sha256": "2b1d41aaf9413350dc589ccc2f0d165cbf3ccc0d2789ccfcb5c71f129d3cf2d7"
+        },
+        {
+          "path": "Evidence/UIRefresh/M8.2-comparison/guidance.jpg",
+          "sha256": "7b2dda689c1bf1cf983afc8fae83877929643db7c352302cae88dddc14bc6f4f"
+        }
+      ]
+    },
+    {
+      "key": "champion",
+      "source": "reference/steam-03.jpg",
+      "before": "before-full-720-150/champion.png",
+      "after": "M8.2-r2-720-150/champion.png",
+      "note": "本家の同一補助画面は公開一次資料で未確認。銀枠/見出し/配色のみのスタイル参照。優勝/不在/エラーは明示fixtureで通常進行ではない。",
+      "files": [
+        {
+          "path": "Evidence/UIRefresh/reference/steam-03.jpg",
+          "sha256": "33beb6795517f452d3857488095c090585505254ae8fa20431edbe6a6053eb25"
+        },
+        {
+          "path": "Evidence/UIRefresh/before-full-720-150/champion.png",
+          "sha256": "93f3484fa148e58a6a680e95f8ce64048bae58715c5d86f824ea079b8d97fba5"
+        },
+        {
+          "path": "Evidence/UIRefresh/M8.2-r2-720-150/champion.png",
+          "sha256": "47637794ab1756ca66c5a279b96ccef9d1bf2e79cf28943307db5d928699812f"
+        },
+        {
+          "path": "Evidence/UIRefresh/M8.2-comparison/champion.jpg",
+          "sha256": "787606f6d534a2ff05a91ab6f80e1b5c406d10087053a90fa347197fdf7f3a43"
+        }
+      ]
+    },
+    {
+      "key": "season-confirmation",
+      "source": "reference/steam-03.jpg",
+      "before": "before-full-720-150/season-confirmation.png",
+      "after": "M8.2-r2-720-150/season-confirmation.png",
+      "note": "本家の同一補助画面は公開一次資料で未確認。銀枠/見出し/配色のみのスタイル参照。優勝/不在/エラーは明示fixtureで通常進行ではない。",
+      "files": [
+        {
+          "path": "Evidence/UIRefresh/reference/steam-03.jpg",
+          "sha256": "33beb6795517f452d3857488095c090585505254ae8fa20431edbe6a6053eb25"
+        },
+        {
+          "path": "Evidence/UIRefresh/before-full-720-150/season-confirmation.png",
+          "sha256": "93f3484fa148e58a6a680e95f8ce64048bae58715c5d86f824ea079b8d97fba5"
+        },
+        {
+          "path": "Evidence/UIRefresh/M8.2-r2-720-150/season-confirmation.png",
+          "sha256": "47637794ab1756ca66c5a279b96ccef9d1bf2e79cf28943307db5d928699812f"
+        },
+        {
+          "path": "Evidence/UIRefresh/M8.2-comparison/season-confirmation.jpg",
+          "sha256": "787606f6d534a2ff05a91ab6f80e1b5c406d10087053a90fa347197fdf7f3a43"
+        }
+      ]
+    },
+    {
+      "key": "offline-result",
+      "source": "reference/steam-03.jpg",
+      "before": "before-full-720-150/offline-result.png",
+      "after": "M8.2-r2-720-150/offline-result.png",
+      "note": "本家の同一補助画面は公開一次資料で未確認。銀枠/見出し/配色のみのスタイル参照。優勝/不在/エラーは明示fixtureで通常進行ではない。",
+      "files": [
+        {
+          "path": "Evidence/UIRefresh/reference/steam-03.jpg",
+          "sha256": "33beb6795517f452d3857488095c090585505254ae8fa20431edbe6a6053eb25"
+        },
+        {
+          "path": "Evidence/UIRefresh/before-full-720-150/offline-result.png",
+          "sha256": "7e8473ac0647b534cb460ad391b75dd78cf365de54c10d4ef3a4edac30b481d7"
+        },
+        {
+          "path": "Evidence/UIRefresh/M8.2-r2-720-150/offline-result.png",
+          "sha256": "c5bdcf9c0082959105fddcaa5b0e571da8d7d1a494fdb570d05d7d3f82ead42d"
+        },
+        {
+          "path": "Evidence/UIRefresh/M8.2-comparison/offline-result.jpg",
+          "sha256": "b25aa0f7176f384cb3e930083170c39bbc4ecdbe0dac89d6df59748a7cf5def7"
+        }
+      ]
+    },
+    {
+      "key": "save-error",
+      "source": "reference/steam-03.jpg",
+      "before": "before-full-720-150/save-error.png",
+      "after": "M8.2-r2-720-150/save-error.png",
+      "note": "本家の同一補助画面は公開一次資料で未確認。銀枠/見出し/配色のみのスタイル参照。優勝/不在/エラーは明示fixtureで通常進行ではない。",
+      "files": [
+        {
+          "path": "Evidence/UIRefresh/reference/steam-03.jpg",
+          "sha256": "33beb6795517f452d3857488095c090585505254ae8fa20431edbe6a6053eb25"
+        },
+        {
+          "path": "Evidence/UIRefresh/before-full-720-150/save-error.png",
+          "sha256": "36c9a824f03e74206d6321527f559af37fe00a80ee49f7e9a1c94edd9e89b3a3"
+        },
+        {
+          "path": "Evidence/UIRefresh/M8.2-r2-720-150/save-error.png",
+          "sha256": "fd42ffa3d58471c57c9934f51509d1c7eef146a6836d1482314dec1f5e150568"
+        },
+        {
+          "path": "Evidence/UIRefresh/M8.2-comparison/save-error.jpg",
+          "sha256": "cf522689febac78959be135e214aa023f47d6cc1e11d449bcabbd09dc57d62b9"
+        }
+      ]
+    },
+    {
+      "key": "save-retried",
+      "source": "reference/steam-03.jpg",
+      "before": "before-full-720-150/save-retried.png",
+      "after": "M8.2-r2-720-150/save-retried.png",
+      "note": "本家の同一補助画面は公開一次資料で未確認。銀枠/見出し/配色のみのスタイル参照。優勝/不在/エラーは明示fixtureで通常進行ではない。",
+      "files": [
+        {
+          "path": "Evidence/UIRefresh/reference/steam-03.jpg",
+          "sha256": "33beb6795517f452d3857488095c090585505254ae8fa20431edbe6a6053eb25"
+        },
+        {
+          "path": "Evidence/UIRefresh/before-full-720-150/save-retried.png",
+          "sha256": "aa6e4cfe93b70418f24563c4539f501def1aee7305deb13f3452f81f9bbf811f"
+        },
+        {
+          "path": "Evidence/UIRefresh/M8.2-r2-720-150/save-retried.png",
+          "sha256": "aa0841f4ebb10bd5741ff4a734b89eae1ab63dbe9a19fee871777d965c4baf54"
+        },
+        {
+          "path": "Evidence/UIRefresh/M8.2-comparison/save-retried.jpg",
+          "sha256": "6eb09171a8808352f8bc929e496fa14b5c85fb7781a9bac7845ad636158edb84"
+        }
+      ]
+    }
+  ]
+}

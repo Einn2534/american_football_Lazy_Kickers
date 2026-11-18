@@ -1,0 +1,10 @@
+{
+  "capturedUtc": "2026-11-18T00:17:33.058312+00:00",
+  "archive": "Artifacts/LazyKickers-project-evidence-20261118T001640Z.zip",
+  "bytes": 159753951,
+  "sha256": "3df486123a057d09767ec16e16eb36f63f15ce701ad5dabb9aca7f2235d202cf",
+  "files": 4012,
+  "zipCrcAndAllPayloadHashes": "PASS",
+  "status": "制作中・全QA未完了",
+  "limits": "Builds, caches, virtual environments and git history are omitted. Windows candidate is a separate zip. This snapshot is not a completed release or a new test result."
+}
