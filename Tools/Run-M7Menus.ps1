@@ -12,11 +12,15 @@ $taskMode=if($MaximumUi -or $Polish){'-qaContinue'}else{'-qaStart'}
 $taskArgs=@('-screen-width','1920','-screen-height','1080','-screen-fullscreen','0',$taskMode,'-qaM7','-qaProfile',$ProfileTag,'-qaEvidenceDirectory',$screens,'-logFile',$log)
 if($MaximumUi){$taskArgs+='-qaM7MaxUi'}
 if($Polish){$taskArgs+='-qaM7Polish'}
+$p=$null
+$taskOwnedHandle=$null
+try {
 $p=Start-Process -FilePath $exe -ArgumentList $taskArgs -WindowStyle $WindowStyle -PassThru
+$taskOwnedHandle=$p.SafeHandle
 $record=[ordered]@{build=$BuildNumber;profileTag=$ProfileTag;pid=$p.Id;windowStyle=$WindowStyle;maximumUiFixture=[bool]$MaximumUi;startedUtc=[DateTime]::UtcNow.ToString('o');input='normal UI events and same navigation method as Tab; not physical input'}
 $record|ConvertTo-Json|Set-Content (Join-Path $evidence 'run-start.json') -Encoding utf8
 Write-Output ('MENU_PLAYER_STARTED pid='+$p.Id+' evidence='+$evidence)
-if(-not $p.WaitForExit(180000)){throw 'Menu scenario timed out; inspect the owned Player before stopping it'}
+if(-not $p.WaitForExit(180000)){throw 'Owned menu Player timed out; evidence retained'}
 $p.WaitForExit();$record.exitCode=$p.ExitCode;$record.finishedUtc=[DateTime]::UtcNow.ToString('o')
 $content=Get-Content -LiteralPath $log -Raw
 $match=[regex]::Match($content,'(?m)^PROFILE_PATH (.+)$')
@@ -30,3 +34,14 @@ if($match.Success){
 $record|ConvertTo-Json|Set-Content (Join-Path $evidence 'run.json') -Encoding utf8
 if($record.exitCode -ne 0 -or $content -notmatch 'QA_MENU_SWEEP_COMPLETE failures=0 unscriptedInputs=0' -or $content -match 'QA_FAILURE|Exception:|QA_MENU_UNSCRIPTED_INPUT'){throw 'Menu scenario did not pass; all evidence retained'}
 Write-Output ('MENU_SCENARIO_PASS evidence='+$evidence)
+} finally {
+    if($null -ne $p){
+        try {
+            if(-not $p.HasExited){
+                $p.Kill()
+                if(-not $p.WaitForExit(5000)){throw 'Owned menu Player did not exit after cleanup; evidence retained'}
+            }
+        } finally {$p.Dispose()}
+    }
+    [GC]::KeepAlive($taskOwnedHandle)
+}

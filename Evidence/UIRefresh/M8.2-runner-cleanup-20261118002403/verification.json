@@ -1,0 +1,57 @@
+﻿{
+    "scope":  "Actual finally AST with hidden, silent PowerShell children; exception, already-exited, and before-start paths",
+    "limits":  "No game Player started. Does not prove actual Player launch, UI, saving, or performance.",
+    "tests":  [
+                  {
+                      "bystanderStillRunning":  true,
+                      "ownedExited":  true,
+                      "runner":  "Run-M7Menus.ps1",
+                      "result":  "PASS",
+                      "scenario":  "exception-while-running",
+                      "runnerSha256":  "17CDE756D030CF840C753E29DF264838C8EB7AE79A571AA6BF280107C5A5008C"
+                  },
+                  {
+                      "bystanderStillRunning":  true,
+                      "ownedExited":  true,
+                      "runner":  "Run-M7Menus.ps1",
+                      "result":  "PASS",
+                      "scenario":  "already-exited",
+                      "runnerSha256":  "17CDE756D030CF840C753E29DF264838C8EB7AE79A571AA6BF280107C5A5008C"
+                  },
+                  {
+                      "bystanderStillRunning":  true,
+                      "ownedExited":  true,
+                      "runner":  "Run-M7Menus.ps1",
+                      "result":  "PASS",
+                      "scenario":  "before-start-failure",
+                      "runnerSha256":  "17CDE756D030CF840C753E29DF264838C8EB7AE79A571AA6BF280107C5A5008C"
+                  },
+                  {
+                      "bystanderStillRunning":  true,
+                      "ownedExited":  true,
+                      "runner":  "Run-M7Reopen.ps1",
+                      "result":  "PASS",
+                      "scenario":  "exception-while-running",
+                      "runnerSha256":  "625DCC548D14B0BB02AAA57946547E6A8137C1020D755CCF14C4676DAE058F8B"
+                  },
+                  {
+                      "bystanderStillRunning":  true,
+                      "ownedExited":  true,
+                      "runner":  "Run-M7Reopen.ps1",
+                      "result":  "PASS",
+                      "scenario":  "already-exited",
+                      "runnerSha256":  "625DCC548D14B0BB02AAA57946547E6A8137C1020D755CCF14C4676DAE058F8B"
+                  },
+                  {
+                      "bystanderStillRunning":  true,
+                      "ownedExited":  true,
+                      "runner":  "Run-M7Reopen.ps1",
+                      "result":  "PASS",
+                      "scenario":  "before-start-failure",
+                      "runnerSha256":  "625DCC548D14B0BB02AAA57946547E6A8137C1020D755CCF14C4676DAE058F8B"
+                  }
+              ],
+    "result":  "PASS",
+    "timeAgreementGuards":  "REJECTED before launch",
+    "recordedUtc":  "2026-11-18T00:24:04.0168620Z"
+}

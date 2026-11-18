@@ -21,8 +21,12 @@ foreach($taskPhase in @('title-reopen','continue')){
     $taskLog=Join-Path $taskEvidence 'player.log'
     $taskArgs=@('-qaProfile',$taskRun.profileTag,'-qaEvidenceDirectory',$taskScreens,'-logFile',$taskLog)
     if($taskPhase -eq 'title-reopen'){$taskArgs+='-qaInspectTitle'}else{$taskArgs+=@('-qaContinue','-qaM6');Copy-Item (Join-Path $taskProfile 'save.json') (Join-Path $taskEvidence 'before-save.json')}
+    $taskPlayer=$null
+    $taskOwnedHandle=$null
+    try {
     $taskPlayer=Start-Process -FilePath $taskExe -ArgumentList $taskArgs -WindowStyle Normal -PassThru
-    if(-not $taskPlayer.WaitForExit(90000)){throw 'Owned reopen Player timed out; inspect it before termination'}
+    $taskOwnedHandle=$taskPlayer.SafeHandle
+    if(-not $taskPlayer.WaitForExit(90000)){throw 'Owned reopen Player timed out; evidence retained'}
     $taskPlayer.WaitForExit()
     $taskLogText=Get-Content $taskLog -Raw
     if($taskPlayer.ExitCode -ne 0 -or $taskLogText -match 'QA_FAILURE|Exception:'){throw 'Native reopen validation failed'}
@@ -41,6 +45,17 @@ foreach($taskPhase in @('title-reopen','continue')){
     $taskRecord|ConvertTo-Json -Depth 5|Set-Content (Join-Path $taskEvidence 'run.json')
     $taskPaths+=$taskEvidence
     Write-Output ('REOPEN_PHASE_COMPLETE '+$taskEvidence)
+    } finally {
+        if($null -ne $taskPlayer){
+            try {
+                if(-not $taskPlayer.HasExited){
+                    $taskPlayer.Kill()
+                    if(-not $taskPlayer.WaitForExit(5000)){throw 'Owned reopen Player did not exit after cleanup; evidence retained'}
+                }
+            } finally {$taskPlayer.Dispose()}
+        }
+        [GC]::KeepAlive($taskOwnedHandle)
+    }
 }
 python (Join-Path $taskRoot 'Tools/verify_m7_run.py') $taskSource $taskPaths[0] $taskPaths[1]
 if($LASTEXITCODE -ne 0){throw 'Independent reopen verification failed'}
