@@ -1,0 +1,320 @@
+{
+  "success": true,
+  "command": "command script eval",
+  "data": {
+    "command": "script eval",
+    "parameters": {
+      "file": "F:\\Unity\\american_football_Lazy_Kickers\\Temp\\M8.4-read-only-codec.cs"
+    },
+    "result": {
+      "build": "M8.4",
+      "result": "PASS",
+      "scope": "Production reader8 decoding archived valid saves; read only. Corrupt negative inputs excluded here and tested separately.",
+      "files": [
+        {
+          "path": "Evidence\\M7.20-Physical-Max-M7Menu-20261118025637\\initial-save.json",
+          "sha256": "fed8352c536bbb0c90f5a9431ca82a49fb86a593d097220d992e673f0e21054f",
+          "revision": 1,
+          "id": "07339281b37f478380622c16cc18bcc1",
+          "coins": 8999998945950787,
+          "session": "paused"
+        },
+        {
+          "path": "Evidence\\M7.20-Physical-Max-M7Menu-20261118025637\\save.bak",
+          "sha256": "833594e9c54619d4711403f125b013c42cc455e4b1519b14951d96772250fcc4",
+          "revision": 5,
+          "id": "07339281b37f478380622c16cc18bcc1",
+          "coins": 8999998946092267,
+          "session": "paused"
+        },
+        {
+          "path": "Evidence\\M7.20-Physical-Max-M7Menu-20261118025637\\save.json",
+          "sha256": "84593bb5436f7c975323e4b08e6c3caae35a9639ec609552daf5295c6a01d30e",
+          "revision": 6,
+          "id": "07339281b37f478380622c16cc18bcc1",
+          "coins": 8999998946092267,
+          "session": "exited"
+        },
+        {
+          "path": "Evidence\\M8.4-Physical-Max-M7Menu-20261118025636\\initial-save.json",
+          "sha256": "fed8352c536bbb0c90f5a9431ca82a49fb86a593d097220d992e673f0e21054f",
+          "revision": 1,
+          "id": "07339281b37f478380622c16cc18bcc1",
+          "coins": 8999998945950787,
+          "session": "paused"
+        },
+        {
+          "path": "Evidence\\M8.4-Physical-Max-M7Menu-20261118025636\\save.bak",
+          "sha256": "622069494656b8faadfae7fd47713678f2461421a70aadda862805470caee3b0",
+          "revision": 8,
+          "id": "07339281b37f478380622c16cc18bcc1",
+          "coins": 8999998946322307,
+          "session": "paused"
+        },
+        {
+          "path": "Evidence\\M8.4-Physical-Max-M7Menu-20261118025636\\save.json",
+          "sha256": "3ca43bde96fcccdf78f5105768e2c9666be6098eb624e23f3ed8e7792d041007",
+          "revision": 9,
+          "id": "07339281b37f478380622c16cc18bcc1",
+          "coins": 8999998946322307,
+          "session": "exited"
+        },
+        {
+          "path": "Evidence\\M8.4-Physical-Guidance-M7Menu-20261118025634\\initial-save.json",
+          "sha256": "3f7cd57918294f349fce1971df4ab933f2ab7c805eac7a66c56f44345853b523",
+          "revision": 1,
+          "id": "0f8e04fbeb5d46e3b3104b9449c565d9",
+          "coins": 0,
+          "session": "paused"
+        },
+        {
+          "path": "Evidence\\M8.4-Physical-Guidance-M7Menu-20261118025634\\save.bak",
+          "sha256": "c1bf75de8203d0f4c21e954f4bfaa5c04d68399574f08cfbd8b601b9f4c8a9ef",
+          "revision": 7,
+          "id": "0f8e04fbeb5d46e3b3104b9449c565d9",
+          "coins": 50,
+          "session": "paused"
+        },
+        {
+          "path": "Evidence\\M8.4-Physical-Guidance-M7Menu-20261118025634\\save.json",
+          "sha256": "4eb9e2b14f2e43a00b50c75384fbefaef46003944b1e8147db080510080da6a0",
+          "revision": 8,
+          "id": "0f8e04fbeb5d46e3b3104b9449c565d9",
+          "coins": 50,
+          "session": "exited"
+        },
+        {
+          "path": "Evidence\\M8.4-Physical-Purchase-M7Menu-20261118025635\\initial-save.json",
+          "sha256": "b5d40b3ed63513f98f8ed46c65e7b66086cd0dfd6c75cbebf59d60a0a776538a",
+          "revision": 1,
+          "id": "2eed51ce85fd4b81b0bfa6557c1cf938",
+          "coins": 979,
+          "session": "paused"
+        },
+        {
+          "path": "Evidence\\M8.4-Physical-Purchase-M7Menu-20261118025635\\save.bak",
+          "sha256": "bd31a99fba3e6bf1d0ec2eb0793554b649969ee6c495d0683dc13525b60f03a1",
+          "revision": 13,
+          "id": "2eed51ce85fd4b81b0bfa6557c1cf938",
+          "coins": 5129,
+          "session": "paused"
+        },
+        {
+          "path": "Evidence\\M8.4-Physical-Purchase-M7Menu-20261118025635\\save.json",
+          "sha256": "50814e0d7e3390a6bfdca74f4d72e560b5ce3b189871e4b2c512d918c4e735b6",
+          "revision": 14,
+          "id": "2eed51ce85fd4b81b0bfa6557c1cf938",
+          "coins": 5129,
+          "session": "exited"
+        },
+        {
+          "path": "Evidence\\M8.4-M7Menu-20261118025619\\save.bak",
+          "sha256": "ac65d36b83d57907e24c5e3a773bfa1aa36197247d7b4699a902e81908d4474f",
+          "revision": 20,
+          "id": "5de798aefa9b49389a79b2057551880d",
+          "coins": 22,
+          "session": "paused"
+        },
+        {
+          "path": "Evidence\\M8.4-M7Menu-20261118025619\\save.json",
+          "sha256": "5d86ecab31adc678abf827302f4f18b281770b9f4498b6cb8e5a2ea21578cc05",
+          "revision": 21,
+          "id": "5de798aefa9b49389a79b2057551880d",
+          "coins": 22,
+          "session": "exited"
+        },
+        {
+          "path": "Evidence\\M8.4-continue-20261118025741\\before-save.json",
+          "sha256": "5d86ecab31adc678abf827302f4f18b281770b9f4498b6cb8e5a2ea21578cc05",
+          "revision": 21,
+          "id": "5de798aefa9b49389a79b2057551880d",
+          "coins": 22,
+          "session": "exited"
+        },
+        {
+          "path": "Evidence\\M8.4-continue-20261118025741\\save.bak",
+          "sha256": "c4784ed0ea80a7c5862dffaeef1fe25b1c98a9543388bb422dabf0ebfd9fea7b",
+          "revision": 24,
+          "id": "5de798aefa9b49389a79b2057551880d",
+          "coins": 46,
+          "session": "paused"
+        },
+        {
+          "path": "Evidence\\M8.4-continue-20261118025741\\save.json",
+          "sha256": "52a8a119d086a4c95e97ef932f96caa108dad68b694dfe1bc1967134b1f3e1e0",
+          "revision": 25,
+          "id": "5de798aefa9b49389a79b2057551880d",
+          "coins": 46,
+          "session": "exited"
+        },
+        {
+          "path": "Evidence\\M8.4-continue-20261118025741/screens\\offline-claim-1-save.bak",
+          "sha256": "5d86ecab31adc678abf827302f4f18b281770b9f4498b6cb8e5a2ea21578cc05",
+          "revision": 21,
+          "id": "5de798aefa9b49389a79b2057551880d",
+          "coins": 22,
+          "session": "exited"
+        },
+        {
+          "path": "Evidence\\M8.4-continue-20261118025741/screens\\offline-claim-1-save.json",
+          "sha256": "b33ba5432981bdae3c6dfbe56e3b6bb7000ba9367036371d0a6b473fbb8a8d87",
+          "revision": 22,
+          "id": "5de798aefa9b49389a79b2057551880d",
+          "coins": 26,
+          "session": "paused"
+        },
+        {
+          "path": "Evidence\\M8.4-M5-20261118025734\\save.bak",
+          "sha256": "c8f679852306cc7bfd2afe56eb8758ffaeee425743ce450598a5827a58f77e3a",
+          "revision": 66,
+          "id": "dc91a9a7fcf94e62a027fa818c4c9bb4",
+          "coins": 1328,
+          "session": "paused"
+        },
+        {
+          "path": "Evidence\\M8.4-M5-20261118025734\\save.json",
+          "sha256": "9fab3c73b5d0b1222aec12ab8cdaebf45fa9625ce3d8a0085b01d4cc08e0077b",
+          "revision": 67,
+          "id": "dc91a9a7fcf94e62a027fa818c4c9bb4",
+          "coins": 1328,
+          "session": "exited"
+        },
+        {
+          "path": "Evidence\\M8.4-M5-20261118025734/screens\\prestige-1-save.bak",
+          "sha256": "7fe09fe2ce501924ea11309508e492f000a662c23287d33c7fc9819d2dc58416",
+          "revision": 21,
+          "id": "dc91a9a7fcf94e62a027fa818c4c9bb4",
+          "coins": 760,
+          "session": "paused"
+        },
+        {
+          "path": "Evidence\\M8.4-M5-20261118025734/screens\\prestige-1-save.json",
+          "sha256": "07b396fb6b5f26186de44e549f3070d84618598448617fcdf32e389138c90a5d",
+          "revision": 22,
+          "id": "dc91a9a7fcf94e62a027fa818c4c9bb4",
+          "coins": 0,
+          "session": "paused"
+        },
+        {
+          "path": "Evidence\\M8.4-M5-20261118025734/screens\\prestige-2-save.bak",
+          "sha256": "f419bbfb1bac0e87234142ef052998f1b884c20effa10ac8d121b5f5146d4458",
+          "revision": 36,
+          "id": "dc91a9a7fcf94e62a027fa818c4c9bb4",
+          "coins": 948,
+          "session": "paused"
+        },
+        {
+          "path": "Evidence\\M8.4-M5-20261118025734/screens\\prestige-2-save.json",
+          "sha256": "e11f96fd11a7b9bee8e8562878781bf9e05fe99468fe8c0497bd21e5bd435c99",
+          "revision": 37,
+          "id": "dc91a9a7fcf94e62a027fa818c4c9bb4",
+          "coins": 0,
+          "session": "paused"
+        },
+        {
+          "path": "Evidence\\M8.4-M5-20261118025734/screens\\prestige-3-save.bak",
+          "sha256": "8be4293cae28c001f8173efb993859a4e857b32b6d1c1f668dd0def4f77c8015",
+          "revision": 50,
+          "id": "dc91a9a7fcf94e62a027fa818c4c9bb4",
+          "coins": 1140,
+          "session": "paused"
+        },
+        {
+          "path": "Evidence\\M8.4-M5-20261118025734/screens\\prestige-3-save.json",
+          "sha256": "d7e35324d8a8156fcf32b67a6a34271b5fb3f9d94bf9645ee2c20a24627eac61",
+          "revision": 51,
+          "id": "dc91a9a7fcf94e62a027fa818c4c9bb4",
+          "coins": 0,
+          "session": "paused"
+        },
+        {
+          "path": "Evidence\\M8.4-M5-20261118025734/screens\\result-0-save.bak",
+          "sha256": "3263b5f5e74aee5527cc531ef910da9916b3eb1cfabaf8ae715bd2924d506002",
+          "revision": 19,
+          "id": "dc91a9a7fcf94e62a027fa818c4c9bb4",
+          "coins": 760,
+          "session": "paused"
+        },
+        {
+          "path": "Evidence\\M8.4-M5-20261118025734/screens\\result-0-save.json",
+          "sha256": "0ad9a410d23006c511137c45bd3041e45b291e5ec880701d4830de97518204b3",
+          "revision": 20,
+          "id": "dc91a9a7fcf94e62a027fa818c4c9bb4",
+          "coins": 760,
+          "session": "paused"
+        },
+        {
+          "path": "Evidence\\M8.4-M5-20261118025734/screens\\result-1-save.bak",
+          "sha256": "f0f37dc68033400134688f6d9d56814d557ef8f2b9d5ac638d1a642678f81d0e",
+          "revision": 34,
+          "id": "dc91a9a7fcf94e62a027fa818c4c9bb4",
+          "coins": 948,
+          "session": "paused"
+        },
+        {
+          "path": "Evidence\\M8.4-M5-20261118025734/screens\\result-1-save.json",
+          "sha256": "7336bf02a82fbe4c6a5607aac81bf0dc29f52a84289830fd434f24280358d125",
+          "revision": 35,
+          "id": "dc91a9a7fcf94e62a027fa818c4c9bb4",
+          "coins": 948,
+          "session": "paused"
+        },
+        {
+          "path": "Evidence\\M8.4-M5-20261118025734/screens\\result-2-save.bak",
+          "sha256": "c8e21f8bcfe4340c1a63149603622e2b64b2c19b49927a43964666a73d6a2d48",
+          "revision": 48,
+          "id": "dc91a9a7fcf94e62a027fa818c4c9bb4",
+          "coins": 1140,
+          "session": "paused"
+        },
+        {
+          "path": "Evidence\\M8.4-M5-20261118025734/screens\\result-2-save.json",
+          "sha256": "4b61870dcad1004ddcf6803050d712b93341f465a3db0344f0aadbfa8c1454cf",
+          "revision": 49,
+          "id": "dc91a9a7fcf94e62a027fa818c4c9bb4",
+          "coins": 1140,
+          "session": "paused"
+        },
+        {
+          "path": "Evidence\\M8.4-M5-20261118025734/screens\\result-3-save.bak",
+          "sha256": "f1c132b311991d6bf82e4b3d8770aa656a4464466b9d8ee3129423fe83273b07",
+          "revision": 63,
+          "id": "dc91a9a7fcf94e62a027fa818c4c9bb4",
+          "coins": 1328,
+          "session": "paused"
+        },
+        {
+          "path": "Evidence\\M8.4-M5-20261118025734/screens\\result-3-save.json",
+          "sha256": "ce16e2cc0f44fe007c6474c1fa960d2ac3b020602b8f9bcbe1c47448076d33b1",
+          "revision": 64,
+          "id": "dc91a9a7fcf94e62a027fa818c4c9bb4",
+          "coins": 1328,
+          "session": "paused"
+        },
+        {
+          "path": "Evidence\\M8.4-M7Menu-20261118025633\\save.bak",
+          "sha256": "0e0c08fc62e56b17cc0c09cb29cd4d5566966df0a44f7c7d385c9b25198892cc",
+          "revision": 22,
+          "id": "b68fedb998e14c56be45aeef6831c92f",
+          "coins": 8999998946042587,
+          "session": "paused"
+        },
+        {
+          "path": "Evidence\\M8.4-M7Menu-20261118025633\\save.json",
+          "sha256": "27dc55a9586e92e217c090fd2686306fe3ceac50a395911fd86c0006d2df56a6",
+          "revision": 23,
+          "id": "b68fedb998e14c56be45aeef6831c92f",
+          "coins": 8999998946042587,
+          "session": "exited"
+        }
+      ]
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "F:\\Unity\\american_football_Lazy_Kickers"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

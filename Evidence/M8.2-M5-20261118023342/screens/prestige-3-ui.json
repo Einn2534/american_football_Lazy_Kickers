@@ -1,0 +1,219 @@
+{
+  "build": "M8.2",
+  "width": 1280,
+  "height": 720,
+  "uiScale": 150,
+  "selected": "CancelPrestige",
+  "text": [
+    {
+      "name": "Label",
+      "text": "1.0.0 / M8.2",
+      "pixels": 27.0,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "短縮検証｜L1 練習場　0 コイン",
+      "pixels": 40.0,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "記録・金額詳細",
+      "pixels": 22.9,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "18.75 コイン/秒　7 TD/分\n1人　在庫0/50　更新3/3",
+      "pixels": 23.6,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "TD 0 / 1　累計収益 0 / 1 コイン",
+      "pixels": 24.85,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "保存済み 11:37:55 · 30秒ごとに自動保存",
+      "pixels": 27.0,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "L1 練習場\n報酬1倍・守備0人\n移動は無料。進捗は保持します。",
+      "pixels": 28.0,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "L1 練習場\n現在地\nTD 0/1\n累計 0/1\n守備 0/0/0・D0",
+      "pixels": 28.0,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "現在地",
+      "pixels": 30.0,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "L2 ルーキーリーグ\n未解放：L1クリア\nTD 0/1\n累計 0/1\n守備 0/0/0・D1",
+      "pixels": 28.0,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "L1クリアで解放",
+      "pixels": 30.0,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "L3 街のリーグ\n未解放：L2クリア\nTD 0/1\n累計 0/1\n守備 0/0/0・D2",
+      "pixels": 28.0,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "L2クリアで解放",
+      "pixels": 30.0,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "L4 地区リーグ\n未解放：L3クリア\nTD 0/1\n累計 0/1\n守備 0/0/0・D3",
+      "pixels": 28.0,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "L3クリアで解放",
+      "pixels": 30.0,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "L5 地域チャンピオン\n未解放：L4クリア\nTD 0/1\n累計 0/1\n守備 0/0/0・D4",
+      "pixels": 28.0,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "L4クリアで解放",
+      "pixels": 30.0,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "L6 全国チャレンジ\n未解放：L5クリア\nTD 0/1\n累計 0/1\n守備 0/0/0・D6",
+      "pixels": 28.0,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "L5クリアで解放",
+      "pixels": 30.0,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "L7 トップリーグ\n未解放：L6クリア\nTD 0/1\n累計 0/1\n守備 0/0/0・D8",
+      "pixels": 28.0,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "L6クリアで解放",
+      "pixels": 30.0,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "L8 チャンピオンリーグ\n未解放：L7クリア\nTD 0/1\n累計 0/1\n守備 0/0/0・D10",
+      "pixels": 28.0,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "L7クリアで解放",
+      "pixels": 30.0,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "優勝結果",
+      "pixels": 30.0,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "更新上限（3/3）",
+      "pixels": 30.0,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "チーム",
+      "pixels": 26.5,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "設備",
+      "pixels": 26.5,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "リーグ",
+      "pixels": 26.5,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "1",
+      "pixels": 26.5,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "10",
+      "pixels": 26.5,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "MAX",
+      "pixels": 26.5,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "メニュー",
+      "pixels": 26.5,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "応援 [Space] 3秒間 +25%",
+      "pixels": 21.9,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "実績解除！\n常勝チーム",
+      "pixels": 28.0,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "閉じる",
+      "pixels": 29.9,
+      "overflow": false
+    }
+  ]
+}

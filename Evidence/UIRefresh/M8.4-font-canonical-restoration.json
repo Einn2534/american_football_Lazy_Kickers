@@ -1,0 +1,8 @@
+{
+  "path": "Assets/Resources/Fonts/UI-Japanese.asset",
+  "afterEditorExitSha256": "33ec1739a4cb4f873abf9da634aea7a021a6cc97d251925f3e7b0f9658a1c3dd",
+  "restoredSha256": "98c18c2d460c6b749796d311d0ba7a38ae738e4563146bef2c5aa4592e6232ad",
+  "buildOriginSha256": "98c18c2d460c6b749796d311d0ba7a38ae738e4563146bef2c5aa4592e6232ad",
+  "result": "PASS",
+  "reason": "The owned Editor autoserialized the dynamic TMP font on exit after evidence collection. Restored the committed canonical build input only after matching its SHA and size to the unchanged build origin."
+}

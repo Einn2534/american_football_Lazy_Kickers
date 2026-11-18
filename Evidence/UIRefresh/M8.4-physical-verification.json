@@ -1,0 +1,219 @@
+{
+  "build": "M8.4",
+  "result": "PASS",
+  "scope": "Physical Player screenshot file integrity and save arithmetic for explicit isolated UI conditions",
+  "cases": {
+    "guide": {
+      "path": "Evidence/M8.4-Physical-Guidance-M7Menu-20261118025634",
+      "build": "M8.4",
+      "saveId": "0f8e04fbeb5d46e3b3104b9449c565d9",
+      "initialSha256": "3f7cd57918294f349fce1971df4ab933f2ab7c805eac7a66c56f44345853b523",
+      "finalSha256": "4eb9e2b14f2e43a00b50c75384fbefaef46003944b1e8147db080510080da6a0",
+      "revision": 8,
+      "td": 11,
+      "blocks": 0,
+      "throws": 0,
+      "catches": 0,
+      "receiverTd": 0,
+      "screens": [
+        {
+          "path": "Evidence/M8.4-Physical-Guidance-M7Menu-20261118025634/04-resumed-guide.jpg",
+          "sha256": "ceff2181182a19738ca5dbc653120e615f67c5db5cbee68693f780f5744ac08d",
+          "pixels": [
+            1282,
+            752
+          ]
+        },
+        {
+          "path": "Evidence/M8.4-Physical-Guidance-M7Menu-20261118025634/08-guided-purchase-price.jpg",
+          "sha256": "1c3d75167ea10a0211e02add852ff29f27c710f1ce6f9a810068436c14295114",
+          "pixels": [
+            1282,
+            752
+          ]
+        },
+        {
+          "path": "Evidence/M8.4-Physical-Guidance-M7Menu-20261118025634/09-hire-committed.jpg",
+          "sha256": "76d010a01244a6e1013b8cec1e62744d04ce8ecfe2d07617ee9cfc3c429f87ba",
+          "pixels": [
+            1282,
+            752
+          ]
+        },
+        {
+          "path": "Evidence/M8.4-Physical-Guidance-M7Menu-20261118025634/13-equipment-confirm-price.jpg",
+          "sha256": "1ec496a444ec989d822bbb34a8c22afa2061fbe02bf4049947ac925f79c7f399",
+          "pixels": [
+            1282,
+            752
+          ]
+        },
+        {
+          "path": "Evidence/M8.4-Physical-Guidance-M7Menu-20261118025634/14-upgrade-committed.jpg",
+          "sha256": "9c3c9ba139a0ad1a530d90c1a908b0eff6de90f91191a54b748b6b5125c43d60",
+          "pixels": [
+            1282,
+            752
+          ]
+        }
+      ]
+    },
+    "purchase": {
+      "path": "Evidence/M8.4-Physical-Purchase-M7Menu-20261118025635",
+      "build": "M8.4",
+      "saveId": "2eed51ce85fd4b81b0bfa6557c1cf938",
+      "initialSha256": "b5d40b3ed63513f98f8ed46c65e7b66086cd0dfd6c75cbebf59d60a0a776538a",
+      "finalSha256": "50814e0d7e3390a6bfdca74f4d72e560b5ce3b189871e4b2c512d918c4e735b6",
+      "revision": 14,
+      "td": 411,
+      "blocks": 566,
+      "throws": 3,
+      "catches": 3,
+      "receiverTd": 3,
+      "screens": [
+        {
+          "path": "Evidence/M8.4-Physical-Purchase-M7Menu-20261118025635/13-qb-wr-condition.jpg",
+          "sha256": "4093f49f57d422b4946350d47738507e8b9180c54f300a4f809bcb31db880422",
+          "pixels": [
+            1282,
+            752
+          ]
+        },
+        {
+          "path": "Evidence/M8.4-Physical-Purchase-M7Menu-20261118025635/15-qb-return-focus.jpg",
+          "sha256": "67e4329e33d4c747cf7b28991c741f1c9d24d5c37b828a029289fb197a4bb836",
+          "pixels": [
+            1282,
+            752
+          ]
+        },
+        {
+          "path": "Evidence/M8.4-Physical-Purchase-M7Menu-20261118025635/17-wr-single-focus.jpg",
+          "sha256": "d6fc1eea67f9ef17cbc12c2e2e0beb78b6affef4ef8b2d22b353f01a5b087b59",
+          "pixels": [
+            1282,
+            752
+          ]
+        },
+        {
+          "path": "Evidence/M8.4-Physical-Purchase-M7Menu-20261118025635/18-tab-wr-reveals-purchase.jpg",
+          "sha256": "c3c9fd11928670d12b1b41e2ecc4008229b1d07d111a59cf51a31a2d12656636",
+          "pixels": [
+            1282,
+            752
+          ]
+        },
+        {
+          "path": "Evidence/M8.4-Physical-Purchase-M7Menu-20261118025635/19-buy-qb-500.jpg",
+          "sha256": "f0247020d91cf684c22ccd529b22bf7f7bfe50989931665a1cd262e1bda61ac1",
+          "pixels": [
+            1282,
+            752
+          ]
+        },
+        {
+          "path": "Evidence/M8.4-Physical-Purchase-M7Menu-20261118025635/20-buy-wr-120.jpg",
+          "sha256": "94251f6389ab139b8fb9bf8aee0dcfb17f45dcd6131c423693f7d9b8572f3ded",
+          "pixels": [
+            1282,
+            752
+          ]
+        },
+        {
+          "path": "Evidence/M8.4-Physical-Purchase-M7Menu-20261118025635/22-records-pass-catch.jpg",
+          "sha256": "045ee842bdcf5cf2f814d045ea9604d7a295f97040fc5ef34b5519c3ab23a270",
+          "pixels": [
+            1282,
+            752
+          ]
+        }
+      ]
+    },
+    "maxBefore": {
+      "path": "Evidence/M7.20-Physical-Max-M7Menu-20261118025637",
+      "build": "M7.20",
+      "saveId": "07339281b37f478380622c16cc18bcc1",
+      "initialSha256": "fed8352c536bbb0c90f5a9431ca82a49fb86a593d097220d992e673f0e21054f",
+      "finalSha256": "84593bb5436f7c975323e4b08e6c3caae35a9639ec609552daf5295c6a01d30e",
+      "revision": 6,
+      "td": 46161,
+      "blocks": 113,
+      "throws": 38,
+      "catches": 31,
+      "receiverTd": 26,
+      "screens": [
+        {
+          "path": "Evidence/M7.20-Physical-Max-M7Menu-20261118025637/01-title.jpg",
+          "sha256": "e1c67fa01a66c64e93efc5e668e5bb287218908261399e27ef38908e200ce4e1",
+          "pixels": [
+            1282,
+            752
+          ]
+        },
+        {
+          "path": "Evidence/M7.20-Physical-Max-M7Menu-20261118025637/04-maximum-resumed.jpg",
+          "sha256": "a9daec6468a1dbb6a2f2db4fccb8f24637bb2b08d19b64cfc4ba1f65866249f3",
+          "pixels": [
+            1282,
+            752
+          ]
+        },
+        {
+          "path": "Evidence/M7.20-Physical-Max-M7Menu-20261118025637/05-maximum-moving.jpg",
+          "sha256": "e31f894a549e562fffc5aea4acd2b1d39609dba2a7960f0bb3afa51483dc8ad0",
+          "pixels": [
+            1282,
+            752
+          ]
+        }
+      ]
+    },
+    "maxAfter": {
+      "path": "Evidence/M8.4-Physical-Max-M7Menu-20261118025636",
+      "build": "M8.4",
+      "saveId": "07339281b37f478380622c16cc18bcc1",
+      "initialSha256": "fed8352c536bbb0c90f5a9431ca82a49fb86a593d097220d992e673f0e21054f",
+      "finalSha256": "3ca43bde96fcccdf78f5105768e2c9666be6098eb624e23f3ed8e7792d041007",
+      "revision": 9,
+      "td": 46374,
+      "blocks": 256,
+      "throws": 105,
+      "catches": 100,
+      "receiverTd": 93,
+      "screens": [
+        {
+          "path": "Evidence/M8.4-Physical-Max-M7Menu-20261118025636/01-title.jpg",
+          "sha256": "c2bc2a7209a2f16f494931ec585979b6cf307bcab21e5eb83013161de717d9af",
+          "pixels": [
+            1282,
+            752
+          ]
+        },
+        {
+          "path": "Evidence/M8.4-Physical-Max-M7Menu-20261118025636/04-maximum-resumed.jpg",
+          "sha256": "109ed9bef4edd38010c36846e63003bc9075f6a7453bd1da94455e0dcf9bc502",
+          "pixels": [
+            1282,
+            752
+          ]
+        },
+        {
+          "path": "Evidence/M8.4-Physical-Max-M7Menu-20261118025636/06-max-complete-wallet.jpg",
+          "sha256": "2063ac298f3c0d334d19f1f17404430bb12bb8806bce8b470e70517f0fd94a55",
+          "pixels": [
+            1282,
+            752
+          ]
+        },
+        {
+          "path": "Evidence/M8.4-Physical-Max-M7Menu-20261118025636/08-maximum-airborne-pass.jpg",
+          "sha256": "d2e855eb70ef4133923cb003f54a5e9b70ac7ceb13e8f4a0ecb0883cea41483b",
+          "pixels": [
+            1282,
+            752
+          ]
+        }
+      ]
+    }
+  }
+}

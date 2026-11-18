@@ -1,0 +1,897 @@
+{
+  "result": "PASS",
+  "scope": "Editor render dimensions, Japanese/money text floors/overflow, stamped build, controlled save-error render, protected raw inputs only",
+  "screens": 78,
+  "frames": [
+    {
+      "path": "Evidence/UIRefresh/M8.4-r2-1080/champion.json",
+      "jsonSha256": "52a86da6d21da1365e4dd236a92896644e033e0330279cfeb3925350803e89d0",
+      "pngSha256": "184a6b348f71a579a8e3ba45b661635b44e7e16afbfd50f004af6f32aec5893b",
+      "texts": 38
+    },
+    {
+      "path": "Evidence/UIRefresh/M8.4-r2-1080/equipment.json",
+      "jsonSha256": "db23680676be91b0cac78c756ef189db1420d4b1262a4d0ab4141122c966f35b",
+      "pngSha256": "9902d191c5ac5e92f65d170d9cb346545eab40df40f52dd2621699b5de2ccff8",
+      "texts": 18
+    },
+    {
+      "path": "Evidence/UIRefresh/M8.4-r2-1080/guidance.json",
+      "jsonSha256": "d610b26c44b3b52d71843a1a186e9d40d2bbb0381c44a57f5dbdc16729df02b3",
+      "pngSha256": "89274732e466c3b82dce7d87ef58d5a5be50d5c54a9dde6416a2123782cd633b",
+      "texts": 33
+    },
+    {
+      "path": "Evidence/UIRefresh/M8.4-r2-1080/help.json",
+      "jsonSha256": "8c097281137c1def3860081b998e5d19b91d09117f9a8c53f987eed34db1a7fa",
+      "pngSha256": "61ab2b73ff4b8834e3461b61b5cd4e829a8f218f91866211d09254d7f52437d8",
+      "texts": 47
+    },
+    {
+      "path": "Evidence/UIRefresh/M8.4-r2-1080/league.json",
+      "jsonSha256": "1993d9a547256dae180c9da29a4ad286400065c3649bd453bce2a31d2900956e",
+      "pngSha256": "ff08e6b26861bad8d4d3f9aa74155b4b6ce7feb4c5a0df31a8d0be4534f02b6d",
+      "texts": 33
+    },
+    {
+      "path": "Evidence/UIRefresh/M8.4-r2-1080/offline-result.json",
+      "jsonSha256": "80354bd50ee58105ba8ebaea0e087d87b0f00933d9ac517acfd935079a3ac089",
+      "pngSha256": "c79745c63ba1032fa7171bd2e5cc9a61cb77a522bc087e6786de6c96a60670e5",
+      "texts": 36
+    },
+    {
+      "path": "Evidence/UIRefresh/M8.4-r2-1080/pause.json",
+      "jsonSha256": "aebbf502df3cb74ffc06e664b58ff8ecd774dfc81e795c46da2f4c4eabc1bdbb",
+      "pngSha256": "dea37470f7a2bd0fa56aa69827b2e0ff57125db7d2a3f479af6810dc824f6ccc",
+      "texts": 43
+    },
+    {
+      "path": "Evidence/UIRefresh/M8.4-r2-1080/records.json",
+      "jsonSha256": "84bc6c4cd12946d6548073aa60b844455082ac1cc6f4b088f34b21295778515f",
+      "pngSha256": "e874343959616cd2931c2bf6ef241ea6d0a3158b39ea83ba99ec80efa49c952b",
+      "texts": 51
+    },
+    {
+      "path": "Evidence/UIRefresh/M8.4-r2-1080/role0-explanation.json",
+      "jsonSha256": "799f611fe8015b4faea89e60b736c912ad46818f46ad78d629bff57661838570",
+      "pngSha256": "119cde14ccf212f0e45eef9295a03f7f76d4f22a669fd149ae47bc0b95a6144a",
+      "texts": 16
+    },
+    {
+      "path": "Evidence/UIRefresh/M8.4-r2-1080/role0-returned.json",
+      "jsonSha256": "8275faf05526d5b2bfd9f531b0d8e1e059c2eda9d49483efe320ef9fa903e605",
+      "pngSha256": "2f9360ed4d69b810afbba27a8242ced5171ebc9edb1c011efc67e0d78fe3a93b",
+      "texts": 30
+    },
+    {
+      "path": "Evidence/UIRefresh/M8.4-r2-1080/role1-explanation.json",
+      "jsonSha256": "1b65d0556844131d13377da63b266114c4410711c31ebe3c6d7a211e41b052df",
+      "pngSha256": "a5152402aa3bc85dabaf737a5641fbaedc67171cb468c46a5ceb829f183280f2",
+      "texts": 16
+    },
+    {
+      "path": "Evidence/UIRefresh/M8.4-r2-1080/role1-returned.json",
+      "jsonSha256": "6f611f526afde9c5139daae2a6c77fa371ddb4e8da766aacbf5b573140553f84",
+      "pngSha256": "440a2679ca7aab03ff28567675c49fecf5854353b7d892605d29eed3224092a4",
+      "texts": 30
+    },
+    {
+      "path": "Evidence/UIRefresh/M8.4-r2-1080/role2-explanation.json",
+      "jsonSha256": "2f22c2def9938e25dbc1a13ab45dcc0f7243b9c6598d59fb34fa84d0d1a95af9",
+      "pngSha256": "7a3be642137d10d154a6b07b8ad0c6703013a15b0ea117d8195af030b072c07f",
+      "texts": 16
+    },
+    {
+      "path": "Evidence/UIRefresh/M8.4-r2-1080/role2-returned.json",
+      "jsonSha256": "4b9a8e3c7ee64be21cffd4c086dc46d49c51f899e2100db9cf65eeff1cc38b24",
+      "pngSha256": "a3203eabafcf8f199559e33ce1d79d48c514bd01892f5d4c18fce64ac76c93c4",
+      "texts": 30
+    },
+    {
+      "path": "Evidence/UIRefresh/M8.4-r2-1080/role3-explanation.json",
+      "jsonSha256": "868d06ed9cfbebbb81859ee10e24b2d174318468ce894da9e5f284a2ddd7fffd",
+      "pngSha256": "8a599d4da6fa40a9a0720289fe898314ead84fa3e5f2da45b7f5b54bdfb17d42",
+      "texts": 16
+    },
+    {
+      "path": "Evidence/UIRefresh/M8.4-r2-1080/role3-returned.json",
+      "jsonSha256": "f94f115182a7427aaea445b385f29d23f703a92312c116fe1c2bfaba575b58c3",
+      "pngSha256": "d7d675282166656a242ec3aab659f04c6d0b274c2380a3c7f6070e0c526a0fd6",
+      "texts": 30
+    },
+    {
+      "path": "Evidence/UIRefresh/M8.4-r2-1080/save-error.json",
+      "jsonSha256": "a0c211c05caeb4f6ce591ecf8d8665da2416620903cf16674ddb7e58c12bfd89",
+      "pngSha256": "0bb7a03df29e72cd1fcd565d330fc5acd9b56057ed154b7ef5d0e7d5ddbf8f01",
+      "texts": 42
+    },
+    {
+      "path": "Evidence/UIRefresh/M8.4-r2-1080/save-retried.json",
+      "jsonSha256": "e95f32417cb48408c954956b1f91fbcd7fd55b7eea05f7f3b546f84890fc4c08",
+      "pngSha256": "b2a233127be025853ed548170fdf849fbbce11d97bba7d4d9bd9ebf099558d7a",
+      "texts": 42
+    },
+    {
+      "path": "Evidence/UIRefresh/M8.4-r2-1080/season-confirmation.json",
+      "jsonSha256": "b986389bcd75da2425c552b1cb6ee07581ad1ed8ec08299784a9b455a8e263e9",
+      "pngSha256": "184a6b348f71a579a8e3ba45b661635b44e7e16afbfd50f004af6f32aec5893b",
+      "texts": 38
+    },
+    {
+      "path": "Evidence/UIRefresh/M8.4-r2-1080/settings.json",
+      "jsonSha256": "29b731b7d649520c08f219c6f9ae36f02d3cc961ea993790e037cc004fc2a9a5",
+      "pngSha256": "b434e3455bbbd8c33570b321926872408a02661d0eccf216bf222aa206d8e55d",
+      "texts": 47
+    },
+    {
+      "path": "Evidence/UIRefresh/M8.4-r2-1080/team.json",
+      "jsonSha256": "b81082c586b1b1449cba9f396b171570845045f5804aa1a9fb61590f4afd932d",
+      "pngSha256": "d1683bb6d133fd6777f2c7f7fc7f30726ba36f924310103433a9e1c4d55c5d11",
+      "texts": 30
+    },
+    {
+      "path": "Evidence/UIRefresh/M8.4-r2-720-150/champion.json",
+      "jsonSha256": "efa3981e9689b7c2742a37017c1e3b4ef232c398e351ac04f587052884aec63d",
+      "pngSha256": "9bce6a321124393b13fce8957bdb9b6a57191975fa538aab6a6e1525c197bc59",
+      "texts": 38
+    },
+    {
+      "path": "Evidence/UIRefresh/M8.4-r2-720-150/equipment.json",
+      "jsonSha256": "01ba4c79900cbc9415294b06fecef6720f397feb7f1aa6d9c0d651576b66431b",
+      "pngSha256": "46a7fe480c764444af8b8b5d70962d367589ec818880041c8edac80bdd06dfa3",
+      "texts": 18
+    },
+    {
+      "path": "Evidence/UIRefresh/M8.4-r2-720-150/guidance.json",
+      "jsonSha256": "53ce4c8c6c0096b3cf038099cd97d4d2c0b88af084c88eaf842bdb0f083fdb80",
+      "pngSha256": "4f40ef9a77bd3928df3f9da2ede57b778b4f59828366294e2e39fd4577fe3e85",
+      "texts": 33
+    },
+    {
+      "path": "Evidence/UIRefresh/M8.4-r2-720-150/help.json",
+      "jsonSha256": "5a8fe8e2c003b09646dab6b25aed1d913ab505c0348a7ea5a153234e43085284",
+      "pngSha256": "6deabc61d622370e0dc8ce2b22c557ad4ffc6dc94915611369c7d7a8d72cebdc",
+      "texts": 47
+    },
+    {
+      "path": "Evidence/UIRefresh/M8.4-r2-720-150/league.json",
+      "jsonSha256": "3e988aaf3de8da511874aa0a7f1ec078d9a346a4f31db0e4be81b7503a89fd2b",
+      "pngSha256": "ef479b70b5f0ecac29b7ecf72247382d4f95a265da63fe3c67dfc40ba2c1679e",
+      "texts": 33
+    },
+    {
+      "path": "Evidence/UIRefresh/M8.4-r2-720-150/offline-result.json",
+      "jsonSha256": "5f483d370ebb15558a9b9793a618a9e188ff6c7f0bd8667b001faa17ba5d8ecc",
+      "pngSha256": "88bfaaf708751417a42fa503326398414aee97afc77f0987d673ac6ec47741a7",
+      "texts": 36
+    },
+    {
+      "path": "Evidence/UIRefresh/M8.4-r2-720-150/pause.json",
+      "jsonSha256": "ced26a62573695bab400f3233cd442ca9f02cd945687cda3caf13f1f7f06a0ab",
+      "pngSha256": "e9743f1e71a3d08876b714776bb64c1dddbdbc1e6742d233371fcf96f969ec29",
+      "texts": 43
+    },
+    {
+      "path": "Evidence/UIRefresh/M8.4-r2-720-150/records.json",
+      "jsonSha256": "e1187c994979fa58233572ad7430a2532786ad7436e339a176f96e958fe3a211",
+      "pngSha256": "73a2c5618c773b16b15cb074e99a2f279269b8b169587f18215c29afdba5b9d4",
+      "texts": 51
+    },
+    {
+      "path": "Evidence/UIRefresh/M8.4-r2-720-150/role0-explanation.json",
+      "jsonSha256": "a16ffb84d00e75cd622d9493c537f9c49df2b22f0b13f17215c756b77bf4e8fb",
+      "pngSha256": "0d83f694b1a8edca3b6566cf410e18373d0b5298282b5834c50978569cebd3bc",
+      "texts": 16
+    },
+    {
+      "path": "Evidence/UIRefresh/M8.4-r2-720-150/role0-returned.json",
+      "jsonSha256": "266b7c3eee4e2e1e7ddaee1f68a41e32171d2c3ca3c492c90e8760c52c93f277",
+      "pngSha256": "f5740e4abc459afd67e3b06e9d88de64b0a0046561305f1370efec63ab1dd4ca",
+      "texts": 30
+    },
+    {
+      "path": "Evidence/UIRefresh/M8.4-r2-720-150/role1-explanation.json",
+      "jsonSha256": "dcd19bbc661f71a9c81955b8833403af2029bc221bef21c363e012359634dd9b",
+      "pngSha256": "7f012fa280cdef316fc6bc4b566c58b9d2a4030c4f5646ba59bc338f988d9cbe",
+      "texts": 16
+    },
+    {
+      "path": "Evidence/UIRefresh/M8.4-r2-720-150/role1-returned.json",
+      "jsonSha256": "8f7234802f6eba2aec8c7b3eb6e6c753d7a7bfbd191d6d6528204cf02ee30357",
+      "pngSha256": "83c31c67cbe4487dab9ef5c34eb4c9a9ece6f2c1af1f5cc7d3254a5839e5315f",
+      "texts": 30
+    },
+    {
+      "path": "Evidence/UIRefresh/M8.4-r2-720-150/role2-explanation.json",
+      "jsonSha256": "a247220547d24539e5dd13f6e71cfe6b4c3b14eefbd2dc4b457c30ed03e020e7",
+      "pngSha256": "8e8aa44fd91cf495f52d622e0759bb942ba917b802647ce8b47f2eda73d30a71",
+      "texts": 16
+    },
+    {
+      "path": "Evidence/UIRefresh/M8.4-r2-720-150/role2-returned.json",
+      "jsonSha256": "3ae310d8bf4808ebaf2f805f5d26ebb16a0f97789b9948f7e584734a54969b1f",
+      "pngSha256": "f1d9b87db51afc326552e280ae7721beb7efa78ce44d1d990070a39f4786ce2f",
+      "texts": 30
+    },
+    {
+      "path": "Evidence/UIRefresh/M8.4-r2-720-150/role3-explanation.json",
+      "jsonSha256": "9d5462d1e7685ae791e9e4dfd9fc1182ca2dd13b3ca83682485a782832380d71",
+      "pngSha256": "e3465b7a9d64f39e89a734fdeebd377e42dfc9772bfa2d549fdf7e087f55a0b6",
+      "texts": 16
+    },
+    {
+      "path": "Evidence/UIRefresh/M8.4-r2-720-150/role3-returned.json",
+      "jsonSha256": "2f9fddfe212f0153c4ae92bcb033541f9bedf7eeddcf1ecf0cc29887bd078af0",
+      "pngSha256": "d1af03c34e3eb5b6c3103eb822a6bc9fccade818399a865863623dcd2222d2e1",
+      "texts": 30
+    },
+    {
+      "path": "Evidence/UIRefresh/M8.4-r2-720-150/save-error.json",
+      "jsonSha256": "2dc2a4cb51f2102b1995bca9d7c043c2c8c55d4c3c4076329fc78d9713c5754f",
+      "pngSha256": "35434b4457fa72773e1654e45698a5d3b10eee41c93c405bb17ced100197948c",
+      "texts": 42
+    },
+    {
+      "path": "Evidence/UIRefresh/M8.4-r2-720-150/save-retried.json",
+      "jsonSha256": "630e3579ace81285907eaf552300f9ee3f37b8a7f1ad96a75265d02e0dfcb15e",
+      "pngSha256": "e3f96aa5f1c3ec520f79ec41c019e956d1c7bd2258bb19fdc1f971d7086d3970",
+      "texts": 42
+    },
+    {
+      "path": "Evidence/UIRefresh/M8.4-r2-720-150/season-confirmation.json",
+      "jsonSha256": "16ae35411585c5115be7f1ced7fcc61300820a6ac4a82f146a0701b917d48902",
+      "pngSha256": "9bce6a321124393b13fce8957bdb9b6a57191975fa538aab6a6e1525c197bc59",
+      "texts": 38
+    },
+    {
+      "path": "Evidence/UIRefresh/M8.4-r2-720-150/settings.json",
+      "jsonSha256": "e02e6765577398b5a6281f7c74245d79c26fb685dddb080c191c931538a72700",
+      "pngSha256": "ced073ac8642f7963c4796404b4818dcfb3b7bf4e57b9052be7f915340d995e5",
+      "texts": 47
+    },
+    {
+      "path": "Evidence/UIRefresh/M8.4-r2-720-150/team.json",
+      "jsonSha256": "f308df0d7bcb3d2cd54f49fe24aa5ac3b3e8ffd19e51eb11248bd6cc83b9edbe",
+      "pngSha256": "fa267a7d5615d2e207df9598afd778ffb7a52d0aab6258c510d5efa84775f9a8",
+      "texts": 30
+    },
+    {
+      "path": "Evidence/UIRefresh/M8.4-r2-720-100/equipment.json",
+      "jsonSha256": "cb3be0c9a5b600bfe662c79697a6c847158ddeae51d529a5ae079e66f3a57954",
+      "pngSha256": "6d070ed8bbd7fee58046fe2d10c4f93519a73c21d8e065e42f20ac1a62c0192d",
+      "texts": 18
+    },
+    {
+      "path": "Evidence/UIRefresh/M8.4-r2-720-100/help.json",
+      "jsonSha256": "f3789606d13eb1fb1dc38f72cd3f7dde6127c772b2a124dbc890174f15de3928",
+      "pngSha256": "62a1619b66302be037b1beb11640c17195d209ee0965dc2ad4ca6321bc1caaef",
+      "texts": 47
+    },
+    {
+      "path": "Evidence/UIRefresh/M8.4-r2-720-100/league.json",
+      "jsonSha256": "2875807bf5ec0bcddb52c0d42155e05c93aeaffe7f8e1e684a89865f3e0de0f3",
+      "pngSha256": "c52ffc76d087f5790c4aa18f66d1f68b2790297f74430df0afd28420b01dcd82",
+      "texts": 33
+    },
+    {
+      "path": "Evidence/UIRefresh/M8.4-r2-720-100/pause.json",
+      "jsonSha256": "75aeb4964fe3c3c5278cc728dcc8af50f87e158229cbf6ef056f8e4549c7c2c1",
+      "pngSha256": "897e1f4a9709b4501a31ed962deef3614da93862d7975438e8a4839c909b5fb5",
+      "texts": 43
+    },
+    {
+      "path": "Evidence/UIRefresh/M8.4-r2-720-100/records.json",
+      "jsonSha256": "b0f8b113d0eb6dd6e61a879a9034343198996c3175d2f563a45f0a8d9f89e50d",
+      "pngSha256": "b7c17d25fc05e2cd52cc4d39d5df67e78dbf489813443a5b0615faf50c5d08f9",
+      "texts": 51
+    },
+    {
+      "path": "Evidence/UIRefresh/M8.4-r2-720-100/settings.json",
+      "jsonSha256": "afc42a667447feb2936419bcd25a56e3beebdba7159ab79e8cb076bc337b044d",
+      "pngSha256": "1adee030b9fff144a1f35d4c2e4311bc345835562f168b961c661e09995b465a",
+      "texts": 47
+    },
+    {
+      "path": "Evidence/UIRefresh/M8.4-r2-720-100/team.json",
+      "jsonSha256": "dbd3634ddc53387f12aa3ecebae959efb4d27cde95e54a700a27efc2edca28f5",
+      "pngSha256": "90ad0e069b18864505d0d98899d506cfd41944c2baecba9edf176336b226b216",
+      "texts": 30
+    },
+    {
+      "path": "Evidence/UIRefresh/M8.4-r2-720-125/equipment.json",
+      "jsonSha256": "aa11efe1837eafded08b19e028e0fe2036a6a0a73304c1e63aa84397f8c60512",
+      "pngSha256": "f20c434dd490a055860f476de4f5aa2c7c88fc08cae06cafe5e48b8ee5b227eb",
+      "texts": 18
+    },
+    {
+      "path": "Evidence/UIRefresh/M8.4-r2-720-125/help.json",
+      "jsonSha256": "99b34f8c01f7b8294f4d59d244fe1329c137381850bd25002322df622b3df3d4",
+      "pngSha256": "4932b105be42889e308f06e807231f6ec26c29986b6d6371711773ca3babcca4",
+      "texts": 47
+    },
+    {
+      "path": "Evidence/UIRefresh/M8.4-r2-720-125/league.json",
+      "jsonSha256": "b00b0509174a9e2adac82ee05e4739b1f1a03a96d53769db293b69f18c5e5e85",
+      "pngSha256": "f94cdc18c51f62d65d20c1cbe5e80ef950c79c9723c782e5b3e13f63b82d8aa6",
+      "texts": 33
+    },
+    {
+      "path": "Evidence/UIRefresh/M8.4-r2-720-125/pause.json",
+      "jsonSha256": "cf75de0016b34225217a72669f07a562604db345c4c3b4ac6cb843372a8a69c8",
+      "pngSha256": "27c6737d6b859a937634a3867ce6e0dd8693daa0fda5bc00b24df086250f55a6",
+      "texts": 43
+    },
+    {
+      "path": "Evidence/UIRefresh/M8.4-r2-720-125/records.json",
+      "jsonSha256": "427f7a459ecbe64de897a9b96ad3e311436af51e0dc3a8d94c13995c41421f6c",
+      "pngSha256": "849cf5e9a091f91b30a3226d3f92350229f2cc5eca4648640208b03538f338b4",
+      "texts": 51
+    },
+    {
+      "path": "Evidence/UIRefresh/M8.4-r2-720-125/settings.json",
+      "jsonSha256": "8ca26c0c36e9e509fe2b6d8c11bd93117789d5e3ceb3a4bec654c9c2f46c4015",
+      "pngSha256": "c967c40dc2ad082d63f40710aacbfde25c1cfacc8d31b3d4d947fbdcd87693a2",
+      "texts": 47
+    },
+    {
+      "path": "Evidence/UIRefresh/M8.4-r2-720-125/team.json",
+      "jsonSha256": "544873a6b52f4a46d0e18570f59903de20277be1ffc679d86f865a479c2300d9",
+      "pngSha256": "9759588f7848146940f2f42b77598b8d15cce12ab1ad312d0516a17803296cba",
+      "texts": 30
+    },
+    {
+      "path": "Evidence/UIRefresh/M8.4-r2-max-1080/equipment.json",
+      "jsonSha256": "25230d5d3b705e27c51029998fc82b92a3042bd28221f203e7eee790b6f26efc",
+      "pngSha256": "5c9fec6668d40318f64d693e0c2390eaa3f5574fbe40021c1dcb991a87a6f5b4",
+      "texts": 18
+    },
+    {
+      "path": "Evidence/UIRefresh/M8.4-r2-max-1080/help.json",
+      "jsonSha256": "6e3785304738f5d2291a2c791df20bb42ce69744db7be4249a8035cb5964c336",
+      "pngSha256": "61ab2b73ff4b8834e3461b61b5cd4e829a8f218f91866211d09254d7f52437d8",
+      "texts": 47
+    },
+    {
+      "path": "Evidence/UIRefresh/M8.4-r2-max-1080/league.json",
+      "jsonSha256": "99237b134268bf1767c9223f84e7c2cf28e3736dfef3dea23abb8e4c82508fa0",
+      "pngSha256": "d06d1864deafba192c49c4ccd66f91ea1db0da2aedfbec91d2fcbc918b59569e",
+      "texts": 33
+    },
+    {
+      "path": "Evidence/UIRefresh/M8.4-r2-max-1080/pause.json",
+      "jsonSha256": "f47abe83df57f45a2c82a759dad9fc9b33c91539fd234913da05f3f1cc6064c1",
+      "pngSha256": "dea37470f7a2bd0fa56aa69827b2e0ff57125db7d2a3f479af6810dc824f6ccc",
+      "texts": 43
+    },
+    {
+      "path": "Evidence/UIRefresh/M8.4-r2-max-1080/records.json",
+      "jsonSha256": "21126290e20e4fd15ce966b09dce323ccaf7ac229bb7c0d8cda906aa512b789f",
+      "pngSha256": "3601eaa81d94f3ebc158339f1a6ef07978ca6b9b91cbaf75eeb3fc4d56adec95",
+      "texts": 51
+    },
+    {
+      "path": "Evidence/UIRefresh/M8.4-r2-max-1080/settings.json",
+      "jsonSha256": "7dccbba7a4abd7a0640d920afbaac98c2965c5fe766e3168637c5c0c0caab6d7",
+      "pngSha256": "b434e3455bbbd8c33570b321926872408a02661d0eccf216bf222aa206d8e55d",
+      "texts": 47
+    },
+    {
+      "path": "Evidence/UIRefresh/M8.4-r2-max-1080/team.json",
+      "jsonSha256": "fd5170335c527487b3c96d7a5027743563a112bad314b8f4c41ed106df851840",
+      "pngSha256": "7d40b8198bad9de66a089256e705a2738d359d195fd60f6320313aff89ec7cc1",
+      "texts": 30
+    },
+    {
+      "path": "Evidence/UIRefresh/M8.4-r2-max-720-150/equipment.json",
+      "jsonSha256": "bf39fb6414357ad1ebbe5a7b19f169d77a493c783e3c3e933080fc89fafc2032",
+      "pngSha256": "51024f83f93e5406f01d622888ea6bb3c396566fe86d6026c6d2c7d0f2bcb6e9",
+      "texts": 18
+    },
+    {
+      "path": "Evidence/UIRefresh/M8.4-r2-max-720-150/help.json",
+      "jsonSha256": "48925289d05259e3e149f8f2ef973347ca6521328c7e183da8ab5de2809257c1",
+      "pngSha256": "6deabc61d622370e0dc8ce2b22c557ad4ffc6dc94915611369c7d7a8d72cebdc",
+      "texts": 47
+    },
+    {
+      "path": "Evidence/UIRefresh/M8.4-r2-max-720-150/league.json",
+      "jsonSha256": "79fca2741ca397abbbfe41389a0ff809b58e94c01dabef6f5c824a551e612403",
+      "pngSha256": "60619936b22a6c5f0c215348d0a419411af69494d4960202aa718a10784027c8",
+      "texts": 33
+    },
+    {
+      "path": "Evidence/UIRefresh/M8.4-r2-max-720-150/pause.json",
+      "jsonSha256": "c70a972aa1e45b05457bc87a1abdd9bb788071d390e5e5e6742ea59033d741ed",
+      "pngSha256": "e9743f1e71a3d08876b714776bb64c1dddbdbc1e6742d233371fcf96f969ec29",
+      "texts": 43
+    },
+    {
+      "path": "Evidence/UIRefresh/M8.4-r2-max-720-150/records.json",
+      "jsonSha256": "751242fc13c445ca432b76c6bb35e1e28126e83c0c6b88f81596e176a6c5a3e0",
+      "pngSha256": "0d871c337b138b4b3a702236b4d4f695790a35f8bc5b8ce07faa8c47ed5cfa05",
+      "texts": 51
+    },
+    {
+      "path": "Evidence/UIRefresh/M8.4-r2-max-720-150/settings.json",
+      "jsonSha256": "40b303ac9b1087d29e357068657106d65a3f0e30b863fed91c9037e71b565abc",
+      "pngSha256": "ced073ac8642f7963c4796404b4818dcfb3b7bf4e57b9052be7f915340d995e5",
+      "texts": 47
+    },
+    {
+      "path": "Evidence/UIRefresh/M8.4-r2-max-720-150/team.json",
+      "jsonSha256": "89240f3063fefc86b976df08ef51b3afa81d2e0116672f418dc56aa2021d598b",
+      "pngSha256": "5a7661cbf64d71ea0599745575a447c048d613dbc86575e2eb4845610abdd445",
+      "texts": 30
+    },
+    {
+      "path": "Evidence/UIRefresh/M8.4-r2-title-1080/new-game-confirmation.json",
+      "jsonSha256": "3161fd09b524bbe1166a6406f397d64d516eff51c95e15eebff3dce2328bbebc",
+      "pngSha256": "b7a7ad8a47c2984267cd7b3ec39d94f03c8739e26349bc053509ddcfc392ecdd",
+      "texts": 16
+    },
+    {
+      "path": "Evidence/UIRefresh/M8.4-r2-title-1080/title-credits.json",
+      "jsonSha256": "7c22aba9f851b37ee4c4010ecf8a1a3ed54234a3b786892ed930f51c822f537e",
+      "pngSha256": "aab4b5dd0ca10e21dc143b44af09de78a5e05e29da80b06ecfb42d87af377021",
+      "texts": 16
+    },
+    {
+      "path": "Evidence/UIRefresh/M8.4-r2-title-1080/title-settings.json",
+      "jsonSha256": "9ea20dced78570ee412a80edee4e1ac3485c8a8a7b5ad55882f36a7a883dbd39",
+      "pngSha256": "b434e3455bbbd8c33570b321926872408a02661d0eccf216bf222aa206d8e55d",
+      "texts": 27
+    },
+    {
+      "path": "Evidence/UIRefresh/M8.4-r2-title-1080/title.json",
+      "jsonSha256": "3b8935a9f38c33c2ff343bf78ece39827c1c35b4c23a6c038a9f7b8b0f6aadae",
+      "pngSha256": "6479f82b292dc52f9ad51d9d0ac7ef6f0a9be34dab4028317e7c4f5936d21868",
+      "texts": 13
+    },
+    {
+      "path": "Evidence/UIRefresh/M8.4-r2-title-720-150/new-game-confirmation.json",
+      "jsonSha256": "96dea537be663933413816c14fc2cdf7155a2087a40cc68e670539e835ab9069",
+      "pngSha256": "d18ab7af8dbedd3846015c6871fb81b36fcc947e45a082b97ba06976448ce2d4",
+      "texts": 16
+    },
+    {
+      "path": "Evidence/UIRefresh/M8.4-r2-title-720-150/title-credits.json",
+      "jsonSha256": "42f2ac892d111e7fccec355ceb55e27f72dfd548f659c7c5b34f193b0a7edb10",
+      "pngSha256": "fee657fac199013e34da25b1249178945fe1213ac498134cd4fa365fd119c3f3",
+      "texts": 16
+    },
+    {
+      "path": "Evidence/UIRefresh/M8.4-r2-title-720-150/title-settings.json",
+      "jsonSha256": "f5d80ca053bff25ca31d7600ad1658b87521e0391806964f108d57ac9fff293d",
+      "pngSha256": "ced073ac8642f7963c4796404b4818dcfb3b7bf4e57b9052be7f915340d995e5",
+      "texts": 27
+    },
+    {
+      "path": "Evidence/UIRefresh/M8.4-r2-title-720-150/title.json",
+      "jsonSha256": "940be1518d8f6bfb4a919c1ea357bbc715bbdddc3648873d6c2d83116b542cb2",
+      "pngSha256": "2fc7a9d8d5e439362dee41be30934fea90ae493cc923e6d3ba305526af7a3a15",
+      "texts": 13
+    }
+  ],
+  "protectedInputs": [
+    {
+      "path": "Assets/Resources/Audio/Bgm1.wav",
+      "sha256": "5384d4020623546749282dc1c2560e5777096378181baf55019016f0543d0074"
+    },
+    {
+      "path": "Assets/Resources/Audio/Bgm1.wav.meta",
+      "sha256": "148b0c20e3371e9089a36cbbccb991022d86fcdfb09fb3a3817e7614f698abaa"
+    },
+    {
+      "path": "Assets/Resources/Audio/Bgm2.wav",
+      "sha256": "2fa08378cdefddbcabbd37ded311617b8717474d49d76d519a441e47a878c844"
+    },
+    {
+      "path": "Assets/Resources/Audio/Bgm2.wav.meta",
+      "sha256": "1169b37005ab0a007fc6b97c02e29357643ba14eddfa36e9bbd8b34bd251dd65"
+    },
+    {
+      "path": "Assets/Resources/Audio/Block.wav",
+      "sha256": "63974540a6b42fdad9f8390c5b63e6d35aa8152843fa6a4c3bbfa88987b4ff11"
+    },
+    {
+      "path": "Assets/Resources/Audio/Block.wav.meta",
+      "sha256": "f586b6f500680baf539ca28cb708b720f99b789ff45aac5d917adf7c3c3ff407"
+    },
+    {
+      "path": "Assets/Resources/Audio/Button.wav",
+      "sha256": "5c7c33ae07a3984de3d180d432e180647eeea8e9bd32663ba4db9fb28a88db11"
+    },
+    {
+      "path": "Assets/Resources/Audio/Button.wav.meta",
+      "sha256": "1f28d93b314ce3a794d223acda4c161fc513ec55343423ebbe4298a4ee6d61f2"
+    },
+    {
+      "path": "Assets/Resources/Audio/Catch.wav",
+      "sha256": "a8cfb693de6b67956de195c149a7978c549934e17107e68c0ef4d387c0fc337a"
+    },
+    {
+      "path": "Assets/Resources/Audio/Catch.wav.meta",
+      "sha256": "9bc0c58772d2edc31b4983425f0b198bd30ec79c8dc89d18c09b7717703c3cc8"
+    },
+    {
+      "path": "Assets/Resources/Audio/Champion.wav",
+      "sha256": "a72873233065b2805688e405ec28e53930e25d1b1a765b50159901d8cfe02e5e"
+    },
+    {
+      "path": "Assets/Resources/Audio/Champion.wav.meta",
+      "sha256": "d983be789c6467b8ecf938e1dc9f1f6c5f595ebcbecae7668de342c7258ad264"
+    },
+    {
+      "path": "Assets/Resources/Audio/ChampionJingle.wav",
+      "sha256": "3456424980f4f23051f5fcf87c4c97233cce2f15a4123339a371ee330ab35cce"
+    },
+    {
+      "path": "Assets/Resources/Audio/ChampionJingle.wav.meta",
+      "sha256": "51f03b166316a6657538b5677ab54143089030d8d4d025e277a03201d2b838cb"
+    },
+    {
+      "path": "Assets/Resources/Audio/Denied.wav",
+      "sha256": "2e8009ac551f78925a346dbfde32433ceb4df144145bee52a0a2f1336432a1ed"
+    },
+    {
+      "path": "Assets/Resources/Audio/Denied.wav.meta",
+      "sha256": "0d81eac871d032f2e785d9d5ea7a35e7c410b3b42cb29a8267ad67f55125f768"
+    },
+    {
+      "path": "Assets/Resources/Audio/Fail.wav",
+      "sha256": "5a9d78522ebcc0a0fd7891a3e472ba04e33dc64554af0daa78aaa391944bdad3"
+    },
+    {
+      "path": "Assets/Resources/Audio/Fail.wav.meta",
+      "sha256": "a8b79ed44c3e97b4dbe62b6a2d936f7e76c9aa848843ca22e470cbcacdd509e7"
+    },
+    {
+      "path": "Assets/Resources/Audio/Hire.wav",
+      "sha256": "e7a004e207adc0ff9a97cfe6fb177bbb9697c2a48a9c2d7180d17188c3fb07f5"
+    },
+    {
+      "path": "Assets/Resources/Audio/Hire.wav.meta",
+      "sha256": "c4e76f537069e427fc6deb0616c5ee3563d30703cc4a18ee806f2fbc959814c4"
+    },
+    {
+      "path": "Assets/Resources/Audio/Promote.wav",
+      "sha256": "a556c3c5301b6205285f8718a0a780975e393532be67899f2a75bb8a1e1347e8"
+    },
+    {
+      "path": "Assets/Resources/Audio/Promote.wav.meta",
+      "sha256": "862c8eedfb3afa08816a3b6a698eab5b85eb150dbab5a7a0be603f2b94d33d1d"
+    },
+    {
+      "path": "Assets/Resources/Audio/Supply.wav",
+      "sha256": "1a58a2978d9cb1afb5cc1aded9bea08812decbbc446d003db3080b3e5580d347"
+    },
+    {
+      "path": "Assets/Resources/Audio/Supply.wav.meta",
+      "sha256": "133e4f22324cec6d2a9b86dee926a20c4892b38fd105ca26fcce7ff0e891855b"
+    },
+    {
+      "path": "Assets/Resources/Audio/TD.wav",
+      "sha256": "76802a81e582c94169fdd24e2f547a71a7e53809b81cb5b7c37888fe8e0b7bd2"
+    },
+    {
+      "path": "Assets/Resources/Audio/TD.wav.meta",
+      "sha256": "dc4222ad77704c3e6a6cab82351abbf535839d1126cb3df448027ec0407cdc20"
+    },
+    {
+      "path": "Assets/Resources/Audio/Throw.wav",
+      "sha256": "6f004dff1f6558aaaad08d3a6e1fd134da2ec94b33ecc000f3a5b0db3046f223"
+    },
+    {
+      "path": "Assets/Resources/Audio/Throw.wav.meta",
+      "sha256": "5f0e965aa5866fa80d0de4afd31abe1bb4a5170a2a49491b8bb080313babd47e"
+    },
+    {
+      "path": "Assets/Resources/Audio/Upgrade.wav",
+      "sha256": "40f9ea1108e681b66866918af088117ddfefce626bf06b139fd1c14e4f09ec0f"
+    },
+    {
+      "path": "Assets/Resources/Audio/Upgrade.wav.meta",
+      "sha256": "d08c29216f7ad6ce7156944d27f5aaa73ad58ea0d63f0f6b8e14000c00db5a13"
+    },
+    {
+      "path": "Assets/Scripts/Core/GameConfig.cs",
+      "sha256": "2419ea17a2b4f1e2c2f555e3fbfbd5c2e5c2f686d59ca9100bb098df47e6b1fb"
+    },
+    {
+      "path": "Assets/Scripts/Core/GameConfig.cs.meta",
+      "sha256": "d3e95cb47076e413b7c5470926db9ceb478cf53fdf0279371590ccc55e3defd5"
+    },
+    {
+      "path": "Assets/Scripts/Core/GameState.cs",
+      "sha256": "0d436caa4a12b57a7984710fc31aedc36abbc373d800a2eb8b8d226513c23f51"
+    },
+    {
+      "path": "Assets/Scripts/Core/GameState.cs.meta",
+      "sha256": "5af7ce7e2479f8ee6b198585366cbc514ee73e4ecc01b55c55a70a2d18c70eb1"
+    },
+    {
+      "path": "Assets/Scripts/Core/IncomeSamples.cs",
+      "sha256": "0b4f9741334abcbf19d241ed68f95fc297751521bef1b0e94112cb44fe2e9109"
+    },
+    {
+      "path": "Assets/Scripts/Core/IncomeSamples.cs.meta",
+      "sha256": "9f0f668d7a3f76d6666f51cdc20eb88954ee92ce3eb7b7938d6226c05489a894"
+    },
+    {
+      "path": "Assets/Scripts/Core/LazyKickers.Core.asmdef",
+      "sha256": "60c900f815733a6acc60c1e7d5fecd00a3f95d751aae17e9ccbadb765e27f980"
+    },
+    {
+      "path": "Assets/Scripts/Core/LazyKickers.Core.asmdef.meta",
+      "sha256": "2fb435812add162264bb5b0e3c4fb68c55bb3c3b719e5561edc311a540d52c86"
+    },
+    {
+      "path": "Assets/Scripts/Core/MilestoneTracker.cs",
+      "sha256": "213e73f15d63dae6caafc8c5366541b9ab2344a80d4997aeaf9a3d98a411527c"
+    },
+    {
+      "path": "Assets/Scripts/Core/MilestoneTracker.cs.meta",
+      "sha256": "d756f008cfb12d4075e49e6a732f0fca00ed2f56d8260a8391ea6ba7b4278e86"
+    },
+    {
+      "path": "Assets/Scripts/Core/NewGameTiming.cs",
+      "sha256": "ad013342bf07e0c63f6fead3129d79fe72e5cc5f65c907cb1e1191531a59ae9b"
+    },
+    {
+      "path": "Assets/Scripts/Core/NewGameTiming.cs.meta",
+      "sha256": "402cec784702a32bb3c968dce02c1d468fd8e74d92e8e11df14978d34767411c"
+    },
+    {
+      "path": "Assets/Scripts/Core/SimulationClock.cs",
+      "sha256": "092c42f65bb97e034e8f0ad799fc6868663bca89d6f55b9f62f45645131290a1"
+    },
+    {
+      "path": "Assets/Scripts/Core/SimulationClock.cs.meta",
+      "sha256": "c9659f234fa315f0901eca0d5f8f0239ca3a905c8ba4ef58048c0074df22d40b"
+    },
+    {
+      "path": "Assets/Scripts/Core/StateValidation.cs",
+      "sha256": "f48022797796f7585f7956d290f0591209a9aca0b3b318bfda96e5866c35a271"
+    },
+    {
+      "path": "Assets/Scripts/Core/StateValidation.cs.meta",
+      "sha256": "23faae811923c57afcb2fb63c98f7b3acc418e51d5f8124eed46762d4e6147b5"
+    },
+    {
+      "path": "Assets/Scripts/Economy/EconomyService.cs",
+      "sha256": "8d0a77e67ab24c313525c4eec8b69b5469ded1bcd9f66c9d41b08f8384c43c2f"
+    },
+    {
+      "path": "Assets/Scripts/Economy/EconomyService.cs.meta",
+      "sha256": "07cd856bb968ca0cace8a635cf7662b34f055eeabb60b209f5373d57e19506a6"
+    },
+    {
+      "path": "Assets/Scripts/Economy/LazyKickers.Economy.asmdef",
+      "sha256": "4c7aa97221b2321bfb200fdeb0d71b99176a0b277aa9d4f0bc4ea19abf5651ac"
+    },
+    {
+      "path": "Assets/Scripts/Economy/LazyKickers.Economy.asmdef.meta",
+      "sha256": "b7887b76f53400ca495e5110bd4425ca63099df5730b77d9d798ee84dbbe2169"
+    },
+    {
+      "path": "Assets/Scripts/Progression/LazyKickers.Progression.asmdef",
+      "sha256": "e438d1fe29173ea4a7a6e4495f26c94c9e4a014ffb8fa519714c87900fc4fb9c"
+    },
+    {
+      "path": "Assets/Scripts/Progression/LazyKickers.Progression.asmdef.meta",
+      "sha256": "8a32022f7578e6b465b4ea8f390b2d9f8dd40bb8f7534f0254753563e9321045"
+    },
+    {
+      "path": "Assets/Scripts/Progression/ProgressionService.cs",
+      "sha256": "21126f11b8b3eaf1a21d8304ef0a1d6e934dbfef2fd8f2513b133a6b71c0a118"
+    },
+    {
+      "path": "Assets/Scripts/Progression/ProgressionService.cs.meta",
+      "sha256": "fc7f56aeca805de734bb144fa9a4e3abf5e88ee0e7a2638e3fdf0653e9759b81"
+    },
+    {
+      "path": "Assets/Scripts/Save/LazyKickers.Save.asmdef",
+      "sha256": "cf1e6e0f729d967d891e1248446f7bee1f211fb0b05f4801e9771ee1cebcfd00"
+    },
+    {
+      "path": "Assets/Scripts/Save/LazyKickers.Save.asmdef.meta",
+      "sha256": "0e4349ea9ec854376ef8a16898f17ac11ddd72c1605c170ab9b5f59b4ad19943"
+    },
+    {
+      "path": "Assets/Scripts/Save/SaveCodec.cs",
+      "sha256": "fea53803197558521afaf01b2d388f386510d4e1e77f0db3d3cfed6064aa99f2"
+    },
+    {
+      "path": "Assets/Scripts/Save/SaveCodec.cs.meta",
+      "sha256": "0bbd496bfa1a7465a1959bf96eb11a40b8179f778ed2c87ca8ab573f9897ea5a"
+    },
+    {
+      "path": "Assets/Scripts/Save/SaveFiles.cs",
+      "sha256": "aa08424cefbe5e1d8db9a5a21580d4db4cf9df6bfbd7d43cdaf10b5a6a2521ed"
+    },
+    {
+      "path": "Assets/Scripts/Save/SaveFiles.cs.meta",
+      "sha256": "eb83ebe62a9693fb916039c2cf45d3db9ee9a3b0f19044d6ef527db3a67e9aa1"
+    },
+    {
+      "path": "Assets/Scripts/Save/SaveStore.cs",
+      "sha256": "777e95461341a59145890a09986769ea0a2a8196f09fe3f64e868392ed50e1e0"
+    },
+    {
+      "path": "Assets/Scripts/Save/SaveStore.cs.meta",
+      "sha256": "c68183d40bf7630ea37f983defcdc317bcedfd2611bbe45848103dd400ca203a"
+    },
+    {
+      "path": "Assets/Scripts/Simulation/DefenseSimulation.cs",
+      "sha256": "ec45e10f2301fdea57baf47ef65eafa9a582e1c02389ea1243001b2dceb6e925"
+    },
+    {
+      "path": "Assets/Scripts/Simulation/DefenseSimulation.cs.meta",
+      "sha256": "ee6a7a39f9608b7a7418015587392a4f3d0f6d994af3ded535c31a6eae52fd57"
+    },
+    {
+      "path": "Assets/Scripts/Simulation/FootballSimulation.cs",
+      "sha256": "d225bc805134c5f797f0335872b0bd864d81a8b09ec422462da2f3905bd7a525"
+    },
+    {
+      "path": "Assets/Scripts/Simulation/FootballSimulation.cs.meta",
+      "sha256": "3bb833c8e3afb96c8c3f591b528b581966f80b4fc9d17093df6caf9f820312c4"
+    },
+    {
+      "path": "Assets/Scripts/Simulation/GameSession.cs",
+      "sha256": "8c6aa11b044501fd75f373bdb75801b5df8141459c4fd6928bcce0275bf20cfe"
+    },
+    {
+      "path": "Assets/Scripts/Simulation/GameSession.cs.meta",
+      "sha256": "dfea4523a71141b7a342cc9a1df416f06d19eb561a928a3e072f68d04af86ba4"
+    },
+    {
+      "path": "Assets/Scripts/Simulation/LazyKickers.Simulation.asmdef",
+      "sha256": "9b08989af64e4e14f88088eae0d9e7bc5a23ec82e218ddca344a2944577d27c3"
+    },
+    {
+      "path": "Assets/Scripts/Simulation/LazyKickers.Simulation.asmdef.meta",
+      "sha256": "6b8cfb9eebe6cc34159fab99943ecafe4eb0c80a72e5ca3ad14b576989e3fc4d"
+    },
+    {
+      "path": "Assets/Scripts/Simulation/OfflineSettlement.cs",
+      "sha256": "9fdab9c6c1dea4b530ffa7893d26fa7366bae683eb4855ea67e01527e2e5ba3f"
+    },
+    {
+      "path": "Assets/Scripts/Simulation/OfflineSettlement.cs.meta",
+      "sha256": "89266551522cdfac67d1b66d7dda6459fe5f72a362e2ce07840cd7228d5d53c0"
+    },
+    {
+      "path": "Assets/Scripts/Simulation/OnlineWindow.cs",
+      "sha256": "2cee7d97a135fdd5e3f66add0c3f696aade5ff97d1764861fa77c9ee95303db5"
+    },
+    {
+      "path": "Assets/Scripts/Simulation/OnlineWindow.cs.meta",
+      "sha256": "2a873ebe8725eb597209d2f3cf964f6fc55af2aa788f66e20b1a68a8adb31863"
+    },
+    {
+      "path": "Assets/Scripts/Simulation/PassSimulation.cs",
+      "sha256": "bc3b8019bacddb20d209db7ed34b3d57b396f5c0ec01b8ca3ce432b03d5595c1"
+    },
+    {
+      "path": "Assets/Scripts/Simulation/PassSimulation.cs.meta",
+      "sha256": "3c883ff36b053deee07be21dd4a6f6912cca2a4a1fb5466daf5a439bad50976d"
+    },
+    {
+      "path": "Assets/Scripts/Simulation/SimulationFeedback.cs",
+      "sha256": "89335293cafe6f580045339a6f5e8bc8a1b2b207500a595fd742d9071146081e"
+    },
+    {
+      "path": "Assets/Scripts/Simulation/SimulationFeedback.cs.meta",
+      "sha256": "b9b5265c454b8949839dc67683c421a7b12a828ae0c764a328883d191a4140fe"
+    },
+    {
+      "path": "Assets/Scripts/UI/GameAudio.cs",
+      "sha256": "a06ddd91c1e23be63cfba65e67b74ef5eef9700dda8dd156f96a2ab0d20626e7"
+    },
+    {
+      "path": "Packages/manifest.json",
+      "sha256": "b6856009e71c4fd7e47710c13c52cc13baeb76244b596e01dcb137ef5f99f446"
+    },
+    {
+      "path": "Packages/packages-lock.json",
+      "sha256": "258070ae630c0c97b203b34e00a4afeea65650bc315b69f2473e0feef6a6c859"
+    },
+    {
+      "path": "ProjectSettings/AudioManager.asset",
+      "sha256": "9543c41dbfc7d3951217c4dd9481ed026eb8e529b85ecf4463969a0fea747729"
+    },
+    {
+      "path": "ProjectSettings/ClusterInputManager.asset",
+      "sha256": "40e65dd214bf254955d2c8829ca8ce2130fd3510485560ce012e9a1ddd93e623"
+    },
+    {
+      "path": "ProjectSettings/DynamicsManager.asset",
+      "sha256": "785919ec02924b9125bd572087d9e3ceb1844b1cceb3ff6144c1c1f56cd79047"
+    },
+    {
+      "path": "ProjectSettings/EditorBuildSettings.asset",
+      "sha256": "23bab1167900ebb46a73ef013c767de16189334fdd44e8756b75c894c16a6977"
+    },
+    {
+      "path": "ProjectSettings/EditorSettings.asset",
+      "sha256": "251c1d834b3137a30613a3e202acaa90a165459d25b581056cbe63d7126b74c2"
+    },
+    {
+      "path": "ProjectSettings/GraphicsSettings.asset",
+      "sha256": "87bac5a6c9c3246744f81dd6b6df6db039b519976a9b0e552760754ee8ac3816"
+    },
+    {
+      "path": "ProjectSettings/InputManager.asset",
+      "sha256": "d0f454ddb880912abcae92e3e12957a7446786ba89e24937e019ff3bbc0d4300"
+    },
+    {
+      "path": "ProjectSettings/MemorySettings.asset",
+      "sha256": "25fb3fdd1ce94347ccdcf23d5d5e446055ca81d8b3756a7df85d614645a71ac4"
+    },
+    {
+      "path": "ProjectSettings/MultiplayerManager.asset",
+      "sha256": "aba89fd1a1ddad182727ad82727e536d27372e90328a8196da2a4560398983dd"
+    },
+    {
+      "path": "ProjectSettings/NavMeshAreas.asset",
+      "sha256": "7ebbf8f53b8033104e1878b95ca07a28d0954092d81c220f14196a42f651e658"
+    },
+    {
+      "path": "ProjectSettings/Physics2DSettings.asset",
+      "sha256": "7280037ac908e26d4519825446c92c80a8520308016b171522760b535aadcbc0"
+    },
+    {
+      "path": "ProjectSettings/PhysicsCoreProjectSettings2D.asset",
+      "sha256": "bedc5339a832c60dc3f11b84abc4f4384dbfa20b0cd9ad6c444b907e751fc35e"
+    },
+    {
+      "path": "ProjectSettings/PresetManager.asset",
+      "sha256": "29c125923fe6e29f90190d4fce1c82d660e7051546e2c9d02908d18c9cf2436c"
+    },
+    {
+      "path": "ProjectSettings/ProjectAuditorSettings.asset",
+      "sha256": "4071ebdd9bcf64a42402e7b284d62e29d6ddbea18549fdbe92ef78d1afc4f37a"
+    },
+    {
+      "path": "ProjectSettings/ProjectSettings.asset",
+      "sha256": "37a33568fff6fd54cc355ab66ee7cb0f5027c29658194d9fb8514ef0781b599e"
+    },
+    {
+      "path": "ProjectSettings/ProjectVersion.txt",
+      "sha256": "ebaccfd103d4983934b050d2ef8652fcbc3fd5eade2304268930fc6e4dfccf84"
+    },
+    {
+      "path": "ProjectSettings/QualitySettings.asset",
+      "sha256": "f1f893b1be47ad2442f58338dd7c860dc1986bb317e2f5bb31084454ffabbf4c"
+    },
+    {
+      "path": "ProjectSettings/SceneTemplateSettings.json",
+      "sha256": "bb9098b3bfcde78d93e264b96f7b77b5430e64e8c57a7aad7f5a5d9c3945e16a"
+    },
+    {
+      "path": "ProjectSettings/TagManager.asset",
+      "sha256": "996628fdc904025b83606bbfbda4fe08c0bbe916475146110e77cdc2f22c2013"
+    },
+    {
+      "path": "ProjectSettings/TimeManager.asset",
+      "sha256": "3396f52fdc16d445024e01d7a2d99db6f0a37569d1d73c0302e9ffb857d90287"
+    },
+    {
+      "path": "ProjectSettings/UnityConnectSettings.asset",
+      "sha256": "bfd9b4ad7ba0f6044f0957cd427df1d8e49dcf9453fdfc35dac74c64bbffa8f3"
+    },
+    {
+      "path": "ProjectSettings/VFXManager.asset",
+      "sha256": "d2937fe93ff49c2ce60f888056b70ebc0a1df7dd5e22dab3fa41678c2a3f3858"
+    },
+    {
+      "path": "ProjectSettings/VersionControlSettings.asset",
+      "sha256": "e199cdfa6a8f2bf33cfd47e549198f13e3eb2a5099e908fdb4e0f14d939ccc6b"
+    }
+  ],
+  "masterChangedKeys": [
+    "buildNumber"
+  ],
+  "limits": "Not actual Player, normal progression, physical input, audible mix, exit/restart, all control reachability or performance evidence. Conditional fixtures are identified per frame. Old goal acceptance is unchanged."
+}

@@ -1,0 +1,10 @@
+{
+  "build": "M8.4",
+  "profileTag": "M6-20261118033818",
+  "exitCode": 0,
+  "width": 1920,
+  "height": 1080,
+  "uiScale": 100,
+  "fixture": "Exact initial save bytes from M8.4-M6-20261118025734/retry with read-only save.tmp. Real elapsed UTC. The original old timestamp is retained.",
+  "exeSha256": "64C123D06925C94979ACC4C1A2500D8448B78FCE47C290600BA8217C9785E9A7"
+}

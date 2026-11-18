@@ -1,0 +1,174 @@
+{
+  "build": "M8.4",
+  "result": "PASS",
+  "retry": {
+    "award": 5999,
+    "scope": "Exact initial save bytes from M8.4-M6-20261118025734/retry with read-only save.tmp. Real elapsed UTC. The original old timestamp is retained.",
+    "initialSha256": "e8505954249555886fa6a94a95b63281d5a1f35019974bab229d6a48ccda6484",
+    "finalSha256": "2bceb898510feb7e86c926b2a67295a49e82c0648a4b00732704b36def5bdf16",
+    "status": "exited"
+  },
+  "physical": {
+    "fixture": "Identical starting 1080p maximum roster save, temporarily set fullscreen through title settings for complete desktop visibility",
+    "initialSha256": "8795d08890fedd0ff04c7a9d34a7a5521eb7b832766eeb5930370ce1e26339f8",
+    "finalSha256": "42ee6a135be3d0ba5f7604e5e9fcd25b2803b4c20f76e0551ecdccc697a20da3",
+    "roster": 200,
+    "blocks": 449,
+    "catches": 189,
+    "status": "exited"
+  },
+  "images": [
+    {
+      "path": "Evidence/M8.4-Retry1080-M6-20261118033818/screens/before-offline-retry.png",
+      "sha256": "558bf4049ab1a603d9a97b790120978a6e5ff97c5e06a70d4e56dc2c93cd7e0f",
+      "pixels": [
+        1920,
+        1080
+      ]
+    },
+    {
+      "path": "Evidence/M8.4-Retry1080-M6-20261118033818/screens/offline-claim-1.png",
+      "sha256": "9ee5f01717dbf6ae4561860780d45383b7501817206b0e56108bacfa56dd4360",
+      "pixels": [
+        1920,
+        1080
+      ]
+    },
+    {
+      "path": "Evidence/M8.4-Physical-Max-M7Menu-20261118032505/03-title-settings-fullscreen.jpg",
+      "sha256": "f26ef66b7520b79bf5d03d02b7e9c60e8c2fbc67887d43f9469978976b71f947",
+      "pixels": [
+        1920,
+        1080
+      ]
+    },
+    {
+      "path": "Evidence/M8.4-Physical-Max-M7Menu-20261118032505/04-title-fullscreen.jpg",
+      "sha256": "70de4abc929023a129eccebc27f0d3dbc6b89e3c046b56a8c98ea66371ad505f",
+      "pixels": [
+        1920,
+        1080
+      ]
+    },
+    {
+      "path": "Evidence/M8.4-Physical-Max-M7Menu-20261118032505/05-offline-fullscreen.jpg",
+      "sha256": "a7382505a7c6c86b62760698bab2e2720ace4573c497012016912073297e6f25",
+      "pixels": [
+        1920,
+        1080
+      ]
+    },
+    {
+      "path": "Evidence/M8.4-Physical-Max-M7Menu-20261118032505/06-pause-fullscreen.jpg",
+      "sha256": "06f7e00dfbea9715538630e481c87fc21ef3cf107198e114859ce3b91f2c8498",
+      "pixels": [
+        1920,
+        1080
+      ]
+    },
+    {
+      "path": "Evidence/M8.4-Physical-Max-M7Menu-20261118032505/07-help-fullscreen.jpg",
+      "sha256": "4ba407746120274ca0d1ad94f034fd6a2f3ede0f9ba169bcdaa2b79ee9558b4a",
+      "pixels": [
+        1920,
+        1080
+      ]
+    },
+    {
+      "path": "Evidence/M8.4-Physical-Max-M7Menu-20261118032505/08-help-back.jpg",
+      "sha256": "132064f2cc49c468660cf28a40cb6517dabe8f3b04dccf0464d0f96a8d42a9c6",
+      "pixels": [
+        1920,
+        1080
+      ]
+    },
+    {
+      "path": "Evidence/M8.4-Physical-Max-M7Menu-20261118032505/09-team-4-roles.jpg",
+      "sha256": "ca5fdcbf5913027ae65569f4bbb9030859c4511c850d1909419d051fed716a5a",
+      "pixels": [
+        1920,
+        1080
+      ]
+    },
+    {
+      "path": "Evidence/M8.4-Physical-Max-M7Menu-20261118032505/10-equipment-fullscreen.jpg",
+      "sha256": "78477eec413abe967a884f22c32cc7c8f9e32db76c10963fd4fe2f4155b7e99a",
+      "pixels": [
+        1920,
+        1080
+      ]
+    },
+    {
+      "path": "Evidence/M8.4-Physical-Max-M7Menu-20261118032505/11-league-fullscreen.jpg",
+      "sha256": "e1ee2b28849474c1cd1fb069d930f5731cdba442fbdfe15ec2a7b69b5d02a9c6",
+      "pixels": [
+        1920,
+        1080
+      ]
+    },
+    {
+      "path": "Evidence/M8.4-Physical-Max-M7Menu-20261118032505/12-league-scroll-attempt.jpg",
+      "sha256": "e1dbbd4abed1ee6cc6bf76f330080e9294c7f8679d11f2fbc34a4d31cfc8d552",
+      "pixels": [
+        1920,
+        1080
+      ]
+    },
+    {
+      "path": "Evidence/M8.4-Physical-Max-M7Menu-20261118032505/13-records-fullscreen.jpg",
+      "sha256": "493b7ca03e9d0a0c7f35706241abdc9b1cb5db6e8015bf2a2634e7a4812cfa0b",
+      "pixels": [
+        1920,
+        1080
+      ]
+    },
+    {
+      "path": "Evidence/M8.4-Physical-Max-M7Menu-20261118032505/14-records-scroll-focus.jpg",
+      "sha256": "a4d76235bad57c4ffa02ced6c62c9464e13cb9f1b48a889460f713cc20117ba8",
+      "pixels": [
+        1920,
+        1080
+      ]
+    },
+    {
+      "path": "Evidence/M8.4-Physical-Max-M7Menu-20261118032505/15-records-scroll-key.jpg",
+      "sha256": "0a9720f8abb72b2ac0b36ec2758cc8bb2720dd44f840613395677f3343d0768b",
+      "pixels": [
+        1920,
+        1080
+      ]
+    },
+    {
+      "path": "Evidence/M8.4-Physical-Max-M7Menu-20261118032505/16-return-from-records.jpg",
+      "sha256": "165484cd5cc1af7148b28c3ce04cef1905aa01238c59fec9a3e291750f8d09a3",
+      "pixels": [
+        1920,
+        1080
+      ]
+    },
+    {
+      "path": "Evidence/M8.4-Physical-Max-M7Menu-20261118032505/17-cheer-fullscreen.jpg",
+      "sha256": "38aa2f3ac81b2ff2fb79ba393203b0caeef66b154a9924098c88ba72a9a1d7e6",
+      "pixels": [
+        1920,
+        1080
+      ]
+    },
+    {
+      "path": "Evidence/M8.4-Physical-Max-M7Menu-20261118032505/18-main-pause.jpg",
+      "sha256": "47f6f0db08ed23d8c68d824e93636afd419bfb833adf1971c1b74aed0aae8869",
+      "pixels": [
+        1920,
+        1080
+      ]
+    },
+    {
+      "path": "Evidence/M8.4-Physical-Max-M7Menu-20261118032505/19-pause-settings.jpg",
+      "sha256": "0d698ff6b2e918e1c8d47eed83bfb0d6a9c059a3311b9d69dad203160aa9e449",
+      "pixels": [
+        1920,
+        1080
+      ]
+    }
+  ]
+}

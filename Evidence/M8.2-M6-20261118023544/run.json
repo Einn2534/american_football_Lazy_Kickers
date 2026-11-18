@@ -1,0 +1,226 @@
+{
+  "build": "M8.2",
+  "runTag": "M6-20261118023544",
+  "records": [
+    {
+      "name": "duplicate",
+      "build": "M8.2",
+      "profileTag": "M6-20261118023544",
+      "profile": "C:\\Users\\einn\\AppData\\LocalLow\\LazyKickersProject\\アメフト放置ゲーム\\Verification\\M6-20261118023544",
+      "pid": 17076,
+      "startedUtc": "2026-11-18T02:35:52.4600503Z",
+      "input": "automatic normal UI events; isolated boundary fixture",
+      "initialHashes": {
+        "fixture-origin.txt": "FB5A0E440B69474FC115B824F563034A75690F6C537902EFFE5CC58BADC756E9",
+        "fixture-valid-save.json": "04447EFD65040D14FDB0FA030D254253FA04166B803773C212C576153225FBFF",
+        "save.json": "F280FE61524B9B3DB665B1921C4D419CDDE4FDB5C333BD8CA95CF62A93AF3823",
+        "save.bak": "04447EFD65040D14FDB0FA030D254253FA04166B803773C212C576153225FBFF"
+      },
+      "log": "F:\\Unity\\american_football_Lazy_Kickers\\Evidence\\M8.2-M6-20261118023544\\duplicate\\player.log",
+      "finishedUtc": "2026-11-18T02:35:58.5226614Z",
+      "exitCode": 0,
+      "finalHashes": {
+        "save.bak": "F280FE61524B9B3DB665B1921C4D419CDDE4FDB5C333BD8CA95CF62A93AF3823",
+        "save.json": "3D11419BB0C14DF297511A2D8343E6422BAB642951A57A8EE1F75798E9146D08"
+      }
+    },
+    {
+      "name": "cap",
+      "build": "M8.2",
+      "profileTag": "M6-20261118023544",
+      "profile": "C:\\Users\\einn\\AppData\\LocalLow\\LazyKickersProject\\アメフト放置ゲーム\\Verification\\M6-20261118023544",
+      "pid": 23996,
+      "startedUtc": "2026-11-18T02:35:45.5858421Z",
+      "input": "automatic normal UI events; isolated boundary fixture",
+      "initialHashes": {
+        "fixture-origin.txt": "FB5A0E440B69474FC115B824F563034A75690F6C537902EFFE5CC58BADC756E9",
+        "fixture-valid-save.json": "04447EFD65040D14FDB0FA030D254253FA04166B803773C212C576153225FBFF",
+        "save.json": "04447EFD65040D14FDB0FA030D254253FA04166B803773C212C576153225FBFF",
+        "save.bak": "564E0C18FB50D55336F9902C9FB139BDD0B6B956F1CD583E7EF0922C3EA72B52"
+      },
+      "log": "F:\\Unity\\american_football_Lazy_Kickers\\Evidence\\M8.2-M6-20261118023544\\cap\\player.log",
+      "finishedUtc": "2026-11-18T02:36:09.6234940Z",
+      "exitCode": 0,
+      "finalHashes": {
+        "save.bak": "DA205790696F965033A6C518DA0612D67E8439CA1FF5E3CC66D4444CBA1AF7E0",
+        "save.json": "B41D7755E33A51EEEC58399B7B0CAE085BFE0C67E6A7E6B61ABF61198707BC02"
+      }
+    },
+    {
+      "name": "repeat",
+      "build": "M8.2",
+      "profileTag": "M6-20261118023544",
+      "profile": "C:\\Users\\einn\\AppData\\LocalLow\\LazyKickersProject\\アメフト放置ゲーム\\Verification\\M6-20261118023544",
+      "pid": 34568,
+      "startedUtc": "2026-11-18T02:36:09.6700989Z",
+      "input": "automatic normal UI events; isolated boundary fixture",
+      "initialHashes": {
+        "fixture-origin.txt": "FB5A0E440B69474FC115B824F563034A75690F6C537902EFFE5CC58BADC756E9",
+        "fixture-valid-save.json": "04447EFD65040D14FDB0FA030D254253FA04166B803773C212C576153225FBFF",
+        "save.json": "B41D7755E33A51EEEC58399B7B0CAE085BFE0C67E6A7E6B61ABF61198707BC02",
+        "save.bak": "DA205790696F965033A6C518DA0612D67E8439CA1FF5E3CC66D4444CBA1AF7E0"
+      },
+      "log": "F:\\Unity\\american_football_Lazy_Kickers\\Evidence\\M8.2-M6-20261118023544\\repeat\\player.log",
+      "finishedUtc": "2026-11-18T02:36:32.8323918Z",
+      "exitCode": 0,
+      "finalHashes": {
+        "save.bak": "A314B56DDA5622BD7F56F048221C17E880D926721CACA0C2D0DB870629DB78AA",
+        "save.json": "FABD8EEA88752F38E69A5C69B284BD840EE3B072224684B1DD5752B1CF862ACF"
+      }
+    },
+    {
+      "name": "retry",
+      "build": "M8.2",
+      "profileTag": "M6-20261118023632",
+      "profile": "C:\\Users\\einn\\AppData\\LocalLow\\LazyKickersProject\\アメフト放置ゲーム\\Verification\\M6-20261118023632",
+      "pid": 46088,
+      "startedUtc": "2026-11-18T02:36:33.5860816Z",
+      "input": "automatic normal UI events; isolated boundary fixture",
+      "initialHashes": {
+        "fixture-origin.txt": "894F33A61ECC5091EF09A3837BDBF530EA512E5D56D692248971A7056A212573",
+        "fixture-valid-save.json": "D57A85D73004DAA65EDC8951537DB9FA7AD152EBF665F7C4889A5D6A9B240274",
+        "save.json": "D57A85D73004DAA65EDC8951537DB9FA7AD152EBF665F7C4889A5D6A9B240274",
+        "save.bak": "2E879A651716A555EE2D9C4CDD23D749CD89CACEB7001596A7A4C8201B58111D"
+      },
+      "log": "F:\\Unity\\american_football_Lazy_Kickers\\Evidence\\M8.2-M6-20261118023544\\retry\\player.log",
+      "finishedUtc": "2026-11-18T02:37:00.7323337Z",
+      "exitCode": 0,
+      "finalHashes": {
+        "save.bak": "422F2373EA3DE6B9BAEF399B24FDE51DC8CEA72BC9FCBBBD2DCCACAA59DDA757",
+        "save.json": "EB059B89E692FAA01AF82EF4D0F3335DEC3E5E50683F07ABC141DCC80F3BB831"
+      }
+    },
+    {
+      "name": "rollback",
+      "build": "M8.2",
+      "profileTag": "M6-20261118023700",
+      "profile": "C:\\Users\\einn\\AppData\\LocalLow\\LazyKickersProject\\アメフト放置ゲーム\\Verification\\M6-20261118023700",
+      "pid": 18476,
+      "startedUtc": "2026-11-18T02:37:01.6120897Z",
+      "input": "automatic normal UI events; isolated boundary fixture",
+      "initialHashes": {
+        "fixture-origin.txt": "8A2280DC352C063B37C3E0BCA825B4A9757D56D1D5C55847F64D72A8647C509C",
+        "fixture-valid-save.json": "66B0DB90B48B10568D09439AA74C7F8B6F523874B50F993CF1861447FE0B1184",
+        "save.json": "66B0DB90B48B10568D09439AA74C7F8B6F523874B50F993CF1861447FE0B1184",
+        "save.bak": "1439ECA0D2A24C4FF9766C35665B76AB4B55FD546B49014220D8439DE7D60BDD"
+      },
+      "log": "F:\\Unity\\american_football_Lazy_Kickers\\Evidence\\M8.2-M6-20261118023544\\rollback\\player.log",
+      "finishedUtc": "2026-11-18T02:37:25.7650312Z",
+      "exitCode": 0,
+      "finalHashes": {
+        "save.bak": "53B8A7FFE5407F2D1D49358B46BCF7E0FC39F347E6CA05E9FC234C0B42863D40",
+        "save.json": "81689FC3BEBA0DFF2F5988DE4961EA068E45E39584171BA6D5D25D50347A9B2E"
+      }
+    },
+    {
+      "name": "corrupt",
+      "build": "M8.2",
+      "profileTag": "M6-20261118023725",
+      "profile": "C:\\Users\\einn\\AppData\\LocalLow\\LazyKickersProject\\アメフト放置ゲーム\\Verification\\M6-20261118023725",
+      "pid": 45992,
+      "startedUtc": "2026-11-18T02:37:26.5008751Z",
+      "input": "automatic normal UI events; isolated boundary fixture",
+      "initialHashes": {
+        "fixture-origin.txt": "715DA341F336DA6CFB9043E2102B753AF7ACCE686847B6E53CCA12F1FB8B13C9",
+        "fixture-valid-save.json": "5E5A45C05FCAB79E3DE37E3A94872CDA2CE2DF10D458C111149D93E12C8812AC",
+        "save.json": "EEC41D47A3B212CEB8912089132A9CDDB5541D574BD3337D4099E07230027C22",
+        "save.bak": "997603AB15537DCFEED8993EC3681146E1C6A3EE8B737AECE7839EC0018CD889"
+      },
+      "log": "F:\\Unity\\american_football_Lazy_Kickers\\Evidence\\M8.2-M6-20261118023544\\corrupt\\player.log",
+      "finishedUtc": "2026-11-18T02:37:50.6413777Z",
+      "exitCode": 0,
+      "finalHashes": {
+        "save.bak": "530BBB0CBAE9C5080E6ADF72BB3DCD279653F13797A6D033F63A95ABE38D5DA5",
+        "save.json": "40CB9776612BEAB580B8A5EE9813B6323121F09D200883F3FD8954D916E1C717"
+      }
+    },
+    {
+      "name": "future",
+      "build": "M8.2",
+      "profileTag": "M6-20261118023750",
+      "profile": "C:\\Users\\einn\\AppData\\LocalLow\\LazyKickersProject\\アメフト放置ゲーム\\Verification\\M6-20261118023750",
+      "pid": 47516,
+      "startedUtc": "2026-11-18T02:37:51.5499164Z",
+      "input": "automatic normal UI events; isolated boundary fixture",
+      "initialHashes": {
+        "fixture-origin.txt": "BF34E7C3E2440261365ACC29C4AFF3ED81AAAF681C062222C9CF857849CC3C36",
+        "fixture-valid-save.json": "AD83846DC62EB6BC229E857335E273AA3D4DD3F247F05D946F6B77673762F96F",
+        "save.json": "3BF3934D4EDF3909E0DF7A4C287939173B5057055226F5D707BB86E771529CBA",
+        "save.bak": "1394FBCAA9DF9B55762DBA8D3771FD023975B52A221DA5B493C1E4CD5FE6CF87"
+      },
+      "log": "F:\\Unity\\american_football_Lazy_Kickers\\Evidence\\M8.2-M6-20261118023544\\future\\player.log",
+      "finishedUtc": "2026-11-18T02:37:59.6217660Z",
+      "exitCode": 0,
+      "finalHashes": {
+        "save.bak": "1394FBCAA9DF9B55762DBA8D3771FD023975B52A221DA5B493C1E4CD5FE6CF87",
+        "save.json": "3BF3934D4EDF3909E0DF7A4C287939173B5057055226F5D707BB86E771529CBA"
+      }
+    },
+    {
+      "name": "both-corrupt",
+      "build": "M8.2",
+      "profileTag": "M6-20261118023759",
+      "profile": "C:\\Users\\einn\\AppData\\LocalLow\\LazyKickersProject\\アメフト放置ゲーム\\Verification\\M6-20261118023759",
+      "pid": 48832,
+      "startedUtc": "2026-11-18T02:38:00.3548590Z",
+      "input": "automatic normal UI events; isolated boundary fixture",
+      "initialHashes": {
+        "fixture-origin.txt": "CDFCEE616A618BDFFA76600498F69B87EDA0E3F19551C8694A6A3C72D8FDA764",
+        "fixture-valid-save.json": "7D236F9F2A5FA2A558AFB320BE3324003055F53A56580321938BEEE6B9009DA2",
+        "save.json": "EEC41D47A3B212CEB8912089132A9CDDB5541D574BD3337D4099E07230027C22",
+        "save.bak": "12AC613A07C09F33EC01CD2CCC7E0E6A89E8321BA12990025ABC8EE198A1BB60"
+      },
+      "log": "F:\\Unity\\american_football_Lazy_Kickers\\Evidence\\M8.2-M6-20261118023544\\both-corrupt\\player.log",
+      "finishedUtc": "2026-11-18T02:38:07.3981882Z",
+      "exitCode": 0,
+      "finalHashes": {
+        "save.bak": "12AC613A07C09F33EC01CD2CCC7E0E6A89E8321BA12990025ABC8EE198A1BB60",
+        "save.json": "EEC41D47A3B212CEB8912089132A9CDDB5541D574BD3337D4099E07230027C22"
+      }
+    },
+    {
+      "name": "reset-future",
+      "build": "M8.2",
+      "profileTag": "M6-20261118023807",
+      "profile": "C:\\Users\\einn\\AppData\\LocalLow\\LazyKickersProject\\アメフト放置ゲーム\\Verification\\M6-20261118023807",
+      "pid": 9192,
+      "startedUtc": "2026-11-18T02:38:08.1446511Z",
+      "input": "automatic normal UI events; isolated boundary fixture",
+      "initialHashes": {
+        "fixture-origin.txt": "BF34E7C3E2440261365ACC29C4AFF3ED81AAAF681C062222C9CF857849CC3C36",
+        "fixture-valid-save.json": "E6974E1191B70CC3F273B9B9A1A7D1524990028F028A91A7A0957993AD7AE5BD",
+        "save.json": "B86D8B0001F703EAAFBA087B587A291AC13981D3809E6A53A3DC6903503AC4B8",
+        "save.bak": "9934A548C4F3E4733C14D5DFC64B6243E0D6D16444BDB927662E97AD8922870F"
+      },
+      "log": "F:\\Unity\\american_football_Lazy_Kickers\\Evidence\\M8.2-M6-20261118023544\\reset-future\\player.log",
+      "finishedUtc": "2026-11-18T02:38:31.3221900Z",
+      "exitCode": 0,
+      "finalHashes": {
+        "save.bak": "E10D34790F0D9DD149292F7034D62D7BA81D9FE35B03649396AD6E7529BF1A13",
+        "save.json": "CBC00B4648F8EEC71E320BAA3B67E44CA628400D583B4E08A607468E77DE04F8"
+      }
+    },
+    {
+      "name": "wake-quit",
+      "build": "M8.2",
+      "profileTag": "M6-20261118023831",
+      "profile": "C:\\Users\\einn\\AppData\\LocalLow\\LazyKickersProject\\アメフト放置ゲーム\\Verification\\M6-20261118023831",
+      "pid": 49008,
+      "startedUtc": "2026-11-18T02:38:32.1619462Z",
+      "input": "automatic normal UI events; isolated boundary fixture",
+      "initialHashes": {
+        "fixture-origin.txt": "FB5A0E440B69474FC115B824F563034A75690F6C537902EFFE5CC58BADC756E9",
+        "fixture-valid-save.json": "3BDFBA634622B8DA1586231960DEA2553FA8120F5F7CFB4958A2BCE39B80D509",
+        "save.json": "3BDFBA634622B8DA1586231960DEA2553FA8120F5F7CFB4958A2BCE39B80D509",
+        "save.bak": "3145D984ABA40189E01134AB34AEC5A22959C5B926FF826FE36B24EA242C9930"
+      },
+      "log": "F:\\Unity\\american_football_Lazy_Kickers\\Evidence\\M8.2-M6-20261118023544\\wake-quit\\player.log",
+      "finishedUtc": "2026-11-18T02:38:58.3062228Z",
+      "exitCode": 0,
+      "finalHashes": {
+        "save.bak": "BE8F4E7465361051FEF48F374B0FD7C7893F9015C1462BBA69CC773E022C70CB",
+        "save.json": "6090BAA061B0929D5648A70F65B98E60C660F3BF42C92C365A362CDE4FEE0B5E"
+      }
+    }
+  ]
+}

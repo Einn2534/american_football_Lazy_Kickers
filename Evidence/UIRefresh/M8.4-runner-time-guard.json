@@ -1,0 +1,17 @@
+[
+  {
+    "name": "normal",
+    "result": "PASS",
+    "message": "Player launch is disabled until a time has been agreed with the user"
+  },
+  {
+    "name": "drawing",
+    "result": "PASS",
+    "message": "Player launch is disabled until a time has been agreed with the user"
+  },
+  {
+    "name": "physical",
+    "result": "PASS",
+    "message": "Player launch is disabled until a time has been agreed with the user"
+  }
+]

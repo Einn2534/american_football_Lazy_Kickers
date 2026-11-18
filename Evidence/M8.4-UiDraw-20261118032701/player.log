@@ -1,0 +1,119 @@
+Mono path[0] = 'F:/Unity/american_football_Lazy_Kickers/Builds/M8.4-1.0.0/FootballIdle-1.0.0_Data/Managed'
+Mono config path = 'F:/Unity/american_football_Lazy_Kickers/Builds/M8.4-1.0.0/MonoBleedingEdge/etc'
+CodeReloadManager initialized
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.6.9f1 (8c45277fb9c5)
+[EntityIdStore] init: VM path (explicit commit), pageSize=4096, blockCount=262144, entitiesPerBlock=1024, blocksPerSlotPage=0, slots reserved=4294967296 bytes
+[Subsystems] Discovering subsystems at path F:/Unity/american_football_Lazy_Kickers/Builds/M8.4-1.0.0/FootballIdle-1.0.0_Data/UnitySubsystems
+[D3D12 Device Filter] Vendor Name: NVIDIA
+[D3D12 Device Filter] Device Name: NVIDIA GeForce RTX 3080
+[D3D12 Device Filter] Driver Version: 32.0.16.1088
+[D3D12 Device Filter] Feature Level: 12.2
+[D3D12 Device Filter] Graphics Memory: 10051 MB
+[D3D12 Device Filter] Processor Count: 20
+[D3D12 Device Filter] Device Type: Discrete
+GfxDevice: creating device client; kGfxThreadingModeSplitJobs
+d3d12: failed to query info queue interface (0x80004002).
+Direct3D:
+    Version:         Direct3D 12 [level 12.2]
+    Renderer:        NVIDIA GeForce RTX 3080 (ID=0x2216)
+    Vendor:          NVIDIA
+    VRAM:            10051 MB
+    App VRAM Budget: 9283 MB
+    Driver:          32.0.16.1088
+Begin MonoManager ReloadAssembly
+- Finished resetting the current domain, in  0.007 seconds
+[Physics::Module] Selected backend (deferred post-plugins).
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+<RI> Input initialized.
+UnloadTime: 0.646300 ms
+PROFILE_PATH C:\Users\einn\AppData\LocalLow\LazyKickersProject\アメフト放置ゲーム\Verification\UiDraw-20261118032701
+BOOT_OK content=1.0.0 build=M8.4 editor=6000.6.9f1
+Unloading 6 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 0.576000 ms
+Unloading 4 unused Assets to reduce memory usage. Loaded Objects now: 299.
+Total: 0.671300 ms (FindLiveObjects: 0.025900 ms CreateObjectMapping: 0.003500 ms MarkObjects: 0.624300 ms  DeleteObjects: 0.005300 ms)
+
+BOOT_OK content=1.0.0 build=M8.4 editor=6000.6.9f1
+QA_INPUT source=automatic-ui-event action=Continue
+Unloading 5 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 2.715400 ms
+Unloading 17 unused Assets to reduce memory usage. Loaded Objects now: 343.
+Total: 21.038700 ms (FindLiveObjects: 0.031900 ms CreateObjectMapping: 0.005000 ms MarkObjects: 0.830300 ms  DeleteObjects: 20.150300 ms)
+
+BOOT_OK content=1.0.0 build=M8.4 editor=6000.6.9f1
+OFFLINE_PANEL origin=2026-11-18T03:15:04.3497008Z end=2026-11-18T03:27:04.9775699Z coins=0 committed=True
+GAME_SESSION build=M8.4 coins=8999998945950787 paidRB=79 supply=30
+QA_INITIAL_STATE mode=continue coins=8999998945950787 paidRB=79 supply=30 td=46030 runtimeStock=0
+QA_PERFORMANCE_INPUT automatic-ui-event CloseOffline
+SAVE_SUCCESS revision=3 session=paused coins=8999998945950787 paidRB=79 supply=30
+QA_PERFORMANCE_INPUT automatic-ui-event Resume
+SAVE_SUCCESS revision=4 session=running coins=8999998945950787 paidRB=79 supply=30
+QA_FIRST_BALL wall=0.299 sim=0.150
+QA_SCREENSHOT path=F:\Unity\american_football_Lazy_Kickers\Evidence\M8.4-UiDraw-20261118032701\screens\resumed-initial.png
+QA_PERFORMANCE_FOREGROUND_REQUEST handle=7739738 accepted=True
+QA_PERFORMANCE_WARMUP needs=60_continuous_foreground_seconds initial_focus_click_is_preparation
+GAME_FIRST_TD wall=3.832 sim=3.700 td=46031 coins=8999998945951867 roster=200
+FIRST_TD_FROM_UI_ACTION seconds=3.933 build=M8.4
+QA_SCREENSHOT path=F:\Unity\american_football_Lazy_Kickers\Evidence\M8.4-UiDraw-20261118032701\screens\first-td.png
+SAVE_SUCCESS revision=5 session=running coins=8999998946162467 paidRB=79 supply=30
+GAME_HEARTBEAT wall=60.014 sim=59.850 td=46428 coins=8999998946380627 roster=200
+SAVE_SUCCESS revision=6 session=running coins=8999998946380627 paidRB=79 supply=30
+QA_PERFORMANCE_BEGIN actualSeconds=3600 frameSeconds=600
+QA_PERFORMANCE_MEMORY wall=0.0166220999999922 private=857481216 objects=2345 ids=141 bits=16
+SAVE_SUCCESS revision=7 session=running coins=8999998946598787 paidRB=79 supply=30
+GAME_HEARTBEAT wall=120.012 sim=119.800 td=46836 coins=8999998946821267 roster=200
+SAVE_SUCCESS revision=8 session=running coins=8999998946824507 paidRB=79 supply=30
+QA_PERFORMANCE_MEMORY wall=60.0147073 private=833736704 objects=2345 ids=143 bits=13
+SAVE_SUCCESS revision=9 session=running coins=8999998947049147 paidRB=79 supply=30
+GAME_HEARTBEAT wall=180.010 sim=179.750 td=47254 coins=8999998947272707 roster=200
+SAVE_SUCCESS revision=10 session=running coins=8999998947275947 paidRB=79 supply=30
+QA_PERFORMANCE_MEMORY wall=120.0129687 private=834162688 objects=2345 ids=142 bits=15
+SAVE_SUCCESS revision=11 session=running coins=8999998947501667 paidRB=79 supply=30
+GAME_HEARTBEAT wall=240.008 sim=239.700 td=47672 coins=8999998947724147 roster=200
+SAVE_SUCCESS revision=12 session=running coins=8999998947728467 paidRB=79 supply=30
+QA_PERFORMANCE_MEMORY wall=180.010988 private=834318336 objects=2345 ids=142 bits=9
+SAVE_SUCCESS revision=13 session=running coins=8999998947945547 paidRB=79 supply=30
+GAME_HEARTBEAT wall=300.006 sim=299.650 td=48084 coins=8999998948169107 roster=200
+SAVE_SUCCESS revision=14 session=running coins=8999998948172347 paidRB=79 supply=30
+QA_PERFORMANCE_MEMORY wall=240.0091487 private=834379776 objects=2345 ids=141 bits=10
+SAVE_SUCCESS revision=15 session=running coins=8999998948401307 paidRB=79 supply=30
+GAME_HEARTBEAT wall=360.004 sim=359.550 td=48506 coins=8999998948624867 roster=200
+SAVE_SUCCESS revision=16 session=running coins=8999998948629187 paidRB=79 supply=30
+QA_PERFORMANCE_MEMORY wall=300.0071442 private=834658304 objects=2345 ids=142 bits=17
+SAVE_SUCCESS revision=17 session=running coins=8999998948846267 paidRB=79 supply=30
+GAME_HEARTBEAT wall=420.002 sim=419.500 td=48917 coins=8999998949068747 roster=200
+SAVE_SUCCESS revision=18 session=running coins=8999998949073067 paidRB=79 supply=30
+QA_PERFORMANCE_MEMORY wall=360.0055662 private=834560000 objects=2345 ids=142 bits=16
+SAVE_SUCCESS revision=19 session=running coins=8999998949307427 paidRB=79 supply=30
+GAME_HEARTBEAT wall=480.000 sim=479.450 td=49344 coins=8999998949529907 roster=200
+SAVE_SUCCESS revision=20 session=running coins=8999998949535307 paidRB=79 supply=30
+QA_PERFORMANCE_MEMORY wall=420.0033956 private=834433024 objects=2345 ids=141 bits=14
+SAVE_SUCCESS revision=21 session=running coins=8999998949769667 paidRB=79 supply=30
+GAME_HEARTBEAT wall=540.015 sim=539.450 td=49772 coins=8999998949992147 roster=200
+SAVE_SUCCESS revision=22 session=running coins=8999998949995387 paidRB=79 supply=30
+QA_PERFORMANCE_MEMORY wall=480.0017222 private=834461696 objects=2345 ids=142 bits=17
+SAVE_SUCCESS revision=23 session=running coins=8999998950218947 paidRB=79 supply=30
+GAME_HEARTBEAT wall=600.013 sim=599.400 td=50191 coins=8999998950444667 roster=200
+SAVE_SUCCESS revision=24 session=running coins=8999998950450067 paidRB=79 supply=30
+QA_PERFORMANCE_MEMORY wall=540.0162671 private=834490368 objects=2345 ids=141 bits=9
+SAVE_SUCCESS revision=25 session=running coins=8999998950671467 paidRB=79 supply=30
+GAME_HEARTBEAT wall=660.011 sim=659.350 td=50606 coins=8999998950892867 roster=200
+SAVE_SUCCESS revision=26 session=running coins=8999998950900427 paidRB=79 supply=30
+QA_PERFORMANCE_MEMORY wall=600.0143954 private=834883584 objects=2345 ids=141 bits=13
+QA_PERFORMANCE_TEN_MINUTES samples=36034 p95ms=16.9682999999736 foreground=36034 failures=0
+SAVE_SUCCESS revision=27 session=exited coins=8999998950918787 paidRB=79 supply=30
+GAME_EXIT wall=663.653 sim=662.900 td=50630 coins=8999998950918787 roster=200
+[Physics::Module] Cleanup current backend.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input Polling Thread exited.
+Input System module state changed to: Shutdown.
+CodeReloadManager destroyed

@@ -1,0 +1,26 @@
+{
+  "success": true,
+  "command": "command script eval",
+  "data": {
+    "command": "script eval",
+    "parameters": {
+      "file": "F:\\Unity\\american_football_Lazy_Kickers\\Temp\\M8.4-physical-fixtures.cs"
+    },
+    "result": {
+      "build": "M8.4",
+      "source": "Evidence/M8.2-UiNormal-20261118023317/screens/league-3-save.json",
+      "fixtures": [
+        "M7Menu-20261118025634: fresh zero state, pause and 720 UI150 only",
+        "M7Menu-20261118025635: copy earned L3, pause, 720 UI150, mute and make tutorial 7/8 visible",
+        "M7Menu-20261118025636: copy maximum from M7Menu-20261118025633, pause, 720 UI150 and mute"
+      ]
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "F:\\Unity\\american_football_Lazy_Kickers"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

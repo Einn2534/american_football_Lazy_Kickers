@@ -1,0 +1,10 @@
+{
+  "build": "M8.4",
+  "seconds": 600.5478156,
+  "categoryCounters": false,
+  "onlineSeconds": 600.04999999994789,
+  "samples": 36034,
+  "foregroundSamples": 36034,
+  "p95Milliseconds": 16.968299999973624,
+  "failures": 0
+}

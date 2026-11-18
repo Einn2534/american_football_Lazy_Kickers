@@ -1,0 +1,10 @@
+{
+  "build": "M7.20",
+  "seconds": 600.5308458,
+  "categoryCounters": false,
+  "onlineSeconds": 600.04999999994789,
+  "samples": 36033,
+  "foregroundSamples": 36033,
+  "p95Milliseconds": 16.972499999951651,
+  "failures": 0
+}

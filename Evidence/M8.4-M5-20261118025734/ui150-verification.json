@@ -1,0 +1,25 @@
+{
+  "build": "M8.4",
+  "verdict": "合格",
+  "screens": [
+    "confirm-0.png",
+    "confirm-1.png",
+    "confirm-2.png",
+    "ending-0.png",
+    "ending-1.png",
+    "ending-2.png",
+    "ending-3.png",
+    "first-td.png",
+    "multiplier-1.png",
+    "multiplier-2.png",
+    "multiplier-3.png",
+    "prestige-1.png",
+    "prestige-2.png",
+    "prestige-3.png",
+    "result-0.png",
+    "result-1.png",
+    "result-2.png",
+    "result-3.png"
+  ],
+  "limits": "Explicit short-league boundary, not normal-value first-clear or performance evidence. Initial Back focus and actual geometry/text verified. Full-fade artwork quality is separately inspected visually."
+}

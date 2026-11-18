@@ -1,0 +1,13 @@
+{
+  "build": "M8.4",
+  "pid": 49104,
+  "categoryCounters": false,
+  "cpu": "12th Gen Intel(R) Core(TM) i7-12700F",
+  "gpu": "NVIDIA GeForce RTX 3080",
+  "ramMB": 32604,
+  "os": "Windows 11  (10.0.26200)",
+  "quality": "Ultra",
+  "vSync": 1,
+  "frameLimit": 60,
+  "memoryCounter": "Win32 GetProcessMemoryInfo / PROCESS_MEMORY_COUNTERS_EX"
+}

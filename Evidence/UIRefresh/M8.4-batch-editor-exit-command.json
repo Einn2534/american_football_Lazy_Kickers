@@ -1,0 +1,12 @@
+{
+  "success": false,
+  "command": "unity command script eval",
+  "data": null,
+  "errors": [
+    {
+      "code": "COMMAND_FAILED",
+      "message": "Failed to execute command 'script eval': Invalid response format from Pipeline server"
+    }
+  ],
+  "warnings": []
+}

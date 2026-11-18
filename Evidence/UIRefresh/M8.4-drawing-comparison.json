@@ -1,0 +1,41 @@
+{
+  "build": "M8.4",
+  "workload": "Real Player foreground, 1920\u00d71080 UI100, 200 offense and 30 defense, all Lv30",
+  "speedThresholdMs": 20,
+  "bothWithinThreshold": true,
+  "p95DeltaMs": -0.00420000000000087,
+  "before": {
+    "path": "Evidence/M7.20-UiDraw-20261118031537",
+    "frameCount": 36033,
+    "p95Ms": 16.9725,
+    "wallSeconds": 600.5308458,
+    "onlineSeconds": 600.0499999999479,
+    "workloadSamples": 11,
+    "framesSha256": "3a9995a4ccfd0048307c16f7bcff9440013012114d807ac6bda6fc391ab41c73",
+    "initialSaveSha256": "8795d08890fedd0ff04c7a9d34a7a5521eb7b832766eeb5930370ce1e26339f8",
+    "finalSaveSha256": "342bfaddb4287a0e4ab7d21e6675a2eb926e968e5c80c1b1efdb898416d46cc8"
+  },
+  "after": {
+    "path": "Evidence/M8.4-UiDraw-20261118032701",
+    "frameCount": 36034,
+    "p95Ms": 16.9683,
+    "wallSeconds": 600.5478156,
+    "onlineSeconds": 600.0499999999479,
+    "workloadSamples": 11,
+    "framesSha256": "d47fd76188b8adac2f08d1cb515a0db64bd2f8742c5b29633cdafed7b503960a",
+    "initialSaveSha256": "8795d08890fedd0ff04c7a9d34a7a5521eb7b832766eeb5930370ce1e26339f8",
+    "finalSaveSha256": "ac697b3c4f06b46c72d9eb6f8058ea8b16abf9bdb0a3dd8a8dc1fdbfd4c6b6b8"
+  },
+  "environment": {
+    "categoryCounters": false,
+    "cpu": "12th Gen Intel(R) Core(TM) i7-12700F",
+    "gpu": "NVIDIA GeForce RTX 3080",
+    "ramMB": 32604,
+    "os": "Windows 11  (10.0.26200)",
+    "quality": "Ultra",
+    "vSync": 1,
+    "frameLimit": 60,
+    "memoryCounter": "Win32 GetProcessMemoryInfo / PROCESS_MEMORY_COUNTERS_EX"
+  },
+  "scope": "10-minute frame comparison on this PC. No one-hour memory or separate-machine acceptance claim."
+}

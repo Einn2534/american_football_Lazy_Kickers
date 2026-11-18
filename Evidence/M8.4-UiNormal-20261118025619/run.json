@@ -1,0 +1,11 @@
+{
+  "build": "M8.4",
+  "policy": "balanced",
+  "exeSha256": "64C123D06925C94979ACC4C1A2500D8448B78FCE47C290600BA8217C9785E9A7",
+  "profileTag": "UiNormal-20261118025619",
+  "profile": "C:\\Users\\einn\\AppData\\LocalLow\\LazyKickersProject\\アメフト放置ゲーム\\Verification\\UiNormal-20261118025619",
+  "elapsedSeconds": 1149.1774418,
+  "exitCode": 0,
+  "input": "Normal gameplay clock and master, automated ordinary Button actions; native close request after first successful receiver TD and defense block",
+  "saveSha256": "AE2BD9275DE4E8DD1D441860FD534626004E762296FD344974CE3C9D9F7D077C"
+}

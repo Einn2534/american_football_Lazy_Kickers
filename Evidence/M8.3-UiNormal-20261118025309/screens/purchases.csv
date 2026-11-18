@@ -1,0 +1,4 @@
+seconds,kind,index,count,cost,coins,income,totalSpent
+60.200,Upgrade,4,1,30,20,50,30
+90.150,Upgrade,4,1,40,10,80,70
+120.200,Hire,0,1,30,10,110,100

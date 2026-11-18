@@ -1,0 +1,9 @@
+{
+  "build": "M7.20",
+  "exeSha256": "64C123D06925C94979ACC4C1A2500D8448B78FCE47C290600BA8217C9785E9A7",
+  "profileTag": "UiDraw-20261118031537",
+  "fixtureTag": "M7Menu-20261118031450",
+  "fixtureSha256": "8795D08890FEDD0FF04C7A9D34A7A5521EB7B832766EEB5930370CE1E26339F8",
+  "exitCode": 0,
+  "scope": "Same isolated max-roster L8 fixture, real 60 s warmup and 600 s foreground sample; normal host close after the sample; one-hour acceptance not measured"
+}

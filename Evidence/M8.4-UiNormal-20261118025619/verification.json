@@ -1,0 +1,32 @@
+{
+  "build": "M8.4",
+  "result": "PASS",
+  "firstTdSeconds": 10.811,
+  "actualOnlineSeconds": 1142.4499999995087,
+  "moves": [
+    2,
+    3
+  ],
+  "purchases": 92,
+  "spent": 25433,
+  "paid": [
+    23,
+    14,
+    1,
+    12
+  ],
+  "upgrades": [
+    7,
+    6,
+    4,
+    5,
+    13,
+    7
+  ],
+  "blocks": 774,
+  "passAttempts": 3,
+  "catches": 3,
+  "receiverTd": 1,
+  "finalCoins": 171,
+  "scope": "Normal-value, real-time Player from a new isolated profile, normal gameplay UI events and native window close. No earned first-clear, physical input or frame-rate claim."
+}

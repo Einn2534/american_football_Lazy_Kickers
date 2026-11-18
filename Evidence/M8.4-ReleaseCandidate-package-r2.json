@@ -1,0 +1,14 @@
+{
+  "recordedUtc": "2026-11-18T03:46:34.848715+00:00",
+  "archive": "Artifacts/FootballIdle-1.0.0-M8.4-ReleaseCandidate-r2.zip",
+  "bytes": 52521907,
+  "sha256": "247eaf67aca77a369e021b30d4588992b34c0831f9a5116817c956ae5441b470",
+  "files": 217,
+  "sourceRef": "3d4ef34168253742e9cc8ae3336b77839053c7f2",
+  "build": "M8.4",
+  "qaHarness": false,
+  "packageRevision": 2,
+  "zipCrcAndAllPayloadHashes": "PASS",
+  "status": "配布候補・受入未完了",
+  "limits": "Build and package only; Player was not started. Final acceptance/performance/separate Windows remain unproven."
+}

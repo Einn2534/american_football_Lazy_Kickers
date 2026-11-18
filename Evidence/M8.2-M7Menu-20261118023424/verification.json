@@ -1,0 +1,171 @@
+{
+  "build": "M8.2",
+  "fixture": true,
+  "spent": 54049213,
+  "finalCoins": 8999998946040427,
+  "sizes": [
+    {
+      "screen": "equipment-150",
+      "width": 1280,
+      "height": 720,
+      "uiScale": 150,
+      "png": [
+        1280,
+        720
+      ]
+    },
+    {
+      "screen": "final-pause",
+      "width": 1280,
+      "height": 720,
+      "uiScale": 150,
+      "png": [
+        1280,
+        720
+      ]
+    },
+    {
+      "screen": "help-150",
+      "width": 1280,
+      "height": 720,
+      "uiScale": 150,
+      "png": [
+        1280,
+        720
+      ]
+    },
+    {
+      "screen": "league-150",
+      "width": 1280,
+      "height": 720,
+      "uiScale": 150,
+      "png": [
+        1280,
+        720
+      ]
+    },
+    {
+      "screen": "maximum-playing",
+      "width": 1920,
+      "height": 1080,
+      "uiScale": 100,
+      "png": [
+        1920,
+        1080
+      ]
+    },
+    {
+      "screen": "pause",
+      "width": 1920,
+      "height": 1080,
+      "uiScale": 100,
+      "png": [
+        1920,
+        1080
+      ]
+    },
+    {
+      "screen": "records-150",
+      "width": 1280,
+      "height": 720,
+      "uiScale": 150,
+      "png": [
+        1280,
+        720
+      ]
+    },
+    {
+      "screen": "role0-focus-150",
+      "width": 1280,
+      "height": 720,
+      "uiScale": 150,
+      "png": [
+        1280,
+        720
+      ]
+    },
+    {
+      "screen": "role1-focus-150",
+      "width": 1280,
+      "height": 720,
+      "uiScale": 150,
+      "png": [
+        1280,
+        720
+      ]
+    },
+    {
+      "screen": "role2-focus-150",
+      "width": 1280,
+      "height": 720,
+      "uiScale": 150,
+      "png": [
+        1280,
+        720
+      ]
+    },
+    {
+      "screen": "role3-focus-150",
+      "width": 1280,
+      "height": 720,
+      "uiScale": 150,
+      "png": [
+        1280,
+        720
+      ]
+    },
+    {
+      "screen": "settings-150",
+      "width": 1280,
+      "height": 720,
+      "uiScale": 150,
+      "png": [
+        1280,
+        720
+      ]
+    },
+    {
+      "screen": "settings-muted-reduced",
+      "width": 1280,
+      "height": 720,
+      "uiScale": 150,
+      "png": [
+        1280,
+        720
+      ]
+    },
+    {
+      "screen": "team-150",
+      "width": 1280,
+      "height": 720,
+      "uiScale": 150,
+      "png": [
+        1280,
+        720
+      ]
+    },
+    {
+      "screen": "title-credits",
+      "width": 1280,
+      "height": 720,
+      "uiScale": 100,
+      "png": [
+        1280,
+        720
+      ]
+    },
+    {
+      "screen": "title-settings",
+      "width": 1280,
+      "height": 720,
+      "uiScale": 100,
+      "png": [
+        1280,
+        720
+      ]
+    }
+  ],
+  "failures": [],
+  "limits": "Synthetic maximum roster/near-cap money UI boundary; not earned progression or performance evidence. No claim about cause of externally observed window size changes.",
+  "pass": true
+}

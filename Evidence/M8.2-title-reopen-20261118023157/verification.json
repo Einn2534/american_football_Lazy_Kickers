@@ -1,0 +1,29 @@
+{
+  "build": "M8.2",
+  "sourceRun": "M7Menu-20261118023048",
+  "profileTag": "M7Menu-20261118023048",
+  "profile": "C:\\Users\\einn\\AppData\\LocalLow\\LazyKickersProject\\アメフト放置ゲーム\\Verification\\M7Menu-20261118023048",
+  "pid": 41048,
+  "exitCode": 0,
+  "finishedUtc": "2026-11-18T02:32:03.9322342Z",
+  "input": "normal UI events; separate native process; actual elapsed UTC; no clock fixture",
+  "beforeSha256": "6773E6258B910531B566329C3CFD61AE1D475127E721A6415DA58C59F5862956",
+  "afterSha256": "6773E6258B910531B566329C3CFD61AE1D475127E721A6415DA58C59F5862956",
+  "preferences": {
+    "masterVolume": 0.25,
+    "musicVolume": 0.699999988079071,
+    "effectsVolume": 0.800000011920929,
+    "fullscreen": false,
+    "reducedEffects": false,
+    "shake": true,
+    "numbers": true,
+    "width": 1280,
+    "height": 720,
+    "uiScale": 100
+  },
+  "screen": {
+    "width": 1280,
+    "height": 720
+  },
+  "pass": true
+}

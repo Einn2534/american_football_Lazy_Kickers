@@ -1,0 +1,86 @@
+{
+  "width": 1280,
+  "height": 720,
+  "uiScale": 150,
+  "selected": "TitleSettings",
+  "text": [
+    {
+      "name": "Label",
+      "text": "1.0.0 / M8.2",
+      "pixels": 27.0,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "アメフト放置ゲーム",
+      "pixels": 60.0,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "運ぶ ・ 道を開ける ・ 投げる ・ 受け取る",
+      "pixels": 28.0,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "選手を集め、タッチダウンを重ねよう。",
+      "pixels": 30.0,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "1.0.0 / M8.2",
+      "pixels": 27.0,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "バックアップから復旧: 2026-11-17T16:37:25.8448033Z",
+      "pixels": 27.0,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "はじめから",
+      "pixels": 30.0,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "つづきから",
+      "pixels": 30.0,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "保存の再試行",
+      "pixels": 30.0,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "保存場所を開く",
+      "pixels": 30.0,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "終了",
+      "pixels": 30.0,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "設定",
+      "pixels": 30.0,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "クレジット",
+      "pixels": 30.0,
+      "overflow": false
+    }
+  ]
+}

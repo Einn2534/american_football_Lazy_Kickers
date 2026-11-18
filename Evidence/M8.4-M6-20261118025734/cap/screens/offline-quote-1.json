@@ -1,0 +1,13 @@
+{
+    "originUtc": "2026-11-17T16:57:34.8205463Z",
+    "endUtc": "2026-11-18T02:57:42.2482492Z",
+    "eligibleSeconds": "28800",
+    "rate": "4",
+    "coins": 57600,
+    "beforeCoins": 1095,
+    "claimSequence": 1,
+    "baseCoinsNumerator": 240,
+    "baseRateDenominatorTicks": 1200,
+    "paused": false,
+    "clockReversed": false
+}

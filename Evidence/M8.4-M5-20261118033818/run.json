@@ -1,0 +1,15 @@
+{
+  "build": "M8.4",
+  "profileTag": "M5-20261118033818",
+  "pid": 30208,
+  "windowStyle": "Normal",
+  "startedUtc": "2026-11-18T03:38:18.9976577Z",
+  "input": "automatic normal UI events",
+  "seed": 1,
+  "fixture": "all league goals 1 TD / 1 coin; defense counts 0; production master unchanged; boundary progression only",
+  "log": "F:\\Unity\\american_football_Lazy_Kickers\\Evidence\\M8.4-M5-20261118033818\\player.log",
+  "finishedUtc": "2026-11-18T03:43:52.7650231Z",
+  "exitCode": 0,
+  "profile": "C:\\Users\\einn\\AppData\\LocalLow\\LazyKickersProject\\アメフト放置ゲーム\\Verification\\M5-20261118033818",
+  "saveSha256": "1692438B8CEBAA7256B5790B9D5706984087D3778378B1E7B2CF5641FA613B4F"
+}

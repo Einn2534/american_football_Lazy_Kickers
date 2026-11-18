@@ -1,0 +1,231 @@
+{
+  "build": "M8.2",
+  "width": 1280,
+  "height": 720,
+  "uiScale": 150,
+  "selected": "CloseOffline",
+  "text": [
+    {
+      "name": "Label",
+      "text": "1.0.0 / M8.2",
+      "pixels": 27.0,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "L1 練習場　1.0K コイン",
+      "pixels": 40.0,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "記録・金額詳細",
+      "pixels": 22.9,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "0.00 コイン/秒　0 TD/分\n4人　在庫0/50　更新0/3",
+      "pixels": 23.6,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "TD 120 / 30　累計収益 1.2K / 400 コイン",
+      "pixels": 24.85,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "保存済み 11:37:08 · 30秒ごとに自動保存",
+      "pixels": 27.0,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "RB 運ぶ 4/80人\n能力 Lv0/30",
+      "pixels": 28.0,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "説明",
+      "pixels": 30.0,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "増員 1件\n合計 46コイン",
+      "pixels": 30.35,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "強化 1件\n合計 100コイン",
+      "pixels": 30.35,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "OL 道を開ける 0/40人\n能力 Lv0/30\nL2入場で解放",
+      "pixels": 28.0,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "説明",
+      "pixels": 30.0,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "未解放\nL2に入ると解放",
+      "pixels": 30.35,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "未解放\nL2に入ると解放",
+      "pixels": 30.35,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "QB 投げる 0/20人\n能力 Lv0/30\nL3入場で解放",
+      "pixels": 28.0,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "説明",
+      "pixels": 30.0,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "未解放\nL3に入ると解放",
+      "pixels": 30.35,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "未解放\nL3に入ると解放",
+      "pixels": 30.35,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "WR 受け取る 0/60人\n能力 Lv0/30\nL3入場で解放",
+      "pixels": 28.0,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "説明",
+      "pixels": 30.0,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "未解放\nL3に入ると解放",
+      "pixels": 30.35,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "未解放\nL3に入ると解放",
+      "pixels": 30.35,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "チーム",
+      "pixels": 26.5,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "設備",
+      "pixels": 26.5,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "リーグ",
+      "pixels": 26.5,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "1",
+      "pixels": 26.5,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "10",
+      "pixels": 26.5,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "MAX",
+      "pixels": 26.5,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "メニュー",
+      "pixels": 26.5,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "応援 [Space] 3秒間 +25%",
+      "pixels": 21.9,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "案内 3/8\n供給か報酬を強化しましょう。\n球待ちと1回の収入を改善できます。",
+      "pixels": 25.7,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "全スキップ",
+      "pixels": 29.9,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "案内を閉じる",
+      "pixels": 29.9,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "不在精算を保存しました\n経過 0.0秒 / 対象 0.0秒\n停止・時計逆行のため上限判定対象外 / 効率50%\n基準 4.000コイン/秒 / 今回 0コイン\n時計が戻ったため今回は0コイン。収益を再計測します。\n加算済みです。閉じる操作では入金しません。",
+      "pixels": 34.0,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "閉じる",
+      "pixels": 30.0,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "保存を再試行",
+      "pixels": 30.0,
+      "overflow": false
+    },
+    {
+      "name": "Label",
+      "text": "保存場所を開く",
+      "pixels": 30.0,
+      "overflow": false
+    }
+  ]
+}

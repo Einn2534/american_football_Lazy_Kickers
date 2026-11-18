@@ -1,0 +1,9 @@
+{
+  "build": "M8.4",
+  "case": "Purchase",
+  "profileTag": "M7Menu-20261118025635",
+  "exeSha256": "64C123D06925C94979ACC4C1A2500D8448B78FCE47C290600BA8217C9785E9A7",
+  "exitCode": 0,
+  "timeBoundReached": false,
+  "input": "Native game window; only the isolated profile flag; actions performed and screen captured with Windows input"
+}

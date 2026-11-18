@@ -1,0 +1,12 @@
+{
+    "masterVolume": 0.800000011920929,
+    "musicVolume": 0.699999988079071,
+    "effectsVolume": 0.800000011920929,
+    "fullscreen": false,
+    "reducedEffects": false,
+    "shake": true,
+    "numbers": true,
+    "width": 1280,
+    "height": 720,
+    "uiScale": 150
+}

@@ -9,9 +9,15 @@ from pathlib import Path
 
 p=argparse.ArgumentParser();p.add_argument('directory',type=Path);a=p.parse_args();d=a.directory
 read=lambda f:json.loads(f.read_text(encoding='utf-8-sig'))
-run=read(d/'run.json');provenance=read(d.parent/(run['build']+'-provenance.json'))
-ref=re.fullmatch(r'Git commit ([0-9a-f]{40}) \(normalized blobs\)',provenance['sourceBasis'])[1]
-master=json.loads(subprocess.check_output(['git','show',ref+':Assets/Resources/Data/game-config.json']))
+run=read(d/'run.json')
+if re.fullmatch(r'M8\.[234]',run['build']):
+    from verify_build_origin import ROOT, verify
+    verify(ROOT/'Builds'/(run['build']+'-1.0.0'),run['build'],qa=True)
+    master=read(ROOT/'Assets/Resources/Data/game-config.json')
+else:
+    provenance=read(d.parent/(run['build']+'-provenance.json'))
+    ref=re.fullmatch(r'Git commit ([0-9a-f]{40}) \(normalized blobs\)',provenance['sourceBasis'])[1]
+    master=json.loads(subprocess.check_output(['git','show',ref+':Assets/Resources/Data/game-config.json']))
 assert run['build']==master['buildNumber'] and run['maximumUiFixture'] and run['exitCode']==0
 assert hashlib.sha256((d/'save.json').read_bytes()).hexdigest().upper()==run['saveSha256']
 fixture=read(d.parent/(run['profileTag']+'-max-ui-fixture.json'))

@@ -1,0 +1,118 @@
+{
+  "build": "M8.4",
+  "decision": "UI and art refresh verified on the agreed test PC",
+  "sourceRef": "3d4ef34168253742e9cc8ae3336b77839053c7f2",
+  "evidenceReport": "Evidence/UIRefresh/M8.4-player-verification.md",
+  "independentReview": "Evidence/UIRefresh/M8.4-independent-player-review.md",
+  "sourceFilesPerBuild": 340,
+  "artifactFilesPerBuild": 178,
+  "protectedFilesIdentical": 104,
+  "editorTests": 30,
+  "postBuildConsole": {
+    "errors": 0,
+    "warnings": 0
+  },
+  "comparisonGroups": 17,
+  "supplementaryEditorImages": 78,
+  "normal": {
+    "build": "M8.4",
+    "result": "PASS",
+    "firstTdSeconds": 10.811,
+    "actualOnlineSeconds": 1142.4499999995087,
+    "moves": [
+      2,
+      3
+    ],
+    "purchases": 92,
+    "spent": 25433,
+    "paid": [
+      23,
+      14,
+      1,
+      12
+    ],
+    "upgrades": [
+      7,
+      6,
+      4,
+      5,
+      13,
+      7
+    ],
+    "blocks": 774,
+    "passAttempts": 3,
+    "catches": 3,
+    "receiverTd": 1,
+    "finalCoins": 171,
+    "scope": "Normal-value, real-time Player from a new isolated profile, normal gameplay UI events and native window close. No earned first-clear, physical input or frame-rate claim."
+  },
+  "performance": {
+    "build": "M8.4",
+    "workload": "Real Player foreground, 1920×1080 UI100, 200 offense and 30 defense, all Lv30",
+    "speedThresholdMs": 20,
+    "bothWithinThreshold": true,
+    "p95DeltaMs": -0.00420000000000087,
+    "before": {
+      "path": "Evidence/M7.20-UiDraw-20261118031537",
+      "frameCount": 36033,
+      "p95Ms": 16.9725,
+      "wallSeconds": 600.5308458,
+      "onlineSeconds": 600.0499999999479,
+      "workloadSamples": 11,
+      "framesSha256": "3a9995a4ccfd0048307c16f7bcff9440013012114d807ac6bda6fc391ab41c73",
+      "initialSaveSha256": "8795d08890fedd0ff04c7a9d34a7a5521eb7b832766eeb5930370ce1e26339f8",
+      "finalSaveSha256": "342bfaddb4287a0e4ab7d21e6675a2eb926e968e5c80c1b1efdb898416d46cc8"
+    },
+    "after": {
+      "path": "Evidence/M8.4-UiDraw-20261118032701",
+      "frameCount": 36034,
+      "p95Ms": 16.9683,
+      "wallSeconds": 600.5478156,
+      "onlineSeconds": 600.0499999999479,
+      "workloadSamples": 11,
+      "framesSha256": "d47fd76188b8adac2f08d1cb515a0db64bd2f8742c5b29633cdafed7b503960a",
+      "initialSaveSha256": "8795d08890fedd0ff04c7a9d34a7a5521eb7b832766eeb5930370ce1e26339f8",
+      "finalSaveSha256": "ac697b3c4f06b46c72d9eb6f8058ea8b16abf9bdb0a3dd8a8dc1fdbfd4c6b6b8"
+    },
+    "environment": {
+      "categoryCounters": false,
+      "cpu": "12th Gen Intel(R) Core(TM) i7-12700F",
+      "gpu": "NVIDIA GeForce RTX 3080",
+      "ramMB": 32604,
+      "os": "Windows 11  (10.0.26200)",
+      "quality": "Ultra",
+      "vSync": 1,
+      "frameLimit": 60,
+      "memoryCounter": "Win32 GetProcessMemoryInfo / PROCESS_MEMORY_COUNTERS_EX"
+    },
+    "scope": "10-minute frame comparison on this PC. No one-hour memory or separate-machine acceptance claim."
+  },
+  "archive": {
+    "recordedUtc": "2026-11-18T03:46:34.848715+00:00",
+    "archive": "Artifacts/FootballIdle-1.0.0-M8.4-ReleaseCandidate-r2.zip",
+    "bytes": 52521907,
+    "sha256": "247eaf67aca77a369e021b30d4588992b34c0831f9a5116817c956ae5441b470",
+    "files": 217,
+    "sourceRef": "3d4ef34168253742e9cc8ae3336b77839053c7f2",
+    "build": "M8.4",
+    "qaHarness": false,
+    "packageRevision": 2,
+    "zipCrcAndAllPayloadHashes": "PASS",
+    "status": "配布候補・受入未完了",
+    "limits": "Build and package only; Player was not started. Final acceptance/performance/separate Windows remain unproven."
+  },
+  "packageRevisionChanged": [
+    "M8.4-ReleaseCandidate-1.0.0/Documentation/ui-refresh-comparison.md",
+    "M8.4-ReleaseCandidate-1.0.0/Documentation/操作と保存.md",
+    "M8.4-ReleaseCandidate-1.0.0/Documentation/配布候補の状態.md",
+    "M8.4-ReleaseCandidate-1.0.0/file-manifest.json",
+    "M8.4-ReleaseCandidate-1.0.0/最初にお読みください.md"
+  ],
+  "limits": [
+    "Real Player checks used an isolated QA build from the same product inputs. Package is the non-QA sibling.",
+    "1920×1080 physical UI was checked fullscreen on a same-size display. Standard window bounds extend below it.",
+    "At 720p/150% wheel and keyboard reachability are observed; scrollbar drag was unconfirmed.",
+    "720p drawing comparison was visual; 1080p frame samples were measured.",
+    "Old long-duration progression, memory, OS sleep, other Windows and full acceptance remain as previously recorded."
+  ]
+}
