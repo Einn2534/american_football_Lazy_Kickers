@@ -1,0 +1,38 @@
+{
+  "success": true,
+  "command": "command console",
+  "data": {
+    "command": "console",
+    "parameters": {},
+    "result": {
+      "entries": [],
+      "cursor": 51,
+      "session": "ac73cc9ae23844ae8fba6f267ee82066",
+      "returned": 0,
+      "dropped": false,
+      "reset": false,
+      "counts": {
+        "error": 1,
+        "warn": 0,
+        "log": 50
+      },
+      "groundTruth": {
+        "sampledUtc": "2026-12-04T15:36:46.5619342Z",
+        "ageMs": 200,
+        "compilationFailed": false,
+        "compiling": false,
+        "consoleErrors": 1,
+        "consoleWarnings": 0,
+        "consoleLogs": 48,
+        "seeded": true
+      }
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "F:\\Unity\\american_football_Lazy_Kickers"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

@@ -1,0 +1,815 @@
+{
+  "durationLastFrame": 44.6106,
+  "frames": 1467,
+  "analysisSize": [
+    540,
+    960
+  ],
+  "screenRegionsOriginalPixels": {
+    "hire body": [
+      43,
+      1505,
+      1028,
+      1657
+    ],
+    "hire caption": [
+      90,
+      1510,
+      554,
+      1647
+    ],
+    "hire price": [
+      590,
+      1514,
+      992,
+      1642
+    ],
+    "team": [
+      40,
+      1700,
+      355,
+      1832
+    ],
+    "cheer": [
+      380,
+      1700,
+      705,
+      1832
+    ],
+    "menu": [
+      728,
+      1700,
+      1038,
+      1832
+    ],
+    "hire flat": [
+      490,
+      1510,
+      544,
+      1526
+    ],
+    "team flat": [
+      59,
+      1711,
+      90,
+      1726
+    ],
+    "cheer flat": [
+      390,
+      1710,
+      420,
+      1727
+    ],
+    "menu flat": [
+      743,
+      1710,
+      774,
+      1727
+    ],
+    "team tab": [
+      36,
+      850,
+      273,
+      968
+    ],
+    "equipment tab": [
+      290,
+      850,
+      516,
+      968
+    ],
+    "league tab": [
+      543,
+      850,
+      772,
+      968
+    ],
+    "close sheet": [
+      830,
+      851,
+      1029,
+      950
+    ],
+    "amount 1": [
+      410,
+      993,
+      600,
+      1080
+    ],
+    "amount 10": [
+      618,
+      993,
+      806,
+      1080
+    ],
+    "amount MAX": [
+      822,
+      993,
+      1014,
+      1080
+    ],
+    "RB hire": [
+      509,
+      1216,
+      751,
+      1358
+    ],
+    "RB training": [
+      769,
+      1216,
+      1010,
+      1358
+    ],
+    "RB hire flat": [
+      520,
+      1228,
+      540,
+      1246
+    ],
+    "OL locked": [
+      502,
+      1408,
+      1015,
+      1555
+    ],
+    "pause resume": [
+      76,
+      359,
+      503,
+      538
+    ]
+  },
+  "windows": {
+    "initial pause": {
+      "seconds": [
+        0.6,
+        2.3
+      ],
+      "frames": 45,
+      "buttons": {
+        "pause resume": {
+          "lumaRange": 0.0,
+          "maxAdjacentPercentChanged12": 0.0,
+          "framesChangingAtLeast2Percent": []
+        }
+      }
+    },
+    "match no input": {
+      "seconds": [
+        4.2,
+        13.2
+      ],
+      "frames": 291,
+      "buttons": {
+        "hire body": {
+          "lumaRange": 6.616,
+          "maxAdjacentPercentChanged12": 40.146,
+          "framesChangingAtLeast2Percent": [
+            4.344,
+            4.561,
+            5.412,
+            5.627,
+            6.278,
+            6.328,
+            6.496,
+            6.894,
+            7.528,
+            7.943,
+            8.144,
+            8.361,
+            8.977,
+            9.61,
+            9.828,
+            9.879,
+            10.234,
+            10.46,
+            10.66,
+            11.066,
+            11.145,
+            11.477,
+            12.311,
+            12.399,
+            12.744,
+            12.946,
+            13.161
+          ]
+        },
+        "hire caption": {
+          "lumaRange": 9.25,
+          "maxAdjacentPercentChanged12": 57.556,
+          "framesChangingAtLeast2Percent": [
+            4.344,
+            4.561,
+            5.412,
+            5.627,
+            6.278,
+            6.328,
+            6.496,
+            6.894,
+            7.528,
+            7.943,
+            8.144,
+            8.361,
+            8.977,
+            9.61,
+            9.828,
+            9.879,
+            10.234,
+            10.46,
+            10.66,
+            11.066,
+            11.145,
+            11.477,
+            12.311,
+            12.399,
+            12.744,
+            12.946,
+            13.161
+          ]
+        },
+        "hire price": {
+          "lumaRange": 0.681,
+          "maxAdjacentPercentChanged12": 4.695,
+          "framesChangingAtLeast2Percent": [
+            4.344,
+            4.561,
+            5.412,
+            5.627,
+            6.278,
+            6.328,
+            6.496,
+            6.894,
+            7.528,
+            7.943,
+            8.144,
+            8.361,
+            8.977,
+            9.61,
+            9.828,
+            9.879,
+            10.234,
+            10.46,
+            10.66,
+            11.066,
+            11.145,
+            11.477,
+            12.311,
+            12.399,
+            12.744,
+            12.946,
+            13.161
+          ]
+        },
+        "team": {
+          "lumaRange": 0.026,
+          "maxAdjacentPercentChanged12": 0.106,
+          "framesChangingAtLeast2Percent": []
+        },
+        "cheer": {
+          "lumaRange": 0.022,
+          "maxAdjacentPercentChanged12": 0.0,
+          "framesChangingAtLeast2Percent": []
+        },
+        "menu": {
+          "lumaRange": 0.026,
+          "maxAdjacentPercentChanged12": 0.117,
+          "framesChangingAtLeast2Percent": []
+        },
+        "hire flat": {
+          "lumaRange": 13.264,
+          "maxAdjacentPercentChanged12": 99.074,
+          "framesChangingAtLeast2Percent": [
+            4.344,
+            4.379,
+            4.561,
+            4.596,
+            5.412,
+            5.627,
+            5.662,
+            6.278,
+            6.328,
+            6.496,
+            6.894,
+            7.528,
+            7.561,
+            7.943,
+            8.144,
+            8.361,
+            8.394,
+            8.977,
+            9.61,
+            9.646,
+            9.828,
+            9.879,
+            10.234,
+            10.46,
+            10.66,
+            10.697,
+            11.066,
+            11.145,
+            11.477,
+            12.311,
+            12.399,
+            12.744,
+            12.946,
+            13.161
+          ]
+        },
+        "team flat": {
+          "lumaRange": 0.0,
+          "maxAdjacentPercentChanged12": 0.0,
+          "framesChangingAtLeast2Percent": []
+        },
+        "cheer flat": {
+          "lumaRange": 0.0,
+          "maxAdjacentPercentChanged12": 0.0,
+          "framesChangingAtLeast2Percent": []
+        },
+        "menu flat": {
+          "lumaRange": 0.0,
+          "maxAdjacentPercentChanged12": 0.0,
+          "framesChangingAtLeast2Percent": []
+        }
+      }
+    },
+    "after cheer press": {
+      "seconds": [
+        14.8,
+        20.2
+      ],
+      "frames": 174,
+      "buttons": {
+        "hire body": {
+          "lumaRange": 6.666,
+          "maxAdjacentPercentChanged12": 40.029,
+          "framesChangingAtLeast2Percent": [
+            15.26,
+            15.46,
+            16.278,
+            16.695,
+            16.911,
+            17.713,
+            18.128,
+            19.177,
+            19.593,
+            19.796
+          ]
+        },
+        "hire caption": {
+          "lumaRange": 9.256,
+          "maxAdjacentPercentChanged12": 55.794,
+          "framesChangingAtLeast2Percent": [
+            15.26,
+            15.46,
+            16.278,
+            16.695,
+            16.911,
+            17.713,
+            18.128,
+            19.177,
+            19.593,
+            19.796
+          ]
+        },
+        "hire price": {
+          "lumaRange": 0.802,
+          "maxAdjacentPercentChanged12": 4.688,
+          "framesChangingAtLeast2Percent": [
+            15.26,
+            15.46,
+            16.278,
+            16.695,
+            16.911,
+            17.713,
+            18.128,
+            19.177,
+            19.593,
+            19.796
+          ]
+        },
+        "team": {
+          "lumaRange": 0.061,
+          "maxAdjacentPercentChanged12": 0.0,
+          "framesChangingAtLeast2Percent": []
+        },
+        "cheer": {
+          "lumaRange": 5.102,
+          "maxAdjacentPercentChanged12": 18.743,
+          "framesChangingAtLeast2Percent": [
+            14.897,
+            15.895,
+            16.695
+          ]
+        },
+        "menu": {
+          "lumaRange": 0.158,
+          "maxAdjacentPercentChanged12": 0.0,
+          "framesChangingAtLeast2Percent": []
+        },
+        "hire flat": {
+          "lumaRange": 13.185,
+          "maxAdjacentPercentChanged12": 100.0,
+          "framesChangingAtLeast2Percent": [
+            15.26,
+            15.46,
+            16.278,
+            16.695,
+            16.911,
+            17.713,
+            18.128,
+            19.177,
+            19.593,
+            19.796
+          ]
+        },
+        "team flat": {
+          "lumaRange": 0.25,
+          "maxAdjacentPercentChanged12": 0.0,
+          "framesChangingAtLeast2Percent": []
+        },
+        "cheer flat": {
+          "lumaRange": 4.125,
+          "maxAdjacentPercentChanged12": 0.0,
+          "framesChangingAtLeast2Percent": []
+        },
+        "menu flat": {
+          "lumaRange": 0.625,
+          "maxAdjacentPercentChanged12": 0.0,
+          "framesChangingAtLeast2Percent": []
+        }
+      }
+    },
+    "sheet no input": {
+      "seconds": [
+        22.2,
+        26.1
+      ],
+      "frames": 149,
+      "buttons": {
+        "team tab": {
+          "lumaRange": 0.003,
+          "maxAdjacentPercentChanged12": 0.0,
+          "framesChangingAtLeast2Percent": []
+        },
+        "equipment tab": {
+          "lumaRange": 0.008,
+          "maxAdjacentPercentChanged12": 0.0,
+          "framesChangingAtLeast2Percent": []
+        },
+        "league tab": {
+          "lumaRange": 0.001,
+          "maxAdjacentPercentChanged12": 0.0,
+          "framesChangingAtLeast2Percent": []
+        },
+        "close sheet": {
+          "lumaRange": 0.0,
+          "maxAdjacentPercentChanged12": 0.0,
+          "framesChangingAtLeast2Percent": []
+        },
+        "amount 1": {
+          "lumaRange": 0.0,
+          "maxAdjacentPercentChanged12": 0.0,
+          "framesChangingAtLeast2Percent": []
+        },
+        "amount 10": {
+          "lumaRange": 0.0,
+          "maxAdjacentPercentChanged12": 0.0,
+          "framesChangingAtLeast2Percent": []
+        },
+        "amount MAX": {
+          "lumaRange": 0.008,
+          "maxAdjacentPercentChanged12": 0.0,
+          "framesChangingAtLeast2Percent": []
+        },
+        "RB hire": {
+          "lumaRange": 14.668,
+          "maxAdjacentPercentChanged12": 0.14,
+          "framesChangingAtLeast2Percent": []
+        },
+        "RB training": {
+          "lumaRange": 2.646,
+          "maxAdjacentPercentChanged12": 0.105,
+          "framesChangingAtLeast2Percent": []
+        },
+        "RB hire flat": {
+          "lumaRange": 22.111,
+          "maxAdjacentPercentChanged12": 0.0,
+          "framesChangingAtLeast2Percent": []
+        },
+        "OL locked": {
+          "lumaRange": 0.0,
+          "maxAdjacentPercentChanged12": 0.0,
+          "framesChangingAtLeast2Percent": []
+        }
+      }
+    },
+    "after amount 10": {
+      "seconds": [
+        27.7,
+        29.2
+      ],
+      "frames": 57,
+      "buttons": {
+        "team tab": {
+          "lumaRange": 0.0,
+          "maxAdjacentPercentChanged12": 0.0,
+          "framesChangingAtLeast2Percent": []
+        },
+        "equipment tab": {
+          "lumaRange": 0.0,
+          "maxAdjacentPercentChanged12": 0.0,
+          "framesChangingAtLeast2Percent": []
+        },
+        "league tab": {
+          "lumaRange": 0.0,
+          "maxAdjacentPercentChanged12": 0.0,
+          "framesChangingAtLeast2Percent": []
+        },
+        "close sheet": {
+          "lumaRange": 0.0,
+          "maxAdjacentPercentChanged12": 0.0,
+          "framesChangingAtLeast2Percent": []
+        },
+        "amount 1": {
+          "lumaRange": 0.0,
+          "maxAdjacentPercentChanged12": 0.0,
+          "framesChangingAtLeast2Percent": []
+        },
+        "amount 10": {
+          "lumaRange": 0.0,
+          "maxAdjacentPercentChanged12": 0.0,
+          "framesChangingAtLeast2Percent": []
+        },
+        "amount MAX": {
+          "lumaRange": 0.0,
+          "maxAdjacentPercentChanged12": 0.0,
+          "framesChangingAtLeast2Percent": []
+        },
+        "RB hire": {
+          "lumaRange": 0.0,
+          "maxAdjacentPercentChanged12": 0.0,
+          "framesChangingAtLeast2Percent": []
+        },
+        "RB training": {
+          "lumaRange": 2.458,
+          "maxAdjacentPercentChanged12": 0.0,
+          "framesChangingAtLeast2Percent": []
+        },
+        "RB hire flat": {
+          "lumaRange": 0.0,
+          "maxAdjacentPercentChanged12": 0.0,
+          "framesChangingAtLeast2Percent": []
+        },
+        "OL locked": {
+          "lumaRange": 0.0,
+          "maxAdjacentPercentChanged12": 0.0,
+          "framesChangingAtLeast2Percent": []
+        }
+      }
+    },
+    "after amount 1": {
+      "seconds": [
+        30.6,
+        32.1
+      ],
+      "frames": 57,
+      "buttons": {
+        "team tab": {
+          "lumaRange": 0.0,
+          "maxAdjacentPercentChanged12": 0.0,
+          "framesChangingAtLeast2Percent": []
+        },
+        "equipment tab": {
+          "lumaRange": 0.0,
+          "maxAdjacentPercentChanged12": 0.0,
+          "framesChangingAtLeast2Percent": []
+        },
+        "league tab": {
+          "lumaRange": 0.0,
+          "maxAdjacentPercentChanged12": 0.0,
+          "framesChangingAtLeast2Percent": []
+        },
+        "close sheet": {
+          "lumaRange": 0.0,
+          "maxAdjacentPercentChanged12": 0.0,
+          "framesChangingAtLeast2Percent": []
+        },
+        "amount 1": {
+          "lumaRange": 0.0,
+          "maxAdjacentPercentChanged12": 0.0,
+          "framesChangingAtLeast2Percent": []
+        },
+        "amount 10": {
+          "lumaRange": 0.0,
+          "maxAdjacentPercentChanged12": 0.0,
+          "framesChangingAtLeast2Percent": []
+        },
+        "amount MAX": {
+          "lumaRange": 0.0,
+          "maxAdjacentPercentChanged12": 0.0,
+          "framesChangingAtLeast2Percent": []
+        },
+        "RB hire": {
+          "lumaRange": 0.0,
+          "maxAdjacentPercentChanged12": 0.0,
+          "framesChangingAtLeast2Percent": []
+        },
+        "RB training": {
+          "lumaRange": 2.439,
+          "maxAdjacentPercentChanged12": 0.0,
+          "framesChangingAtLeast2Percent": []
+        },
+        "RB hire flat": {
+          "lumaRange": 0.0,
+          "maxAdjacentPercentChanged12": 0.0,
+          "framesChangingAtLeast2Percent": []
+        },
+        "OL locked": {
+          "lumaRange": 0.0,
+          "maxAdjacentPercentChanged12": 0.0,
+          "framesChangingAtLeast2Percent": []
+        }
+      }
+    },
+    "after hire press": {
+      "seconds": [
+        35.7,
+        37.3
+      ],
+      "frames": 58,
+      "buttons": {
+        "hire body": {
+          "lumaRange": 6.703,
+          "maxAdjacentPercentChanged12": 40.389,
+          "framesChangingAtLeast2Percent": [
+            35.745,
+            36.145,
+            36.565,
+            36.979,
+            37.181,
+            37.227
+          ]
+        },
+        "hire caption": {
+          "lumaRange": 9.288,
+          "maxAdjacentPercentChanged12": 57.809,
+          "framesChangingAtLeast2Percent": [
+            35.745,
+            36.145,
+            36.565,
+            36.979,
+            37.181,
+            37.227
+          ]
+        },
+        "hire price": {
+          "lumaRange": 0.736,
+          "maxAdjacentPercentChanged12": 4.688,
+          "framesChangingAtLeast2Percent": [
+            35.745,
+            36.145,
+            36.565,
+            36.979,
+            37.181,
+            37.227
+          ]
+        },
+        "team": {
+          "lumaRange": 0.089,
+          "maxAdjacentPercentChanged12": 0.145,
+          "framesChangingAtLeast2Percent": []
+        },
+        "cheer": {
+          "lumaRange": 0.06,
+          "maxAdjacentPercentChanged12": 0.0,
+          "framesChangingAtLeast2Percent": []
+        },
+        "menu": {
+          "lumaRange": 0.117,
+          "maxAdjacentPercentChanged12": 0.0,
+          "framesChangingAtLeast2Percent": []
+        },
+        "hire flat": {
+          "lumaRange": 13.403,
+          "maxAdjacentPercentChanged12": 100.0,
+          "framesChangingAtLeast2Percent": [
+            35.745,
+            36.145,
+            36.565,
+            36.979,
+            37.181,
+            37.227
+          ]
+        },
+        "team flat": {
+          "lumaRange": 0.5,
+          "maxAdjacentPercentChanged12": 0.0,
+          "framesChangingAtLeast2Percent": []
+        },
+        "cheer flat": {
+          "lumaRange": 0.0,
+          "maxAdjacentPercentChanged12": 0.0,
+          "framesChangingAtLeast2Percent": []
+        },
+        "menu flat": {
+          "lumaRange": 0.5,
+          "maxAdjacentPercentChanged12": 0.0,
+          "framesChangingAtLeast2Percent": []
+        }
+      }
+    },
+    "pause no input": {
+      "seconds": [
+        38.7,
+        41.1
+      ],
+      "frames": 74,
+      "buttons": {
+        "pause resume": {
+          "lumaRange": 0.0,
+          "maxAdjacentPercentChanged12": 0.0,
+          "framesChangingAtLeast2Percent": []
+        }
+      }
+    },
+    "final match": {
+      "seconds": [
+        42.7,
+        44.5
+      ],
+      "frames": 49,
+      "buttons": {
+        "hire body": {
+          "lumaRange": 6.533,
+          "maxAdjacentPercentChanged12": 38.105,
+          "framesChangingAtLeast2Percent": [
+            43.062,
+            43.878,
+            44.296,
+            44.345
+          ]
+        },
+        "hire caption": {
+          "lumaRange": 9.211,
+          "maxAdjacentPercentChanged12": 55.527,
+          "framesChangingAtLeast2Percent": [
+            43.062,
+            43.878,
+            44.296,
+            44.345
+          ]
+        },
+        "hire price": {
+          "lumaRange": 0.595,
+          "maxAdjacentPercentChanged12": 4.688,
+          "framesChangingAtLeast2Percent": [
+            43.062,
+            43.878,
+            44.296,
+            44.345
+          ]
+        },
+        "team": {
+          "lumaRange": 0.0,
+          "maxAdjacentPercentChanged12": 0.0,
+          "framesChangingAtLeast2Percent": []
+        },
+        "cheer": {
+          "lumaRange": 0.0,
+          "maxAdjacentPercentChanged12": 0.0,
+          "framesChangingAtLeast2Percent": []
+        },
+        "menu": {
+          "lumaRange": 0.0,
+          "maxAdjacentPercentChanged12": 0.0,
+          "framesChangingAtLeast2Percent": []
+        },
+        "hire flat": {
+          "lumaRange": 13.028,
+          "maxAdjacentPercentChanged12": 100.0,
+          "framesChangingAtLeast2Percent": [
+            43.062,
+            43.878,
+            44.296,
+            44.345
+          ]
+        },
+        "team flat": {
+          "lumaRange": 0.0,
+          "maxAdjacentPercentChanged12": 0.0,
+          "framesChangingAtLeast2Percent": []
+        },
+        "cheer flat": {
+          "lumaRange": 0.0,
+          "maxAdjacentPercentChanged12": 0.0,
+          "framesChangingAtLeast2Percent": []
+        },
+        "menu flat": {
+          "lumaRange": 0.0,
+          "maxAdjacentPercentChanged12": 0.0,
+          "framesChangingAtLeast2Percent": []
+        }
+      }
+    }
+  }
+}

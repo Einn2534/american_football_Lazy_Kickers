@@ -1,0 +1,378 @@
+{
+  "success": true,
+  "command": "command test status",
+  "data": {
+    "command": "test status",
+    "parameters": {},
+    "result": {
+      "status": "completed",
+      "duration": 11.7,
+      "summary": {
+        "total": 50,
+        "passed": 50,
+        "failed": 0,
+        "skipped": 0,
+        "inconclusive": 0
+      },
+      "results": [
+        {
+          "fullName": "LazyKickers.Tests.CoreBoundaryTests.FieldRebuildCancelsFlyingPassWithoutRewardOrStaleReservation",
+          "status": "Passed",
+          "duration": 0.0292301,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "LazyKickers.Tests.CoreBoundaryTests.M3_QA08_BlockStartsBeforeTackleAndLocksBothParticipants",
+          "status": "Passed",
+          "duration": 0.0012282,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "LazyKickers.Tests.CoreBoundaryTests.QA02_DuplicateScoreAndOldGenerationCannotCredit",
+          "status": "Passed",
+          "duration": 0.0005599,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "LazyKickers.Tests.CoreBoundaryTests.QA03_GoalWinsEvenWhenFailureNotificationArrivesFirstAtBoundary",
+          "status": "Passed",
+          "duration": 0.0003746,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "LazyKickers.Tests.CoreBoundaryTests.QA04_FullStockCannotAccumulateBacklog",
+          "status": "Passed",
+          "duration": 0.0011023,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "LazyKickers.Tests.CoreBoundaryTests.QA05_AllWrReservedStillAllowsRbToTakeAndScore",
+          "status": "Passed",
+          "duration": 0.000878,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "LazyKickers.Tests.CoreBoundaryTests.QA05_QbWithoutWrNeverOccupiesBallsAndRbKeepsScoring",
+          "status": "Passed",
+          "duration": 0.0572774,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "LazyKickers.Tests.CoreBoundaryTests.QA06_TwoSameLaneQbsReserveOnlyOneWrAndOneBall",
+          "status": "Passed",
+          "duration": 0.0006191,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "LazyKickers.Tests.CoreBoundaryTests.QA09_SameAttackCannotRerollSameDefenderAfterCooldown",
+          "status": "Passed",
+          "duration": 0.0008206,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "LazyKickers.Tests.CoreBoundaryTests.WalletCapCreditsOnlyActualMoneyButKeepsSpecifiedBaseRewardSample",
+          "status": "Passed",
+          "duration": 0.0004858,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "LazyKickers.Tests.PreferenceAndIncomeTests.ApprovedEconomyReadsOldSavesAndPreventsOldBuildsOverwritingNewOnes",
+          "status": "Passed",
+          "duration": 0.1238459,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "LazyKickers.Tests.PreferenceAndIncomeTests.BackgroundCheckpointIncludesQueuedPurchaseAndFreezesUntilForeground",
+          "status": "Passed",
+          "duration": 0.0540979,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "LazyKickers.Tests.PreferenceAndIncomeTests.CheerBonusIsExcludedFromOfflineRateAndCooldownSurvivesSaveRestart",
+          "status": "Passed",
+          "duration": 0.0543516,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "LazyKickers.Tests.PreferenceAndIncomeTests.ClubRewardCrossesProcessDeathAroundTheUnityCallback(False)",
+          "status": "Passed",
+          "duration": 0.0697711,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "LazyKickers.Tests.PreferenceAndIncomeTests.ClubRewardCrossesProcessDeathAroundTheUnityCallback(True)",
+          "status": "Passed",
+          "duration": 0.0621578,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "LazyKickers.Tests.PreferenceAndIncomeTests.ClubRewardReceiptPaysOnceAcrossRestartWithoutChangingMatchOrOfflineIncome",
+          "status": "Passed",
+          "duration": 0.0760903,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "LazyKickers.Tests.PreferenceAndIncomeTests.ClubRewardSurvivesFailureAndUncertainCommitWithOneCredit",
+          "status": "Passed",
+          "duration": 0.1155987,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "LazyKickers.Tests.PreferenceAndIncomeTests.CompactMoneyUsesOneDecimalWithoutRoundingUpTheWallet",
+          "status": "Passed",
+          "duration": 0.0021033,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "LazyKickers.Tests.PreferenceAndIncomeTests.EmptyBackupAllowsContinuingTheIntactProfileAndPreservesItsBytes",
+          "status": "Passed",
+          "duration": 0.1110964,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "LazyKickers.Tests.PreferenceAndIncomeTests.FailedOfflineCommitKeepsItsQuoteAndWalletAcrossRetryWait",
+          "status": "Passed",
+          "duration": 0.122848,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "LazyKickers.Tests.PreferenceAndIncomeTests.FailedSettingsNeverPublishAndRetryKeepsNewlyEarnedCoins",
+          "status": "Passed",
+          "duration": 0.0959283,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "LazyKickers.Tests.PreferenceAndIncomeTests.FutureAndBothCorruptFilesCannotBeAutomaticallyOverwritten",
+          "status": "Passed",
+          "duration": 0.1404138,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "LazyKickers.Tests.PreferenceAndIncomeTests.IncompleteOrUnrelatedClubRewardDoesNotPayTheCurrentSeason(False)",
+          "status": "Passed",
+          "duration": 0.0380331,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "LazyKickers.Tests.PreferenceAndIncomeTests.IncompleteOrUnrelatedClubRewardDoesNotPayTheCurrentSeason(True)",
+          "status": "Passed",
+          "duration": 0.0256728,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "LazyKickers.Tests.PreferenceAndIncomeTests.LongMobileAbsenceUsesTheSavedPauseStateAndSettlesOnlyOnce(False)",
+          "status": "Passed",
+          "duration": 0.1165038,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "LazyKickers.Tests.PreferenceAndIncomeTests.LongMobileAbsenceUsesTheSavedPauseStateAndSettlesOnlyOnce(True)",
+          "status": "Passed",
+          "duration": 0.097011,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "LazyKickers.Tests.PreferenceAndIncomeTests.PendingTitlePreferencesRequireBothSaveIdentityAndRevisionAndAreConsumed",
+          "status": "Passed",
+          "duration": 0.0313632,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "LazyKickers.Tests.PreferenceAndIncomeTests.PrestigeSuppressesBasicAutoGuidesWithoutDiscardingHistory",
+          "status": "Passed",
+          "duration": 0.0019867,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "LazyKickers.Tests.PreferenceAndIncomeTests.RecoveringACorruptPrimaryKeepsTheValidBackupThroughTheNextSave(\"{broken\")",
+          "status": "Passed",
+          "duration": 0.1161326,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "LazyKickers.Tests.PreferenceAndIncomeTests.RecoveringACorruptPrimaryKeepsTheValidBackupThroughTheNextSave(\"\")",
+          "status": "Passed",
+          "duration": 0.096375,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "LazyKickers.Tests.PreferenceAndIncomeTests.ReducedMutedPresentationAndStandardHaveIdenticalOnlineIncome",
+          "status": "Passed",
+          "duration": 0.0096477,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "LazyKickers.Tests.PreferenceAndIncomeTests.RepeatedScoreDoesNotDuplicateTheNewHudWindowOrEconomy",
+          "status": "Passed",
+          "duration": 0.0026898,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "LazyKickers.Tests.PreferenceAndIncomeTests.ReversedExitAndTitlePreferencesSurviveUncertainResolutionTogether",
+          "status": "Passed",
+          "duration": 0.109474,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "LazyKickers.Tests.PreferenceAndIncomeTests.UncertainDepartureCheckpointRetainsTheAbsenceUntilItCanBeReconciled",
+          "status": "Passed",
+          "duration": 0.1026757,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "LazyKickers.Tests.PreferenceAndIncomeTests.UncertainSettingsResolveWithoutRebuildingAnActiveAttack",
+          "status": "Passed",
+          "duration": 0.0774853,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "LazyKickers.Tests.PreferenceAndIncomeTests.UnknownOfflineCommitReconcilesOnceAndCloseCannotCreditAgain",
+          "status": "Passed",
+          "duration": 0.0700156,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "LazyKickers.Tests.RoleExplanationTests.FirstScorePaysForASecondRunnerAndGuidesTheNextUpgrade",
+          "status": "Passed",
+          "duration": 2.3946932,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "LazyKickers.Tests.RoleExplanationTests.FocusingAndClosingEachRoleKeepsThePurchaseGridAndFocusUsable",
+          "status": "Passed",
+          "duration": 0.8122943,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "LazyKickers.Tests.RoleExplanationTests.GuidanceKeepsTheFieldAndPurchaseViewportSeparate",
+          "status": "Passed",
+          "duration": 0.4105253,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "LazyKickers.Tests.RoleExplanationTests.PhoneShopLeavesTheFieldVisibleAndRespondsToTaps",
+          "status": "Passed",
+          "duration": 1.506733,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "LazyKickers.Tests.RoleExplanationTests.PortraitStartsOnTheFieldAndItsShopCanBuyTenRunningBacks",
+          "status": "Passed",
+          "duration": 0.4587525,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "LazyKickers.Tests.RoleExplanationTests.QuickHireChargesTheDisplayedSinglePriceAfterTenOrMaxIsSelected",
+          "status": "Passed",
+          "duration": 1.1254719,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "LazyKickers.Tests.RoleExplanationTests.QuickHireHonorsInsufficientFundsAndTheRosterLimit",
+          "status": "Passed",
+          "duration": 1.1214574,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "LazyKickers.Tests.RoleExplanationTests.UnavailableClubStoreReturnsToPausedGameWithoutGrantingCoins",
+          "status": "Passed",
+          "duration": 0.1488297,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "LazyKickers.Tests.RoleExplanationTests.VerifiedOwnershipResponseChangesTheRenderedFieldAndPersistsOnlyTheCosmetic",
+          "status": "Passed",
+          "duration": 1.1201544,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "LazyKickers.Tests.SettingsRetryTests.CancellingPointerDiscardsAStaleDragWithoutChangingSettings",
+          "status": "Passed",
+          "duration": 0.1330944,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "LazyKickers.Tests.SettingsRetryTests.CorruptProfileShowsTheTitleAndRequiresConfirmationToReplaceIt",
+          "status": "Passed",
+          "duration": 0.1343011,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "LazyKickers.Tests.SettingsRetryTests.FailedScaleChangeRetriesTheDesiredValueRatherThanTheOldValue",
+          "status": "Passed",
+          "duration": 0.0865301,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "LazyKickers.Tests.SettingsRetryTests.ResolvingAnUncertainToggleDoesNotToggleTheConfirmedSettingBack",
+          "status": "Passed",
+          "duration": 0.0832139,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "LazyKickers.Tests.SettingsRetryTests.SuccessfulTitleSettingClearsOnlyItsOwnFailure",
+          "status": "Passed",
+          "duration": 0.0665574,
+          "message": null,
+          "stackTrace": null
+        }
+      ]
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "F:\\Unity\\american_football_Lazy_Kickers"
+    }
+  },
+  "errors": [],
+  "warnings": []
+}

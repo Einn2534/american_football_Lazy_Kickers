@@ -1,0 +1,47 @@
+{
+  "source": "Android screencap, real-time gameplay, newly created team",
+  "saveId": "34e4d05ae3734d43868fee313b4f8921",
+  "installedApkSha256": "b2ec8e8b3f4e486aa118c87cb45a8e3d9d3ef0d49d44830fc465780858722567",
+  "files": {
+    "01-touchdown.png": {
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "mode": "RGBA",
+      "sha256": "b171d27b4691a3fdb7813af204a83afb78ac489c8822811b2bc1a518440bcf0c"
+    },
+    "02-first-recruit.png": {
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "mode": "RGBA",
+      "sha256": "312bcdce26fcda51e0445d8537225ff82c64a9d459e7d14910203c18ff508702"
+    },
+    "03-reward-upgrade.png": {
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "mode": "RGBA",
+      "sha256": "c63773a201d86bfa21cce60a22c7f97bd9c26d2cccf2d4fd39737282614efc27"
+    },
+    "04-next-league.png": {
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "mode": "RGBA",
+      "sha256": "208f79558222915373468d981c38b0b81d332d7aa7aeb4f113cf1516f6340e36"
+    },
+    "05-blocker.png": {
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "mode": "RGBA",
+      "sha256": "60a34ddbc58322e2377da00ad4374fd0a81baed1100971b22010578c8d728187"
+    }
+  }
+}

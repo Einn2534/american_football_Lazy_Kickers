@@ -28,11 +28,12 @@ namespace LazyKickers.Simulation
         public AttackId linkedAttack;
         public bool inBallQueue;
         public bool lastAttackFailed;
+        public bool supportingBlock;
     }
     public struct BallRuntime
     {
         public bool active;
-        public long ballId;
+        public long ballId, suppliedAtTick;
         public AttackId attackId;
         public int ownerIndex;
         public uint tackledDefenses;
@@ -78,6 +79,10 @@ namespace LazyKickers.Simulation
         public event Action<SimulationFeedback> Feedback;
         public readonly OnlineWindow Recent=new OnlineWindow();
         public double CheerRemaining { get; private set; }
+        public double SupplyPerSecond(int level)
+            => Config.rules.baseSupply * Math.Pow(Config.rules.supplyGrowth, level) * PrestigePreview.SupplyFactor(State.supplyBonusTier);
+        public long BaseTouchdownReward(int level)
+            => PrestigePreview.TouchdownReward(Config, State.currentLeague, level, State.prestigeCount, State.rewardBonusTier);
         internal bool TryStartCheer()
         {
             if(State.cheerCooldownRemaining>1e-9)return false;
@@ -95,6 +100,7 @@ namespace LazyKickers.Simulation
             Balls = new BallRuntime[config.rules.ballPoolCap];
             randomState=seed==0?1:seed;
             Defenders=new DefenseRuntime[config.rules.defenseCap];
+            blockSupport=new int[Defenders.Length];
             RebuildField();
         }
         public void RebuildField()
@@ -135,7 +141,7 @@ namespace LazyKickers.Simulation
             UpdatePassTimers(dt);
             UpdateDefenseTimers(dt);
             int stockBefore=Supply.Inventory;
-            Supply.Step(dt, Config.rules.baseSupply * Math.Pow(Config.rules.supplyGrowth, State.levels[4]));
+            Supply.Step(dt, SupplyPerSecond(State.levels[4]));
             if(Supply.Inventory>stockBefore)Feedback?.Invoke(new SimulationFeedback(FeedbackKind.Supply,0,5));
             MoveReceivers(dt);AssignBalls();
             for (int i = 0; i < AgentCount; i++)
@@ -187,7 +193,7 @@ namespace LazyKickers.Simulation
                 int receiver=Agents[candidate].role==2?FindReceiver(candidate):-1;
                 if(Agents[candidate].role==2 && receiver<0){Agents[candidate].inBallQueue=false;continue;}
                 if (!Supply.TryTake()) return;
-                Balls[slot] = new BallRuntime { active = true, ballId = ++ballSequence,
+                Balls[slot] = new BallRuntime { active = true, ballId = ++ballSequence, suppliedAtTick = Tick,
                     attackId = new AttackId(generation, ++attackSequence), ownerIndex = candidate,
                     state=BallState.Held,sourceQBIndex=-1,targetWRIndex=-1,lane=Agents[candidate].lane };
                 Agents[candidate].ballSlot = slot;Agents[candidate].linkedAttack=Balls[slot].attackId;Agents[candidate].inBallQueue=false;
@@ -217,8 +223,7 @@ namespace LazyKickers.Simulation
             }
             if (scored)
             {
-                var league = Config.leagues[State.currentLeague - 1];
-                long reward = league.multiplier * (long)(Config.rules.baseReward + State.levels[5]) * (4 + State.prestigeCount) / 4;
+                long reward = BaseTouchdownReward(State.levels[5]);
                 IncomeSamples.RecordBaseReward(State.offline,reward,Config.rules.moneyCap);
                 if(CheerRemaining>1e-9)reward+=reward/4;
                 long cap = Config.rules.moneyCap;

@@ -41,8 +41,19 @@ namespace LazyKickers.UI
         readonly System.Collections.Generic.List<TextMeshProUGUI> labels=new System.Collections.Generic.List<TextMeshProUGUI>();
         readonly System.Collections.Generic.HashSet<TextMeshProUGUI> important=new System.Collections.Generic.HashSet<TextMeshProUGUI>();
         int scalePercent=100;
-        public Transform Root => Canvas.transform;
-        public void TitleArtwork(Transform parent)
+        public Transform Root { get; }
+        public bool TouchLayout { get; }
+        internal const string GameTitle = "芝まちタッチダウン";
+        internal string VersionText(string build)=>TouchLayout ? "バージョン "+Application.version : Application.version+" / "+build;
+        internal static void Place(Transform target, float left, float bottom, float right, float top)
+        {
+            var rect = (RectTransform)target;
+            rect.anchorMin = new Vector2(left, bottom);
+            rect.anchorMax = new Vector2(right, top);
+            rect.offsetMin = rect.offsetMax = Vector2.zero;
+        }
+        public const string TouchControls = "縦持ちでは試合の下でRBを1人ずつ増員できます。\n「チーム」を開いて選手・設備・リーグを切り替えます。一覧は上下にスワイプ。購入数は1・10・MAXから選べます。\n応援はボタンをタップ。メニューから一時停止・保存できます。";
+        public RectTransform TitleArtwork(Transform parent, out RectTransform caption)
         {
             if(titleStadium==null)
             {
@@ -53,20 +64,33 @@ namespace LazyKickers.UI
             art.GetComponent<UnityEngine.UI.Image>().sprite=titleStadium;
             for(int i=0;i<4;i++)Icon(art,i,new Vector2(.08f+i*.22f,.28f),new Vector2(.25f+i*.22f,.64f));
             Label(art,"運ぶ ・ 道を開ける ・ 投げる ・ 受け取る",28,new Vector2(.03f,.05f),new Vector2(.97f,.24f));
-            Label(parent,"選手を集め、タッチダウンを重ねよう。",30,new Vector2(.025f,.08f),new Vector2(.57f,.16f));
+            caption=Label(parent,"選手を集め、タッチダウンを重ねよう。",30,new Vector2(.025f,.08f),new Vector2(.57f,.16f)).rectTransform;
+            return art;
         }
-        public UiFactory()
+        public UiFactory() : this(Application.isMobilePlatform) {}
+        public UiFactory(bool touchLayout)
         {
+            TouchLayout = touchLayout;
             if(sharedFont==null)sharedFont=Resources.Load<TMP_FontAsset>("Fonts/UI-Japanese");
             font=sharedFont ?? throw new InvalidOperationException("日本語UIフォントがありません。");
             var go = new GameObject("UI", typeof(RectTransform), typeof(Canvas), typeof(UnityEngine.UI.CanvasScaler), typeof(UnityEngine.UI.GraphicRaycaster));
             Canvas = go.GetComponent<Canvas>(); Canvas.renderMode = RenderMode.ScreenSpaceOverlay;
             var scale = go.GetComponent<UnityEngine.UI.CanvasScaler>();
             scale.uiScaleMode = UnityEngine.UI.CanvasScaler.ScaleMode.ScaleWithScreenSize;
-            scale.referenceResolution = new Vector2(1920, 1080); scale.matchWidthOrHeight = .5f;
+            ConfigureScale(scale, 1);
             if(EventSystem.current==null)new GameObject("EventSystem", typeof(EventSystem), typeof(ForegroundInputModule));
             EventSystem.current.sendNavigationEvents=false;
             Navigation=go.AddComponent<UiNavigation>();
+            Root = Canvas.transform;
+            if (TouchLayout)
+            {
+                var safeArea = new GameObject("SafeArea", typeof(RectTransform)).GetComponent<RectTransform>();
+                safeArea.SetParent(Root, false);
+                Place(safeArea, 0, 0, 1, 1);
+                Navigation.SetSafeArea(safeArea);
+                Root = safeArea;
+                return;
+            }
             var version=new GameObject("VersionOverlay",typeof(RectTransform),typeof(Canvas));
             var versionRect=version.GetComponent<RectTransform>();versionRect.SetParent(Root,false);
             versionRect.anchorMin=Vector2.zero;versionRect.anchorMax=Vector2.one;versionRect.offsetMin=versionRect.offsetMax=Vector2.zero;
@@ -77,11 +101,30 @@ namespace LazyKickers.UI
         public void ApplyScale(int percent)
         {
             float factor=percent/100f;
-            Canvas.GetComponent<UnityEngine.UI.CanvasScaler>().referenceResolution=new Vector2(1920/factor,1080/factor);
+            ConfigureScale(Canvas.GetComponent<UnityEngine.UI.CanvasScaler>(), factor);
             scalePercent=percent;foreach(var text in labels)UpdateTextFloor(text);
+        }
+        void ConfigureScale(UnityEngine.UI.CanvasScaler scaler, float factor)
+        {
+            if (TouchLayout)
+            {
+                // Use the shorter side so both phone orientations keep similar text and control sizes.
+                scaler.screenMatchMode = UnityEngine.UI.CanvasScaler.ScreenMatchMode.Expand;
+                scaler.referenceResolution = new Vector2(720, 720) / factor;
+            }
+            else
+            {
+                scaler.referenceResolution = new Vector2(1920, 1080) / factor;
+                scaler.matchWidthOrHeight = .5f;
+            }
         }
         void UpdateTextFloor(TextMeshProUGUI text)
         {
+            if (TouchLayout)
+            {
+                text.fontSizeMin = Mathf.Min(text.fontSizeMax, important.Contains(text) ? 24 : 20);
+                return;
+            }
             float physical=Mathf.Sqrt(Screen.width/1920f*Screen.height/1080f)*scalePercent/100f;
             text.fontSizeMin=Mathf.Min(text.fontSizeMax,(important.Contains(text)?22:18)/Mathf.Max(.1f,physical));
         }
@@ -116,7 +159,12 @@ namespace LazyKickers.UI
                 layout.childControlWidth=layout.childControlHeight=true;layout.childForceExpandWidth=true;layout.childForceExpandHeight=false;
             }
             var fitter=go.GetComponent<UnityEngine.UI.ContentSizeFitter>();fitter.horizontalFit=UnityEngine.UI.ContentSizeFitter.FitMode.Unconstrained;fitter.verticalFit=UnityEngine.UI.ContentSizeFitter.FitMode.PreferredSize;
-            scroll.content=content;scroll.viewport=viewport;scroll.horizontal=false;scroll.vertical=true;scroll.movementType=UnityEngine.UI.ScrollRect.MovementType.Clamped;scroll.inertia=false;scroll.scrollSensitivity=45;
+            scroll.content=content;scroll.viewport=viewport;scroll.horizontal=false;scroll.vertical=true;scroll.movementType=UnityEngine.UI.ScrollRect.MovementType.Clamped;scroll.inertia=TouchLayout;scroll.scrollSensitivity=45;
+            if (TouchLayout)
+            {
+                viewport.anchorMax = Vector2.one;
+                return content;
+            }
             var barRect=Panel("Scrollbar",root,new Color(.12f,.16f,.17f),new Vector2(.983f,0),Vector2.one);
             var bar=barRect.gameObject.AddComponent<UnityEngine.UI.Scrollbar>();bar.direction=UnityEngine.UI.Scrollbar.Direction.BottomToTop;
             var handle=Panel("Handle",barRect,ButtonSurface,Vector2.zero,Vector2.one);handle.GetComponent<UnityEngine.UI.Image>().raycastTarget=true;
@@ -181,6 +229,29 @@ namespace LazyKickers.UI
             button.onClick.AddListener(() => {GameAudio.Current?.Play(GameSound.Button);action();});Label(rect,value,30,Vector2.zero,Vector2.one);
             if(value=="戻る")ButtonIcon(button,13);return button;
         }
+        internal static void StylePhoneButton(UnityEngine.UI.Button button, bool primary)
+        {
+            PhoneArt.Apply(button.image, primary ? PhoneSprite.PrimaryButton : PhoneSprite.SecondaryButton);
+            var label = button.GetComponentInChildren<TextMeshProUGUI>(true);
+            label.color = primary ? new Color32(38,29,15,255) : new Color32(237,245,255,255);
+            label.fontStyle |= FontStyles.Bold;
+        }
+
+        internal void StylePhoneDialog(GameObject panel, UnityEngine.UI.Button primary = null)
+        {
+            PhoneArt.Apply(panel.GetComponent<UnityEngine.UI.Image>(), PhoneSprite.ScorePanel);
+            foreach (var card in panel.GetComponentsInChildren<UnityEngine.UI.LayoutElement>(true))
+                if (card.TryGetComponent(out UnityEngine.UI.Image face)) PhoneArt.Apply(face, PhoneSprite.CardPanel);
+            foreach (var scroll in panel.GetComponentsInChildren<UnityEngine.UI.ScrollRect>(true))
+            {
+                var viewport = scroll.viewport.GetComponent<UnityEngine.UI.Image>();
+                viewport.sprite = null;
+                viewport.color = new Color32(14,30,48,255);
+            }
+            foreach (var button in panel.GetComponentsInChildren<UnityEngine.UI.Button>(true))
+                StylePhoneButton(button, button == primary);
+        }
+
         public void Dispose()
         {
             // The single Resources font and its atlas are shared for the app lifetime.

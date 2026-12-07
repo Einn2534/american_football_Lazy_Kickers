@@ -104,6 +104,49 @@ namespace LazyKickers.Tests
             Assert.That(sim.Agents[1].x,Is.EqualTo(olX));Assert.That(sim.Defenders[0].x,Is.EqualTo(defenseX));
         }
 
+        [TestCase(3, 0, 1.45)]
+        [TestCase(6, 1, 2.05)]
+        [TestCase(9, 2, 2.35)]
+        [TestCase(40, 13, 3.01)]
+        public void ExtraBlockersInTheSameLaneExtendOneBlock(int count, int supporters, double expected)
+        {
+            var sim = new FootballSimulation(GameConfig.Load(), L2(count));
+            for (int i = 1; i < sim.AgentCount; i++) sim.Agents[i].x = sim.Agents[i].previousX = 54;
+            sim.Step();
+
+            Assert.That(sim.Defenders[0].blockRemaining, Is.EqualTo(expected).Within(.001));
+            Assert.That(sim.Defenders[0].blockSupporters, Is.EqualTo(supporters));
+            Assert.That(sim.State.blocks, Is.EqualTo(3), "One block per defender");
+            if (supporters > 0)
+            {
+                int helper = Agent(sim, 1, 3);
+                sim.Step();
+                Assert.That(sim.Agents[helper].supportingBlock, Is.True);
+                Assert.That(sim.Defenders[0].blockRemaining, Is.EqualTo(expected - .05).Within(.001));
+                while (sim.Defenders[0].blockRemaining > 0) sim.Step();
+                Assert.That(sim.Defenders[0].resistanceRemaining, Is.EqualTo(.8).Within(.001));
+                Assert.That(sim.Defenders[0].blockSupporters, Is.Zero);
+            }
+        }
+
+        [Test] public void LiveHireJoinsAnExistingBlockAndRebuildClearsItsSupport()
+        {
+            var sim = new FootballSimulation(GameConfig.Load(), L2(3));
+            for (int i = 1; i < sim.AgentCount; i++) sim.Agents[i].x = 54;
+            sim.Step();
+            Assert.That(sim.Defenders[0].blockRemaining, Is.EqualTo(1.45).Within(.001));
+
+            sim.State.paidHires[1]++;
+            sim.SyncRoster();
+            sim.Agents[Agent(sim, 1, 3)].x = 52;
+            sim.Step();
+            Assert.That(sim.Defenders[0].blockRemaining, Is.EqualTo(2.00).Within(.001));
+            Assert.That(sim.Defenders[1].blockRemaining, Is.EqualTo(1.40).Within(.001));
+            sim.RebuildField();
+            Assert.That(sim.Defenders[0].blockSupporters, Is.Zero);
+            Assert.That(sim.Agents[Agent(sim, 1, 3)].supportingBlock, Is.False);
+        }
+
         [Test] public void QA09_SameAttackCannotRerollSameDefenderAfterCooldown()
         {
             var sim=new FootballSimulation(GameConfig.Load(),L2());Advance(sim,40);

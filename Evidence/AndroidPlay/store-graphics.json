@@ -1,0 +1,57 @@
+[
+  {
+    "raw": "Evidence\\AndroidPlay\\03-first-td.png",
+    "listing": "Docs\\Release\\graphics\\screenshots\\01-touchdown.png",
+    "size": [
+      1080,
+      1920
+    ],
+    "pixel_identical": true,
+    "bytes": 211660,
+    "sha256": "7ffbeeb2b244b40881b272e0066e1a7df4950e1321d8a03dcb6a315b34fcfc8a"
+  },
+  {
+    "raw": "Evidence\\AndroidPlay\\05-hired.png",
+    "listing": "Docs\\Release\\graphics\\screenshots\\02-first-recruit.png",
+    "size": [
+      1080,
+      1920
+    ],
+    "pixel_identical": true,
+    "bytes": 237474,
+    "sha256": "070caf9b3cfa2d73b8302062199c71ad72f971e4d47f543fae6d4832c446f86e"
+  },
+  {
+    "raw": "Evidence\\AndroidPlay\\08-upgraded.png",
+    "listing": "Docs\\Release\\graphics\\screenshots\\03-reward-upgrade.png",
+    "size": [
+      1080,
+      1920
+    ],
+    "pixel_identical": true,
+    "bytes": 245510,
+    "sha256": "403fe59c22f9da85bfa425dfba44907c343b90a9faa6b196ef7d6d3e67f71be0"
+  },
+  {
+    "raw": "Evidence\\AndroidPlay\\12-league-two.png",
+    "listing": "Docs\\Release\\graphics\\screenshots\\04-next-league.png",
+    "size": [
+      1080,
+      1920
+    ],
+    "pixel_identical": true,
+    "bytes": 233875,
+    "sha256": "386e95eececb69b01f290f91b160f2d2c4931bb0d38587d43f37e68ce572ae97"
+  },
+  {
+    "raw": "Evidence\\AndroidPlay\\20-match-resumed.png",
+    "listing": "Docs\\Release\\graphics\\screenshots\\05-blocker.png",
+    "size": [
+      1080,
+      1920
+    ],
+    "pixel_identical": true,
+    "bytes": 245590,
+    "sha256": "3ac2d332f107bc2d35efd2d08e9e4f45c1a6a5d0a2fce612c540876d0a804ca7"
+  }
+]

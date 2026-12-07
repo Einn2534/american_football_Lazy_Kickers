@@ -1,0 +1,2 @@
+package:/data/app/~~KwmWIUv_6am5BPF8Fhrjpg==/jp.lazykickers.footballidle-Nqy0zoW8D5ST9BmM-oqrFg==/base.apk
+package:/data/app/~~KwmWIUv_6am5BPF8Fhrjpg==/jp.lazykickers.footballidle-Nqy0zoW8D5ST9BmM-oqrFg==/split_config.arm64_v8a.apk

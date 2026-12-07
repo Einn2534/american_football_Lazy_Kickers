@@ -1,0 +1,8 @@
+12-04 15:48:43.125  4038  4108 I Unity   : PROFILE_PATH /storage/emulated/0/Android/data/jp.lazykickers.footballidle/files
+12-04 15:50:02.550  5034  5053 I Unity   : PROFILE_PATH /storage/emulated/0/Android/data/jp.lazykickers.footballidle/files
+12-04 15:50:17.283  5034  5053 I Unity   : GAME_SESSION build=M8.4 coins=1500 paidRB=5 supply=0
+12-04 15:51:26.182  5034  5053 I Unity   : PURCHASE kind=Hire index=1 count=1 cost=132 coins=1508
+12-04 15:51:26.225  5034  5053 I Unity   : PURCHASE kind=Hire index=1 count=1 cost=156 coins=1352
+12-04 15:51:26.274  5034  5053 I Unity   : PURCHASE kind=Hire index=1 count=1 cost=184 coins=1168
+12-04 15:52:17.134  5747  5801 I Unity   : PROFILE_PATH /storage/emulated/0/Android/data/jp.lazykickers.footballidle/files
+12-04 15:52:34.319  5747  5801 I Unity   : GAME_SESSION build=M8.4 coins=1468 paidRB=5 supply=0

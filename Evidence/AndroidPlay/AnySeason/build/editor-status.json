@@ -1,0 +1,20 @@
+{
+  "success": true,
+  "command": "status",
+  "data": {
+    "count": 1,
+    "instances": [
+      {
+        "port": 7800,
+        "project": "F:\\Unity\\american_football_Lazy_Kickers",
+        "version": "6000.6.9f1",
+        "pid": 63436,
+        "state": "ready",
+        "role": "main",
+        "instanceName": "Main Editor"
+      }
+    ]
+  },
+  "errors": [],
+  "warnings": []
+}

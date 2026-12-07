@@ -1,0 +1,8 @@
+{
+  "Assets/Scripts/UI/GamePresentation.cs": "a650a65dcf89aeaedf497162c4a874235d8f0a70b736b3c72f5bea8e88f74406",
+  "Assets/Scripts/UI/GuidancePresentation.cs": "d8962d50a2e099b641cb40fd3f144cd3dd59a92bdb14a441da956b111a5518e0",
+  "Assets/Scripts/UI/OfflinePresentation.cs": "535cf49bd2e3097310956bfd727ec41c0dca0fbdc45400e920b9e813ca772dc6",
+  "Assets/Scripts/UI/PhoneMatchPresentation.cs": "fec601f73dbf3e7fc86c8fca426171ca52eea3e1c6160c6e27c1e99251c59a74",
+  "Assets/Scripts/UI/ProgressionPresentation.cs": "6a45f89b23feb2601ac3718fb3a7c2d3690bec533ae2985c79fdf5f76da126cf",
+  "Assets/Tests/FocusedPlayMode/RoleExplanationTests.cs": "26ea982b33f573e8e8b3ccb6ff8696b667ab20f14826a3db0a682429f0e77371"
+}

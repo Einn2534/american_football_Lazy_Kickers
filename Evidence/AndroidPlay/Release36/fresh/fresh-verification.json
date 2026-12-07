@@ -1,0 +1,16 @@
+{
+  "aab_sha256": "13feb7cb9c88684d2acf197d397c8c569045eb65f076afe7e5cf2ea84d13d521",
+  "device": "emulator-5570",
+  "saveId": "1721a6c60f2a499fa26f212c09eb91de",
+  "firstTdEvent": "GAME_FIRST_TD wall=9.901 sim=9.900 td=1 coins=10 roster=1",
+  "scoreSavedBeforeRead": "SAVE_SUCCESS revision=2 session=paused coins=10 paidRB=0 supply=0",
+  "firstTdWallet": 10,
+  "firstTdCount": 1,
+  "firstTdRunnerCount": 1,
+  "firstTdRevision": 2,
+  "recruitEvent": "PURCHASE kind=Hire index=0 count=1 cost=30 coins=0",
+  "recruitSavedBeforeRead": "SAVE_SUCCESS revision=5 session=paused coins=0 paidRB=1 supply=0",
+  "postHireWallet": 0,
+  "postHireTD": 3,
+  "postHireRunners": 2
+}

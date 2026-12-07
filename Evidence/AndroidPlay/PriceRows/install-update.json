@@ -1,0 +1,9 @@
+{
+  "device": "emulator-5570",
+  "api": 36,
+  "oldSha": "a804b7a6558d64a3e10997dca63b5e172e86489cbb3dafc2522b2b608881bbdf",
+  "newSha": "3a12e81c6c7b2ffc1cc35c2f8232928fd5515d584617ad81ead0b9d89085fc02",
+  "installResult": "Performing Push Install\r\nSuccess",
+  "saveBytes": 14965,
+  "saveSHA256": "a7a9d832c7ff3754c064198208c13c13391454f830ee533a8554fcabbfa0f746"
+}

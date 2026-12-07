@@ -1,0 +1,206 @@
+{
+  "changed_build_inputs": [
+    "Assets/Resources/Art/QBHolding.png",
+    "Assets/Resources/Art/RBHolding.png",
+    "Assets/Resources/Art/WRHolding.png",
+    "Assets/Scripts/UI/FieldGraphic.cs"
+  ],
+  "posing": {
+    "RB": [
+      {
+        "frame": 0,
+        "leather_bbox_top_left_origin": [
+          36,
+          40,
+          53,
+          49
+        ]
+      },
+      {
+        "frame": 1,
+        "leather_bbox_top_left_origin": [
+          36,
+          38,
+          53,
+          47
+        ]
+      },
+      {
+        "frame": 2,
+        "leather_bbox_top_left_origin": [
+          36,
+          40,
+          53,
+          49
+        ]
+      },
+      {
+        "frame": 3,
+        "leather_bbox_top_left_origin": [
+          36,
+          42,
+          53,
+          51
+        ]
+      },
+      {
+        "frame": 4,
+        "leather_bbox_top_left_origin": [
+          36,
+          40,
+          53,
+          49
+        ]
+      },
+      {
+        "frame": 5,
+        "leather_bbox_top_left_origin": [
+          36,
+          38,
+          53,
+          47
+        ]
+      },
+      {
+        "frame": 6,
+        "leather_bbox_top_left_origin": [
+          36,
+          38,
+          53,
+          47
+        ]
+      }
+    ],
+    "WR": [
+      {
+        "frame": 0,
+        "leather_bbox_top_left_origin": [
+          36,
+          40,
+          53,
+          49
+        ]
+      },
+      {
+        "frame": 1,
+        "leather_bbox_top_left_origin": [
+          36,
+          38,
+          53,
+          47
+        ]
+      },
+      {
+        "frame": 2,
+        "leather_bbox_top_left_origin": [
+          36,
+          40,
+          53,
+          49
+        ]
+      },
+      {
+        "frame": 3,
+        "leather_bbox_top_left_origin": [
+          36,
+          42,
+          53,
+          51
+        ]
+      },
+      {
+        "frame": 4,
+        "leather_bbox_top_left_origin": [
+          36,
+          40,
+          53,
+          49
+        ]
+      },
+      {
+        "frame": 5,
+        "leather_bbox_top_left_origin": [
+          36,
+          38,
+          53,
+          47
+        ]
+      },
+      {
+        "frame": 6,
+        "leather_bbox_top_left_origin": [
+          36,
+          38,
+          53,
+          47
+        ]
+      }
+    ],
+    "QB": [
+      {
+        "frame": 0,
+        "leather_bbox_top_left_origin": [
+          36,
+          40,
+          53,
+          49
+        ]
+      },
+      {
+        "frame": 1,
+        "leather_bbox_top_left_origin": [
+          36,
+          38,
+          53,
+          47
+        ]
+      },
+      {
+        "frame": 2,
+        "leather_bbox_top_left_origin": [
+          36,
+          40,
+          53,
+          49
+        ]
+      },
+      {
+        "frame": 3,
+        "leather_bbox_top_left_origin": [
+          36,
+          42,
+          53,
+          51
+        ]
+      },
+      {
+        "frame": 4,
+        "leather_bbox_top_left_origin": [
+          36,
+          40,
+          53,
+          49
+        ]
+      },
+      {
+        "frame": 5,
+        "leather_bbox_top_left_origin": [
+          36,
+          38,
+          53,
+          47
+        ]
+      },
+      {
+        "frame": 6,
+        "leather_bbox_top_left_origin": [
+          44,
+          32,
+          61,
+          41
+        ]
+      }
+    ]
+  },
+  "airborne_ball_texture_matches_previous_build": true
+}

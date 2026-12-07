@@ -1,0 +1,48 @@
+{
+  "candidate": {
+    "apk": {
+      "path": "Builds/Android/Shibamachi.apk",
+      "bytes": 31987850,
+      "sha256": "5744bfb46bada78eef8497d436a9f2cd6d64d3b23297a55fa4544df3ebccd842",
+      "arm64_libil2cpp_sha256": "d0295cb7c3db8dd3d2c380c2d5cacc28498f436329bb4b3072d5b1a9ad069c64"
+    },
+    "aab": {
+      "path": "Builds/Android/Shibamachi-local.aab",
+      "bytes": 34490140,
+      "sha256": "32a484853b396915eab31e54cbb3e29216d71f31893eaff1cd982ef36a208d33",
+      "arm64_libil2cpp_sha256": "d0295cb7c3db8dd3d2c380c2d5cacc28498f436329bb4b3072d5b1a9ad069c64"
+    }
+  },
+  "prior_ball_carry": {
+    "apk": {
+      "path": "Builds/Android/20261203-ball/Shibamachi.apk",
+      "bytes": 31976898,
+      "sha256": "b2ec8e8b3f4e486aa118c87cb45a8e3d9d3ef0d49d44830fc465780858722567",
+      "arm64_libil2cpp_sha256": "762b20269495d495ed77bb8b46e9278b70dbf92514541ed681fe3c3b1c26264a"
+    },
+    "aab": {
+      "path": "Builds/Android/20261203-ball/Shibamachi-local.aab",
+      "bytes": 34479199,
+      "sha256": "baaf75740ea99ad0eb0fea5bd03d2218be99ba2e365874bbfb8b9ad38b2343db",
+      "arm64_libil2cpp_sha256": "762b20269495d495ed77bb8b46e9278b70dbf92514541ed681fe3c3b1c26264a"
+    }
+  },
+  "matching_manifest": {
+    "applicationId": "jp.lazykickers.footballidle",
+    "versionCode": "6",
+    "versionName": "1.0.0"
+  },
+  "bundletool_1_17_2_validate": true,
+  "aab_jarsigner_verify": true,
+  "apk_apksigner_verify": true,
+  "matching_certificate_sha256": "470dbff9155432bacd9112e9fc396d172dd07fac3528da6b31f0fe47ad25d1db",
+  "subject": "CN=Android Debug, O=Android, C=US",
+  "verification_key_only": true,
+  "native_IL2CPP_identical_between_formats": true,
+  "native_IL2CPP_changed_since_prior": true,
+  "relative_to_prior_bytes": {
+    "apk": 10952,
+    "aab": 10941
+  },
+  "device_used": false
+}

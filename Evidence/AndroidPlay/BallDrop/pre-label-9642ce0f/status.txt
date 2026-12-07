@@ -1,0 +1,1 @@
+Archived Android candidate 9642ce0fb20a6e44caca43b627fd0f7a30111a175b8b78a9130f89c230afe1b1, before shortening the league prompt. The previous-build reference videos remain one directory up.

@@ -1,0 +1,63 @@
+{
+  "success": true,
+  "type": "PlayerBuildInfo",
+  "version": 2,
+  "phase": "Immediate",
+  "time": 1796236890088,
+  "processId": 62312,
+  "steps": [
+    {
+      "description": "Call PrepareForBuild callbacks",
+      "duration": 4
+    },
+    {
+      "description": "Call internal build started callbacks",
+      "duration": 7
+    },
+    {
+      "description": "Preprocess Player",
+      "duration": 601
+    },
+    {
+      "description": "Save scenes before build",
+      "duration": 0
+    },
+    {
+      "description": "Prepare For Build",
+      "duration": 8713
+    },
+    {
+      "description": "ProducePlayerScriptAssemblies",
+      "duration": 5395
+    },
+    {
+      "description": "Verify Build setup",
+      "duration": 380
+    },
+    {
+      "description": "Prepare assets for target platform",
+      "duration": 1
+    },
+    {
+      "description": "Prepare splash screen",
+      "duration": 37
+    },
+    {
+      "description": "Run script only build",
+      "duration": 194
+    },
+    {
+      "description": "Build scripts DLLs",
+      "duration": 55
+    },
+    {
+      "description": "Postprocess built player",
+      "duration": 149842
+    },
+    {
+      "description": "Call Post-Process callbacks",
+      "duration": 598
+    }
+  ],
+  "duration": 165827
+}

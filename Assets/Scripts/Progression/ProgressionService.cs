@@ -27,15 +27,23 @@ namespace LazyKickers.Progression
             for(int i=0;i<4;i++)if(config.roles[i].unlockLeague<=target)candidate.roleUnlocked[i]=true;
             candidate.offline.ResetSamples();
         }
-        public static bool CanPrestige(GameConfig config,GameState state,string seasonId)=>state.seasonId==seasonId && state.champion && state.leagues[7].cleared && state.prestigeCount<config.rules.maxPrestige;
-        public static void ApplyPrestige(GameState candidate)
+        public static void ApplyPrestige(GameState candidate, PrestigePreview opening)
         {
-            candidate.seasonId=System.Guid.NewGuid().ToString("N");candidate.prestigeCount++;
-            candidate.coins=0;candidate.currentLeague=candidate.highestLeague=1;
-            System.Array.Clear(candidate.paidHires,0,candidate.paidHires.Length);System.Array.Clear(candidate.levels,0,candidate.levels.Length);
-            candidate.leagues=new LeagueProgress[8];for(int i=0;i<8;i++)candidate.leagues[i]=new LeagueProgress();
-            candidate.champion=false;candidate.seasonResultSeen=false;candidate.seasonTD=candidate.seasonIncome=0;candidate.seasonSeconds=0;
-            candidate.firstEndingSeen=true;System.Array.Clear(candidate.seasonRoleTD,0,candidate.seasonRoleTD.Length);
+            candidate.seasonId = System.Guid.NewGuid().ToString("N");
+            candidate.firstEndingSeen |= candidate.champion && candidate.leagues[7].cleared;
+            candidate.prestigeCount = opening.PrestigeCount;
+            candidate.rewardBonusTier = opening.RewardTier;
+            candidate.supplyBonusTier = opening.SupplyTier;
+            candidate.cashBonusTier = opening.CashTier;
+            candidate.coins = opening.StartingCoins;
+            candidate.currentLeague = candidate.highestLeague = 1;
+            System.Array.Clear(candidate.paidHires, 0, candidate.paidHires.Length);
+            System.Array.Clear(candidate.levels, 0, candidate.levels.Length);
+            for (int i = 0; i < candidate.leagues.Length; i++) candidate.leagues[i] = new LeagueProgress();
+            candidate.champion = candidate.seasonResultSeen = false;
+            candidate.seasonTD = candidate.seasonIncome = 0;
+            candidate.seasonSeconds = 0;
+            System.Array.Clear(candidate.seasonRoleTD, 0, candidate.seasonRoleTD.Length);
             candidate.offline.ResetSamples();
         }
     }

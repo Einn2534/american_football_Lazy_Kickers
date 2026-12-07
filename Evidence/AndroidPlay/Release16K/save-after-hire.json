@@ -1,0 +1,23 @@
+{
+  "coins": 70,
+  "lifetimeTD": 10,
+  "paidHires": [
+    1,
+    0,
+    0,
+    0
+  ],
+  "levels": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "currentLeague": 1,
+  "lifetimeIncome": 100,
+  "lastSessionState": "running",
+  "saveRevision": 5,
+  "source": "Dedicated AVD, foreground hire followed by HOME checkpoint."
+}

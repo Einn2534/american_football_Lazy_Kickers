@@ -1,0 +1,517 @@
+{
+  "candidate": "Frame-pacing change; before ad-return UX patch",
+  "aab_sha256": "9cab39aa63f73ca477c8d5046934a7e458fbfd042e3b8f228a5508a6ef9e110a",
+  "apks_sha256": "1c8d97b6773b07e7269358ec50443fc67176bd96252507d4e720513d1999c2c8",
+  "states": [
+    {
+      "file": "v5-before-upgrade.json",
+      "sha256": "f7fa47e2752bbdf5d3adafa73397c3b8e81818eb46b9a5ef77269e97b0a82824",
+      "id": "7fe66ef83d3c4fd6b6e6d2b2f689b9d9",
+      "revision": 3,
+      "wallet": 20,
+      "td": 5,
+      "paidHires": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "levels": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "league": 1,
+      "highest": 1,
+      "l1Income": 50,
+      "time": 55.299999999998995,
+      "session": "running",
+      "sequence": 0,
+      "offlineCoins": 0,
+      "rate": 0.0
+    },
+    {
+      "file": "v6-after-install.json",
+      "sha256": "f7fa47e2752bbdf5d3adafa73397c3b8e81818eb46b9a5ef77269e97b0a82824",
+      "id": "7fe66ef83d3c4fd6b6e6d2b2f689b9d9",
+      "revision": 3,
+      "wallet": 20,
+      "td": 5,
+      "paidHires": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "levels": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "league": 1,
+      "highest": 1,
+      "l1Income": 50,
+      "time": 55.299999999998995,
+      "session": "running",
+      "sequence": 0,
+      "offlineCoins": 0,
+      "rate": 0.0
+    },
+    {
+      "file": "v6-title.json",
+      "sha256": "f7fa47e2752bbdf5d3adafa73397c3b8e81818eb46b9a5ef77269e97b0a82824",
+      "id": "7fe66ef83d3c4fd6b6e6d2b2f689b9d9",
+      "revision": 3,
+      "wallet": 20,
+      "td": 5,
+      "paidHires": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "levels": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "league": 1,
+      "highest": 1,
+      "l1Income": 50,
+      "time": 55.299999999998995,
+      "session": "running",
+      "sequence": 0,
+      "offlineCoins": 0,
+      "rate": 0.0
+    },
+    {
+      "file": "v6-continued.json",
+      "sha256": "ec6dde780399a550337d2b6c97a2b50c0e8d83bea7f9a1154800c3048ee5530d",
+      "id": "7fe66ef83d3c4fd6b6e6d2b2f689b9d9",
+      "revision": 4,
+      "wallet": 20,
+      "td": 5,
+      "paidHires": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "levels": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "league": 1,
+      "highest": 1,
+      "l1Income": 50,
+      "time": 55.299999999998995,
+      "session": "paused",
+      "sequence": 1,
+      "offlineCoins": 0,
+      "rate": 0.0
+    },
+    {
+      "file": "v6-restored-match.json",
+      "sha256": "0f9a21feb73dadbcc45e84dfb8fb5bc96e1128e86cebea2067caeb5327ebe7d1",
+      "id": "7fe66ef83d3c4fd6b6e6d2b2f689b9d9",
+      "revision": 5,
+      "wallet": 20,
+      "td": 5,
+      "paidHires": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "levels": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "league": 1,
+      "highest": 1,
+      "l1Income": 50,
+      "time": 55.299999999998995,
+      "session": "running",
+      "sequence": 1,
+      "offlineCoins": 0,
+      "rate": 0.0
+    },
+    {
+      "file": "02-new-game.json",
+      "sha256": "bb8b275989114c5084d5005d64bf45edb65f9a32e1d885c6b7e5bb4851e131b6",
+      "id": "2bb20c650b5a46149228722616631bf3",
+      "revision": 1,
+      "wallet": 0,
+      "td": 0,
+      "paidHires": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "levels": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "league": 1,
+      "highest": 1,
+      "l1Income": 0,
+      "time": 0.0,
+      "session": "running",
+      "sequence": 0,
+      "offlineCoins": 0,
+      "rate": 0.0
+    },
+    {
+      "file": "04-first-td-confirmed.json",
+      "sha256": "7e34c98a74b32cd3ad7a743da5aa960389761cdd0ba5df3fcdb9638632770a90",
+      "id": "2bb20c650b5a46149228722616631bf3",
+      "revision": 2,
+      "wallet": 10,
+      "td": 1,
+      "paidHires": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "levels": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "league": 1,
+      "highest": 1,
+      "l1Income": 10,
+      "time": 12.900000000000048,
+      "session": "paused",
+      "sequence": 0,
+      "offlineCoins": 0,
+      "rate": 0.16666666666666669
+    },
+    {
+      "file": "06-before-hire.json",
+      "sha256": "db085a016007b00678c24dcd581c6c4e7b6b9757834f6031d58dbbe0d1ba2fb6",
+      "id": "2bb20c650b5a46149228722616631bf3",
+      "revision": 5,
+      "wallet": 30,
+      "td": 3,
+      "paidHires": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "levels": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "league": 1,
+      "highest": 1,
+      "l1Income": 30,
+      "time": 41.29999999999979,
+      "session": "paused",
+      "sequence": 0,
+      "offlineCoins": 0,
+      "rate": 0.5
+    },
+    {
+      "file": "07-recruit.json",
+      "sha256": "9d55bcf8a33a25af20877e0c9dc2ae423f8893e7f17181158261014c34336e6d",
+      "id": "2bb20c650b5a46149228722616631bf3",
+      "revision": 7,
+      "wallet": 10,
+      "td": 4,
+      "paidHires": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "levels": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "league": 1,
+      "highest": 1,
+      "l1Income": 40,
+      "time": 43.04999999999969,
+      "session": "paused",
+      "sequence": 0,
+      "offlineCoins": 0,
+      "rate": 0.0
+    },
+    {
+      "file": "10-upgraded.json",
+      "sha256": "679a8f7a4b0379a29d5e66a297c5fee3c85eb836976f2992576775715b36c6a7",
+      "id": "2bb20c650b5a46149228722616631bf3",
+      "revision": 11,
+      "wallet": 10,
+      "td": 12,
+      "paidHires": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "levels": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "league": 1,
+      "highest": 1,
+      "l1Income": 120,
+      "time": 90.99999999999697,
+      "session": "paused",
+      "sequence": 0,
+      "offlineCoins": 0,
+      "rate": 1.3333333333333335
+    },
+    {
+      "file": "14-league-2.json",
+      "sha256": "11f2300fff411fb89bb1eb0fa2703d3244575b4a2c685f497ac8452d6fbc38c5",
+      "id": "2bb20c650b5a46149228722616631bf3",
+      "revision": 15,
+      "wallet": 166,
+      "td": 42,
+      "paidHires": [
+        5,
+        0,
+        0,
+        0
+      ],
+      "levels": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "league": 2,
+      "highest": 2,
+      "l1Income": 450,
+      "time": 167.70000000000388,
+      "session": "running",
+      "sequence": 0,
+      "offlineCoins": 0,
+      "rate": 0.0
+    },
+    {
+      "file": "16-blocker.json",
+      "sha256": "7bab653feb9d549622d08105207bf2aed87b5325867d22760c78e7ba60c8b6a7",
+      "id": "2bb20c650b5a46149228722616631bf3",
+      "revision": 17,
+      "wallet": 130,
+      "td": 44,
+      "paidHires": [
+        5,
+        1,
+        0,
+        0
+      ],
+      "levels": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "league": 2,
+      "highest": 2,
+      "l1Income": 450,
+      "time": 182.90000000000734,
+      "session": "paused",
+      "sequence": 0,
+      "offlineCoins": 0,
+      "rate": 0.7333333333333334
+    },
+    {
+      "file": "17-departure.json",
+      "sha256": "bc36b368ad98740e8d93e8ca121a227b9b9fb255bdb318b51447b0b3184725ec",
+      "id": "2bb20c650b5a46149228722616631bf3",
+      "revision": 19,
+      "wallet": 218,
+      "td": 48,
+      "paidHires": [
+        5,
+        1,
+        0,
+        0
+      ],
+      "levels": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "league": 2,
+      "highest": 2,
+      "l1Income": 450,
+      "time": 196.25000000001037,
+      "session": "running",
+      "sequence": 0,
+      "offlineCoins": 0,
+      "rate": 2.2
+    },
+    {
+      "file": "18-claim.json",
+      "sha256": "5dddd02a8eddf181997d593870ea19cd9a5856b8d4e88cef9e3ba71b429b18d0",
+      "id": "2bb20c650b5a46149228722616631bf3",
+      "revision": 20,
+      "wallet": 251,
+      "td": 48,
+      "paidHires": [
+        5,
+        1,
+        0,
+        0
+      ],
+      "levels": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "league": 2,
+      "highest": 2,
+      "l1Income": 450,
+      "time": 196.25000000001037,
+      "session": "paused",
+      "sequence": 1,
+      "offlineCoins": 33,
+      "rate": 2.2
+    },
+    {
+      "file": "19-after-claim.json",
+      "sha256": "5046d6ece1bde19c0d4987e59d2361b4d06ed25c11ff3250b343eb0e06bcc06b",
+      "id": "2bb20c650b5a46149228722616631bf3",
+      "revision": 21,
+      "wallet": 251,
+      "td": 48,
+      "paidHires": [
+        5,
+        1,
+        0,
+        0
+      ],
+      "levels": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "league": 2,
+      "highest": 2,
+      "l1Income": 450,
+      "time": 196.25000000001037,
+      "session": "running",
+      "sequence": 1,
+      "offlineCoins": 33,
+      "rate": 2.2
+    },
+    {
+      "file": "20-before-resume.json",
+      "sha256": "30bcc202de13e09c5c4111509b9cd7ca0b01fce7f6ac3275eb148fdb5c3844c5",
+      "id": "2bb20c650b5a46149228722616631bf3",
+      "revision": 23,
+      "wallet": 251,
+      "td": 48,
+      "paidHires": [
+        5,
+        1,
+        0,
+        0
+      ],
+      "levels": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "league": 2,
+      "highest": 2,
+      "l1Income": 450,
+      "time": 197.45000000001065,
+      "session": "paused",
+      "sequence": 1,
+      "offlineCoins": 33,
+      "rate": 2.2
+    },
+    {
+      "file": "21-resumed.json",
+      "sha256": "8f4e14b60983ac3246e8fbeffdd684b5bca036b618ddd3e18164a8a96ee1e2ba",
+      "id": "2bb20c650b5a46149228722616631bf3",
+      "revision": 25,
+      "wallet": 251,
+      "td": 48,
+      "paidHires": [
+        5,
+        1,
+        0,
+        0
+      ],
+      "levels": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "league": 2,
+      "highest": 2,
+      "l1Income": 450,
+      "time": 197.45000000001065,
+      "session": "paused",
+      "sequence": 2,
+      "offlineCoins": 33,
+      "rate": 2.2
+    }
+  ]
+}

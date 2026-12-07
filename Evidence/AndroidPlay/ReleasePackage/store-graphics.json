@@ -1,0 +1,85 @@
+{
+  "aab_sha256": "13feb7cb9c88684d2acf197d397c8c569045eb65f076afe7e5cf2ea84d13d521",
+  "images": [
+    {
+      "raw": "Evidence/AndroidPlay/Release35/03-first-td.png",
+      "raw_sha256": "7d00a708a1151fd4a7d5dc4ae72c9e9d24c39040c7ff59fcc704f48c71d2de6e",
+      "listing": "Docs/Release/graphics/screenshots/01-touchdown.png",
+      "sha256": "644446f247910b85bd964cf5f696da6f7b1e514dc4e75bff58e0e54efaab27bc",
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "pixel_identical": true,
+      "bytes": 212755
+    },
+    {
+      "raw": "Evidence/AndroidPlay/Release35/05-hired.png",
+      "raw_sha256": "6c6ba549bcd0e032d437c4d2bec6f7aa306167578859366bbe5452d7df980205",
+      "listing": "Docs/Release/graphics/screenshots/02-first-recruit.png",
+      "sha256": "ca8f22862ab5cef8ce0113aad18e6dd0865796e6dc96afb7a2e4bae984cfc5ec",
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "pixel_identical": true,
+      "bytes": 237203
+    },
+    {
+      "raw": "Evidence/AndroidPlay/Release35/08-upgraded.png",
+      "raw_sha256": "8df5c2d6c85bd92c60044a8f5f0fe912c913a9ec35f7b85a8f8235b84cd9f99d",
+      "listing": "Docs/Release/graphics/screenshots/03-reward-upgrade.png",
+      "sha256": "78f8e9c8666c75d3f3a2c349955c11fc37c04adedbda042b30ed10bbdfd831e3",
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "pixel_identical": true,
+      "bytes": 244274
+    },
+    {
+      "raw": "Evidence/AndroidPlay/Release35/12-league-two.png",
+      "raw_sha256": "6585c5e80524c1df982d3c4c8b4b5df0baad39a3e335289315bec8e8a423c2c1",
+      "listing": "Docs/Release/graphics/screenshots/04-next-league.png",
+      "sha256": "8049087a06bb69a197ff162d3a8d93d6644b4d3293d9ed06117e776138326acc",
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "pixel_identical": true,
+      "bytes": 235113
+    },
+    {
+      "raw": "Evidence/AndroidPlay/Release35/14-blocker.png",
+      "raw_sha256": "41da5db63dc8f1c86d14c3b5648bceaf50ee7d233f6fc239db1e1af26f18e406",
+      "listing": "Docs/Release/graphics/screenshots/05-blocker.png",
+      "sha256": "0797da5ba3e9a5f6564cb62636f7f42688f3decd77de3e708efc15de0ca05e9b",
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "pixel_identical": true,
+      "bytes": 248682
+    },
+    {
+      "listing": "Docs/Release/graphics/icon-512.png",
+      "sha256": "700b7afa2c25a84030b2783a8f23661162cec6b2053f2e38a71656a10ca709c7",
+      "dimensions": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "bytes": 3990
+    },
+    {
+      "listing": "Docs/Release/graphics/feature-1024x500.png",
+      "sha256": "ce75b599e19b1d673469d70505e4553ec6ee50c7c08adb14d749debbcce9f10e",
+      "dimensions": [
+        1024,
+        500
+      ],
+      "mode": "RGB",
+      "bytes": 48048
+    }
+  ]
+}

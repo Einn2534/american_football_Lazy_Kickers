@@ -10,6 +10,24 @@ namespace LazyKickers.UI
         public Func<Transform> ScopeProvider;
         readonly List<UnityEngine.UI.Selectable> items=new List<UnityEngine.UI.Selectable>(64);
         GameObject pendingSelection;
+        RectTransform safeAreaRoot;
+        public void SetSafeArea(RectTransform root)
+        {
+            safeAreaRoot = root;
+            UpdateSafeArea();
+        }
+        void UpdateSafeArea()
+        {
+            if (safeAreaRoot == null || Screen.width <= 0 || Screen.height <= 0) return;
+            Rect safe = Screen.safeArea;
+            if (safe.width <= 0 || safe.height <= 0) return;
+            Vector2 min = new Vector2(safe.xMin / Screen.width, safe.yMin / Screen.height);
+            Vector2 max = new Vector2(safe.xMax / Screen.width, safe.yMax / Screen.height);
+            if (safeAreaRoot.anchorMin == min && safeAreaRoot.anchorMax == max) return;
+            safeAreaRoot.anchorMin = min;
+            safeAreaRoot.anchorMax = max;
+            safeAreaRoot.offsetMin = safeAreaRoot.offsetMax = Vector2.zero;
+        }
         public void RequestFocus(GameObject target)
         {
             if(EventSystem.current==null)return;
@@ -44,6 +62,7 @@ namespace LazyKickers.UI
         }
         void LateUpdate()
         {
+            UpdateSafeArea();
             if(EventSystem.current==null)return;
             if(pendingSelection!=null)
             {
@@ -84,7 +103,11 @@ namespace LazyKickers.UI
             outline=gameObject.AddComponent<UnityEngine.UI.Outline>();outline.effectColor=new Color(1,.81f,.35f);
             outline.effectDistance=new Vector2(2,-2);outline.useGraphicAlpha=false;outline.enabled=false;
         }
-        public void OnSelect(BaseEventData data){if(outline!=null)outline.enabled=true;UiNavigation.Reveal(transform);}
+        public void OnSelect(BaseEventData data)
+        {
+            if (data is PointerEventData pointer && pointer.pointerId >= 0) return;
+            if(outline!=null)outline.enabled=true;UiNavigation.Reveal(transform);
+        }
         public void OnDeselect(BaseEventData data){if(outline!=null)outline.enabled=false;}
         void OnDisable(){if(outline!=null)outline.enabled=false;}
     }

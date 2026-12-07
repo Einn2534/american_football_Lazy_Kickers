@@ -1,0 +1,13 @@
+{
+  "device": "emulator-5570",
+  "api": 36,
+  "apkSha": "0426d10f379c55d6a829cc9388a7011b62aa025162b39e42afe4f48d7b3881fc",
+  "firstTD": "GAME_FIRST_TD wall=9.910 sim=9.900 td=1 coins=10 roster=1",
+  "successfulHire": "PURCHASE kind=Hire index=0 count=1 cost=30 coins=0",
+  "successfulUpgrade": "PURCHASE kind=Upgrade index=5 count=1 cost=80 coins=0",
+  "firstTDWallet": 10,
+  "postHireWallet": 0,
+  "postUpgradeWallet": 11,
+  "saveId": "897fc94b09a84d3983404397dc712ab4",
+  "finalHash": "20683a09997aa61949a1f852c1f54f974a1018b076ffac8a5bffcc1f17018f7b"
+}

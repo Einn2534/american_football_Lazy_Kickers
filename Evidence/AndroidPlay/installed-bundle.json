@@ -1,0 +1,17 @@
+{
+  "serial": "emulator-5570",
+  "aab_sha256": "3e91e5a5b31f0c4eb0ae6ae8650e0fb40e26697653afb57651bcd963bf0945fd",
+  "apks_sha256": "ff42877dae84af741e14bfc00bfbfef81984c9bf111f3bb1bd5a18b5bea5665e",
+  "splits": [
+    {
+      "name": "splits/base-arm64_v8a.apk",
+      "bytes": 20144852,
+      "alignment_16k": true
+    },
+    {
+      "name": "splits/base-master.apk",
+      "bytes": 14703388,
+      "alignment_16k": true
+    }
+  ]
+}

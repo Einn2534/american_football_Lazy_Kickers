@@ -14,7 +14,7 @@ namespace LazyKickers.UI
         TextMeshProUGUI utilityTitle,recordSummary;
         readonly TextMeshProUGUI[] achievementRows=new TextMeshProUGUI[15];
         bool utilityReturnPaused,helpFromSettings;
-        bool UtilityOpen=>(utilityPanel?.activeSelf??false)||(settingsView?.Root.activeSelf??false);
+        bool UtilityOpen=>(utilityPanel?.activeSelf??false)||(settingsView?.Root.activeSelf??false)||ClubStoreOpen;
         static readonly string[] GuideText={
             "選手は自動でボールを運びます。右端に到達するとTDとコインを獲得します。最初は見ているだけで大丈夫です。",
             "RBを増やすと同時に球を運べます。増員は無料分を含めて80人まで。購入は1・10・MAXから選べます。",
@@ -39,11 +39,12 @@ namespace LazyKickers.UI
             recordSummary=ui.Label(ui.FlowCard("RecordSummary",records,700),"",30,new Vector2(.03f,.02f),new Vector2(.97f,.98f));
             for(int i=0;i<15;i++)achievementRows[i]=ui.Label(ui.FlowCard("Achievement"+i,records,160),"",30,new Vector2(.03f,.03f),new Vector2(.97f,.97f));
             var help=ui.ScrollContent("HelpScroll",panel,new Vector2(.08f,.15f),new Vector2(.92f,.87f));helpScroll=help.parent.parent.gameObject;
-            HelpCard(help,"操作", "マウスで購入・タブ・リーグを選びます。\n1/2/3：チーム/設備/リーグ　Space：応援\nTab/Shift+Tab：選択を移動　Enter：決定\nEsc：最前面の画面を閉じる。メインでは一時停止。\n音量スライダーは左右キーでも調整できます。",350);
+            HelpCard(help,"操作", ui.TouchLayout ? UiFactory.TouchControls : "マウスで購入・タブ・リーグを選びます。\n1/2/3：チーム/設備/リーグ　Space：応援\nTab/Shift+Tab：選択を移動　Enter：決定\nEsc：最前面の画面を閉じる。メインでは一時停止。\n音量スライダーは左右キーでも調整できます。",350);
             for(int i=0;i<8;i++)HelpCard(help,"案内 "+(i+1),GuideText[i],220);
             HelpCard(help,"応援と表示","応援は3秒間、通常TD報酬に整数で25%を追加。再使用は20秒後です。\n金色の縁取りはボール保持者。青が味方、赤が守備です。\n守備の装飾は金の突起＝タックラー、白の2本線＝チェイサー、水色のマスク＝パスガード。",300);
-            HelpCard(help,"保存と不在報酬","30秒ごとの自動保存と、正常終了時に保存します。保存して終了してください。\n不在報酬は最大8時間、基準収益の50%。得点数やリーグ進捗は増えません。\n精算は保存成功後に加算済みとなり、閉じる操作で再入金しません。時計の逆行は0コインで収益を再計測します。",350);
-            HelpCard(help,"優勝とシーズン更新","8リーグの制覇で優勝。更新は3回までで、4シーズン目も最後まで遊べます。\n更新すると財布・有料人数・全Lv・リーグ進捗を初期化。役割解放・実績・通算記録・設定・案内は保持します。\n報酬倍率は1.00/1.25/1.50/1.75倍。更新は取り消せません。",350);
+            string saving = ui.TouchLayout ? "30秒ごとに自動保存します。メニューの「保存してタイトルへ」でも保存できます。" : "30秒ごとの自動保存と、正常終了時に保存します。保存して終了してください。";
+            HelpCard(help,"保存と不在報酬",saving+"\n不在報酬は最大8時間、基準収益の50%。得点数やリーグ進捗は増えません。\n精算は保存成功後に加算済みとなり、閉じる操作で再入金しません。時計の逆行は0コインで収益を再計測します。",350);
+            HelpCard(help,"転生と優勝","メニューからいつでも転生できます。L1・走者1人に戻り、所持金・強化Lv・リーグ進捗をリセット。役割解放・実績・通算記録を引き継ぎます。\n通算TDで得た★は、転生のたびにTD報酬・ボール補給・開始コインに振り直せます。\nL8優勝後の転生でTD報酬にさらに1.25・1.50・1.75倍の特典がつきます。",420);
             ui.Button(panel,"CloseUtility","戻る",new Vector2(.30f,.025f),new Vector2(.70f,.12f),CloseUtility);
             utilityPanel.SetActive(false);
             ui.Navigation.ScopeProvider=NavigationScope;
@@ -55,9 +56,11 @@ namespace LazyKickers.UI
             if(OfflineModalOpen)return offlinePanel.transform;
             if(prestigePanel?.activeSelf??false)return prestigePanel.transform;
             if(resultPanel?.activeSelf??false)return resultPanel.transform;
+            if(ClubStoreOpen)return clubStorePanel.transform;
             if(settingsView?.Root.activeSelf??false)return settingsView.Root.transform;
             if(utilityPanel?.activeSelf??false)return utilityPanel.transform;
             if(pausePanel?.activeSelf??false)return pausePanel.transform;
+            if(portraitShopOpen)return phoneShopSheet;
             return ui.Root;
         }
         void OpenUtility(int page)
@@ -76,6 +79,8 @@ namespace LazyKickers.UI
         }
         void CloseUtility()
         {
+            if(ClubStoreOpen){CloseClubStore();return;}
+            if(settingsView.TryClosePrivacy())return;
             if(helpFromSettings)
             {helpFromSettings=false;utilityPanel.SetActive(false);settingsView.Root.SetActive(true);EventSystem.current.SetSelectedGameObject(GameObject.Find("CloseSettings"));return;}
             utilityPanel.SetActive(false);settingsView.Root.SetActive(false);SetPaused(utilityReturnPaused);
@@ -84,14 +89,14 @@ namespace LazyKickers.UI
         string SettingsStatus()
         {
             var data=Session.State.offline;IncomeSamples.FreezeRate(data);
-            return "不在報酬の基準："+(data.observed?$"{data.baseCoinsPerSecond:F3} コイン/秒":"計測中")+"\n最大8時間・50%（応援の追加分は除外）\n"+(data.sampleSeconds<60?"収益を計測中です。\n":"")+(Session.SaveError??"保存済み："+Session.LastSuccessUtc)+"\n内容 1.0.0 / "+Simulation.Config.buildNumber;
+            return "不在報酬の基準："+(data.observed?$"{data.baseCoinsPerSecond:F3} コイン/秒":"計測中")+"\n最大8時間・50%（応援の追加分は除外）\n"+(data.sampleSeconds<60?"収益を計測中です。\n":"")+(Session.SaveError??"保存済み："+Session.LastSuccessUtc)+"\n"+ui.VersionText(Simulation.Config.buildNumber);
         }
         void RefreshUtility()
         {
             if(settingsView?.Root.activeSelf??false)settingsView.Refresh();
             if(!(utilityPanel?.activeSelf??false)||!recordScroll.activeSelf)return;
             var s=Session.State;
-            recordSummary.text=$"通算\n財布 {s.coins:N0} コイン\nオンライン {TimeText(s.onlineSeconds)}\nTD {s.lifetimeTD:N0}回 / RB{s.roleTD[0]:N0}・WR{s.roleTD[3]:N0}\n入金 {s.lifetimeIncome:N0} コイン\nうち不在 {s.lifetimeOfflineIncome:N0} コイン\nブロック {s.blocks:N0}回\n捕球 {s.catches:N0}回 / 投球 {s.passAttempts:N0}回\n初回優勝 {(s.firstClearSeconds<0?"未達":TimeText(s.firstClearSeconds))}\n\n現在のシーズン\nプレイ {TimeText(s.seasonSeconds)}\nTD {s.seasonTD:N0}回 / RB{s.seasonRoleTD[0]:N0}・WR{s.seasonRoleTD[3]:N0}\n入金 {s.seasonIncome:N0} コイン\nシーズン更新 {s.prestigeCount}/3";
+            recordSummary.text=$"通算\n財布 {s.coins:N0} コイン\nオンライン {TimeText(s.onlineSeconds)}\nTD {s.lifetimeTD:N0}回 / RB{s.roleTD[0]:N0}・WR{s.roleTD[3]:N0}\n入金 {s.lifetimeIncome:N0} コイン\nうち不在 {s.lifetimeOfflineIncome:N0} コイン\nブロック {s.blocks:N0}回\n捕球 {s.catches:N0}回 / 投球 {s.passAttempts:N0}回\n初回優勝 {(s.firstClearSeconds<0?"未達":TimeText(s.firstClearSeconds))}\n\n現在のシーズン\nプレイ {TimeText(s.seasonSeconds)}\nTD {s.seasonTD:N0}回 / RB{s.seasonRoleTD[0]:N0}・WR{s.seasonRoleTD[3]:N0}\n入金 {s.seasonIncome:N0} コイン\n優勝特典 {s.prestigeCount}/3";
             for(int i=0;i<15;i++)
             {
                 var a=Simulation.Config.achievements[i];achievementRows[i].text=(s.achievements[i]?"✓ 達成　":"未達　")+a.name+"\n"+AchievementRequirement(a)+"\n進捗 "+AchievementProgress(i);
@@ -108,7 +113,7 @@ namespace LazyKickers.UI
                 case "catches":return $"通算捕球成功 {a.target:N0}回";
                 case "wrTD":return $"WRの通算TD {a.target:N0}回";
                 case "clearedLeague":return $"L{a.target}を一度クリア";
-                case "prestige":return $"シーズン更新 {a.target:N0}回完了";
+                case "prestige":return $"優勝後に転生 {a.target:N0}回完了";
                 default:throw new InvalidOperationException("Unknown achievement condition");
             }
         }

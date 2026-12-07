@@ -1,0 +1,18 @@
+{
+  "source": "adb exec-out screencap -p; native unencoded screen, acquired during after-fresh.mp4 under notifications",
+  "hostSecondsAfterStartingRecorder": 3.031,
+  "nativeFrameVerified": {
+    "turfTop": 397,
+    "turfBottom": 1299,
+    "noticeGlyphLines": [
+      [
+        1346,
+        1380
+      ],
+      [
+        1400,
+        1435
+      ]
+    ]
+  }
+}

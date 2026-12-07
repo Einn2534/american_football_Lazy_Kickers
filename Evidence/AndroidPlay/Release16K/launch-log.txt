@@ -1,0 +1,99 @@
+D/ImsResolver( 1170): maybeAddedImsService, packageName: jp.lazykickers.footballidle
+I/SafetyLabelChangedBroadcastReceiver( 2344): received broadcast packageName: jp.lazykickers.footballidle, current user: UserHandle{0}, packageChangeEvent: NEW_INSTALL, intent user: UserHandle{0}
+I/ActivityTaskManager(  612): START u0 {flg=0x10000000 cmp=jp.lazykickers.footballidle/com.unity3d.player.UnityPlayerGameActivity} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+V/WindowManagerShell( 1007): Transition requested (#9): android.os.BinderProxy@e5ad1a7 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=9 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=jp.lazykickers.footballidle/com.unity3d.player.UnityPlayerGameActivity } baseActivity=ComponentInfo{jp.lazykickers.footballidle/com.unity3d.player.UnityPlayerGameActivity} topActivity=ComponentInfo{jp.lazykickers.footballidle/com.unity3d.player.UnityPlayerGameActivity} origActivity=null realActivity=ComponentInfo{jp.lazykickers.footballidle/com.unity3d.player.UnityPlayerGameActivity} numActivities=1 lastActiveTime=134304 supportsMultiWindow=true resizeMode=2 isResizeable=true minWidth=400 minHeight=300 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@6b65654} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{2e889fd com.unity3d.player.UnityPlayerGameActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= falseisLetterboxEducationEnabled= true isLetterboxDoubleTapEnabled= false topActivityEligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=720 topActivityLetterboxHeight=1560 isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false cameraCompatTaskInfo=CameraCompatTaskInfo { cameraCompatControlState=hidden freeformCameraCompatMode=inactive}}}, pipTask = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 9 }
+I/ActivityManager(  612): Start proc 2717:jp.lazykickers.footballidle/u0a207 for next-top-activity {jp.lazykickers.footballidle/com.unity3d.player.UnityPlayerGameActivity}
+I/AppWidgetServiceImpl(  612): Updating package stopped masked state for uid 10207 package jp.lazykickers.footballidle isStopped false
+V/WindowManager(  612): Sent Transition (#9) createdAt=12-01 16:57:56.040 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=9 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=jp.lazykickers.footballidle/com.unity3d.player.UnityPlayerGameActivity } baseActivity=ComponentInfo{jp.lazykickers.footballidle/com.unity3d.player.UnityPlayerGameActivity} topActivity=ComponentInfo{jp.lazykickers.footballidle/com.unity3d.player.UnityPlayerGameActivity} origActivity=null realActivity=ComponentInfo{jp.lazykickers.footballidle/com.unity3d.player.UnityPlayerGameActivity} numActivities=1 lastActiveTime=134304 supportsMultiWindow=true resizeMode=2 isResizeable=true minWidth=400 minHeight=300 defaultMinSize=220 token=WCT{RemoteToken{c93a384 Task{ea5ed72 #9 type=standard A=10207:jp.lazykickers.footballidle}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{2c7076d com.unity3d.player.UnityPlayerGameActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= falseisLetterboxEducationEnabled= true isLetterboxDoubleTapEnabled= false topActivityEligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=720 topActivityLetterboxHeight=1560 isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false cameraCompatTaskInfo=CameraCompatTaskInfo { cameraCompatControlState=hidden freeformCameraCompatMode=inactive}}}, pipTask = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 9 }
+V/WindowManager(  612):         {WCT{RemoteToken{c93a384 Task{ea5ed72 #9 type=standard A=10207:jp.lazykickers.footballidle}}} m=OPEN f=NONE leash=Surface(name=Task=9)/@0x37041d8 sb=Rect(0, 0 - 720, 1560) eb=Rect(0, 0 - 720, 1560) d=0 taskParent=-1},
+D/ShortcutService(  612): adding package: jp.lazykickers.footballidle userId0
+D/ShortcutService(  612): handlePackageAdded: jp.lazykickers.footballidle user=0
+D/ShortcutService(  612): rescanPackageIfNeeded 0@jp.lazykickers.footballidle, forceRescan=true , isNewApp=true
+D/ShortcutService(  612): Package jp.lazykickers.footballidle has 0 manifest shortcut(s), and 0 share target(s)
+D/ShortcutService(  612): changing package: jp.lazykickers.footballidle userId0
+D/ShortcutService(  612): handlePackageChanged: jp.lazykickers.footballidle user=0
+D/ShortcutService(  612): rescanPackageIfNeeded 0@jp.lazykickers.footballidle, forceRescan=true , isNewApp=true
+D/ShortcutService(  612): Package jp.lazykickers.footballidle has 0 manifest shortcut(s), and 0 share target(s)
+I/Blockstore( 2411): [DataStoreImpl] Clearing Blockstore Data for package jp.lazykickers.footballidle [CONTEXT service_id=258 ]
+W/ziparchive( 2717): Unable to open '/data/app/~~PdWTw7hEK2S1aXRuyOuP2A==/jp.lazykickers.footballidle-EOuB6RVRVrPCnoBJ1jEozg==/split_config.arm64_v8a.dm': No such file or directory
+W/ziparchive( 2717): Unable to open '/data/app/~~PdWTw7hEK2S1aXRuyOuP2A==/jp.lazykickers.footballidle-EOuB6RVRVrPCnoBJ1jEozg==/split_config.arm64_v8a.dm': No such file or directory
+D/nativeloader( 2717): Configuring clns-7 for other apk /data/app/~~PdWTw7hEK2S1aXRuyOuP2A==/jp.lazykickers.footballidle-EOuB6RVRVrPCnoBJ1jEozg==/base.apk:/data/app/~~PdWTw7hEK2S1aXRuyOuP2A==/jp.lazykickers.footballidle-EOuB6RVRVrPCnoBJ1jEozg==/split_config.arm64_v8a.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~PdWTw7hEK2S1aXRuyOuP2A==/jp.lazykickers.footballidle-EOuB6RVRVrPCnoBJ1jEozg==/lib/arm64:/data/app/~~PdWTw7hEK2S1aXRuyOuP2A==/jp.lazykickers.footballidle-EOuB6RVRVrPCnoBJ1jEozg==/base.apk!/lib/arm64-v8a:/data/app/~~PdWTw7hEK2S1aXRuyOuP2A==/jp.lazykickers.footballidle-EOuB6RVRVrPCnoBJ1jEozg==/split_config.arm64_v8a.apk!/lib/arm64-v8a, permitted_path=/data:/mnt/expand:/data/user/0/jp.lazykickers.footballidle
+D/nativeloader( 2717): Load /data/app/~~PdWTw7hEK2S1aXRuyOuP2A==/jp.lazykickers.footballidle-EOuB6RVRVrPCnoBJ1jEozg==/lib/arm64/libgame.so using ns clns-7 from class loader (caller=/data/app/~~PdWTw7hEK2S1aXRuyOuP2A==/jp.lazykickers.footballidle-EOuB6RVRVrPCnoBJ1jEozg==/base.apk): ok
+W/rs.footballidle( 2717): type=1400 audit(0.0:73): avc:  denied  { getattr } for  path="/dev/pmsg0" dev="tmpfs" ino=741 scontext=u:r:untrusted_app:s0:c207,c256,c512,c768 tcontext=u:object_r:pmsg_device:s0 tclass=chr_file permissive=0 app=jp.lazykickers.footballidle
+W/rs.footballidle( 2717): type=1400 audit(0.0:74): avc:  denied  { getattr } for  path="/dev/pmsg0" dev="tmpfs" ino=741 scontext=u:r:untrusted_app:s0:c207,c256,c512,c768 tcontext=u:object_r:pmsg_device:s0 tclass=chr_file permissive=0 app=jp.lazykickers.footballidle
+W/rs.footballidle( 2717): type=1400 audit(0.0:75): avc:  denied  { getattr } for  path="/dev/pmsg0" dev="tmpfs" ino=741 scontext=u:r:untrusted_app:s0:c207,c256,c512,c768 tcontext=u:object_r:pmsg_device:s0 tclass=chr_file permissive=0 app=jp.lazykickers.footballidle
+D/CarrierSvcBindHelper( 1170): onPackageModified: jp.lazykickers.footballidle
+D/nativeloader( 2717): Load /data/app/~~PdWTw7hEK2S1aXRuyOuP2A==/jp.lazykickers.footballidle-EOuB6RVRVrPCnoBJ1jEozg==/lib/arm64/libmain.so using ns clns-7 from class loader (caller=/data/app/~~PdWTw7hEK2S1aXRuyOuP2A==/jp.lazykickers.footballidle-EOuB6RVRVrPCnoBJ1jEozg==/base.apk): ok
+D/ShortcutService(  612): changing package: jp.lazykickers.footballidle userId0
+D/ShortcutService(  612): handlePackageChanged: jp.lazykickers.footballidle user=0
+D/ShortcutService(  612): rescanPackageIfNeeded 0@jp.lazykickers.footballidle, forceRescan=true , isNewApp=true
+D/ShortcutService(  612): Package jp.lazykickers.footballidle has 0 manifest shortcut(s), and 0 share target(s)
+I/Blockstore( 2810): [DataStoreImpl] Clearing Blockstore Data for package jp.lazykickers.footballidle [CONTEXT service_id=258 ]
+D/ImsResolver( 1170): maybeAddedImsService, packageName: jp.lazykickers.footballidle
+V/Unity   ( 2717): Context Type: GameActivity
+I/Unity   ( 2717): UnityApplication::CreateInstance
+I/Unity   ( 2717): GameActivity Package Version '4.4.0'
+I/Unity   ( 2717): Starting Game Loop
+I/Unity   ( 2717): Handle cmd APP_CMD_START(11)
+I/Unity   ( 2717): Handle cmd APP_CMD_RESUME(12)
+I/Unity   ( 2717): Handle cmd APP_CMD_WINDOW_INSETS_CHANGED(17)
+D/CoreBackPreview(  612): Window{99c3776 u0 jp.lazykickers.footballidle/com.unity3d.player.UnityPlayerGameActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@d522850, mPriority=1, mIsAnimationCallback=false}
+I/Unity   ( 2717): Handle cmd APP_CMD_WINDOW_INSETS_CHANGED(17)
+I/Unity   ( 2717): Handle cmd APP_CMD_CONTENT_RECT_CHANGED(5)
+I/Unity   ( 2717): Handle cmd APP_CMD_INIT_WINDOW(1)
+W/system_server(  612): Failed to determine oat file name for dex location /data/app/~~PdWTw7hEK2S1aXRuyOuP2A==/jp.lazykickers.footballidle-EOuB6RVRVrPCnoBJ1jEozg==/base.apk: Dalvik cache directory does not exist
+W/ziparchive(  612): Unable to open '/data/app/~~PdWTw7hEK2S1aXRuyOuP2A==/jp.lazykickers.footballidle-EOuB6RVRVrPCnoBJ1jEozg==/base.dm': No such file or directory
+I/ActivityTaskManager(  612): Displayed jp.lazykickers.footballidle/com.unity3d.player.UnityPlayerGameActivity for user 0: +4s949ms
+I/ImeTracker(  612): jp.lazykickers.footballidle:617ee635: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+I/ImeTracker(  612): jp.lazykickers.footballidle:617ee635: onCancelled at PHASE_SERVER_SHOULD_HIDE
+I/Unity   ( 2717): MemoryManager: Using 'Dynamic Heap' Allocator.
+I/Unity   ( 2717): Mimalloc is enabled and will override the Dynamic Heap and Dual Thread (Main and MainThread) allocators.
+E/Unity   ( 2717): java.lang.ClassNotFoundException: Didn't find class "com.google.android.play.core.assetpacks.AssetPackManager" on path: DexPathList[[zip file "/data/app/~~PdWTw7hEK2S1aXRuyOuP2A==/jp.lazykickers.footballidle-EOuB6RVRVrPCnoBJ1jEozg==/base.apk", zip file "/data/app/~~PdWTw7hEK2S1aXRuyOuP2A==/jp.lazykickers.footballidle-EOuB6RVRVrPCnoBJ1jEozg==/split_config.arm64_v8a.apk"],nativeLibraryDirectories=[/data/app/~~PdWTw7hEK2S1aXRuyOuP2A==/jp.lazykickers.footballidle-EOuB6RVRVrPCnoBJ1jEozg==/lib/arm64, /data/app/~~PdWTw7hEK2S1aXRuyOuP2A==/jp.lazykickers.footballidle-EOuB6RVRVrPCnoBJ1jEozg==/base.apk!/lib/arm64-v8a, /data/app/~~PdWTw7hEK2S1aXRuyOuP2A==/jp.lazykickers.footballidle-EOuB6RVRVrPCnoBJ1jEozg==/split_config.arm64_v8a.apk!/lib/arm64-v8a, /system/lib64, /system_ext/lib64]]
+I/Unity   ( 2717): SystemInfo CPU = x86-64 SSE3 SSE4.1 AVX, Cores = 2, Memory = 2473mb
+I/Unity   ( 2717): SystemInfo ARM big.LITTLE configuration: 2 big (mask: 0x3), 0 little (mask: 0x0)
+I/Unity   ( 2717): ApplicationInfo 'jp.lazykickers.footballidle', Version '1.0.0', Min API Level '26', Target API Level '36'
+I/Unity   ( 2717): Built from '6000.6/staging' branch, Version '6000.6.9f1 (8c45277fb9c5)', Build type 'Release', Scripting Backend 'il2cpp', CPU 'arm64-v8a', Stripping 'Enabled'
+I/Unity   ( 2717): Device Model 'Google sdk_gphone16k_x86_64', OS 'Android OS 15 (API 35)'
+W/InteractionJankMonitor( 2717): Initializing without READ_DEVICE_CONFIG permission. enabled=true, interval=1, missedFrameThreshold=3, frameTimeThreshold=64, package=jp.lazykickers.footballidle
+W/InputManager-JNI(  612): Input channel object '421582b Splash Screen jp.lazykickers.footballidle (client)' was disposed without first being removed with the input manager!
+I/Unity   ( 2717): Company Name: LazyKickersProject
+I/Unity   ( 2717): Product Name: 芝まちタッチダウン
+D/vulkan  ( 2717): searching for layers in '/data/app/~~PdWTw7hEK2S1aXRuyOuP2A==/jp.lazykickers.footballidle-EOuB6RVRVrPCnoBJ1jEozg==/lib/arm64'
+D/vulkan  ( 2717): searching for layers in '/data/app/~~PdWTw7hEK2S1aXRuyOuP2A==/jp.lazykickers.footballidle-EOuB6RVRVrPCnoBJ1jEozg==/base.apk!/lib/arm64-v8a'
+D/vulkan  ( 2717): searching for layers in '/data/app/~~PdWTw7hEK2S1aXRuyOuP2A==/jp.lazykickers.footballidle-EOuB6RVRVrPCnoBJ1jEozg==/split_config.arm64_v8a.apk!/lib/arm64-v8a'
+I/Unity   ( 2717):     HasWindow = 1, HasFocus = 0
+I/Unity   ( 2717): Handle cmd APP_CMD_WINDOW_RESIZED(3)
+I/Unity   ( 2717): Handle cmd APP_CMD_WINDOW_REDRAW_NEEDED(4)
+I/Unity   ( 2717): Handle cmd APP_CMD_GAINED_FOCUS(7)
+I/Unity   ( 2717): Handle cmd APP_CMD_LOST_FOCUS(8)
+I/Unity   ( 2717): Handle cmd APP_CMD_WINDOW_INSETS_CHANGED(17)
+W/ogle.android.as( 1506): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~PdWTw7hEK2S1aXRuyOuP2A==/jp.lazykickers.footballidle-EOuB6RVRVrPCnoBJ1jEozg==/base.apk' with 1 weak references
+W/ogle.android.as( 1506): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~PdWTw7hEK2S1aXRuyOuP2A==/jp.lazykickers.footballidle-EOuB6RVRVrPCnoBJ1jEozg==/split_config.arm64_v8a.apk' with 1 weak references
+I/ActivityTaskManager(  612): Fully drawn jp.lazykickers.footballidle/com.unity3d.player.UnityPlayerGameActivity: +8s264ms
+W/system_server(  612): Failed to determine oat file name for dex location /data/app/~~PdWTw7hEK2S1aXRuyOuP2A==/jp.lazykickers.footballidle-EOuB6RVRVrPCnoBJ1jEozg==/base.apk: Dalvik cache directory does not exist
+W/ziparchive(  612): Unable to open '/data/app/~~PdWTw7hEK2S1aXRuyOuP2A==/jp.lazykickers.footballidle-EOuB6RVRVrPCnoBJ1jEozg==/base.dm': No such file or directory
+D/ProfileInstaller( 2717): Installing profile for jp.lazykickers.footballidle
+I/Launcher.IconCache( 2826): Database bulk icon loading failed, using fallback bulk icon loading for: ComponentInfo{jp.lazykickers.footballidle/com.unity3d.player.UnityPlayerGameActivity}
+I/ImeTracker( 2717): jp.lazykickers.footballidle:a261963f: onRequestHide at ORIGIN_CLIENT reason HIDE_SOFT_INPUT fromUser false
+I/ImeTracker( 2717): jp.lazykickers.footballidle:a261963f: onFailed at PHASE_CLIENT_VIEW_SERVED
+D/CoreBackPreview(  612): Window{99c3776 u0 jp.lazykickers.footballidle/com.unity3d.player.UnityPlayerGameActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@8ae727, mPriority=-1, mIsAnimationCallback=false}
+I/Unity   ( 2717): PROFILE_PATH /storage/emulated/0/Android/data/jp.lazykickers.footballidle/files
+I/Unity   ( 2717): UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+I/Unity   ( 2717): LazyKickers.UI.ProfileHost:Initialize(GameConfig)
+I/Unity   ( 2717): LazyKickers.UI.ProfileHost:Ensure(GameConfig)
+I/Unity   ( 2717): LazyKickers.UI.Bootstrap:Start()
+I/Unity   ( 2717): 
+I/Unity   ( 2717): BOOT_OK content=1.0.0 build=M8.4 editor=6000.6.9f1
+I/Unity   ( 2717): UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+I/Unity   ( 2717): LazyKickers.UI.Bootstrap:Start()
+I/Unity   ( 2717): 
+F/libc    ( 2581): Fatal signal 11 (SIGSEGV), code 1 (SEGV_MAPERR), fault addr 0x0 in tid 3368 (Blocking Thread), pid 2581 (earchbox:search)
+W/s.nexuslauncher( 2826): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~PdWTw7hEK2S1aXRuyOuP2A==/jp.lazykickers.footballidle-EOuB6RVRVrPCnoBJ1jEozg==/base.apk' with 1 weak references
+W/s.nexuslauncher( 2826): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~PdWTw7hEK2S1aXRuyOuP2A==/jp.lazykickers.footballidle-EOuB6RVRVrPCnoBJ1jEozg==/split_config.arm64_v8a.apk' with 1 weak references
+W/gle.android.gms( 2810): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~PdWTw7hEK2S1aXRuyOuP2A==/jp.lazykickers.footballidle-EOuB6RVRVrPCnoBJ1jEozg==/base.apk' with 1 weak references
+W/gle.android.gms( 2810): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~PdWTw7hEK2S1aXRuyOuP2A==/jp.lazykickers.footballidle-EOuB6RVRVrPCnoBJ1jEozg==/split_config.arm64_v8a.apk' with 1 weak references
+W/gle.android.gms( 2810): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~PdWTw7hEK2S1aXRuyOuP2A==/jp.lazykickers.footballidle-EOuB6RVRVrPCnoBJ1jEozg==/base.apk' with 1 weak references
+W/gle.android.gms( 2810): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~PdWTw7hEK2S1aXRuyOuP2A==/jp.lazykickers.footballidle-EOuB6RVRVrPCnoBJ1jEozg==/split_config.arm64_v8a.apk' with 1 weak references
+W/gle.android.gms( 2810): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~PdWTw7hEK2S1aXRuyOuP2A==/jp.lazykickers.footballidle-EOuB6RVRVrPCnoBJ1jEozg==/base.apk' with 1 weak references
+W/gle.android.gms( 2810): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~PdWTw7hEK2S1aXRuyOuP2A==/jp.lazykickers.footballidle-EOuB6RVRVrPCnoBJ1jEozg==/split_config.arm64_v8a.apk' with 1 weak references
+D/PackageUpdatedTask( 2826): Package updated: mOp=UPDATE packages=[jp.lazykickers.footballidle]

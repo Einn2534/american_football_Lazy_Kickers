@@ -1,0 +1,12 @@
+{
+  "serial": "emulator-5570",
+  "android_sdk": "36",
+  "v5_apk_sha256": "25e89d89d104cee93a8eb43e336ea60b4b4a571bdf5a61d3ce2565877ce75de5",
+  "v5_save_sha256": "f7fa47e2752bbdf5d3adafa73397c3b8e81818eb46b9a5ef77269e97b0a82824",
+  "apks_sha256": "1c8d97b6773b07e7269358ec50443fc67176bd96252507d4e720513d1999c2c8",
+  "utc": "2026-12-01T16:42:12.350071+00:00",
+  "apk_paths": [
+    "package:/data/app/~~gcgHIZRLV1yMy5nfXTC6PA==/jp.lazykickers.footballidle-VXzbgXgiTSgYGSrRNdqHdQ==/base.apk",
+    "package:/data/app/~~gcgHIZRLV1yMy5nfXTC6PA==/jp.lazykickers.footballidle-VXzbgXgiTSgYGSrRNdqHdQ==/split_config.arm64_v8a.apk"
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "apk": {
+    "bytes": 32016346,
+    "sha256": "2f48e5213468f13fedee03b8c18c9e728104cde57629e5f822eae9b16c5a4f8a"
+  },
+  "aab": {
+    "bytes": 34518655,
+    "sha256": "6d5ae3f6a9f2b0811e9a1397232b3221f34e38b7a7eafc541118a51036d506a4"
+  },
+  "prior": {
+    "bytes": 32011198,
+    "sha256": "4c01661737bb540dca2efe448e27f84d2eba3afe3eb8fcb984f6f5b102fb28ad"
+  },
+  "baseline_v5": {
+    "bytes": 30118477,
+    "sha256": "25e89d89d104cee93a8eb43e336ea60b4b4a571bdf5a61d3ce2565877ce75de5"
+  },
+  "identical_game_payload": {
+    "arm64_libil2cpp": true,
+    "metadata": true
+  },
+  "apkDeltaVsPrior": {
+    "unity": 1811,
+    "native": 3340,
+    "dex": 0,
+    "other": 0,
+    "zip": -3
+  }
+}

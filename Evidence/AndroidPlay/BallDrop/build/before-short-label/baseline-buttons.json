@@ -1,0 +1,12 @@
+[
+  {
+    "path": "Builds\\Android\\20261203-buttons\\Shibamachi.apk",
+    "bytes": 31987850,
+    "sha256": "5744bfb46bada78eef8497d436a9f2cd6d64d3b23297a55fa4544df3ebccd842"
+  },
+  {
+    "path": "Builds\\Android\\20261203-buttons\\Shibamachi-local.aab",
+    "bytes": 34490140,
+    "sha256": "32a484853b396915eab31e54cbb3e29216d71f31893eaff1cd982ef36a208d33"
+  }
+]

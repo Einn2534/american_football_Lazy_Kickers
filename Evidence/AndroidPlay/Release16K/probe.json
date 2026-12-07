@@ -1,0 +1,72 @@
+{
+  "result": "Installed both splits and observed running title, newly created team, and earned first touchdown on 16 KB x86_64 Android userspace with ARM64 translation.",
+  "serial": "emulator-5580",
+  "system_image": "system-images;android-35;google_apis_ps16k;x86_64",
+  "source": "https://dl.google.com/android/repository/sys-img/google_apis/sys-img2-4.xml",
+  "image_zip": "x86_64-ps16k-35_r05.zip",
+  "image_zip_sha1_verified": "d709cf26b375abecfbbf5803afd20749ddfa2865",
+  "expected_page_size": 16384,
+  "host_arch": "AMD64",
+  "aab_sha256": "13feb7cb9c88684d2acf197d397c8c569045eb65f076afe7e5cf2ea84d13d521",
+  "apks_sha256": "deaf80457a8761937d37f920b38ce7920ceb57a5e492f9d995f052b2e6341331",
+  "aab_packaged_abis": [
+    "arm64-v8a"
+  ],
+  "guest": {
+    "ro.build.fingerprint": "google/sdk_gphone16k_x86_64/emu64xa16k:15/AE3A.240806.043/12960925:userdebug/dev-keys",
+    "ro.build.version.sdk": "35",
+    "ro.product.cpu.abilist": "x86_64,arm64-v8a",
+    "ro.dalvik.vm.native.bridge": "libndk_translation.so",
+    "ro.product.page_size": ""
+  },
+  "page_size": "16384",
+  "install_exit": 0,
+  "paths": [
+    "package:/data/app/~~PdWTw7hEK2S1aXRuyOuP2A==/jp.lazykickers.footballidle-EOuB6RVRVrPCnoBJ1jEozg==/base.apk",
+    "package:/data/app/~~PdWTw7hEK2S1aXRuyOuP2A==/jp.lazykickers.footballidle-EOuB6RVRVrPCnoBJ1jEozg==/split_config.arm64_v8a.apk"
+  ],
+  "entry": "jp.lazykickers.footballidle/com.unity3d.player.UnityPlayerGameActivity",
+  "launch": "Starting: Intent { cmp=jp.lazykickers.footballidle/com.unity3d.player.UnityPlayerGameActivity }\r\nStatus: ok\r\nLaunchState: COLD\r\nActivity: jp.lazykickers.footballidle/com.unity3d.player.UnityPlayerGameActivity\r\nTotalTime: 4949\r\nWaitTime: 4961\r\nComplete",
+  "pid_after_15s": "2717",
+  "resumed_activity": [
+    "topResumedActivity=ActivityRecord{847fa7d u0 jp.lazykickers.footballidle/com.unity3d.player.UnityPlayerGameActivity t9}"
+  ],
+  "first_launch_outcome": "Reached Unity BOOT_OK on first post-boot launch. Android recorded termination attributed to LOW_MEMORY at 16:58:42 in the 2560 MiB guest. No app crash stack was reported in exit-info. Retested with the identical installed package and VM configuration.",
+  "second_launch": {
+    "pid": "6906",
+    "package_facts": [
+      "primaryCpuAbi=arm64-v8a",
+      "secondaryCpuAbi=null",
+      "versionCode=6 minSdk=26 targetSdk=36"
+    ],
+    "unity": [
+      "I/Unity   ( 6906): BOOT_OK content=1.0.0 build=M8.4 editor=6000.6.9f1",
+      "I/Unity   ( 6906): BOOT_OK content=1.0.0 build=M8.4 editor=6000.6.9f1",
+      "I/Unity   ( 6906): BOOT_OK content=1.0.0 build=M8.4 editor=6000.6.9f1",
+      "I/Unity   ( 6906): GAME_SESSION build=M8.4 coins=0 paidRB=0 supply=0",
+      "I/Unity   ( 6906): GAME_FIRST_TD wall=9.924 sim=9.900 td=1 coins=10 roster=1",
+      "I/Unity   ( 6906): FIRST_TD_FROM_UI_ACTION seconds=15.724 build=M8.4"
+    ],
+    "resumed": [
+      "topResumedActivity=ActivityRecord{bf6b82d u0 jp.lazykickers.footballidle/com.unity3d.player.UnityPlayerGameActivity t10}"
+    ]
+  },
+  "evidence": [
+    "install.txt",
+    "title.png",
+    "gameplay.png",
+    "first-launch-exit.txt",
+    "save-after-hire.json"
+  ],
+  "guest_ram_mib": 2560,
+  "gpu": "host GLES, emulator Vulkan disabled",
+  "screenshot_resolution_px": [
+    720,
+    1560
+  ],
+  "verified_save": "save-after-hire.json",
+  "external_references": [
+    "https://developer.android.com/guide/practices/page-sizes",
+    "https://source.android.com/docs/core/architecture/16kb-page-size/16kb"
+  ]
+}

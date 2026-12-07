@@ -2,7 +2,7 @@
   "contentVersion": "1.0.0",
   "buildNumber": "M8.4",
   "schemaVersion": 1,
-  "saveReaderLevel": 8,
+  "saveReaderLevel": 9,
   "availableLeagues": 8,
   "roles": [
     {
@@ -736,6 +736,7 @@
     "blockMax": 4,
     "olRest": 1,
     "blockResistance": 0.8,
+    "blockSupportMax": 1.8,
     "tackleRadius": 1.5,
     "tackleCooldown": 1.5,
     "tackleImmunity": 0.4,

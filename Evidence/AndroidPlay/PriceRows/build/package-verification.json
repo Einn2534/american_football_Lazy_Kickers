@@ -1,0 +1,76 @@
+{
+  "packages": {
+    "apk": {
+      "path": "Builds/Android/Shibamachi.apk",
+      "bytes": 31998382,
+      "sha256": "3a12e81c6c7b2ffc1cc35c2f8232928fd5515d584617ad81ead0b9d89085fc02"
+    },
+    "aab": {
+      "path": "Builds/Android/Shibamachi-local.aab",
+      "bytes": 34500697,
+      "sha256": "dda1338bde9a4067df47651e4128ff8b7343ca9f4d32a8cf656f3288444c17ca"
+    },
+    "old_apk": {
+      "path": "Builds/Android/20261203-ui/Shibamachi.apk",
+      "bytes": 31991998,
+      "sha256": "a804b7a6558d64a3e10997dca63b5e172e86489cbb3dafc2522b2b608881bbdf"
+    },
+    "old_aab": {
+      "path": "Builds/Android/20261203-ui/Shibamachi-local.aab",
+      "bytes": 34494304,
+      "sha256": "f99d929eeae9b6b4501de270f0fdfd64efc9202f2fd02e4e3baab8cf1aebcc8e"
+    },
+    "v5": {
+      "path": "Builds/Android/LazyKickers.apk",
+      "bytes": 30118477,
+      "sha256": "25e89d89d104cee93a8eb43e336ea60b4b4a571bdf5a61d3ce2565877ce75de5"
+    }
+  },
+  "matching_manifest": {
+    "name": "jp.lazykickers.footballidle",
+    "versionCode": "6",
+    "versionName": "1.0.0"
+  },
+  "target_sdk": "36",
+  "unity_editor": "6000.6.9f1",
+  "bundletool_1_17_2_validate": true,
+  "apk_apksigner_verified": true,
+  "aab_jarsigner_verified": true,
+  "matching_signer_sha256": "470dbff9155432bacd9112e9fc396d172dd07fac3528da6b31f0fe47ad25d1db",
+  "signer": "CN=Android Debug, O=Android, C=US",
+  "verification_key_only": true,
+  "bundle_native_alignment": "PAGE_ALIGNMENT_16K",
+  "apk_zipalign_P16": true,
+  "apk_aab_native_elf_min_load_alignment": {
+    "base/lib/arm64-v8a/libc++_shared.so": 16384,
+    "base/lib/arm64-v8a/libgame.so": 16384,
+    "base/lib/arm64-v8a/libil2cpp.so": 16384,
+    "base/lib/arm64-v8a/libmain.so": 16384,
+    "base/lib/arm64-v8a/libunity.so": 16384
+  },
+  "current_apk_aab_identical_arm64_libil2cpp_sha256": "8e347fc1dae024d8ca5cc7fd47d85dd4c2a214674516c9ffe62c50501deda306",
+  "prior_libil2cpp_sha256": "312b24c1686dbf0cfa58e2e31be4e3a179eb29e6a727e7ceb308eb5cb3113161",
+  "current_apk_aab_identical_metadata_sha256": "905cab0d02741129fec90be10dbe9bbe0d2c001a11c1c9b47d0baf6a06cf0713",
+  "prior_metadata_sha256": "fc478938bd3bd43be3feb100ea7b9e844f1997caeb5b4c683b78ce5a09d23717",
+  "delta_from_previous_bytes": {
+    "apk": 6384,
+    "aab": 6393
+  },
+  "delta_apk_from_v5_bytes": 1879905,
+  "apk_compressed_delta_bytes_vs_previous": {
+    "android_resources_and_manifest": 0,
+    "dex": 0,
+    "native_libraries": 6068,
+    "other": 0,
+    "unity_data": 314,
+    "zip_overhead_alignment_signing": 2
+  },
+  "apk_compressed_delta_bytes_vs_v5": {
+    "android_resources_and_manifest": 234242,
+    "dex": 2120860,
+    "native_libraries": -47701,
+    "other": 54936,
+    "unity_data": -494268,
+    "zip_overhead_alignment_signing": 11836
+  }
+}

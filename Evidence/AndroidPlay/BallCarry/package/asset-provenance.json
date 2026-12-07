@@ -1,0 +1,138 @@
+{
+  "old_source_commit": "a4a30e2df6a9d06ba4c713ef586f8042531323eb",
+  "old": {
+    "RBHolding": {
+      "entry": "assets/bin/Data/410b8005cdab9b64d813be98afad49a9",
+      "source": "Assets/Resources/Art/RBHolding.png",
+      "png_sha256": "d15aa247f597983902f010f409da848dd99c55b427982e31cf63246946ef1578",
+      "decoded_visible_rgba_sha256": "facd7e7489889c62ae55841468b261f7ea9d6d84e0247fba9f2d156c1ae538c7",
+      "rgba_start_byte": 460,
+      "dimensions": [
+        512,
+        64
+      ],
+      "matched_all_alpha_and_visible_colors": true,
+      "unity_entry_sha256": "4be43142ef8c8a47a4856ffdfbca037c76db5ac34e68a0fca670ff9b936fdc0b"
+    },
+    "QBHolding": {
+      "entry": "assets/bin/Data/b96b5acc78ff5de42955dfa2899b1c26",
+      "source": "Assets/Resources/Art/QBHolding.png",
+      "png_sha256": "22fd936a53270f0ce38c8cebc0278cc38a534bb5b7577d54c517e48a99b4bfde",
+      "decoded_visible_rgba_sha256": "2600995c0882e5bf515eaf08c31db13d3cf80c9a7254b52aea70289deda1e455",
+      "rgba_start_byte": 460,
+      "dimensions": [
+        512,
+        64
+      ],
+      "matched_all_alpha_and_visible_colors": true,
+      "unity_entry_sha256": "66fa964d5502080de15a3c54f08affd7a9f44ab8adf3bc9276f8ae0749d0aa64"
+    },
+    "WRHolding": {
+      "entry": "assets/bin/Data/c7bf4d1557b94164b83e3f6249db789f",
+      "source": "Assets/Resources/Art/WRHolding.png",
+      "png_sha256": "15eabfbec60e1b7ab8ce19cd7ae9500853944370993036e096fc55d08e21a4cd",
+      "decoded_visible_rgba_sha256": "ec8c0b80db270af78d7d6ac11c79e1e43ce738a5ff3898ede58e390e52044730",
+      "rgba_start_byte": 460,
+      "dimensions": [
+        512,
+        64
+      ],
+      "matched_all_alpha_and_visible_colors": true,
+      "unity_entry_sha256": "68d32f7c2ee459876ef12e26f02023dba07fd22ec1c11558cb4def54d88b0d11"
+    },
+    "lib/arm64-v8a/libil2cpp.so": {
+      "sha256": "22838b4b82cad7a5887ab4228d726f399300d23ee6234656a30baaf84564a865",
+      "bytes": 40387552
+    },
+    "assets/bin/Data/Managed/Metadata/global-metadata.dat": {
+      "sha256": "510450834904fb79bd64fd2094fc8516c2a889e5ec168d98fd07046dfa45bec0",
+      "bytes": 7111590
+    }
+  },
+  "candidate": {
+    "RBHolding": {
+      "entry": "assets/bin/Data/410b8005cdab9b64d813be98afad49a9",
+      "source": "Assets/Resources/Art/RBHolding.png",
+      "png_sha256": "8d7ba879669ea7c48232d431dc3ebbed4b8accbaa2796a14dd81586e9b22308a",
+      "decoded_visible_rgba_sha256": "5a3c7f662ce3dfab6d302b4fa747a0acfd8d1e7efee3d2e2a77b35b9826a2cfb",
+      "rgba_start_byte": 460,
+      "dimensions": [
+        512,
+        64
+      ],
+      "matched_all_alpha_and_visible_colors": true,
+      "unity_entry_sha256": "c760af2df353a1806faa71aac9dc8c88a907124566e2435ada626688fe434a7e"
+    },
+    "QBHolding": {
+      "entry": "assets/bin/Data/b96b5acc78ff5de42955dfa2899b1c26",
+      "source": "Assets/Resources/Art/QBHolding.png",
+      "png_sha256": "576a024f8fa58665683ec8bcaa46e26448cecc91f666df09e53ea6713cd1c1b6",
+      "decoded_visible_rgba_sha256": "cd661a5f58715096ebc26423891623fd581173a07932252d71c18cbe6d8639dc",
+      "rgba_start_byte": 460,
+      "dimensions": [
+        512,
+        64
+      ],
+      "matched_all_alpha_and_visible_colors": true,
+      "unity_entry_sha256": "f55ac001765b5981806e083dfcb2aa261a163f3f3420cf42e1e26dfb88a5539f"
+    },
+    "WRHolding": {
+      "entry": "assets/bin/Data/c7bf4d1557b94164b83e3f6249db789f",
+      "source": "Assets/Resources/Art/WRHolding.png",
+      "png_sha256": "4f637afc17e884a3ff608ee0da11a858fa3b66fb918f9e5483c28974e53d7794",
+      "decoded_visible_rgba_sha256": "526ab2e3a9b4a8a8850781c88d46a581f8e631449126d3146d99fb74971585da",
+      "rgba_start_byte": 460,
+      "dimensions": [
+        512,
+        64
+      ],
+      "matched_all_alpha_and_visible_colors": true,
+      "unity_entry_sha256": "c23c4ea38801370ec65ad1d572910c7d04b35c679134b416a0c7cc001be2d41b"
+    },
+    "lib/arm64-v8a/libil2cpp.so": {
+      "sha256": "762b20269495d495ed77bb8b46e9278b70dbf92514541ed681fe3c3b1c26264a",
+      "bytes": 40387072
+    },
+    "assets/bin/Data/Managed/Metadata/global-metadata.dat": {
+      "sha256": "510450834904fb79bd64fd2094fc8516c2a889e5ec168d98fd07046dfa45bec0",
+      "bytes": 7111590
+    }
+  },
+  "binary_change": {
+    "lib/arm64-v8a/libil2cpp.so": true,
+    "assets/bin/Data/Managed/Metadata/global-metadata.dat": false
+  },
+  "same_per_generation_across_apk_and_aab": true,
+  "render_source_input": {
+    "path": "Assets/Scripts/UI/FieldGraphic.cs",
+    "bytes": 10395,
+    "sha256": "aa64bff3bb2e352a4d4d52f29f03023f634fc84782fd7cb0f5f671405ac09d03"
+  },
+  "candidate_build_inputs": [
+    {
+      "path": "Library/Bee/artifacts/Android/ManagedStripped/LazyKickers.UI.dll",
+      "bytes": 138752,
+      "sha256": "4eea616e8bbb53c93eb45b1f47da7c6b4a067e32dee56a6b26eb0e6c81a85c09"
+    },
+    {
+      "path": "Library/Bee/Android/Prj/IL2CPP/Il2CppBackup/Managed/LazyKickers.UI.dll",
+      "bytes": 138752,
+      "sha256": "4eea616e8bbb53c93eb45b1f47da7c6b4a067e32dee56a6b26eb0e6c81a85c09"
+    },
+    {
+      "path": "Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/src/main/jniLibs/arm64-v8a/libil2cpp.so",
+      "bytes": 40387072,
+      "sha256": "762b20269495d495ed77bb8b46e9278b70dbf92514541ed681fe3c3b1c26264a"
+    },
+    {
+      "path": "Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/src/main/assets/bin/Data/Managed/Metadata/global-metadata.dat",
+      "bytes": 7111590,
+      "sha256": "510450834904fb79bd64fd2094fc8516c2a889e5ec168d98fd07046dfa45bec0"
+    }
+  ],
+  "il2cpp_mesh_method": {
+    "cpp": "Library/Bee/artifacts/Android/il2cppOutput/cpp/LazyKickers.UI__1.cpp",
+    "sha256": "f2254d3363ad08427fa47e4e4b44f5cefc4a51ecbc4742c9a48d9f359b0fc08c",
+    "field_ball_mesh_state_filter": "active and Flying (enum value 2)"
+  }
+}

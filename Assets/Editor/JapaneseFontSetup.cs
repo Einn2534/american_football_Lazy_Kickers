@@ -17,7 +17,7 @@ namespace LazyKickers.Editor
             bool created=font==null;
             if(created)
             {
-                var source=AssetDatabase.LoadAssetAtPath<Font>("Assets/Resources/Fonts/NotoSansCJKjp-Regular.otf");
+                var source=AssetDatabase.LoadAssetAtPath<Font>("Assets/Resources/Fonts/LazyKickersUIJP-Regular.otf");
                 if(source==null)throw new FileNotFoundException("Japanese source font missing");
                 font=TMP_FontAsset.CreateFontAsset(source,42,5,UnityEngine.TextCore.LowLevel.GlyphRenderMode.SDFAA,2048,2048,AtlasPopulationMode.Dynamic,true);
                 font.name="UI-Japanese";AssetDatabase.CreateAsset(font,path);

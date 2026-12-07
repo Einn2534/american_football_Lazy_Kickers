@@ -1,0 +1,14 @@
+{
+  "serial": "emulator-5570",
+  "api": "36",
+  "size": [
+    "Physical size: 1080x2280",
+    "Override size: 1080x1920"
+  ],
+  "date": "2026-12-02T17:35:19.105811+00:00",
+  "previousInstalledSha256": "5744bfb46bada78eef8497d436a9f2cd6d64d3b23297a55fa4544df3ebccd842",
+  "installedSha256": "5744bfb46bada78eef8497d436a9f2cd6d64d3b23297a55fa4544df3ebccd842",
+  "sourcePath": "Builds/Android/20261203-buttons/Shibamachi.apk",
+  "installResult": "Performing Streamed Install\r\nSuccess",
+  "identicalSaveSha256": "ede43241e56c90abd84987567520cc45a0c3795529c056a4246f8c4a2e6da87d"
+}

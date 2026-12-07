@@ -19,7 +19,9 @@ assert [sum(l['defenseCounts']) for l in master['leagues']] == [0,3,6,9,12,18,24
 log = (d/'player.log').read_text(encoding='utf-8-sig')
 assert not re.search(r'QA_FAILURE|QA_SETUP_FAILED|Exception:|PURCHASE ', log)
 assert 'QA_CONFIG_BOUNDARY requiredTD=1 requiredCoins=1 defenses=0 productionMasterUnchanged=true' in log
-assert 'QA_M5_FOURTH_PROHIBITED uiDisabled=true backendCanPrestige=false p=3' in log
+cap_check = ('QA_M5_RESTART_AVAILABLE bonusCapped=true p=3' if master['saveReaderLevel'] >= 9
+             else 'QA_M5_FOURTH_PROHIBITED uiDisabled=true backendCanPrestige=false p=3')
+assert cap_check in log
 assert re.findall(r'PRESTIGE_COMMITTED p=(\d+)', log) == ['1','2','3']
 assert len(re.findall(r'LEAGUE_MOVED target=', log)) == 28
 results = [read(d/'screens'/('result-%d-save.json'%n)) for n in range(4)]

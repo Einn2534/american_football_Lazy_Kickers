@@ -1,0 +1,94 @@
+{
+  "device": "Android 16 / API 36 emulator-5570",
+  "profileSha256": "b1bea0f41d8853ba06310701d5388125d2f974ab2f3cabc58969a7b304c9606b",
+  "rawFrames": {
+    "before-multiple": {
+      "sha256": "fa05c535e360a3560d46ed3c454b2475333506012453e49896f4f3fd7b2cb60f",
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "carrierLeatherRegions": [
+        {
+          "leatherPixels": 141,
+          "fullFrameBboxInclusive": [
+            295,
+            893,
+            316,
+            902
+          ],
+          "centerPixel": [
+            305.53,
+            897.45
+          ]
+        },
+        {
+          "leatherPixels": 156,
+          "fullFrameBboxInclusive": [
+            525,
+            1176,
+            546,
+            1186
+          ],
+          "centerPixel": [
+            535.57,
+            1181.14
+          ]
+        }
+      ],
+      "comparisonCropRightBottomExclusive": [
+        458,
+        1125,
+        580,
+        1247
+      ]
+    },
+    "after-multiple": {
+      "sha256": "c7ab52a5ef68848d8c768b17308f00f90d83dda96b784c2a10ba841dd6739e63",
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "carrierLeatherRegions": [
+        {
+          "leatherPixels": 261,
+          "fullFrameBboxInclusive": [
+            211,
+            916,
+            237,
+            930
+          ],
+          "centerPixel": [
+            224.31,
+            923.72
+          ]
+        },
+        {
+          "leatherPixels": 261,
+          "fullFrameBboxInclusive": [
+            441,
+            1196,
+            467,
+            1210
+          ],
+          "centerPixel": [
+            454.31,
+            1203.72
+          ]
+        }
+      ],
+      "comparisonCropRightBottomExclusive": [
+        383,
+        1125,
+        505,
+        1247
+      ]
+    }
+  },
+  "comparison": {
+    "filter": "nearest",
+    "scale": 3,
+    "left": "before-multiple.png",
+    "right": "after-multiple.png"
+  }
+}

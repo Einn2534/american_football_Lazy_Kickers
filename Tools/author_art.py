@@ -11,7 +11,19 @@ INK = '#14233c'
 PAPER = '#edf8ff'
 GOLD = '#ffce58'
 
-def athlete(role, frame):
+# A leather body, highlight, laces and underside at the same pixel scale as the glove.
+TUCKED_BALL = (
+    '     ####  ',
+    '   ##hhbb# ',
+    '  #bbwwbbb#',
+    ' #bbwbwbbb#',
+    '#bbbbbbbb# ',
+    '#bddddd##  ',
+    ' ######    ',
+)
+LEATHER = {'#': '#452d25', 'h': '#e4a166', 'b': '#b76a41', 'd': '#86432e', 'w': PAPER}
+
+def athlete(role, frame, holding=False):
     # Original 32px block silhouettes enlarged with nearest-neighbour sampling.
     # Football helmets, pads, jersey numbers and role marks are drawn from coordinates.
     im = Image.new('RGBA', (32, 32)); d = ImageDraw.Draw(im)
@@ -39,7 +51,11 @@ def athlete(role, frame):
     # Five different jersey glyphs, readable at the intended game scale.
     glyphs=[[(14,0),(15,0),(15,1),(14,2),(14,3),(15,3)],[(14,0),(15,0),(15,1),(14,2),(14,3)],[(14,0),(14,1),(14,2),(14,3)],[(14,0),(15,0),(14,1),(15,1),(14,2),(15,2),(14,3),(15,3)],[(14,0),(15,0),(14,1),(15,2),(14,3),(15,3)]]
     for x,yy in glyphs[role]:d.point((x,y+2+yy),fill=white);d.point((x+4,y+2+yy),fill=white)
-    if frame in (5,6):
+    if holding:
+        # The near arm wraps under the ball. Keep the far arm swinging with the stride.
+        d.rectangle((7,y+3,10,y+7+stride[0]//2),fill=dark)
+        d.rectangle((8,y+3,9,y+6+stride[0]//2),fill=light)
+    elif frame in (5,6):
         if role==2:
             d.line((23,y+2,27,y-3,24 if frame==5 else 30,y-6),fill=dark,width=4)
             d.line((23,y+2,27,y-3,24 if frame==5 else 30,y-6),fill=light,width=2)
@@ -65,6 +81,17 @@ def athlete(role, frame):
         d.ellipse((13,8+bob,20,14+bob),outline=white,width=2);d.rectangle((18,13+bob,21,15+bob),fill=white)
     elif role==3:d.polygon([(13,8+bob),(20,11+bob),(13,15+bob),(15,11+bob)],fill=white)
     else:d.polygon([(13,8+bob),(21,8+bob),(19,14+bob),(16,16+bob),(13,13+bob)],fill=white)
+    if holding:
+        # Anchor the ball and glove to the bobbing shoulder in the same animation cell.
+        # A passer brings the ball up beside the facemask on the release pose.
+        release = role == 2 and frame == 6
+        bx, by = (26,y+2) if release else (22,y+5)
+        d.line((23,y+2,27,y+5,bx+2,by+3),fill=dark,width=3)
+        for dy, row in enumerate(TUCKED_BALL):
+            for dx, pixel in enumerate(row):
+                if pixel != ' ':
+                    d.point((bx-5+dx,by-3+dy),fill=LEATHER[pixel])
+        d.line((27,y+5,bx+4,by+2,bx+2,by+3),fill=light,width=1)
     return im.resize((64,64),Image.Resampling.NEAREST)
 
 names = ['RB', 'OL', 'QB', 'WR', 'Defense']
@@ -75,10 +102,13 @@ for role, name in enumerate(names):
         sheet.alpha_composite(athlete(role,frame), (frame*64,0))
     sheet.save(OUT / f'{name}.png')
     if role in (0,2,3):
-        alpha=sheet.getchannel('A')
+        carried = Image.new('RGBA', sheet.size)
+        for frame in range(8):
+            carried.alpha_composite(athlete(role,frame,holding=True), (frame*64,0))
+        alpha=carried.getchannel('A')
         edge=alpha.filter(ImageFilter.MaxFilter(5))
         outlined=Image.new('RGBA',sheet.size,GOLD);outlined.putalpha(edge)
-        outlined.alpha_composite(sheet);outlined.save(OUT/f'{name}Holding.png')
+        outlined.alpha_composite(carried);outlined.save(OUT/f'{name}Holding.png')
     contact.alpha_composite(sheet, (0, role*64))
 
 balls = Image.new('RGBA', (256,64))

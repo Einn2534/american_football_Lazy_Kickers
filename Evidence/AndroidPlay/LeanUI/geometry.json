@@ -1,0 +1,550 @@
+{
+  "coordinates": "native 1080x1920 pixels, y from top. Button values are top and bottom border. Turf values are first and last broad green row.",
+  "stages": {
+    "before": {
+      "01-new-game": {
+        "turf": [
+          397,
+          1299
+        ],
+        "noticeLightGlyphBands": [
+          [
+            1346,
+            1380
+          ],
+          [
+            1400,
+            1435
+          ]
+        ],
+        "quickHire": [
+          1494,
+          1674
+        ],
+        "team": [
+          1693,
+          1843
+        ],
+        "cheer": [
+          1693,
+          1843
+        ],
+        "menu": [
+          1693,
+          1843
+        ]
+      },
+      "02-first-td-shortfall": {
+        "turf": [
+          397,
+          1299
+        ],
+        "noticeLightGlyphBands": [
+          [
+            1347,
+            1379
+          ],
+          [
+            1401,
+            1435
+          ]
+        ],
+        "quickHire": [
+          1494,
+          1674
+        ],
+        "team": [
+          1693,
+          1843
+        ],
+        "cheer": [
+          1693,
+          1843
+        ],
+        "menu": [
+          1693,
+          1843
+        ]
+      },
+      "05-can-recruit": {
+        "turf": [
+          397,
+          1299
+        ],
+        "noticeLightGlyphBands": [
+          [
+            1347,
+            1379
+          ],
+          [
+            1401,
+            1435
+          ]
+        ],
+        "quickHire": [
+          1494,
+          1674
+        ],
+        "team": [
+          1693,
+          1843
+        ],
+        "cheer": [
+          1693,
+          1843
+        ],
+        "menu": [
+          1693,
+          1843
+        ]
+      },
+      "06-two-runners": {
+        "turf": [
+          397,
+          1299
+        ],
+        "noticeLightGlyphBands": [
+          [
+            1321,
+            1354
+          ],
+          [
+            1374,
+            1413
+          ],
+          [
+            1427,
+            1461
+          ]
+        ],
+        "quickHire": [
+          1494,
+          1674
+        ],
+        "team": [
+          1693,
+          1843
+        ],
+        "cheer": [
+          1693,
+          1843
+        ],
+        "menu": [
+          1693,
+          1843
+        ]
+      },
+      "11-match-after-upgrade": {
+        "turf": [
+          397,
+          1299
+        ],
+        "noticeLightGlyphBands": [
+          [
+            1343,
+            1381
+          ],
+          [
+            1401,
+            1442
+          ]
+        ],
+        "quickHire": [
+          1494,
+          1674
+        ],
+        "team": [
+          1693,
+          1843
+        ],
+        "cheer": [
+          1693,
+          1843
+        ],
+        "menu": [
+          1693,
+          1843
+        ]
+      },
+      "12-empty-notice": {
+        "turf": [
+          397,
+          1299
+        ],
+        "noticeLightGlyphBands": [
+          [
+            1374,
+            1408
+          ]
+        ],
+        "quickHire": [
+          1494,
+          1674
+        ],
+        "team": [
+          1693,
+          1843
+        ],
+        "cheer": [
+          1693,
+          1843
+        ],
+        "menu": [
+          1693,
+          1843
+        ]
+      },
+      "03-team-no-purchase": {
+        "turf": [
+          397,
+          802
+        ],
+        "cardEdgeScanAtX48": [
+          1197,
+          1198,
+          1200,
+          1384,
+          1401,
+          1402,
+          1404,
+          1588,
+          1605,
+          1606,
+          1608,
+          1792,
+          1809,
+          1810,
+          1812
+        ]
+      },
+      "04-equipment-no-purchase": {
+        "turf": [
+          397,
+          802
+        ],
+        "cardEdgeScanAtX48": [
+          1197,
+          1198,
+          1200,
+          1552,
+          1569,
+          1570,
+          1572
+        ]
+      },
+      "07-team-after-recruit": {
+        "turf": [
+          397,
+          802
+        ],
+        "cardEdgeScanAtX48": [
+          1197,
+          1198,
+          1200,
+          1384,
+          1401,
+          1402,
+          1404,
+          1588,
+          1605,
+          1606,
+          1608,
+          1792,
+          1809,
+          1810,
+          1812
+        ]
+      },
+      "08-equipment": {
+        "turf": [
+          397,
+          802
+        ],
+        "cardEdgeScanAtX48": [
+          1197,
+          1198,
+          1200,
+          1552,
+          1569,
+          1570,
+          1572
+        ]
+      },
+      "09-reward-receipt": {
+        "turf": [
+          397,
+          802
+        ],
+        "cardEdgeScanAtX48": [
+          1197,
+          1198,
+          1200,
+          1552,
+          1569,
+          1570,
+          1572
+        ]
+      },
+      "10-reward-settled": {
+        "turf": [
+          397,
+          802
+        ],
+        "cardEdgeScanAtX48": [
+          1197,
+          1198,
+          1200,
+          1552,
+          1569,
+          1570,
+          1572
+        ]
+      }
+    },
+    "after": {
+      "01-new-game": {
+        "turf": [
+          397,
+          1299
+        ],
+        "noticeLightGlyphBands": [
+          [
+            1373,
+            1408
+          ]
+        ],
+        "quickHire": [
+          1494,
+          1674
+        ],
+        "team": [
+          1693,
+          1843
+        ],
+        "cheer": [
+          1693,
+          1843
+        ],
+        "menu": [
+          1693,
+          1843
+        ]
+      },
+      "02-first-td-shortfall": {
+        "turf": [
+          397,
+          1299
+        ],
+        "noticeLightGlyphBands": [
+          [
+            1375,
+            1407
+          ]
+        ],
+        "quickHire": [
+          1494,
+          1674
+        ],
+        "team": [
+          1693,
+          1843
+        ],
+        "cheer": [
+          1693,
+          1843
+        ],
+        "menu": [
+          1693,
+          1843
+        ]
+      },
+      "05-can-recruit": {
+        "turf": [
+          397,
+          1299
+        ],
+        "noticeLightGlyphBands": [
+          [
+            1375,
+            1407
+          ]
+        ],
+        "quickHire": [
+          1494,
+          1674
+        ],
+        "team": [
+          1693,
+          1843
+        ],
+        "cheer": [
+          1693,
+          1843
+        ],
+        "menu": [
+          1693,
+          1843
+        ]
+      },
+      "06-two-runners": {
+        "turf": [
+          397,
+          1299
+        ],
+        "noticeLightGlyphBands": [
+          [
+            1347,
+            1435
+          ]
+        ],
+        "quickHire": [
+          1494,
+          1674
+        ],
+        "team": [
+          1693,
+          1843
+        ],
+        "cheer": [
+          1693,
+          1843
+        ],
+        "menu": [
+          1693,
+          1843
+        ]
+      },
+      "11-match-after-upgrade": {
+        "turf": [
+          397,
+          1299
+        ],
+        "noticeLightGlyphBands": [
+          [
+            1322,
+            1459
+          ]
+        ],
+        "quickHire": [
+          1494,
+          1674
+        ],
+        "team": [
+          1693,
+          1843
+        ],
+        "cheer": [
+          1693,
+          1843
+        ],
+        "menu": [
+          1693,
+          1843
+        ]
+      },
+      "12-empty-notice": {
+        "turf": [
+          397,
+          1299
+        ],
+        "noticeLightGlyphBands": [],
+        "quickHire": [
+          1494,
+          1674
+        ],
+        "team": [
+          1693,
+          1843
+        ],
+        "cheer": [
+          1693,
+          1843
+        ],
+        "menu": [
+          1693,
+          1843
+        ]
+      },
+      "03-team-no-purchase": {
+        "turf": [
+          397,
+          802
+        ],
+        "cardEdgeScanAtX48": [
+          1113,
+          1114,
+          1317,
+          1318,
+          1521,
+          1522,
+          1725,
+          1726
+        ]
+      },
+      "04-equipment-no-purchase": {
+        "turf": [
+          397,
+          802
+        ],
+        "cardEdgeScanAtX48": [
+          1113,
+          1114,
+          1353,
+          1354
+        ]
+      },
+      "07-team-after-recruit": {
+        "turf": [
+          397,
+          802
+        ],
+        "cardEdgeScanAtX48": [
+          1113,
+          1114,
+          1317,
+          1318,
+          1521,
+          1522,
+          1725,
+          1726
+        ]
+      },
+      "08-equipment": {
+        "turf": [
+          397,
+          802
+        ],
+        "cardEdgeScanAtX48": [
+          1113,
+          1114,
+          1353,
+          1354
+        ]
+      },
+      "09-reward-receipt": {
+        "turf": [
+          397,
+          802
+        ],
+        "cardEdgeScanAtX48": [
+          1113,
+          1114,
+          1353,
+          1354
+        ]
+      },
+      "10-reward-settled": {
+        "turf": [
+          397,
+          802
+        ],
+        "cardEdgeScanAtX48": [
+          1113,
+          1114,
+          1353,
+          1354
+        ]
+      }
+    }
+  }
+}

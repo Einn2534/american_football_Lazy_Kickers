@@ -1,0 +1,140 @@
+{
+  "baseline_v5": {
+    "bytes": 30118477,
+    "sha256": "25e89d89d104cee93a8eb43e336ea60b4b4a571bdf5a61d3ce2565877ce75de5",
+    "compressed_bytes": {
+      "Android resources and metadata": 383945,
+      "Other files": 37742,
+      "Dalvik bytecode": 354269,
+      "Native libraries": 20119537,
+      "Unity data and managed metadata": 9154466,
+      "ZIP headers, alignment and signing": 68518
+    }
+  },
+  "candidate_apk": {
+    "bytes": 32050217,
+    "sha256": "08165eda1f433f7e0dc308231161d6a26f4ce1018c6997792f4fd1528e0f4600",
+    "compressed_bytes": {
+      "Android resources and metadata": 626174,
+      "Other files": 84690,
+      "Dalvik bytecode": 2475129,
+      "Native libraries": 20133853,
+      "Unity data and managed metadata": 8649869,
+      "ZIP headers, alignment and signing": 80502
+    }
+  },
+  "delta_bytes": 1931740,
+  "delta_by_category": {
+    "Android resources and metadata": 242229,
+    "Dalvik bytecode": 2120860,
+    "Native libraries": 14316,
+    "Other files": 46948,
+    "Unity data and managed metadata": -504597,
+    "ZIP headers, alignment and signing": 11984
+  },
+  "aab_bytes": 34552676,
+  "aab_sha256": "3e91e5a5b31f0c4eb0ae6ae8650e0fb40e26697653afb57651bcd963bf0945fd",
+  "arm64_elf_16k": true,
+  "aab_native_segments": {
+    "base/lib/arm64-v8a/libc++_shared.so": [
+      {
+        "alignment": 16384,
+        "congruent_16k": true
+      },
+      {
+        "alignment": 16384,
+        "congruent_16k": true
+      },
+      {
+        "alignment": 16384,
+        "congruent_16k": true
+      },
+      {
+        "alignment": 16384,
+        "congruent_16k": true
+      }
+    ],
+    "base/lib/arm64-v8a/libgame.so": [
+      {
+        "alignment": 16384,
+        "congruent_16k": true
+      },
+      {
+        "alignment": 16384,
+        "congruent_16k": true
+      },
+      {
+        "alignment": 16384,
+        "congruent_16k": true
+      }
+    ],
+    "base/lib/arm64-v8a/libil2cpp.so": [
+      {
+        "alignment": 16384,
+        "congruent_16k": true
+      },
+      {
+        "alignment": 16384,
+        "congruent_16k": true
+      },
+      {
+        "alignment": 16384,
+        "congruent_16k": true
+      },
+      {
+        "alignment": 16384,
+        "congruent_16k": true
+      }
+    ],
+    "base/lib/arm64-v8a/libmain.so": [
+      {
+        "alignment": 16384,
+        "congruent_16k": true
+      },
+      {
+        "alignment": 16384,
+        "congruent_16k": true
+      },
+      {
+        "alignment": 16384,
+        "congruent_16k": true
+      },
+      {
+        "alignment": 16384,
+        "congruent_16k": true
+      }
+    ],
+    "base/lib/arm64-v8a/libswappywrapper.so": [
+      {
+        "alignment": 16384,
+        "congruent_16k": true
+      },
+      {
+        "alignment": 16384,
+        "congruent_16k": true
+      },
+      {
+        "alignment": 16384,
+        "congruent_16k": true
+      }
+    ],
+    "base/lib/arm64-v8a/libunity.so": [
+      {
+        "alignment": 16384,
+        "congruent_16k": true
+      },
+      {
+        "alignment": 16384,
+        "congruent_16k": true
+      },
+      {
+        "alignment": 16384,
+        "congruent_16k": true
+      },
+      {
+        "alignment": 16384,
+        "congruent_16k": true
+      }
+    ]
+  }
+}

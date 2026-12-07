@@ -1,0 +1,28 @@
+{
+  "source": "after-fresh.mp4",
+  "normalSpeed": true,
+  "native": [
+    1080,
+    1920
+  ],
+  "startAtVideoPTS": 3.0071,
+  "durationRequested": 5.8,
+  "rbSequenceFrameIndices": [
+    201,
+    222,
+    233,
+    247
+  ],
+  "stockDetail": {
+    "startAtVideoPTS": 6.0571,
+    "duration": 1.85,
+    "nativeCropXYWH": [
+      42,
+      290,
+      210,
+      176
+    ],
+    "scale": 3,
+    "filter": "nearest"
+  }
+}

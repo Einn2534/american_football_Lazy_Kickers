@@ -1,0 +1,78 @@
+--------- beginning of main
+12-02 17:35:20.305  3745  3772 I Unity   : UnityApplication::CreateInstance
+12-02 17:35:20.305  3745  3772 I Unity   : GameActivity Package Version '4.4.0'
+12-02 17:35:20.307  3745  3772 I Unity   : Starting Game Loop
+12-02 17:35:20.328  3745  3772 I Unity   : Handle cmd APP_CMD_START(11)
+12-02 17:35:20.334  3745  3772 I Unity   : Handle cmd APP_CMD_RESUME(12)
+12-02 17:35:20.370  3745  3772 I Unity   : Handle cmd APP_CMD_WINDOW_INSETS_CHANGED(17)
+12-02 17:35:20.387  3745  3772 I Unity   : Handle cmd APP_CMD_WINDOW_INSETS_CHANGED(17)
+12-02 17:35:20.391  3745  3772 I Unity   : Handle cmd APP_CMD_CONTENT_RECT_CHANGED(5)
+12-02 17:35:20.398  3745  3772 I Unity   : Handle cmd APP_CMD_INIT_WINDOW(1)
+12-02 17:35:20.460  3745  3772 I Unity   : MemoryManager: Using 'Dynamic Heap' Allocator.
+12-02 17:35:20.460  3745  3772 I Unity   : Mimalloc is enabled and will override the Dynamic Heap and Dual Thread (Main and MainThread) allocators.
+12-02 17:35:20.797  3745  3772 E Unity   : java.lang.ClassNotFoundException: Didn't find class "com.google.android.play.core.assetpacks.AssetPackManager" on path: DexPathList[[zip file "/data/app/~~Ve4FgFoD4CUkcNKEEY2Y6w==/jp.lazykickers.footballidle-MZwAIYr1FkD2drN_eOQiPg==/base.apk"],nativeLibraryDirectories=[/data/app/~~Ve4FgFoD4CUkcNKEEY2Y6w==/jp.lazykickers.footballidle-MZwAIYr1FkD2drN_eOQiPg==/lib/arm64, /data/app/~~Ve4FgFoD4CUkcNKEEY2Y6w==/jp.lazykickers.footballidle-MZwAIYr1FkD2drN_eOQiPg==/base.apk!/lib/arm64-v8a, /system/lib64, /system_ext/lib64]]
+12-02 17:35:20.802  3745  3772 I Unity   : SystemInfo CPU = x86-64 SSE3 SSE4.1 AVX, Cores = 2, Memory = 2472mb
+12-02 17:35:20.803  3745  3772 I Unity   : SystemInfo ARM big.LITTLE configuration: 2 big (mask: 0x3), 0 little (mask: 0x0)
+12-02 17:35:20.804  3745  3772 I Unity   : ApplicationInfo 'jp.lazykickers.footballidle', Version '1.0.0', Min API Level '26', Target API Level '36'
+12-02 17:35:20.804  3745  3772 I Unity   : Built from '6000.6/staging' branch, Version '6000.6.9f1 (8c45277fb9c5)', Build type 'Release', Scripting Backend 'il2cpp', CPU 'arm64-v8a', Stripping 'Enabled'
+12-02 17:35:20.805  3745  3772 I Unity   : Device Model 'Google sdk_gphone64_x86_64', OS 'Android OS 16 (API 36)'
+12-02 17:35:21.275  3745  3772 I Unity   : Company Name: LazyKickersProject
+12-02 17:35:21.275  3745  3772 I Unity   : Product Name: 芝まちタッチダウン
+12-02 17:35:22.036  3745  3772 I Unity   :     HasWindow = 1, HasFocus = 0
+12-02 17:35:22.036  3745  3772 I Unity   : Handle cmd APP_CMD_WINDOW_RESIZED(3)
+12-02 17:35:22.036  3745  3772 I Unity   : Handle cmd APP_CMD_WINDOW_REDRAW_NEEDED(4)
+12-02 17:35:22.036  3745  3772 I Unity   : Handle cmd APP_CMD_GAINED_FOCUS(7)
+12-02 17:35:22.036  3745  3772 I Unity   : Handle cmd APP_CMD_WINDOW_INSETS_CHANGED(17)
+12-02 17:35:24.627  3745  3772 I Unity   : PROFILE_PATH /storage/emulated/0/Android/data/jp.lazykickers.footballidle/files
+12-02 17:35:24.627  3745  3772 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-02 17:35:24.627  3745  3772 I Unity   : LazyKickers.UI.ProfileHost:Initialize(GameConfig)
+12-02 17:35:24.627  3745  3772 I Unity   : LazyKickers.UI.ProfileHost:Ensure(GameConfig)
+12-02 17:35:24.627  3745  3772 I Unity   : LazyKickers.UI.Bootstrap:Start()
+12-02 17:35:24.627  3745  3772 I Unity   : 
+12-02 17:35:24.644  3745  3772 I Unity   : BOOT_OK content=1.0.0 build=M8.4 editor=6000.6.9f1
+12-02 17:35:24.644  3745  3772 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-02 17:35:24.644  3745  3772 I Unity   : LazyKickers.UI.Bootstrap:Start()
+12-02 17:35:24.644  3745  3772 I Unity   : 
+12-02 17:35:24.870  3745  3772 I Unity   : BOOT_OK content=1.0.0 build=M8.4 editor=6000.6.9f1
+12-02 17:35:24.870  3745  3772 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-02 17:35:24.870  3745  3772 I Unity   : LazyKickers.UI.Bootstrap:Start()
+12-02 17:35:24.870  3745  3772 I Unity   : 
+12-02 17:35:28.994  3745  3772 I Unity   : BOOT_OK content=1.0.0 build=M8.4 editor=6000.6.9f1
+12-02 17:35:28.994  3745  3772 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-02 17:35:28.994  3745  3772 I Unity   : LazyKickers.UI.Bootstrap:Start()
+12-02 17:35:28.994  3745  3772 I Unity   : 
+12-02 17:35:29.564  3745  3772 I Unity   : GAME_SESSION build=M8.4 coins=0 paidRB=0 supply=0
+12-02 17:35:29.564  3745  3772 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-02 17:35:29.564  3745  3772 I Unity   : LazyKickers.UI.GamePresentation:Initialize(GameConfig, GameSession, Boolean)
+12-02 17:35:29.564  3745  3772 I Unity   : LazyKickers.UI.Bootstrap:Start()
+12-02 17:35:29.564  3745  3772 I Unity   : 
+12-02 17:35:39.266  3745  3772 I Unity   : GAME_FIRST_TD wall=9.914 sim=9.900 td=1 coins=10 roster=1
+12-02 17:35:39.266  3745  3772 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-02 17:35:39.266  3745  3772 I Unity   : LazyKickers.UI.GamePresentation:Report(String)
+12-02 17:35:39.266  3745  3772 I Unity   : LazyKickers.UI.GamePresentation:OnTouchdown(Int64)
+12-02 17:35:39.266  3745  3772 I Unity   : LazyKickers.Simulation.FootballSimulation:ResolveAttack(AttackId, Int64, AttackResult)
+12-02 17:35:39.266  3745  3772 I Unity   : LazyKickers.Simulation.FootballSimulation:Step()
+12-02 17:35:39.266  3745  3772 I Unity   : LazyKickers.Simulation.GameSession:Step()
+12-02 17:35:39.266  3745  3772 I Unity   : LazyKickers.Core.SimulationClock:Advance(Double, Action)
+12-02 17:35:39.266  3745  3772 I Unity   : LazyKickers.UI.GamePresentation:Update()
+12-02 17:35:39.266  3745  3772 I Unity   : 
+12-02 17:35:39.268  3745  3772 I Unity   : FIRST_TD_FROM_UI_ACTION seconds=10.940 build=M8.4
+12-02 17:35:39.268  3745  3772 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-02 17:35:39.268  3745  3772 I Unity   : LazyKickers.UI.GamePresentation:OnTouchdown(Int64)
+12-02 17:35:39.268  3745  3772 I Unity   : LazyKickers.Simulation.FootballSimulation:ResolveAttack(AttackId, Int64, AttackResult)
+12-02 17:35:39.268  3745  3772 I Unity   : LazyKickers.Simulation.FootballSimulation:Step()
+12-02 17:35:39.268  3745  3772 I Unity   : LazyKickers.Simulation.GameSession:Step()
+12-02 17:35:39.268  3745  3772 I Unity   : LazyKickers.Core.SimulationClock:Advance(Double, Action)
+12-02 17:35:39.268  3745  3772 I Unity   : LazyKickers.UI.GamePresentation:Update()
+12-02 17:35:39.268  3745  3772 I Unity   : 
+12-02 17:35:43.114  3745  3772 I Unity   : SAVE_SUCCESS revision=2 session=paused coins=10 paidRB=0 supply=0
+12-02 17:35:43.114  3745  3772 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-02 17:35:43.114  3745  3772 I Unity   : LazyKickers.UI.GamePresentation:OnSaved(Int64, String)
+12-02 17:35:43.114  3745  3772 I Unity   : LazyKickers.Simulation.GameSession:SaveSnapshot(String, GameSettings)
+12-02 17:35:43.114  3745  3772 I Unity   : LazyKickers.UI.GamePresentation:SetPaused(Boolean)
+12-02 17:35:43.114  3745  3772 I Unity   : UnityEngine.Events.UnityEvent:Invoke()
+12-02 17:35:43.114  3745  3772 I Unity   : UnityEngine.EventSystems.ExecuteEvents:Execute(GameObject, BaseEventData, EventFunction`1)
+12-02 17:35:43.114  3745  3772 I Unity   : UnityEngine.EventSystems.StandaloneInputModule:ProcessTouchPress(PointerEventData, Boolean, Boolean)
+12-02 17:35:43.114  3745  3772 I Unity   : UnityEngine.EventSystems.StandaloneInputModule:ProcessTouchEvents()
+12-02 17:35:43.114  3745  3772 I Unity   : UnityEngine.EventSystems.StandaloneInputModule:Process()
+12-02 17:35:43.114  3745  3772 I Unity   : 

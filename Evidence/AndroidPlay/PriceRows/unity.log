@@ -1,0 +1,74 @@
+--------- beginning of main
+12-03 04:13:29.850  2676  2856 I Unity   : PROFILE_PATH /storage/emulated/0/Android/data/jp.lazykickers.footballidle/files
+12-03 04:13:29.850  2676  2856 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-03 04:13:29.850  2676  2856 I Unity   : LazyKickers.UI.ProfileHost:Initialize(GameConfig)
+12-03 04:13:29.850  2676  2856 I Unity   : LazyKickers.UI.ProfileHost:Ensure(GameConfig)
+12-03 04:13:29.850  2676  2856 I Unity   : LazyKickers.UI.Bootstrap:Start()
+12-03 04:13:29.850  2676  2856 I Unity   : 
+12-03 04:13:29.901  2676  2856 I Unity   : BOOT_OK content=1.0.0 build=M8.4 editor=6000.6.9f1
+12-03 04:13:29.901  2676  2856 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-03 04:13:29.901  2676  2856 I Unity   : LazyKickers.UI.Bootstrap:Start()
+12-03 04:13:29.901  2676  2856 I Unity   : 
+12-03 04:13:30.941  2676  2856 I Unity   : BOOT_OK content=1.0.0 build=M8.4 editor=6000.6.9f1
+12-03 04:13:30.941  2676  2856 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-03 04:13:30.941  2676  2856 I Unity   : LazyKickers.UI.Bootstrap:Start()
+12-03 04:13:30.941  2676  2856 I Unity   : 
+12-03 04:13:40.522  2676  2856 I Unity   : Handle cmd APP_CMD_PAUSE(14)
+12-03 04:13:41.232  2676  2856 I Unity   : Handle cmd APP_CMD_RESUME(12)
+12-03 04:13:44.206  2676  2856 I Unity   : BOOT_OK content=1.0.0 build=M8.4 editor=6000.6.9f1
+12-03 04:13:44.206  2676  2856 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-03 04:13:44.206  2676  2856 I Unity   : LazyKickers.UI.Bootstrap:Start()
+12-03 04:13:44.206  2676  2856 I Unity   : 
+12-03 04:13:47.939  2676  2856 I Unity   : OFFLINE_PANEL origin=2026-12-02T18:02:03.9581160Z end=2026-12-03T04:13:42.2502630Z coins=0 committed=True
+12-03 04:13:47.939  2676  2856 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-03 04:13:47.939  2676  2856 I Unity   : LazyKickers.UI.GamePresentation:RefreshOfflinePanel()
+12-03 04:13:47.939  2676  2856 I Unity   : LazyKickers.UI.GamePresentation:Refresh()
+12-03 04:13:47.939  2676  2856 I Unity   : LazyKickers.UI.GamePresentation:Initialize(GameConfig, GameSession, Boolean)
+12-03 04:13:47.939  2676  2856 I Unity   : LazyKickers.UI.Bootstrap:Start()
+12-03 04:13:47.939  2676  2856 I Unity   : 
+12-03 04:13:47.940  2676  2856 I Unity   : GAME_SESSION build=M8.4 coins=13653 paidRB=4 supply=0
+12-03 04:13:47.940  2676  2856 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-03 04:13:47.940  2676  2856 I Unity   : LazyKickers.UI.GamePresentation:Initialize(GameConfig, GameSession, Boolean)
+12-03 04:13:47.940  2676  2856 I Unity   : LazyKickers.UI.Bootstrap:Start()
+12-03 04:13:47.940  2676  2856 I Unity   : 
+12-03 04:13:50.781  2676  2856 I Unity   : SAVE_SUCCESS revision=14 session=paused coins=13653 paidRB=4 supply=0
+12-03 04:13:50.781  2676  2856 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-03 04:13:50.781  2676  2856 I Unity   : LazyKickers.UI.GamePresentation:OnSaved(Int64, String)
+12-03 04:13:50.781  2676  2856 I Unity   : LazyKickers.Simulation.GameSession:CloseOfflineResult()
+12-03 04:13:50.781  2676  2856 I Unity   : LazyKickers.UI.GamePresentation:CloseOffline()
+12-03 04:13:50.781  2676  2856 I Unity   : UnityEngine.Events.UnityEvent:Invoke()
+12-03 04:13:50.781  2676  2856 I Unity   : UnityEngine.EventSystems.ExecuteEvents:Execute(GameObject, BaseEventData, EventFunction`1)
+12-03 04:13:50.781  2676  2856 I Unity   : UnityEngine.EventSystems.StandaloneInputModule:ProcessTouchPress(PointerEventData, Boolean, Boolean)
+12-03 04:13:50.781  2676  2856 I Unity   : UnityEngine.EventSystems.StandaloneInputModule:ProcessTouchEvents()
+12-03 04:13:50.781  2676  2856 I Unity   : UnityEngine.EventSystems.StandaloneInputModule:Process()
+12-03 04:13:50.781  2676  2856 I Unity   : 
+12-03 04:13:51.278  2676  2856 I Unity   : SAVE_SUCCESS revision=15 session=running coins=13653 paidRB=4 supply=0
+12-03 04:13:51.278  2676  2856 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-03 04:13:51.278  2676  2856 I Unity   : LazyKickers.UI.GamePresentation:OnSaved(Int64, String)
+12-03 04:13:51.278  2676  2856 I Unity   : LazyKickers.Simulation.GameSession:SaveSnapshot(String, GameSettings)
+12-03 04:13:51.278  2676  2856 I Unity   : LazyKickers.UI.GamePresentation:SetPaused(Boolean)
+12-03 04:13:51.278  2676  2856 I Unity   : UnityEngine.Events.UnityEvent:Invoke()
+12-03 04:13:51.278  2676  2856 I Unity   : UnityEngine.EventSystems.ExecuteEvents:Execute(GameObject, BaseEventData, EventFunction`1)
+12-03 04:13:51.278  2676  2856 I Unity   : UnityEngine.EventSystems.StandaloneInputModule:ProcessTouchPress(PointerEventData, Boolean, Boolean)
+12-03 04:13:51.278  2676  2856 I Unity   : UnityEngine.EventSystems.StandaloneInputModule:ProcessTouchEvents()
+12-03 04:13:51.278  2676  2856 I Unity   : UnityEngine.EventSystems.StandaloneInputModule:Process()
+12-03 04:13:51.278  2676  2856 I Unity   : 
+12-03 04:13:55.976  2676  2856 I Unity   : PURCHASE kind=Upgrade index=0 count=10 cost=6333 coins=7320
+12-03 04:13:55.976  2676  2856 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-03 04:13:55.976  2676  2856 I Unity   : LazyKickers.UI.GamePresentation:OnPurchased(PurchaseKind, Int32, PurchaseQuote)
+12-03 04:13:55.976  2676  2856 I Unity   : LazyKickers.Simulation.GameSession:ProcessCommands()
+12-03 04:13:55.976  2676  2856 I Unity   : LazyKickers.Simulation.GameSession:Step()
+12-03 04:13:55.976  2676  2856 I Unity   : LazyKickers.Core.SimulationClock:Advance(Double, Action)
+12-03 04:13:55.976  2676  2856 I Unity   : LazyKickers.UI.GamePresentation:Update()
+12-03 04:13:55.976  2676  2856 I Unity   : 
+12-03 04:13:57.489  2676  2856 I Unity   : SAVE_SUCCESS revision=16 session=paused coins=7320 paidRB=4 supply=0
+12-03 04:13:57.489  2676  2856 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-03 04:13:57.489  2676  2856 I Unity   : LazyKickers.UI.GamePresentation:OnSaved(Int64, String)
+12-03 04:13:57.489  2676  2856 I Unity   : LazyKickers.Simulation.GameSession:SaveSnapshot(String, GameSettings)
+12-03 04:13:57.489  2676  2856 I Unity   : LazyKickers.UI.GamePresentation:SetPaused(Boolean)
+12-03 04:13:57.489  2676  2856 I Unity   : UnityEngine.Events.UnityEvent:Invoke()
+12-03 04:13:57.489  2676  2856 I Unity   : UnityEngine.EventSystems.ExecuteEvents:Execute(GameObject, BaseEventData, EventFunction`1)
+12-03 04:13:57.489  2676  2856 I Unity   : UnityEngine.EventSystems.StandaloneInputModule:ProcessTouchPress(PointerEventData, Boolean, Boolean)
+12-03 04:13:57.489  2676  2856 I Unity   : UnityEngine.EventSystems.StandaloneInputModule:ProcessTouchEvents()
+12-03 04:13:57.489  2676  2856 I Unity   : UnityEngine.EventSystems.StandaloneInputModule:Process()
+12-03 04:13:57.489  2676  2856 I Unity   : 

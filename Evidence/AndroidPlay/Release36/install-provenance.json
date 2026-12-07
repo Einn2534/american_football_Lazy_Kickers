@@ -1,0 +1,15 @@
+{
+  "serial": "emulator-5570",
+  "android_sdk": "36",
+  "v5_apk_sha256": "25e89d89d104cee93a8eb43e336ea60b4b4a571bdf5a61d3ce2565877ce75de5",
+  "v5_save_sha256": "f7fa47e2752bbdf5d3adafa73397c3b8e81818eb46b9a5ef77269e97b0a82824",
+  "apks_sha256": "deaf80457a8761937d37f920b38ce7920ceb57a5e492f9d995f052b2e6341331",
+  "utc": "2026-12-01T16:51:29.359410+00:00",
+  "apk_paths": [
+    "package:/data/app/~~dfSQaDmrgVDHEdU5fInKYw==/jp.lazykickers.footballidle-3gGlC-5sy6zB6lpFFebQpQ==/base.apk",
+    "package:/data/app/~~dfSQaDmrgVDHEdU5fInKYw==/jp.lazykickers.footballidle-3gGlC-5sy6zB6lpFFebQpQ==/split_config.arm64_v8a.apk"
+  ],
+  "source_aab": "Builds/Android/Shibamachi-local.aab",
+  "source_aab_sha256": "13feb7cb9c88684d2acf197d397c8c569045eb65f076afe7e5cf2ea84d13d521",
+  "apks": "Builds/PlayQA/release36.apks"
+}

@@ -1,0 +1,14 @@
+{
+  "emulator": "emulator-5570",
+  "android_api": 36,
+  "apkset_sha256": "ed0515a43ff83881bdfcaee2b3e65aacffd8b77906e278a532445f39f8691275",
+  "packaged": {
+    "splits/base-arm64_v8a.apk": "f7e966f7fb4a482f553851f16af2a9953f91b2b9eb4bfcd64943b2a2da74adec",
+    "splits/base-master.apk": "ca824061e65bd8c0894da696c895ac21bce16dcc29a564bde08dd1d08d750f1c"
+  },
+  "installed": {
+    "base.apk": "ca824061e65bd8c0894da696c895ac21bce16dcc29a564bde08dd1d08d750f1c",
+    "split_config.arm64_v8a.apk": "f7e966f7fb4a482f553851f16af2a9953f91b2b9eb4bfcd64943b2a2da74adec"
+  },
+  "save_sha256": "8f74da6254023c408f6252a4bd19d323016a9a2fbfb1c838e03bf6f10ba026ea"
+}

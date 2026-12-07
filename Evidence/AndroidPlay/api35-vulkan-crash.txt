@@ -1,0 +1,12 @@
+12-01 16:35:21.252  4181  4217 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 4217 (Unity Main Thre), pid 4181 (rs.footballidle)
+12-01 16:35:22.854  4279  4279 F DEBUG   : Cmdline: jp.lazykickers.footballidle
+12-01 16:35:22.854  4279  4279 F DEBUG   : signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+12-01 16:35:22.854  4279  4279 F DEBUG   : Abort message: 'Cannot process signal 11'
+12-01 16:35:22.854  4279  4279 F DEBUG   :       #04 pc 000000000020595c  /system/lib64/libndk_translation.so (berberis::(anonymous namespace)::HandleHostSignal(int, siginfo*, void*)+764) (BuildId: c22f3e353bfd3b5e068232d81cc0a12d)
+12-01 16:35:22.891  4279  4279 F DEBUG   :       #03 pc 000000000001c6c8  /data/app/~~iLY2b78vfLSlrhcl7h891Q==/jp.lazykickers.footballidle-gmJ1TAFkfEKonx8cHPkwxA==/lib/arm64/libswappywrapper.so (swappy::SwappyCommon::SwappyCommon(_JNIEnv*, _jobject*)+872) (BuildId: 1a6bda001c99d342ec9a2c0f78458fc221ad3d25)
+12-01 16:37:02.330  5757  5784 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 5784 (Unity Main Thre), pid 5757 (rs.footballidle)
+12-01 16:37:03.078  5829  5829 F DEBUG   : Cmdline: jp.lazykickers.footballidle
+12-01 16:37:03.078  5829  5829 F DEBUG   : signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+12-01 16:37:03.078  5829  5829 F DEBUG   : Abort message: 'Cannot process signal 11'
+12-01 16:37:03.078  5829  5829 F DEBUG   :       #04 pc 000000000020595c  /system/lib64/libndk_translation.so (berberis::(anonymous namespace)::HandleHostSignal(int, siginfo*, void*)+764) (BuildId: c22f3e353bfd3b5e068232d81cc0a12d)
+12-01 16:37:03.086  5829  5829 F DEBUG   :       #03 pc 000000000001c6c8  /data/app/~~iLY2b78vfLSlrhcl7h891Q==/jp.lazykickers.footballidle-gmJ1TAFkfEKonx8cHPkwxA==/lib/arm64/libswappywrapper.so (swappy::SwappyCommon::SwappyCommon(_JNIEnv*, _jobject*)+872) (BuildId: 1a6bda001c99d342ec9a2c0f78458fc221ad3d25)

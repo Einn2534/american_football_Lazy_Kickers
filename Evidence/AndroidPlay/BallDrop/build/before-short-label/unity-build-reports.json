@@ -1,0 +1,144 @@
+[
+  {
+    "success": true,
+    "type": "PlayerBuildInfo",
+    "version": 2,
+    "phase": "Immediate",
+    "time": 1796233841966,
+    "processId": 31912,
+    "steps": [
+      {
+        "description": "Call PrepareForBuild callbacks",
+        "duration": 6
+      },
+      {
+        "description": "Call internal build started callbacks",
+        "duration": 2
+      },
+      {
+        "description": "Preprocess Player",
+        "duration": 129
+      },
+      {
+        "description": "Save scenes before build",
+        "duration": 1
+      },
+      {
+        "description": "Prepare For Build",
+        "duration": 8514
+      },
+      {
+        "description": "ProducePlayerScriptAssemblies",
+        "duration": 6177
+      },
+      {
+        "description": "Verify Build setup",
+        "duration": 251
+      },
+      {
+        "description": "Prepare assets for target platform",
+        "duration": 1
+      },
+      {
+        "description": "Prepare splash screen",
+        "duration": 28
+      },
+      {
+        "description": "Build scripts DLLs",
+        "duration": 290
+      },
+      {
+        "description": "Building scenes",
+        "duration": 503
+      },
+      {
+        "description": "Build GlobalGameManagers file",
+        "duration": 761
+      },
+      {
+        "description": "Writing asset files",
+        "duration": 1627
+      },
+      {
+        "description": "Building Resources/unity_builtin_extra",
+        "duration": 3472
+      },
+      {
+        "description": "Write data build dirty tracking information",
+        "duration": 84
+      },
+      {
+        "description": "Postprocess built player",
+        "duration": 149252
+      },
+      {
+        "description": "Call Post-Process callbacks",
+        "duration": 618
+      }
+    ],
+    "duration": 171716
+  },
+  {
+    "success": true,
+    "type": "PlayerBuildInfo",
+    "version": 2,
+    "phase": "Immediate",
+    "time": 1796233906991,
+    "processId": 31912,
+    "steps": [
+      {
+        "description": "Call PrepareForBuild callbacks",
+        "duration": 0
+      },
+      {
+        "description": "Call internal build started callbacks",
+        "duration": 0
+      },
+      {
+        "description": "Preprocess Player",
+        "duration": 312
+      },
+      {
+        "description": "Save scenes before build",
+        "duration": 0
+      },
+      {
+        "description": "Prepare For Build",
+        "duration": 139
+      },
+      {
+        "description": "ProducePlayerScriptAssemblies",
+        "duration": 3946
+      },
+      {
+        "description": "Verify Build setup",
+        "duration": 972
+      },
+      {
+        "description": "Prepare assets for target platform",
+        "duration": 9
+      },
+      {
+        "description": "Prepare splash screen",
+        "duration": 32
+      },
+      {
+        "description": "Run script only build",
+        "duration": 84
+      },
+      {
+        "description": "Build scripts DLLs",
+        "duration": 141
+      },
+      {
+        "description": "Postprocess built player",
+        "duration": 42107
+      },
+      {
+        "description": "Call Post-Process callbacks",
+        "duration": 316
+      }
+    ],
+    "duration": 48058
+  }
+]

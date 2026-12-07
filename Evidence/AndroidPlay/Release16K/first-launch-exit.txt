@@ -1,0 +1,8 @@
+ACTIVITY MANAGER PROCESS EXIT INFO (dumpsys activity exit-info)
+Last Timestamp of Persistence Into Persistent Storage: 1970-01-01 00:00:00.000
+  package: jp.lazykickers.footballidle
+    Historical Process Exit for uid=10207
+        ApplicationExitInfo #0:
+          timestamp=2026-12-01 16:58:42.938 pid=2717 realUid=10207 packageUid=10207 definingUid=10207 user=0
+          process=jp.lazykickers.footballidle reason=3 (LOW_MEMORY) subreason=0 (UNKNOWN) status=0
+          importance=100 pss=0.00 rss=0.00 description=null state=empty trace=null

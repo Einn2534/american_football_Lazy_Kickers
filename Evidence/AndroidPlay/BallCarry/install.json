@@ -1,0 +1,14 @@
+{
+  "device": "emulator-5570",
+  "api": "36",
+  "size": [
+    "Physical size: 1080x2280",
+    "Override size: 1080x1920"
+  ],
+  "utc": "2026-12-02T16:42:21.842029+00:00",
+  "oldDeviceApkSha256": "263b42ec8ea14926bad57e5fb82a2d644b3216a2be34e4a755b86077ac7473fd",
+  "newDeviceApkSha256": "b2ec8e8b3f4e486aa118c87cb45a8e3d9d3ef0d49d44830fc465780858722567",
+  "installResult": "Performing Streamed Install\r\nSuccess",
+  "beforeAndAfterSaveSha256": "68aafcd57a42da63db95dafc8f62706b33ca282054cb7657bb91b26bf0b11413",
+  "saveIdentical": true
+}

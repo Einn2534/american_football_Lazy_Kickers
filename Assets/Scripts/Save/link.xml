@@ -1,0 +1,13 @@
+<linker>
+  <!-- Json.NET reads and writes these save records by reflection in IL2CPP players. -->
+  <assembly fullname="LazyKickers.Save">
+    <type fullname="LazyKickers.Save.SaveEnvelope" preserve="all"/>
+  </assembly>
+  <assembly fullname="LazyKickers.Core">
+    <type fullname="LazyKickers.Core.GameState" preserve="all"/>
+    <type fullname="LazyKickers.Core.GameSettings" preserve="all"/>
+    <type fullname="LazyKickers.Core.LeagueProgress" preserve="all"/>
+    <type fullname="LazyKickers.Core.TutorialFlag" preserve="all"/>
+    <type fullname="LazyKickers.Core.OfflineData" preserve="all"/>
+  </assembly>
+</linker>

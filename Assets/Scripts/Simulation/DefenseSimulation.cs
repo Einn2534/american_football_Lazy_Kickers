@@ -6,11 +6,14 @@ namespace LazyKickers.Simulation
     public struct DefenseRuntime
     {
         public int id, type, lane, reservedBy;
+        public int blockSupporters;
         public double x, previousX, homeX, blockRemaining, resistanceRemaining, tackleCooldown, interceptCooldown;
+        public double blockDuration;
     }
     public sealed partial class FootballSimulation
     {
         public readonly DefenseRuntime[] Defenders;
+        readonly int[] blockSupport;
         public int DefenseCount { get; private set; }
         public long TackleAttempts { get; private set; }
         public long Breakthroughs { get; private set; }
@@ -49,7 +52,7 @@ namespace LazyKickers.Simulation
                 if(d.blockRemaining<=0)continue;
                 d.blockRemaining=Math.Max(0,d.blockRemaining-dt);
                 if(d.blockRemaining>1e-9)continue;
-                d.blockRemaining=0;d.resistanceRemaining=Config.rules.blockResistance;
+                d.blockRemaining=0;d.resistanceRemaining=Config.rules.blockResistance;d.blockSupporters=0;
                 int blocker=d.reservedBy;d.reservedBy=-1;
                 if(blocker>=0 && blocker<AgentCount && Agents[blocker].targetDefense==i)
                 {
@@ -86,11 +89,12 @@ namespace LazyKickers.Simulation
                 d.x=Toward(d.x,target,definition.speed*dt);
             }
             // Stable role IDs also define the order of simultaneous reservation attempts.
+            Array.Clear(blockSupport,0,DefenseCount);
             for(int ordinal=1;ordinal<=Config.roles[1].maxCount;ordinal++)
             {
                 int i=-1;for(int n=0;n<AgentCount;n++)if(Agents[n].id==1000+ordinal){i=n;break;}
                 if(i<0)break;
-                ref var a=ref Agents[i];if(a.state!=AgentState.Seeking)continue;
+                ref var a=ref Agents[i];a.supportingBlock=false;if(a.state!=AgentState.Seeking)continue;
                 if(a.targetDefense>=0)
                 {
                     a.reservationSeconds+=dt;
@@ -106,9 +110,36 @@ namespace LazyKickers.Simulation
                     }
                     if(candidate>=0){a.targetDefense=candidate;a.reservationSeconds=0;Defenders[candidate].reservedBy=i;}
                 }
-                if(a.targetDefense>=0)a.x=Toward(a.x,Defenders[a.targetDefense].x,Config.roles[1].baseSpeed*(1+Config.rules.olSpeedPerLevel*State.levels[1])*dt);
+                double movement=Config.roles[1].baseSpeed*(1+Config.rules.olSpeedPerLevel*State.levels[1])*dt;
+                if(a.targetDefense>=0)a.x=Toward(a.x,Defenders[a.targetDefense].x,movement);
+                else MoveBlockSupport(ref a,movement);
             }
         }
+        void MoveBlockSupport(ref AgentRuntime helper,double movement)
+        {
+            int target=-1;
+            double nearest=double.MaxValue;
+            double station=0;
+            for(int i=0;i<DefenseCount;i++)
+            {
+                ref var defender=ref Defenders[i];
+                if(defender.lane!=helper.lane || defender.reservedBy<0)continue;
+                double position=defender.x-Config.rules.blockRadius*1.5;
+                double distance=Math.Abs(helper.x-position);
+                if(distance>=nearest)continue;
+                nearest=distance;
+                station=position;
+                target=i;
+            }
+            if(target<0)return;
+            helper.x=Toward(helper.x,station,movement);
+            if(Math.Abs(helper.x-station)>Config.rules.blockRadius)return;
+            blockSupport[target]++;
+            helper.supportingBlock=Defenders[target].blockRemaining>0;
+        }
+
+        double SupportTime(int helpers) => Config.rules.blockSupportMax*helpers/(helpers+2.0);
+
         void BeginBlocks()
         {
             for(int i=0;i<AgentCount;i++)
@@ -116,9 +147,21 @@ namespace LazyKickers.Simulation
                 ref var a=ref Agents[i];if(a.role!=1 || a.state!=AgentState.Seeking || a.targetDefense<0)continue;
                 ref var d=ref Defenders[a.targetDefense];
                 if(!CanReserve(a.targetDefense,i) || Math.Abs(d.x-a.x)>Config.rules.blockRadius)continue;
-                d.blockRemaining=Clamp(Config.rules.blockBase+Config.rules.blockPerLevel*State.levels[1]-Config.rules.blockPerDefense*Config.leagues[State.currentLeague-1].defenseRating,Config.rules.blockMin,Config.rules.blockMax);
+                d.blockDuration=Clamp(Config.rules.blockBase+Config.rules.blockPerLevel*State.levels[1]-Config.rules.blockPerDefense*Config.leagues[State.currentLeague-1].defenseRating,Config.rules.blockMin,Config.rules.blockMax);
+                d.blockRemaining=d.blockDuration;
                 a.state=AgentState.Blocking;State.blocks=Amount.Add(State.blocks,1,Config.rules.moneyCap);
                 Feedback?.Invoke(new SimulationFeedback(FeedbackKind.Block,a.lane,d.x,1));
+            }
+            for(int i=0;i<DefenseCount;i++)
+            {
+                ref var defender=ref Defenders[i];
+                int helpers=blockSupport[i];
+                if(defender.blockRemaining<=0 || helpers<=defender.blockSupporters)continue;
+                // Each block only receives extra time when a larger group joins.
+                double added=SupportTime(helpers)-SupportTime(defender.blockSupporters);
+                defender.blockSupporters=helpers;
+                defender.blockDuration+=added;
+                defender.blockRemaining+=added;
             }
         }
         void ResolveTackles()

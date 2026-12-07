@@ -1,0 +1,210 @@
+{
+  "aabSha256": "13feb7cb9c88684d2acf197d397c8c569045eb65f076afe7e5cf2ea84d13d521",
+  "serial": "emulator-5572",
+  "api": 35,
+  "profile": "4e81944c06e3408f947ef9ac8ba99da1",
+  "firstTDSecondsFromStartAction": 10.7,
+  "realGoogleTestReward": {
+    "amount": 22,
+    "beforeWallet": 156,
+    "afterWallet": 178,
+    "td": 49,
+    "l1Income": 520,
+    "l2Income": 0,
+    "receipt": "a643dabb4c6649b19b6d561377d318e2"
+  },
+  "states": [
+    {
+      "coins": 0,
+      "lifetimeTD": 0,
+      "paidHires": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "levels": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "lifetimeIncome": 0,
+      "currentLeague": 1,
+      "lastSessionState": "running",
+      "file": "02-new-game.json",
+      "sha256": "ce2055934bf9d626f91aa5545b3fb837039779271e655f710a2b308153316fe2",
+      "revision": 1
+    },
+    {
+      "coins": 20,
+      "lifetimeTD": 5,
+      "paidHires": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "levels": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "lifetimeIncome": 50,
+      "currentLeague": 1,
+      "lastSessionState": "paused",
+      "file": "05-hired.json",
+      "sha256": "2fa1c76ddba342dd80ae1e250da065c6dcc481d7b2743894c3a543f3bca26a19",
+      "revision": 5
+    },
+    {
+      "coins": 80,
+      "lifetimeTD": 19,
+      "paidHires": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "levels": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "lifetimeIncome": 190,
+      "currentLeague": 1,
+      "lastSessionState": "paused",
+      "file": "08-upgraded.json",
+      "sha256": "ed77dd8835101ad90564b204f8a1aee610029a0102bcac9da696e23cdd5b045d",
+      "revision": 10
+    },
+    {
+      "coins": 236,
+      "lifetimeTD": 49,
+      "paidHires": [
+        5,
+        0,
+        0,
+        0
+      ],
+      "levels": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "lifetimeIncome": 520,
+      "currentLeague": 2,
+      "lastSessionState": "running",
+      "file": "12-league-two.json",
+      "sha256": "8480a2503bcbfd20fe3fa82a40a6ab6dfd53a94690935b3021a53ed96c8cee5f",
+      "revision": 14
+    },
+    {
+      "coins": 156,
+      "lifetimeTD": 49,
+      "paidHires": [
+        5,
+        1,
+        0,
+        0
+      ],
+      "levels": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "lifetimeIncome": 520,
+      "currentLeague": 2,
+      "lastSessionState": "paused",
+      "file": "15-before-ad.json",
+      "sha256": "7f2e8129feac59f4c74ed297fc2b9afbfef2436742026e7fb3bde7744de0265a",
+      "revision": 15
+    },
+    {
+      "coins": 178,
+      "lifetimeTD": 49,
+      "paidHires": [
+        5,
+        1,
+        0,
+        0
+      ],
+      "levels": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "lifetimeIncome": 542,
+      "currentLeague": 2,
+      "lastSessionState": "paused",
+      "file": "18-ad-return.json",
+      "sha256": "dd031c27fde8ef0712cc7bc6286bd1ed88e65a3bc8b2a6a2c8d7ff6a9a4222c5",
+      "revision": 19
+    },
+    {
+      "coins": 178,
+      "lifetimeTD": 49,
+      "paidHires": [
+        5,
+        1,
+        0,
+        0
+      ],
+      "levels": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "lifetimeIncome": 542,
+      "currentLeague": 2,
+      "lastSessionState": "paused",
+      "file": "20-saved-title.json",
+      "sha256": "c5565fca058bf212fba017e0d94586f54089a98b60b256daf28c5169ebfd6930",
+      "revision": 21
+    },
+    {
+      "coins": 178,
+      "lifetimeTD": 49,
+      "paidHires": [
+        5,
+        1,
+        0,
+        0
+      ],
+      "levels": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "lifetimeIncome": 542,
+      "currentLeague": 2,
+      "lastSessionState": "paused",
+      "file": "21-cold-title.json",
+      "sha256": "c5565fca058bf212fba017e0d94586f54089a98b60b256daf28c5169ebfd6930",
+      "revision": 21
+    }
+  ]
+}

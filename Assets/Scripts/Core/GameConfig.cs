@@ -41,7 +41,7 @@ namespace LazyKickers.Core
         public long moneyCap;
         public double olSpeedPerLevel, defenseRoam, defenseLimitX, defenseSingleX, defenseFirstX, defenseLastX;
         public double blockRadius, blockTimeout, blockBase, blockPerLevel, blockPerDefense, blockMin, blockMax;
-        public double olRest, blockResistance, tackleRadius, tackleCooldown, tackleImmunity;
+        public double olRest, blockResistance, blockSupportMax, tackleRadius, tackleCooldown, tackleImmunity;
         public double breakthroughBase, breakthroughPerLevel, breakthroughPerDefense, breakthroughMin, breakthroughMax;
         public double qbBaseRange, qbCooldown, qbCooldownPerLevel, maxWRWaitX, catchBase, catchPerLevel, catchMissSeconds;
         public double interceptBase, interceptPerDefense, interceptPerWRLevel, interceptMin, interceptMax, interceptRadius, interceptCooldown;
@@ -49,6 +49,7 @@ namespace LazyKickers.Core
     [Serializable] public sealed class DefenseDefinition { public string id; public double speed, detection; }
     [Serializable] public sealed class GameConfig
     {
+        public const int SeasonBonusReaderLevel = 9;
         public string contentVersion, buildNumber, verificationLabel;
         public int schemaVersion, saveReaderLevel, availableLeagues;
         public RoleDefinition[] roles;
@@ -69,7 +70,7 @@ namespace LazyKickers.Core
         public void Validate()
         {
             Require(contentVersion == "1.0.0" && schemaVersion == 1, "構成の版が一致しません。");
-            Require(saveReaderLevel>=1 && saveReaderLevel<=8,"保存互換レベルが不正です。");
+            Require(saveReaderLevel>=1 && saveReaderLevel<=SeasonBonusReaderLevel,"保存互換レベルが不正です。");
             Require(availableLeagues>=1 && availableLeagues<=8,"工程リーグ範囲が不正です。");
             Require(roles?.Length == 4 && upgrades?.Length == 6 && leagues?.Length == 8 && achievements?.Length == 15, "定義数が一致しません。");
             Require(rules != null && rules.lanes?.Length == 3, "3レーンの定義が必要です。");

@@ -1,0 +1,1 @@
+cat: /sdcard/Android/data/jp.lazykickers.footballidle/files/save.json: Transport endpoint is not connected

@@ -16,12 +16,53 @@ namespace LazyKickers.Simulation
             {this.quote=quote;this.candidate=candidate;this.resumePaused=resumePaused;}
         }
         OfflineWork offlineWork;
-        public bool OfflineActive=>offlineWork!=null;
-        public bool OfflinePending=>offlineWork!=null && !offlineWork.committed;
+        DateTime? backgroundStartUtc;
+        (DateTime start, DateTime end, bool wasPaused)? pendingBackgroundInterval;
+        bool discardBackgroundSamples;
+        public bool IsInBackground => backgroundStartUtc.HasValue;
+        public bool AwaitingBackgroundCheckpoint => pendingBackgroundInterval.HasValue;
+
+        public void SuspendForBackground()
+        {
+            if(IsInBackground)return;
+            var startUtc=UtcNow();
+            if(!OfflineActive && !Frozen && PrepareExternalCommand())
+            {
+                if(!Paused)ProcessCommands();
+                if(!Frozen && SaveSnapshot(Paused?"paused":"running")==WriteStatus.Saved)
+                    startUtc=StateValidation.ParseUtc(State.accountedThroughUtc);
+            }
+            backgroundStartUtc=startUtc;
+        }
+
+        public void ResumeFromBackground()
+        {
+            if(!backgroundStartUtc.HasValue)return;
+            var startUtc=backgroundStartUtc.Value;
+            backgroundStartUtc=null;
+            var endUtc=UtcNow();
+            if(OfflineActive)
+            {
+                if(endUtc<startUtc)InvalidateOfflineIncomeSamples();
+                return;
+            }
+            if(endUtc>=startUtc && (endUtc-startUtc).TotalSeconds<config.rules.suspendThreshold)return;
+            if(store?.HasPending==true)
+                pendingBackgroundInterval=(startUtc,endUtc,Paused);
+            else if(!BeginOfflineSettlement(startUtc,endUtc,Paused,true))return;
+            RetryOfflineSettlement();
+        }
+
+        public bool OfflineActive=>AwaitingBackgroundCheckpoint || offlineWork!=null;
+        public bool OfflinePending=>AwaitingBackgroundCheckpoint || (offlineWork!=null && !offlineWork.committed);
         public bool OfflineResultReady=>offlineWork?.committed??false;
         public bool OfflineClosing=>offlineWork?.closing??false;
         public bool OfflineSamplesInvalidated=>offlineWork?.discardSamples??false;
-        public void InvalidateOfflineIncomeSamples(){if(offlineWork!=null)offlineWork.discardSamples=true;}
+        public void InvalidateOfflineIncomeSamples()
+        {
+            if(AwaitingBackgroundCheckpoint)discardBackgroundSamples=true;
+            else if(offlineWork!=null)offlineWork.discardSamples=true;
+        }
         public OfflineQuote OfflineResult=>offlineWork?.quote??default;
         public event Action<OfflineQuote> OfflineSettled;
         public bool BeginOfflineSettlement(DateTime originUtc,DateTime endUtc,bool wasPaused,bool useCurrentSamples)
@@ -46,7 +87,31 @@ namespace LazyKickers.Simulation
         }
         public WriteStatus RetryOfflineSettlement()
         {
-            if(offlineWork==null || store==null || saving)return WriteStatus.Failed;
+            if(store==null || saving)return WriteStatus.Failed;
+            if(pendingBackgroundInterval.HasValue)
+            {
+                // Resolve the departure write before choosing the authoritative income and wallet.
+                // Retry waits must not extend the absence quoted at the first foreground callback.
+                var interval=pendingBackgroundInterval.Value;
+                if(store.HasPending)
+                {
+                    saving=true;
+                    try
+                    {
+                        if(ResolvePendingSnapshot()==WriteStatus.Uncertain)return WriteStatus.Uncertain;
+                    }
+                    finally {saving=false;SaveAttemptFinished?.Invoke();}
+                }
+                pendingBackgroundInterval=null;
+                if(!BeginOfflineSettlement(interval.start,interval.end,interval.wasPaused,true))
+                {
+                    pendingBackgroundInterval=interval;
+                    return WriteStatus.Failed;
+                }
+                if(discardBackgroundSamples)InvalidateOfflineIncomeSamples();
+                discardBackgroundSamples=false;
+            }
+            if(offlineWork==null)return WriteStatus.Failed;
             if(offlineWork.committed)return offlineWork.closing?CloseOfflineResult():WriteStatus.Saved;
             saving=true;
             try

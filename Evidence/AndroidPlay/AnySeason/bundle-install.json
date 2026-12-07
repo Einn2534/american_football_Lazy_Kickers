@@ -1,0 +1,16 @@
+{
+  "certificate": "local Android Debug",
+  "certificateSha256": "470dbff9155432bacd9112e9fc396d172dd07fac3528da6b31f0fe47ad25d1db",
+  "bundleSha256": "8aab4d737b9d9aee264fd0a990c8b5b26bfbef7159c29f95951e2346686bbda4",
+  "apksSha256": "cf7b36491864b9634e89ead802d994813b519e8065dd4e2ffea72dc6542c26e2",
+  "verifiedSplits": {
+    "base-arm64_v8a.apk": "d8dd99fc33ae0ca3d5e2ca02290a31e02cc1f603e46adf7b2e44ef319afdae18",
+    "base-master.apk": "b644d84a3e3b6abd36ffda53a8b24f560d097d9b65b42fd63244302011ccc209"
+  },
+  "installedSplits": {
+    "base.apk": "b644d84a3e3b6abd36ffda53a8b24f560d097d9b65b42fd63244302011ccc209",
+    "split_config.arm64_v8a.apk": "d8dd99fc33ae0ca3d5e2ca02290a31e02cc1f603e46adf7b2e44ef319afdae18"
+  },
+  "installExitCode": 0,
+  "preservedSaveSha256": "9fe962d8c8c52731ae1690a72960be52ce896302ae274ab8f88b77c35127b768"
+}

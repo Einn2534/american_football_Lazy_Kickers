@@ -1,0 +1,1 @@
+** (process:5692): ERROR **: 01:54:59.820: C:/buildbot/src/googleplex-android/emu-37-1-release/external/glib/glib/gmem.c:136: failed to allocate 20358144 bytes

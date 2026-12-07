@@ -1,0 +1,25 @@
+Signer #1:
+
+Certificate #1:
+Owner: CN=Android Debug, O=Android, C=US
+Issuer: CN=Android Debug, O=Android, C=US
+Serial number: 5939417e
+Valid from: Fri Oct 13 17:20:58 JST 2023 until: Sun Oct 05 17:20:58 JST 2053
+Certificate fingerprints:
+	 SHA1: B7:AA:FC:F2:62:7B:11:99:F8:D0:5E:E7:8E:B9:AD:23:FE:E9:DA:17
+	 SHA256: 47:0D:BF:F9:15:54:32:BA:CD:91:12:E9:FC:39:6D:17:2D:D0:7F:AC:35:28:DA:6B:31:F0:FE:47:AD:25:D1:DB
+Signature algorithm name: SHA256withRSA
+Subject Public Key Algorithm: 2048-bit RSA key
+Version: 3
+
+Extensions: 
+
+#1: ObjectId: 2.5.29.14 Criticality=false
+SubjectKeyIdentifier [
+KeyIdentifier [
+0000: D0 1E 9A 39 B7 9F 2A F0   AA 02 D1 E0 8B BC 68 DF  ...9..*.......h.
+0010: E9 9C 32 53                                        ..2S
+]
+]
+
+

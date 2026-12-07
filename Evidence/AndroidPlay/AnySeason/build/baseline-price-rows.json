@@ -1,0 +1,12 @@
+[
+  {
+    "path": ".\\Builds\\Android\\20261203-price-rows\\Shibamachi.apk",
+    "bytes": 31998382,
+    "sha256": "3a12e81c6c7b2ffc1cc35c2f8232928fd5515d584617ad81ead0b9d89085fc02"
+  },
+  {
+    "path": ".\\Builds\\Android\\20261203-price-rows\\Shibamachi-local.aab",
+    "bytes": 34500697,
+    "sha256": "dda1338bde9a4067df47651e4128ff8b7343ca9f4d32a8cf656f3288444c17ca"
+  }
+]

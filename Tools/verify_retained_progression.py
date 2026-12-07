@@ -91,6 +91,8 @@ assert final['prestigeCount']==3 and final['champion'] and final['firstEndingSee
 assert final['lifetimeTD']==initialTD+24 and final['lifetimeIncome']==initialIncome+earned and final['coins']==1328
 assert final['coins']==before['payload']['coins']+earned-discarded and final['firstClearSeconds']==m['firstClearSeconds']
 assert final['lifetimeOfflineIncome']==m['lifetimeOfflineIncome']+so
-assert 'QA_M5_RETAINED_ALL15' in slog and 'QA_M5_FOURTH_PROHIBITED uiDisabled=true backendCanPrestige=false p=3' in slog
+cap_check = ('QA_M5_RESTART_AVAILABLE bonusCapped=true p=3' if master['saveReaderLevel'] >= 9
+             else 'QA_M5_FOURTH_PROHIBITED uiDisabled=true backendCanPrestige=false p=3')
+assert 'QA_M5_RETAINED_ALL15' in slog and cap_check in slog
 report=dict(build=mr['build'],verdict='合格',sourceNormalPolicy=str(source),normalFirstClearSeconds=m['firstClearSeconds'],earnedContinuationTD=added,milestoneTD=m['lifetimeTD'],continuationOfflineCoins=mo,seasonBoundaryOfflineCoins=so,discardedWalletAtResets=discarded,shortSeasonIncome=earned,finalCoins=final['coins'],finalTD=final['lifetimeTD'],uniqueSeasonIds=len(ids),all15=True,limits='First clear and 100k TD derive from normal values/actual clock. Only the later three season reset boundaries use short 1TD/1coin/zero-defense goals. Actual continuation offline credits are separately accounted; they do not belong to the earlier no-offline initial-clear timing cohort. Production SaveCodec confirmation is separate.')
 (a.seasons/'verification.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8');print(json.dumps(report,ensure_ascii=False))

@@ -1,0 +1,42 @@
+{
+  "installedApkSha256": "b2ec8e8b3f4e486aa118c87cb45a8e3d9d3ef0d49d44830fc465780858722567",
+  "images": [
+    {
+      "raw": "Evidence/AndroidPlay/BallCarry/store-source/01-touchdown.png",
+      "rawSha256": "b171d27b4691a3fdb7813af204a83afb78ac489c8822811b2bc1a518440bcf0c",
+      "listing": "Docs/Release/graphics/screenshots/01-touchdown.png",
+      "listingSha256": "3049d0fb18b3bff9bf630796da88e748e84379bc693b4cbf3c57849d73a24c29",
+      "pixelIdentical": true
+    },
+    {
+      "raw": "Evidence/AndroidPlay/BallCarry/store-source/02-first-recruit.png",
+      "rawSha256": "312bcdce26fcda51e0445d8537225ff82c64a9d459e7d14910203c18ff508702",
+      "listing": "Docs/Release/graphics/screenshots/02-first-recruit.png",
+      "listingSha256": "5fca303c469eb25148990c313c42c8069befd640cb2acaa98b5baf4ca4c0ade3",
+      "pixelIdentical": true
+    },
+    {
+      "raw": "Evidence/AndroidPlay/BallCarry/store-source/03-reward-upgrade.png",
+      "rawSha256": "c63773a201d86bfa21cce60a22c7f97bd9c26d2cccf2d4fd39737282614efc27",
+      "listing": "Docs/Release/graphics/screenshots/03-reward-upgrade.png",
+      "listingSha256": "728527bf8f9cf467eb5fed2def1bf6922b06887a249ced199f2da14b3a7db5f3",
+      "pixelIdentical": true
+    },
+    {
+      "raw": "Evidence/AndroidPlay/BallCarry/store-source/04-next-league.png",
+      "rawSha256": "208f79558222915373468d981c38b0b81d332d7aa7aeb4f113cf1516f6340e36",
+      "listing": "Docs/Release/graphics/screenshots/04-next-league.png",
+      "listingSha256": "61c73b71175d3668f4ba5f7d0486a3eb1d54a440fe7bece01405b7e988f4d4bd",
+      "pixelIdentical": true
+    },
+    {
+      "raw": "Evidence/AndroidPlay/BallCarry/store-source/05-blocker.png",
+      "rawSha256": "60a34ddbc58322e2377da00ad4374fd0a81baed1100971b22010578c8d728187",
+      "listing": "Docs/Release/graphics/screenshots/05-blocker.png",
+      "listingSha256": "3a7022a37510670a4ffc5be4e100e12824f12377a527a67762bffed894fadc2e",
+      "pixelIdentical": true
+    }
+  ],
+  "zip": "Artifacts/Shibamachi-Play-JP.zip",
+  "zipSha256": "829294a5a499de809999af85746e63f759b55338d6a5c818b8e6a10f102c00ca"
+}

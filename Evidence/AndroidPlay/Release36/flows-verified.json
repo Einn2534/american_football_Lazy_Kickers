@@ -1,0 +1,42 @@
+{
+  "sameSaveId": "7fe66ef83d3c4fd6b6e6d2b2f689b9d9",
+  "oldVersionWallet": 20,
+  "oldVersionTD": 5,
+  "oldVersionPaidHires": [
+    1,
+    0,
+    0,
+    0
+  ],
+  "rawSaveHashes": {
+    "v5-before-upgrade": "f7fa47e2752bbdf5d3adafa73397c3b8e81818eb46b9a5ef77269e97b0a82824",
+    "v6-after-install": "f7fa47e2752bbdf5d3adafa73397c3b8e81818eb46b9a5ef77269e97b0a82824",
+    "v6-title": "f7fa47e2752bbdf5d3adafa73397c3b8e81818eb46b9a5ef77269e97b0a82824",
+    "v6-continued": "9b0fc9f8e275bfd6cc259c22e5703f4eff1a326f7682557035176747b74bf633",
+    "v6-restored-match": "063cab28d5fe2d305ab9e9c69b328b854c6890fff79f493ab7008e85efa782ec",
+    "01-departure": "131234fd851e70d786beddeacd4be40edb7c52d0dee438addab94c2ef01118c8",
+    "02-title-before-claim": "131234fd851e70d786beddeacd4be40edb7c52d0dee438addab94c2ef01118c8",
+    "03-modal": "425dd3c1fdf2361e24cca5c315bb7f47b852c0febf0cbe5b77ed717e8d7d82e6",
+    "04-closed": "881902bcebd48b3e24190b481659c2152f5c7b8e37a1669242307530c4712fe6",
+    "05-saved-title": "446f559ef48afc8ad3a9c9d2a3664fe0cd20527390f7a5d7fc1dfed38cf5634b",
+    "06-cold-title": "446f559ef48afc8ad3a9c9d2a3664fe0cd20527390f7a5d7fc1dfed38cf5634b",
+    "07-paused-modal": "a0e89fd812dd70bab6774d569bcdd26d45f68a7accae7e9e286d7db51f3fff02",
+    "08-restored-pause": "479d77112eb97925340f66244272ae5ecb2eaea3107ca70be97b3dab69d10cef"
+  },
+  "departureWallet": 40,
+  "departureTD": 7,
+  "originUtc": "2026-12-01T16:52:06.4438210Z",
+  "endUtc": "2026-12-01T16:52:38.9427750Z",
+  "elapsedSeconds": "32.4989540",
+  "baseRate": "0.3333333333333333333333333333",
+  "expectedAndActualAward": 5,
+  "claimedWallet": 45,
+  "afterCloseWallet": 45,
+  "claimSequence": [
+    1,
+    2,
+    2
+  ],
+  "savedToTitleWallet": 45,
+  "pausedResumeWallet": 45
+}

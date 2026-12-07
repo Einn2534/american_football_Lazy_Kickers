@@ -1,0 +1,141 @@
+{
+  "apk": "0426d10f379c55d6a829cc9388a7011b62aa025162b39e42afe4f48d7b3881fc",
+  "previousApk": "5744bfb46bada78eef8497d436a9f2cd6d64d3b23297a55fa4544df3ebccd842",
+  "unchangedRawSave": "92358d70b3dc265203f9c86f5050d5b0d67fab4f9142445b7bc4e9a99e08f9dd",
+  "gameplay": {
+    "fresh": {
+      "saveId": "a3629bb3781f43f69060a187ff83c521",
+      "saveSha256": "60f9ed52cc29bbc89e077c7ea3ce6c530e8c72085717c0eea1f556a1cd6c9eca",
+      "coins": 10,
+      "paidHires": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "lifetimeTD": 1,
+      "passAttempts": 0,
+      "catches": 0,
+      "lastSessionState": "paused"
+    },
+    "multi": {
+      "saveId": "1721a6c60f2a499fa26f212c09eb91de",
+      "saveSha256": "3208688a2a20ac89cbc1bb72f6210fed8f3efb6eb141701b193bbc2f0a5c50ed",
+      "coins": 10,
+      "paidHires": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "lifetimeTD": 4,
+      "passAttempts": 0,
+      "catches": 0,
+      "lastSessionState": "paused"
+    },
+    "pass": {
+      "saveId": "eca69674fba24fd692628196b3a8d4f1",
+      "saveSha256": "a9e47923b77626886d68852d8c6053c2cfdf22c202f407a48299ba18b1a3fcb3",
+      "coins": 22580,
+      "paidHires": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "lifetimeTD": 236,
+      "passAttempts": 5,
+      "catches": 5,
+      "lastSessionState": "paused"
+    }
+  },
+  "recordedMedia": {
+    "after-fresh.mp4": {
+      "sha256": "d89166721f058ee8b63574745d6f81764cc4a9e66646b50da903c5415404266a",
+      "duration": "00:00:15.61",
+      "decoded": true,
+      "bytes": 5761133
+    },
+    "after-multi.mp4": {
+      "sha256": "88eac3a4b23422b44fa511bf0c0bea66d6c5d1df1012685e2ad7f48fd8aacc22",
+      "duration": "00:00:11.62",
+      "decoded": true,
+      "bytes": 2906889
+    },
+    "after-pass.mp4": {
+      "sha256": "e87d9b56d4e192dbcf520559038a23cd64e301f9068a63af18e5b10732df46e8",
+      "duration": "00:00:26.48",
+      "decoded": true,
+      "bytes": 15812143
+    },
+    "supply-preview.mp4": {
+      "sha256": "7e595639a63b9b5f267cff976e7e802a175ebdc1214712bd94ccf07fcc38cc6a",
+      "duration": "00:00:05.82",
+      "decoded": true,
+      "bytes": 304188
+    },
+    "stock-detail.mp4": {
+      "sha256": "1e9643701c15f91c75c5dc6a28cae9f1f882a6436975e90ef5c841bab56f6cd0",
+      "duration": "00:00:01.84",
+      "decoded": true,
+      "bytes": 36186
+    },
+    "compare-fresh.mp4": {
+      "sha256": "76509c9e5f36f72e71d52493021d207cc7b94c548578fb4e634838f4b0e23312",
+      "duration": "00:00:08.20",
+      "decoded": true,
+      "bytes": 140317
+    },
+    "compare-multi.mp4": {
+      "sha256": "1de7120fe4cd9440cd6d77119f750c2a9843d9a4068f1a4d553b3c704bc6cdee",
+      "duration": "00:00:09.13",
+      "decoded": true,
+      "bytes": 271210
+    },
+    "compare-pass.mp4": {
+      "sha256": "a14fb91df7b1474446a9e9bbe3632c34348b1a938bd2640e9ab8031473211f47",
+      "duration": "00:00:08.20",
+      "decoded": true,
+      "bytes": 410797
+    },
+    "notifications/after-fresh.mp4": {
+      "sha256": "7e1a976e34e86a942062be967f35d4851631429cec4a003ac8d3b7cc67d9f871",
+      "duration": "00:00:19.90",
+      "decoded": true,
+      "bytes": 4216740
+    },
+    "notifications/after-league.mp4": {
+      "sha256": "fed6386eda074153708f990e9e7d1068c2cb3984feb27ae6918e16b1fc8b75ea",
+      "duration": "00:00:17.93",
+      "decoded": true,
+      "bytes": 7040031
+    }
+  },
+  "images": {
+    "notifications/after-01-initial-two-lines.png": "aaf7a1c1d5bd6856869e86b65f25d279b85fa53729eb337f31cbd8a3daeb6ff3",
+    "notifications/after-02-empty.png": "e6c3dfff29b214985065fe93660cf2c63be51436b47790fa9cd97af2e273ba08",
+    "notifications/after-03-td-two-lines.png": "374909a7d59527abaaa92a7cb1504a581c758fd9ec0a184ce564508f81fb54e8",
+    "notifications/after-04-closed.png": "fa9c36deef2bdc32cf738f88fd5cb6ee08c2c7f91141b9341c66af7b9eeca36c",
+    "notifications/after-05-before-promotion.png": "13794e1220f0862a615067362d95144b2ce9a407143cb9a5cc4a009bb3370792",
+    "notifications/after-06-promotion-three-lines.png": "5611239e78dc08b04f0767e25f55cc13099e9c63f88ff7328430ec14992453e9",
+    "notifications/after-07-promotion-closed.png": "4da9117ddc300c47124ab38be75561be32740f50e1aee33eb33decbd4fab418b",
+    "rb-sequence.png": "2f4e2b21e8ef3de64fc832d962ed26161a539ccc44c05868d48ef441860d39ac",
+    "pass-sequence.png": "9b0eb8bf28127d38354a67c498309438db3977b153f8cd233716f9d88bab8e0e",
+    "notifications/geometry-comparison.png": "1f7a5a4280548af0599ef9b9cade3687e0bcd86fac183370b9887f126c9e86c7"
+  },
+  "visibleSeparatedBallFrames": {
+    "first-fresh": 33,
+    "first-multi": 31,
+    "second-multi": 28
+  },
+  "rackYRange": [
+    363.2,
+    419.8
+  ],
+  "turfBottomShiftPx": {
+    "before": 178,
+    "after": 0
+  },
+  "labelOnLeaguePrompt": "残る",
+  "archivedShortLabelPredecessor": "pre-label-9642ce0f"
+}

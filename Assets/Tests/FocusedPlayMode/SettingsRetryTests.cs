@@ -1,7 +1,9 @@
 using System;
 using System.Collections;
 using System.IO;
+using System.Linq;
 using LazyKickers.Core;
+using LazyKickers.Save;
 using LazyKickers.UI;
 using NUnit.Framework;
 using UnityEngine;
@@ -52,11 +54,50 @@ namespace LazyKickers.Tests
             finally
             {
                 if(host!=null)UnityEngine.Object.DestroyImmediate(host.gameObject);ProfileHost.TestDirectory=null;TitlePreferences.Consume(directory);
-                string full=Path.GetFullPath(directory),root=Path.GetFullPath(Path.Combine(Path.GetTempPath(),"LazyKickersFocusedTests"))+Path.DirectorySeparatorChar;
-                if(!full.StartsWith(root,StringComparison.OrdinalIgnoreCase)||!Guid.TryParse(Path.GetFileName(full),out _))throw new InvalidOperationException("Unsafe test cleanup");
-                if(Directory.Exists(full))Directory.Delete(full,true);
+                DeleteTestProfile(directory);
             }
             yield return null;
+        }
+        [UnityTest] public IEnumerator CorruptProfileShowsTheTitleAndRequiresConfirmationToReplaceIt()
+        {
+            string directory=Path.Combine(Path.GetTempPath(),"LazyKickersFocusedTests",Guid.NewGuid().ToString("N"));
+            Assert.That(ProfileHost.Instance,Is.Null);
+            Assert.That(UnityEngine.Object.FindAnyObjectByType<UiNavigation>(),Is.Null);
+            Directory.CreateDirectory(directory);
+            string main=Path.Combine(directory,"save.json"),backup=Path.Combine(directory,"save.bak");
+            var owner=new GameObject("Corrupt profile title test");
+            try
+            {
+                File.WriteAllBytes(main,Array.Empty<byte>());File.WriteAllBytes(backup,Array.Empty<byte>());
+                ProfileHost.TestDirectory=directory;
+                owner.AddComponent<Bootstrap>();
+                yield return null;yield return null;
+
+                var host=ProfileHost.Instance;
+                Assert.That(host.Loaded.status,Is.EqualTo(LoadStatus.Corrupt));
+                Assert.That(Button("Continue").interactable,Is.False);
+                var canvas=Button("NewGame").GetComponentInParent<Canvas>();
+                Assert.That(canvas.GetComponentsInChildren<TMPro.TextMeshProUGUI>().Any(label=>label.text==host.Loaded.message),Is.True);
+                Button("NewGame").onClick.Invoke();
+                Assert.That(Button("ConfirmNewGame").gameObject.activeInHierarchy,Is.True);
+                Button("CancelNewGame").onClick.Invoke();
+                Assert.That(host.Session,Is.Null);
+                Assert.That(File.ReadAllBytes(main),Is.Empty);Assert.That(File.ReadAllBytes(backup),Is.Empty);
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(owner);
+                var navigation=UnityEngine.Object.FindAnyObjectByType<UiNavigation>();
+                if(navigation!=null)UnityEngine.Object.DestroyImmediate(navigation.gameObject);
+                if(ProfileHost.Instance!=null)UnityEngine.Object.DestroyImmediate(ProfileHost.Instance.gameObject);
+                ProfileHost.TestDirectory=null;TitlePreferences.Consume(directory);DeleteTestProfile(directory);
+            }
+        }
+        static void DeleteTestProfile(string directory)
+        {
+            string full=Path.GetFullPath(directory),root=Path.GetFullPath(Path.Combine(Path.GetTempPath(),"LazyKickersFocusedTests"))+Path.DirectorySeparatorChar;
+            if(!full.StartsWith(root,StringComparison.OrdinalIgnoreCase)||!Guid.TryParse(Path.GetFileName(full),out _))throw new InvalidOperationException("Unsafe test cleanup");
+            if(Directory.Exists(full))Directory.Delete(full,true);
         }
         [UnityTest] public IEnumerator CancellingPointerDiscardsAStaleDragWithoutChangingSettings()
         {

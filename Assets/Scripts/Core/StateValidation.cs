@@ -11,7 +11,10 @@ namespace LazyKickers.Core
             Require(s != null, "保存内容がありません。");
             Money(s.coins,c); Money(s.lifetimeTD,c); Money(s.lifetimeIncome,c); Money(s.lifetimeOfflineIncome,c);
             Money(s.blocks,c); Money(s.catches,c); Money(s.passAttempts,c); Money(s.seasonTD,c); Money(s.seasonIncome,c);
-            Require(s.coins <= s.lifetimeIncome && s.lifetimeOfflineIncome <= s.lifetimeIncome, "残高と通算入金が矛盾しています。");
+            Require(PrestigePreview.ValidAllocation(PrestigePreview.EarnedPoints(s.lifetimeTD),
+                s.rewardBonusTier, s.supplyBonusTier, s.cashBonusTier), "転生ポイントの配分が不正です。");
+            Require(s.coins <= s.lifetimeIncome + PrestigePreview.StartingCash(s.cashBonusTier)
+                && s.lifetimeOfflineIncome <= s.lifetimeIncome, "残高と通算入金が矛盾しています。");
             Require(s.currentLeague >= 1 && s.currentLeague <= 8 && s.highestLeague >= s.currentLeague && s.highestLeague <= 8, "リーグ範囲が不正です。");
             Require(s.prestigeCount >= 0 && s.prestigeCount <= c.rules.maxPrestige && Guid.TryParse(s.seasonId,out _), "シーズン情報が不正です。");
             Length(s.paidHires,4); Length(s.levels,6); Length(s.leagues,8); Length(s.roleUnlocked,4);

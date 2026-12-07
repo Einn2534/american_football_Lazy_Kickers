@@ -1,0 +1,67 @@
+{
+  "dimensions": [
+    1080,
+    1920
+  ],
+  "origin": "top left, zero based. Stroke is measured at its interior (top) edge. Empty rows exclude both glyph and rim. Glyph threshold in original RGB is G>=130, G-R>50 and G-B>20.",
+  "measurements": {
+    "before": {
+      "image": "Evidence/AndroidPlay/LeanUI/after/18-exact-quantity-prices.png",
+      "lineBoundsPx": [
+        [
+          1142,
+          1174
+        ],
+        [
+          1198,
+          1223
+        ],
+        [
+          1250,
+          1282
+        ]
+      ],
+      "bottomBorderTopY": 1278,
+      "bottomGlyphY": 1282,
+      "signedPixelDistance": -4,
+      "interiorEmptyRows": 0,
+      "rowsOutside": 4
+    },
+    "max": {
+      "image": "Evidence/AndroidPlay/PriceRows/max.png",
+      "lineBoundsPx": [
+        [
+          1163,
+          1196
+        ],
+        [
+          1222,
+          1256
+        ]
+      ],
+      "bottomBorderTopY": 1278,
+      "bottomGlyphY": 1256,
+      "signedPixelDistance": 22,
+      "interiorEmptyRows": 21,
+      "rowsOutside": 0
+    },
+    "ten": {
+      "image": "Evidence/AndroidPlay/PriceRows/ten.png",
+      "lineBoundsPx": [
+        [
+          1163,
+          1196
+        ],
+        [
+          1222,
+          1256
+        ]
+      ],
+      "bottomBorderTopY": 1278,
+      "bottomGlyphY": 1256,
+      "signedPixelDistance": 22,
+      "interiorEmptyRows": 21,
+      "rowsOutside": 0
+    }
+  }
+}

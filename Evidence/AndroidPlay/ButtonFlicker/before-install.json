@@ -1,0 +1,9 @@
+{
+  "device": "emulator-5570",
+  "api": "36",
+  "apk": "Builds/Android/20261203-ball/Shibamachi.apk",
+  "installedApkSha256": "b2ec8e8b3f4e486aa118c87cb45a8e3d9d3ef0d49d44830fc465780858722567",
+  "saveBeforeAndAfterInstall": "10bb8b16d2240c6f62ab244c498df22e119e58cae2ee4960726e357a3f6d537f",
+  "initialProfile": "Evidence/AndroidPlay/BallCarry/device-profile-initial.json",
+  "initialProfileSha256": "b1bea0f41d8853ba06310701d5388125d2f974ab2f3cabc58969a7b304c9606b"
+}

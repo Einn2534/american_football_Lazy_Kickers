@@ -1,0 +1,83 @@
+[
+  {
+    "action": "resume",
+    "before": 3.015,
+    "after": 3.14,
+    "tap": [
+      267,
+      446
+    ]
+  },
+  {
+    "action": "cheer",
+    "before": 14.015,
+    "after": 14.109,
+    "tap": [
+      530,
+      1775
+    ]
+  },
+  {
+    "action": "team sheet",
+    "before": 21.015,
+    "after": 21.093,
+    "tap": [
+      180,
+      1775
+    ]
+  },
+  {
+    "action": "purchase quantity 10",
+    "before": 27.015,
+    "after": 27.078,
+    "tap": [
+      718,
+      1040
+    ]
+  },
+  {
+    "action": "purchase quantity 1",
+    "before": 30.015,
+    "after": 30.125,
+    "tap": [
+      508,
+      1040
+    ]
+  },
+  {
+    "action": "close team sheet",
+    "before": 33.0,
+    "after": 33.093,
+    "tap": [
+      922,
+      906
+    ]
+  },
+  {
+    "action": "quick hire",
+    "before": 35.0,
+    "after": 35.093,
+    "tap": [
+      525,
+      1585
+    ]
+  },
+  {
+    "action": "pause menu",
+    "before": 38.0,
+    "after": 38.078,
+    "tap": [
+      936,
+      1775
+    ]
+  },
+  {
+    "action": "resume after menu",
+    "before": 42.015,
+    "after": 42.125,
+    "tap": [
+      267,
+      446
+    ]
+  }
+]

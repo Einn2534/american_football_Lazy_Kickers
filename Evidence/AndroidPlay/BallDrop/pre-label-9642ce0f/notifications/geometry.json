@@ -1,0 +1,426 @@
+{
+  "coordinates": "native pixels from top; bottomBoundary marks transition out of the bottom button bevel; noticeGlyphLines are measured text rows",
+  "stages": {
+    "before": {
+      "before-01-initial-two-lines.png": {
+        "turfTop": 397,
+        "turfBottom": 1299,
+        "noticeGlyphLines": [
+          [
+            1344,
+            1378
+          ],
+          [
+            1402,
+            1437
+          ]
+        ],
+        "buttons": {
+          "hire": {
+            "top": 1494,
+            "bottomBoundary": 1674
+          },
+          "team": {
+            "top": 1693,
+            "bottomBoundary": 1843
+          },
+          "cheer": {
+            "top": 1693,
+            "bottomBoundary": 1843
+          },
+          "menu": {
+            "top": 1693,
+            "bottomBoundary": 1843
+          }
+        }
+      },
+      "before-02-empty.png": {
+        "turfTop": 397,
+        "turfBottom": 1477,
+        "noticeGlyphLines": [],
+        "buttons": {
+          "hire": {
+            "top": 1494,
+            "bottomBoundary": 1674
+          },
+          "team": {
+            "top": 1693,
+            "bottomBoundary": 1843
+          },
+          "cheer": {
+            "top": 1693,
+            "bottomBoundary": 1843
+          },
+          "menu": {
+            "top": 1693,
+            "bottomBoundary": 1843
+          }
+        }
+      },
+      "before-03-td-two-lines.png": {
+        "turfTop": 397,
+        "turfBottom": 1299,
+        "noticeGlyphLines": [
+          [
+            1346,
+            1379
+          ],
+          [
+            1407,
+            1436
+          ]
+        ],
+        "buttons": {
+          "hire": {
+            "top": 1494,
+            "bottomBoundary": 1674
+          },
+          "team": {
+            "top": 1693,
+            "bottomBoundary": 1843
+          },
+          "cheer": {
+            "top": 1693,
+            "bottomBoundary": 1843
+          },
+          "menu": {
+            "top": 1693,
+            "bottomBoundary": 1843
+          }
+        }
+      },
+      "before-04-closed.png": {
+        "turfTop": 397,
+        "turfBottom": 1477,
+        "noticeGlyphLines": [],
+        "buttons": {
+          "hire": {
+            "top": 1494,
+            "bottomBoundary": 1674
+          },
+          "team": {
+            "top": 1693,
+            "bottomBoundary": 1843
+          },
+          "cheer": {
+            "top": 1693,
+            "bottomBoundary": 1843
+          },
+          "menu": {
+            "top": 1693,
+            "bottomBoundary": 1843
+          }
+        }
+      },
+      "before-05-before-promotion.png": {
+        "turfTop": 397,
+        "turfBottom": 1299,
+        "noticeGlyphLines": [
+          [
+            1344,
+            1379
+          ],
+          [
+            1403,
+            1437
+          ]
+        ],
+        "buttons": {
+          "hire": {
+            "top": 1494,
+            "bottomBoundary": 1674
+          },
+          "team": {
+            "top": 1693,
+            "bottomBoundary": 1843
+          },
+          "cheer": {
+            "top": 1693,
+            "bottomBoundary": 1843
+          },
+          "menu": {
+            "top": 1693,
+            "bottomBoundary": 1843
+          }
+        }
+      },
+      "before-06-promotion-three-lines.png": {
+        "turfTop": 397,
+        "turfBottom": 1299,
+        "noticeGlyphLines": [
+          [
+            1320,
+            1352
+          ],
+          [
+            1377,
+            1405
+          ],
+          [
+            1429,
+            1461
+          ]
+        ],
+        "buttons": {
+          "hire": {
+            "top": 1494,
+            "bottomBoundary": 1674
+          },
+          "team": {
+            "top": 1693,
+            "bottomBoundary": 1843
+          },
+          "cheer": {
+            "top": 1693,
+            "bottomBoundary": 1843
+          },
+          "menu": {
+            "top": 1693,
+            "bottomBoundary": 1843
+          }
+        }
+      },
+      "before-07-promotion-closed.png": {
+        "turfTop": 397,
+        "turfBottom": 1477,
+        "noticeGlyphLines": [],
+        "buttons": {
+          "hire": {
+            "top": 1494,
+            "bottomBoundary": 1674
+          },
+          "team": {
+            "top": 1693,
+            "bottomBoundary": 1843
+          },
+          "cheer": {
+            "top": 1693,
+            "bottomBoundary": 1843
+          },
+          "menu": {
+            "top": 1693,
+            "bottomBoundary": 1843
+          }
+        }
+      }
+    },
+    "after": {
+      "after-01-initial-two-lines.png": {
+        "turfTop": 397,
+        "turfBottom": 1299,
+        "noticeGlyphLines": [
+          [
+            1346,
+            1380
+          ],
+          [
+            1400,
+            1435
+          ]
+        ],
+        "buttons": {
+          "hire": {
+            "top": 1494,
+            "bottomBoundary": 1674
+          },
+          "team": {
+            "top": 1693,
+            "bottomBoundary": 1843
+          },
+          "cheer": {
+            "top": 1693,
+            "bottomBoundary": 1843
+          },
+          "menu": {
+            "top": 1693,
+            "bottomBoundary": 1843
+          }
+        }
+      },
+      "after-02-empty.png": {
+        "turfTop": 397,
+        "turfBottom": 1299,
+        "noticeGlyphLines": [
+          [
+            1374,
+            1408
+          ]
+        ],
+        "buttons": {
+          "hire": {
+            "top": 1494,
+            "bottomBoundary": 1674
+          },
+          "team": {
+            "top": 1693,
+            "bottomBoundary": 1843
+          },
+          "cheer": {
+            "top": 1693,
+            "bottomBoundary": 1843
+          },
+          "menu": {
+            "top": 1693,
+            "bottomBoundary": 1843
+          }
+        }
+      },
+      "after-03-td-two-lines.png": {
+        "turfTop": 397,
+        "turfBottom": 1299,
+        "noticeGlyphLines": [
+          [
+            1347,
+            1381
+          ],
+          [
+            1406,
+            1434
+          ]
+        ],
+        "buttons": {
+          "hire": {
+            "top": 1494,
+            "bottomBoundary": 1674
+          },
+          "team": {
+            "top": 1693,
+            "bottomBoundary": 1843
+          },
+          "cheer": {
+            "top": 1693,
+            "bottomBoundary": 1843
+          },
+          "menu": {
+            "top": 1693,
+            "bottomBoundary": 1843
+          }
+        }
+      },
+      "after-04-closed.png": {
+        "turfTop": 397,
+        "turfBottom": 1299,
+        "noticeGlyphLines": [
+          [
+            1374,
+            1408
+          ]
+        ],
+        "buttons": {
+          "hire": {
+            "top": 1494,
+            "bottomBoundary": 1674
+          },
+          "team": {
+            "top": 1693,
+            "bottomBoundary": 1843
+          },
+          "cheer": {
+            "top": 1693,
+            "bottomBoundary": 1843
+          },
+          "menu": {
+            "top": 1693,
+            "bottomBoundary": 1843
+          }
+        }
+      },
+      "after-05-before-promotion.png": {
+        "turfTop": 397,
+        "turfBottom": 1299,
+        "noticeGlyphLines": [
+          [
+            1346,
+            1381
+          ],
+          [
+            1401,
+            1435
+          ]
+        ],
+        "buttons": {
+          "hire": {
+            "top": 1494,
+            "bottomBoundary": 1674
+          },
+          "team": {
+            "top": 1693,
+            "bottomBoundary": 1843
+          },
+          "cheer": {
+            "top": 1693,
+            "bottomBoundary": 1843
+          },
+          "menu": {
+            "top": 1693,
+            "bottomBoundary": 1843
+          }
+        }
+      },
+      "after-06-promotion-three-lines.png": {
+        "turfTop": 397,
+        "turfBottom": 1299,
+        "noticeGlyphLines": [
+          [
+            1321,
+            1354
+          ],
+          [
+            1376,
+            1406
+          ],
+          [
+            1427,
+            1461
+          ]
+        ],
+        "buttons": {
+          "hire": {
+            "top": 1494,
+            "bottomBoundary": 1674
+          },
+          "team": {
+            "top": 1693,
+            "bottomBoundary": 1843
+          },
+          "cheer": {
+            "top": 1693,
+            "bottomBoundary": 1843
+          },
+          "menu": {
+            "top": 1693,
+            "bottomBoundary": 1843
+          }
+        }
+      },
+      "after-07-promotion-closed.png": {
+        "turfTop": 397,
+        "turfBottom": 1299,
+        "noticeGlyphLines": [
+          [
+            1374,
+            1408
+          ]
+        ],
+        "buttons": {
+          "hire": {
+            "top": 1494,
+            "bottomBoundary": 1674
+          },
+          "team": {
+            "top": 1693,
+            "bottomBoundary": 1843
+          },
+          "cheer": {
+            "top": 1693,
+            "bottomBoundary": 1843
+          },
+          "menu": {
+            "top": 1693,
+            "bottomBoundary": 1843
+          }
+        }
+      }
+    }
+  }
+}

@@ -106,7 +106,11 @@ namespace LazyKickers.Save
                         catch(System.Text.DecoderFallbackException) { }
                     }
                 }
-                var envelope=new SaveEnvelope { minimumReaderLevel=config.saveReaderLevel,saveId=reset?Guid.NewGuid().ToString("N"):current?.saveId ?? Guid.NewGuid().ToString("N"),
+                // Only profiles with a permanent bonus require a reader that preserves it.
+                int minimumLevel = snapshot.rewardBonusTier > 0 || snapshot.supplyBonusTier > 0 || snapshot.cashBonusTier > 0
+                    ? GameConfig.SeasonBonusReaderLevel
+                    : Math.Min(config.saveReaderLevel, GameConfig.SeasonBonusReaderLevel - 1);
+                var envelope=new SaveEnvelope { minimumReaderLevel=minimumLevel,saveId=reset?Guid.NewGuid().ToString("N"):current?.saveId ?? Guid.NewGuid().ToString("N"),
                     saveRevision=reset?1:Revision+1,payload=SaveCodec.Clone(snapshot),preservedPreviousFiles=preserved };
                 IncomeSamples.FreezeRate(envelope.payload.offline);
                 string encoded=SaveCodec.Encode(envelope,config);
@@ -169,7 +173,7 @@ namespace LazyKickers.Save
             return hash;
         }
         public GameState ReadCommittedState() => current==null?null:SaveCodec.Clone(current.payload);
-        static bool Expected(Exception e) => e is IOException || e is UnauthorizedAccessException || e is JsonException || e is ArgumentException || e is OverflowException || e is CryptographicException;
+        static bool Expected(Exception e) => e is IOException || e is InvalidDataException || e is UnauthorizedAccessException || e is JsonException || e is ArgumentException || e is OverflowException || e is CryptographicException;
         static bool KnownCorruption(Exception error,string text)=>text!=null && (error is InvalidDataException || error is JsonException);
         string ReadKnownHash(string path) {try{return files.HashFile(path);}catch(Exception e) when(Expected(e)){return null;}}
         void EnsureOpen() { if(disposed) throw new ObjectDisposedException(nameof(SaveStore)); }

@@ -254,10 +254,15 @@ namespace LazyKickers.UI
             if(Flag("-qaM5Ui150")&&state.prestigeCount>0&&!multiplierCaptured[state.prestigeCount])
             {
                 foreach(var label in GameObject.Find("UI").GetComponentsInChildren<TMPro.TextMeshProUGUI>())
-                    if(label.text.Contains("シーズン更新 "+state.prestigeCount+"/3"))
+                    if(label.text.Contains("優勝特典 "+state.prestigeCount+"/3") && label.text.Contains("倍"))
                     {multiplierCaptured[state.prestigeCount]=true;Debug.Log("QA_M5_MULTIPLIER_VISIBLE p="+state.prestigeCount);StartCoroutine(CaptureAfterUiRefresh("multiplier-"+state.prestigeCount+".png"));break;}
             }
-            if(GameObject.Find("PrestigePanel")!=null){if(ModalReady(state.seasonId+":confirm","confirm-"+state.prestigeCount+".png"))TryInvoke("ConfirmPrestige");return;}
+            if(GameObject.Find("PrestigePanel")!=null)
+            {
+                if(TryInvoke("ReviewPrestige"))return;
+                if(ModalReady(state.seasonId+":confirm","confirm-"+state.prestigeCount+".png"))TryInvoke("ConfirmPrestige");
+                return;
+            }
             if(GameObject.Find("ResultPanel")!=null)
             {
                 if(!ModalReady(state.seasonId+":ending","ending-"+state.prestigeCount+".png"))return;
@@ -265,8 +270,9 @@ namespace LazyKickers.UI
                 else
                 {
                     var next=GameObject.Find("EndingNextSeason").GetComponent<UnityEngine.UI.Button>();
-                    if(next.IsInteractable() || game.Session.CanPrestige(state.seasonId))Debug.LogError("QA_FAILURE: 4回目の更新が可能です。");
-                    else Debug.Log("QA_M5_FOURTH_PROHIBITED uiDisabled=true backendCanPrestige=false p="+state.prestigeCount);
+                    if(!next.IsInteractable() || !game.Session.CanPrestige(state.seasonId) || game.Session.PreviewPrestige().PrestigeCount!=3)
+                        Debug.LogError("QA_FAILURE: 優勝特典上限で転生できません。");
+                    else Debug.Log("QA_M5_RESTART_AVAILABLE bonusCapped=true p=3");
                     if(Flag("-qaM5Retained"))
                     {
                         bool all=true;foreach(bool achieved in state.achievements)all&=achieved;

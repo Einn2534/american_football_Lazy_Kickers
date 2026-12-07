@@ -1,0 +1,12 @@
+[
+  {
+    "path": ".\\Builds\\Android\\20261203-ui\\Shibamachi.apk",
+    "bytes": 31991998,
+    "sha256": "a804b7a6558d64a3e10997dca63b5e172e86489cbb3dafc2522b2b608881bbdf"
+  },
+  {
+    "path": ".\\Builds\\Android\\20261203-ui\\Shibamachi-local.aab",
+    "bytes": 34494304,
+    "sha256": "f99d929eeae9b6b4501de270f0fdfd64efc9202f2fd02e4e3baab8cf1aebcc8e"
+  }
+]

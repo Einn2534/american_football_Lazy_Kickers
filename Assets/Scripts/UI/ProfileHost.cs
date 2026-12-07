@@ -118,6 +118,7 @@ namespace LazyKickers.UI
         }
         bool WantsToQuit()
         {
+            if(Session?.IsInBackground==true)return true;
             if(Store?.HasPending==true && PendingNewGame) { Error="新規開始の保存確定を再試行してください。"; return false; }
             if(Session==null || !HasPlayed) return true;
             if(!Session.PrepareExternalCommand())return false;

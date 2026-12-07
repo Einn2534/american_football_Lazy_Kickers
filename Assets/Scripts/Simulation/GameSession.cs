@@ -16,13 +16,13 @@ namespace LazyKickers.Simulation
         int head,count;
         bool saving,transitionQueued;
         GameState pendingTransition;
-        enum TransitionKind { League, Prestige, Result, Settings }
+        enum TransitionKind { League, Prestige, Result, Settings, ClubReward }
         TransitionKind pendingKind;
         public GameState State { get; private set; }
         public readonly FootballSimulation Simulation;
         public readonly EconomyService Economy;
         public bool Paused { get; private set; }
-        public bool Frozen => (store?.HasPending ?? false) || OfflinePending;
+        public bool Frozen => IsInBackground || (store?.HasPending ?? false) || OfflinePending;
         public string SaveError { get; private set; }
         public string LastSuccessUtc => store?.LastSuccessUtc;
         public PurchaseQuote LastPurchase { get; private set; }
@@ -36,7 +36,7 @@ namespace LazyKickers.Simulation
         public event Action SaveAttemptFinished;
         public event Action<int> AchievementUnlocked;
         public Func<bool> BeforeExternalCommand;
-        public bool PrepareExternalCommand()=>BeforeExternalCommand?.Invoke()??true;
+        public bool PrepareExternalCommand()=>!IsInBackground && (BeforeExternalCommand?.Invoke()??true);
         public bool TryCheer()
         {
             if(!PrepareExternalCommand() || Paused || Frozen || saving || transitionQueued || OfflineActive)return false;
@@ -92,9 +92,26 @@ namespace LazyKickers.Simulation
             var candidate=SaveCodec.Clone(State);ProgressionService.ApplyMove(config,candidate,target);
             CommitImportant(candidate,TransitionKind.League);
         }
-        public bool CanPrestige(string seasonId)=>ProgressionService.CanPrestige(config,State,seasonId);
+        public bool CanPrestige(string seasonId) => seasonId == State.seasonId;
+        public PrestigePreview PreviewPrestige()
+            => PreviewPrestige(State.rewardBonusTier, State.supplyBonusTier, State.cashBonusTier);
+        public PrestigePreview PreviewPrestige(int rewardTier, int supplyTier, int cashTier)
+            => new PrestigePreview(config, State, rewardTier, supplyTier, cashTier);
         public WriteStatus UpdateSettings(Action<GameSettings> edit)
             =>UpdatePresentationState(s=>edit(s.settings));
+        public WriteStatus ReceiveClubReward(string seasonId,string receipt,long coins)
+        {
+            if(seasonId!=State.seasonId || !Guid.TryParseExact(receipt,"N",out _) || coins<=0 || coins>config.rules.moneyCap)
+                return WriteStatus.Failed;
+            if(State.lastClubRewardId==receipt)return WriteStatus.Saved;
+            if(!PrepareExternalCommand() || store==null || saving || Frozen || OfflineActive || transitionQueued || count>0)
+                return WriteStatus.Failed;
+            var candidate=SaveCodec.Clone(State);
+            candidate.coins=Amount.Add(candidate.coins,coins,config.rules.moneyCap);
+            candidate.lifetimeIncome=Amount.Add(candidate.lifetimeIncome,coins,config.rules.moneyCap);
+            candidate.lastClubRewardId=receipt;
+            return CommitImportant(candidate,TransitionKind.ClubReward);
+        }
         public WriteStatus DismissGuide(int index,bool all)
         {
             if(index<0||index>=8)return WriteStatus.Failed;
@@ -110,10 +127,15 @@ namespace LazyKickers.Simulation
             return CommitImportant(candidate,TransitionKind.Settings);
         }
         public WriteStatus ConfirmPrestige(string seasonId)
+            => ConfirmPrestige(seasonId, State.rewardBonusTier, State.supplyBonusTier, State.cashBonusTier);
+        public WriteStatus ConfirmPrestige(string seasonId, int rewardTier, int supplyTier, int cashTier)
         {
             if(!PrepareExternalCommand())return WriteStatus.Failed;
             if(store==null || saving || Frozen || OfflineActive || transitionQueued || count>0 || !CanPrestige(seasonId))return WriteStatus.Failed;
-            var candidate=SaveCodec.Clone(State);ProgressionService.ApplyPrestige(candidate);
+            var opening = PreviewPrestige(rewardTier, supplyTier, cashTier);
+            if (!opening.Valid) return WriteStatus.Failed;
+            var candidate = SaveCodec.Clone(State);
+            ProgressionService.ApplyPrestige(candidate, opening);
             return CommitImportant(candidate,TransitionKind.Prestige);
         }
         public WriteStatus ConfirmResult(string seasonId)
@@ -143,14 +165,33 @@ namespace LazyKickers.Simulation
         {
             var committed=store.ReadCommittedState();
             int newly=0;for(int i=0;i<15;i++)if(committed.achievements[i]&&!State.achievements[i])newly|=1<<i;
-            if(kind==TransitionKind.Result || kind==TransitionKind.Settings)
+            if(kind==TransitionKind.ClubReward)
+            {
+                // A wallet receipt must not reset the players currently crossing the field.
+                State.coins=committed.coins;State.lifetimeIncome=committed.lifetimeIncome;
+                State.lastClubRewardId=committed.lastClubRewardId;
+                State.achievements=committed.achievements;State.tutorial=committed.tutorial;
+                ApplySaveMetadata();
+            }
+            else if(kind==TransitionKind.Result || kind==TransitionKind.Settings)
             {
                 State.firstEndingSeen=committed.firstEndingSeen;State.seasonResultSeen=committed.seasonResultSeen;ApplySaveMetadata();
                 State.achievements=committed.achievements;State.tutorial=committed.tutorial;
                 State.settings=committed.settings;
                 State.tutorialAllSkipped=committed.tutorialAllSkipped;
             }
-            else {State=committed;Simulation.ReplaceState(State);head=count=0;transitionQueued=false;}
+            else
+            {
+                State = committed;
+                Simulation.ReplaceState(State);
+                if (kind == TransitionKind.Prestige)
+                {
+                    Simulation.Recent.Clear();
+                    Simulation.EndCheer();
+                }
+                head = count = 0;
+                transitionQueued = false;
+            }
             pendingTransition=null;SaveError=null;Saved?.Invoke(store.Revision,State.lastSessionState);
             AnnounceAchievements(newly);
             if(kind==TransitionKind.League)LeagueChanged?.Invoke(State.currentLeague);
@@ -182,9 +223,8 @@ namespace LazyKickers.Simulation
                 WriteStatus result;
                 if(store.HasPending)
                 {
-                    result=store.ResolvePending();
-                    if(result!=WriteStatus.Saved) {if(result==WriteStatus.Failed)pendingTransition=null; SaveError=store.Error; return result; }
-                    if(pendingTransition!=null)PublishTransition(pendingKind);else ApplySaveMetadata();
+                    result=ResolvePendingSnapshot();
+                    if(result!=WriteStatus.Saved)return result;
                 }
                 IncomeSamples.FreezeRate(State.offline);
                 var snapshot=SaveCodec.Clone(State);
@@ -205,6 +245,20 @@ namespace LazyKickers.Simulation
                 return result;
             }
             finally { saving=false;SaveAttemptFinished?.Invoke(); }
+        }
+        WriteStatus ResolvePendingSnapshot()
+        {
+            var result=store.ResolvePending();
+            if(result==WriteStatus.Saved)
+            {
+                if(pendingTransition!=null)PublishTransition(pendingKind);else ApplySaveMetadata();
+            }
+            else
+            {
+                if(result==WriteStatus.Failed)pendingTransition=null;
+                SaveError=store.Error;
+            }
+            return result;
         }
         void ApplySaveMetadata()
         {
