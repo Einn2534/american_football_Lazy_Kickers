@@ -21,6 +21,7 @@ public final class PlayStoreBridge {
     public String poll() { return events.poll(); }
     public void refresh() { activity.runOnUiThread(purchases::refresh); }
     public void buy() { activity.runOnUiThread(purchases::buy); }
+    public void buy(String productId) { activity.runOnUiThread(() -> purchases.buy(productId)); }
     public void watchAd(String token) { activity.runOnUiThread(() -> ads.watch(token)); }
     public void cancelAd(String token) { activity.runOnUiThread(() -> ads.cancel(token)); }
     public String completedReward() { return ads.completedReward(); }

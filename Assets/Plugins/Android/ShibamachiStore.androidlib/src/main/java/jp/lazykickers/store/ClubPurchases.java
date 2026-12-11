@@ -1,25 +1,36 @@
 package jp.lazykickers.store;
 
 import android.app.Activity;
+import android.os.Handler;
+import android.os.Looper;
 import android.util.Base64;
 import com.android.billingclient.api.*;
 import java.nio.charset.StandardCharsets;
 import java.security.KeyFactory;
 import java.security.Signature;
 import java.security.spec.X509EncodedKeySpec;
+import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 
 final class ClubPurchases implements PurchasesUpdatedListener {
-    private static final String PRODUCT = "shibamachi_club_colors";
+    static final String PRODUCT_COLORS = "shibamachi_club_colors";
+    static final String PRODUCT_AD_FREE = "shibamachi_ad_free_boost";
+    private static final String[] PRODUCTS = { PRODUCT_COLORS, PRODUCT_AD_FREE };
+    private static final int MAX_ACK_RETRIES = 3;
+    private static final long INITIAL_ACK_RETRY_DELAY_MS = 1000L;
+
     private final Activity activity;
     private final PlayStoreBridge.Events events;
+    private final Handler mainHandler = new Handler(Looper.getMainLooper());
     private final Set<String> acknowledging = new HashSet<>();
+    private final Map<String, ProductDetails> detailsMap = new HashMap<>();
+    private final Map<String, ProductDetails.OneTimePurchaseOfferDetails> offerMap = new HashMap<>();
     private BillingClient client;
-    private ProductDetails details;
-    private ProductDetails.OneTimePurchaseOfferDetails offer;
     private int generation;
     private boolean connecting, checkout;
 
@@ -31,7 +42,15 @@ final class ClubPurchases implements PurchasesUpdatedListener {
     private void status(String text) { events.send("storeStatus", text); }
     private static boolean ok(BillingResult result) { return result.getResponseCode() == BillingClient.BillingResponseCode.OK; }
 
+    private static boolean isKnownProduct(String productId) {
+        for (String sku : PRODUCTS) {
+            if (sku.equals(productId)) return true;
+        }
+        return false;
+    }
+
     void refresh() {
+        checkout = false;
         if (client == null) {
             client = BillingClient.newBuilder(activity).setListener(this)
                 .enablePendingPurchases(PendingPurchasesParams.newBuilder().enableOneTimeProducts().build())
@@ -53,9 +72,6 @@ final class ClubPurchases implements PurchasesUpdatedListener {
                 @Override public void onBillingServiceDisconnected() {
                     activity.runOnUiThread(() -> {
                         connecting = false;
-                        details = null;
-                        offer = null;
-                        events.send("price", "");
                         status("Google Playとの接続が切れました。購入状況を再取得できます");
                     });
                 }
@@ -65,32 +81,38 @@ final class ClubPurchases implements PurchasesUpdatedListener {
 
     private void query() {
         final int request = ++generation;
-        QueryProductDetailsParams.Product product = QueryProductDetailsParams.Product.newBuilder()
-            .setProductId(PRODUCT).setProductType(BillingClient.ProductType.INAPP).build();
+        List<QueryProductDetailsParams.Product> productList = new ArrayList<>(PRODUCTS.length);
+        for (String sku : PRODUCTS) {
+            productList.add(QueryProductDetailsParams.Product.newBuilder()
+                .setProductId(sku).setProductType(BillingClient.ProductType.INAPP).build());
+        }
         client.queryProductDetailsAsync(QueryProductDetailsParams.newBuilder()
-            .setProductList(Collections.singletonList(product)).build(), (result, products) ->
+            .setProductList(productList).build(), (result, products) ->
             activity.runOnUiThread(() -> {
                 if (request != generation) return;
-                details = null;
-                offer = null;
-                if (ok(result)) {
+                detailsMap.clear();
+                offerMap.clear();
+                if (ok(result) && products != null) {
                     for (ProductDetails item : products.getProductDetailsList()) {
-                        if (!PRODUCT.equals(item.getProductId())) continue;
+                        String sku = item.getProductId();
+                        if (!isKnownProduct(sku)) continue;
                         List<ProductDetails.OneTimePurchaseOfferDetails> offers = item.getOneTimePurchaseOfferDetailsList();
                         if (offers == null) continue;
                         for (ProductDetails.OneTimePurchaseOfferDetails candidate : offers) {
                             if (candidate.getOfferId() == null && candidate.getRentalDetails() == null &&
                                 candidate.getPreorderDetails() == null) {
-                                details = item;
-                                offer = candidate;
+                                detailsMap.put(sku, item);
+                                offerMap.put(sku, candidate);
                                 break;
                             }
                         }
-                        if (offer != null) break;
                     }
                 }
-                events.send("price", offer == null ? "" : offer.getFormattedPrice());
-                if (offer == null) status("商品を取得できません。Google Playで提供中か確認してください");
+                for (String sku : PRODUCTS) {
+                    ProductDetails.OneTimePurchaseOfferDetails offer = offerMap.get(sku);
+                    events.send("price", sku + "|" + (offer == null ? "" : offer.getFormattedPrice()));
+                }
+                if (offerMap.isEmpty()) status("商品を取得できません。Google Playで提供中か確認してください");
             }));
         client.queryPurchasesAsync(QueryPurchasesParams.newBuilder().setProductType(BillingClient.ProductType.INAPP).build(),
             (result, purchases) -> activity.runOnUiThread(() -> {
@@ -100,8 +122,13 @@ final class ClubPurchases implements PurchasesUpdatedListener {
             }));
     }
 
-    void buy() {
+    void buy() { buy(PRODUCT_COLORS); }
+
+    void buy(String productId) {
         if (checkout) return;
+        String sku = (productId == null || productId.isEmpty()) ? PRODUCT_COLORS : productId;
+        ProductDetails details = detailsMap.get(sku);
+        ProductDetails.OneTimePurchaseOfferDetails offer = offerMap.get(sku);
         if (client == null || !client.isReady() || details == null || offer == null) {
             status("購入前にGoogle Playから価格を取得してください");
             refresh();
@@ -146,25 +173,53 @@ final class ClubPurchases implements PurchasesUpdatedListener {
     }
 
     private void applyPurchases(List<Purchase> purchases, boolean completeList) {
-        for (Purchase purchase : purchases) {
-            if (!purchase.getProducts().contains(PRODUCT) || purchase.isSuspended()) continue;
-            if (purchase.getPurchaseState() == Purchase.PurchaseState.PENDING) {
-                if (completeList) events.send("owned", "0");
-                status("お支払いの完了を待っています。完了後に復元できます");
-                return;
+        boolean anyVerified = false;
+        boolean anyPending = false;
+        boolean anyUnverified = false;
+
+        for (String sku : PRODUCTS) {
+            List<Purchase> verifiedPurchased = new ArrayList<>();
+            boolean hasPending = false;
+            boolean hasUnverified = false;
+
+            for (Purchase purchase : purchases) {
+                if (!purchase.getProducts().contains(sku) || purchase.isSuspended()) continue;
+                int state = purchase.getPurchaseState();
+                if (state == Purchase.PurchaseState.PURCHASED) {
+                    if (verified(purchase)) {
+                        verifiedPurchased.add(purchase);
+                    } else {
+                        hasUnverified = true;
+                    }
+                } else if (state == Purchase.PurchaseState.PENDING) {
+                    hasPending = true;
+                }
             }
-            if (purchase.getPurchaseState() != Purchase.PurchaseState.PURCHASED) continue;
-            if (!verified(purchase)) {
-                if (completeList) events.send("owned", "0");
-                status("購入記録の署名を確認できません。復元をお試しください");
-                return;
+
+            if (!verifiedPurchased.isEmpty()) {
+                events.send("owned", sku + "|1");
+                anyVerified = true;
+                for (Purchase purchase : verifiedPurchased) {
+                    if (!purchase.isAcknowledged()) acknowledge(purchase.getPurchaseToken());
+                }
+            } else if (hasPending) {
+                if (completeList) events.send("owned", sku + "|0");
+                anyPending = true;
+            } else if (hasUnverified) {
+                if (completeList) events.send("owned", sku + "|0");
+                anyUnverified = true;
+            } else if (completeList) {
+                events.send("owned", sku + "|0");
             }
-            events.send("owned", "1");
-            status("サポーターテーマの所有を確認しました");
-            if (!purchase.isAcknowledged()) acknowledge(purchase.getPurchaseToken());
-            return;
         }
-        if (completeList) events.send("owned", "0");
+
+        if (anyPending) {
+            status("お支払いの完了を待っています。完了後に復元できます");
+        } else if (anyUnverified) {
+            status("購入記録の署名を確認できません。復元をお試しください");
+        } else if (anyVerified) {
+            status("購入の所有を確認しました");
+        }
     }
 
     private boolean verified(Purchase purchase) {
@@ -182,15 +237,38 @@ final class ClubPurchases implements PurchasesUpdatedListener {
 
     private void acknowledge(String token) {
         if (client == null || !acknowledging.add(token)) return;
+        acknowledgeWithRetry(token, 0);
+    }
+
+    private void acknowledgeWithRetry(String token, int attempt) {
+        if (client == null) {
+            acknowledging.remove(token);
+            return;
+        }
         client.acknowledgePurchase(AcknowledgePurchaseParams.newBuilder().setPurchaseToken(token).build(),
             result -> activity.runOnUiThread(() -> {
-                acknowledging.remove(token);
-                if (!ok(result)) status("購入確認の送信待ちです。接続後に復元してください");
+                if (ok(result)) {
+                    acknowledging.remove(token);
+                    return;
+                }
+                if (attempt < MAX_ACK_RETRIES && client != null) {
+                    long delayMs = INITIAL_ACK_RETRY_DELAY_MS << attempt;
+                    mainHandler.postDelayed(() -> acknowledgeWithRetry(token, attempt + 1), delayMs);
+                } else {
+                    acknowledging.remove(token);
+                    status("購入確認の送信待ちです。接続後に復元してください");
+                }
             }));
     }
 
     void close() {
         ++generation;
+        checkout = false;
+        connecting = false;
+        mainHandler.removeCallbacksAndMessages(null);
+        acknowledging.clear();
+        detailsMap.clear();
+        offerMap.clear();
         if (client != null) client.endConnection();
         client = null;
     }
