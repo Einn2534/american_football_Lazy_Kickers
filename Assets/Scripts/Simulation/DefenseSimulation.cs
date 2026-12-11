@@ -30,11 +30,22 @@ namespace LazyKickers.Simulation
         {
             Array.Clear(Defenders, 0, Defenders.Length); DefenseCount = 0;
             var counts = Config.leagues[State.currentLeague - 1].defenseCounts;
-            int perLane = (counts[0] + counts[1] + counts[2]) / 3;
+            // Types that do not divide by three spread their remainder over rotating lanes,
+            // so every lane still holds a third of the (multiple-of-three) total.
+            var perType = new int[3, 3];
+            int offset = 0;
+            for (int type = 0; type < 3; type++)
+            {
+                int remainder = counts[type] % 3;
+                for (int lane = 0; lane < 3; lane++) perType[type, lane] = counts[type] / 3;
+                for (int k = 0; k < remainder; k++) perType[type, (offset + k) % 3]++;
+                offset = (offset + remainder) % 3;
+            }
             for (int lane = 0; lane < 3; lane++)
             {
                 int ordinal = 0;
-                for (int type = 0; type < 3; type++) for (int n = 0; n < counts[type] / 3; n++)
+                int perLane = perType[0, lane] + perType[1, lane] + perType[2, lane];
+                for (int type = 0; type < 3; type++) for (int n = 0; n < perType[type, lane]; n++)
                 {
                     double x = perLane == 1 ? Config.rules.defenseSingleX : Config.rules.defenseFirstX + (Config.rules.defenseLastX - Config.rules.defenseFirstX) * ordinal / (perLane - 1);
                     int index = DefenseCount++;
@@ -52,12 +63,12 @@ namespace LazyKickers.Simulation
                 if (d.blockRemaining <= 0) continue;
                 d.blockRemaining = Math.Max(0, d.blockRemaining - dt);
                 if (d.blockRemaining > 1e-9) continue;
-                d.blockRemaining = 0; d.resistanceRemaining = Config.rules.blockResistance; d.blockSupporters = 0;
+                d.blockRemaining = 0; d.resistanceRemaining = Config.rules.blockResistance + mods.blockResistanceAdd; d.blockSupporters = 0;
                 int blocker = d.reservedBy; d.reservedBy = -1;
                 if (blocker >= 0 && blocker < AgentCount && Agents[blocker].targetDefense == i)
                 {
                     Agents[blocker].targetDefense = -1; Agents[blocker].state = AgentState.Recovering;
-                    Agents[blocker].stateRemaining = Config.rules.olRest;
+                    Agents[blocker].stateRemaining = Math.Max(0.1, Config.rules.olRest + mods.olRestAdd);
                 }
             }
         }
@@ -86,7 +97,7 @@ namespace LazyKickers.Simulation
                 }
                 double target = nearest < 0 ? d.homeX : Agents[nearest].x;
                 target = Clamp(target, d.homeX - Config.rules.defenseRoam, Math.Min(Config.rules.defenseLimitX, d.homeX + Config.rules.defenseRoam));
-                d.x = Toward(d.x, target, definition.speed * dt);
+                d.x = Toward(d.x, target, definition.speed * mods.defenseSpeedMult * dt);
             }
             // Stable role IDs also define the order of simultaneous reservation attempts.
             Array.Clear(blockSupport, 0, DefenseCount);
@@ -116,7 +127,7 @@ namespace LazyKickers.Simulation
                     }
                     if (candidate >= 0) { a.targetDefense = candidate; a.reservationSeconds = 0; Defenders[candidate].reservedBy = i; }
                 }
-                double movement = Config.roles[1].baseSpeed * (1 + Config.rules.olSpeedPerLevel * State.levels[1]) * dt;
+                double movement = Config.roles[1].baseSpeed * (1 + Config.rules.olSpeedPerLevel * State.levels[1]) * mods.olSpeed * dt;
                 if (a.targetDefense >= 0) a.x = Toward(a.x, Defenders[a.targetDefense].x, movement);
                 else MoveBlockSupport(ref a, movement);
             }
@@ -144,7 +155,7 @@ namespace LazyKickers.Simulation
             helper.supportingBlock = Defenders[target].blockRemaining > 0;
         }
 
-        double SupportTime(int helpers) => modBlockSupportMax * helpers / (helpers + 2.0);
+        double SupportTime(int helpers) => Config.rules.blockSupportMax * helpers / (helpers + 2.0);
 
         void BeginBlocks()
         {
@@ -154,12 +165,11 @@ namespace LazyKickers.Simulation
                 ref var d = ref Defenders[a.targetDefense];
                 if (!CanReserve(a.targetDefense, i) || Math.Abs(d.x - a.x) > Config.rules.blockRadius) continue;
                 d.reservedBy = i;
-                d.blockDuration = Clamp(
+                d.blockDuration = (Clamp(
                     Config.rules.blockBase + Config.rules.blockPerLevel * State.levels[1]
-                    - Config.rules.blockPerDefense * Config.leagues[State.currentLeague - 1].defenseRating
-                    + modBlockAdd,
+                    - Config.rules.blockPerDefense * Config.leagues[State.currentLeague - 1].defenseRating,
                     Config.rules.blockMin,
-                    Config.rules.blockMax + Math.Max(0, modBlockAdd));
+                    Config.rules.blockMax) + mods.blockAddSeconds) * mods.blockTimeMult;
                 d.blockRemaining = d.blockDuration;
                 a.state = AgentState.Blocking; State.blocks = Amount.Add(State.blocks, 1, Config.rules.moneyCap);
                 Feedback?.Invoke(new SimulationFeedback(FeedbackKind.Block, a.lane, d.x, 1));
@@ -189,13 +199,13 @@ namespace LazyKickers.Simulation
                     if (gap <= Config.rules.tackleRadius && (gap < distance || (gap == distance && (candidate < 0 || d.id < Defenders[candidate].id)))) { candidate = n; distance = gap; }
                 }
                 if (candidate < 0) continue;
-                ball.tackledDefenses |= 1u << candidate; Defenders[candidate].tackleCooldown = Config.rules.tackleCooldown; TackleAttempts++;
+                ball.tackledDefenses |= 1u << candidate; Defenders[candidate].tackleCooldown = Config.rules.tackleCooldown * mods.tackleCooldownMult; TackleAttempts++;
                 double probability = Clamp(
                     Config.rules.breakthroughBase + Config.rules.breakthroughPerLevel * State.levels[a.role]
                     - Config.rules.breakthroughPerDefense * Config.leagues[State.currentLeague - 1].defenseRating
-                    + modBreakthroughAdd,
+                    + mods.breakthroughAdd,
                     Config.rules.breakthroughMin, Config.rules.breakthroughMax);
-                if (Draw() < probability) { a.immunitySeconds = Config.rules.tackleImmunity; Breakthroughs++; }
+                if (Draw() < probability) { a.immunitySeconds = Config.rules.tackleImmunity + mods.tackleImmunityAdd; Breakthroughs++; }
                 else ResolveAttack(ball.attackId, ball.ballId, AttackResult.Failed);
             }
         }

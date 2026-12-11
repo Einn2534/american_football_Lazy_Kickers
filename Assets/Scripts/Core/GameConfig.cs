@@ -22,6 +22,8 @@ namespace LazyKickers.Core
         public string name;
         public long requiredTD, requiredCoins;
         public int[] defenseCounts;
+        // EX gimmicks. Zero keeps the normal rule.
+        public double defenseSpeedMult, interceptMax, tackleCooldownMult, blockResistanceAdd;
     }
     [Serializable] public sealed class AchievementDefinition
     {
@@ -30,17 +32,16 @@ namespace LazyKickers.Core
     }
     [Serializable] public sealed class TacticDefinition
     {
-        public string id, name;
-        public int unlockLeague;
-        public double rbSpeedMult, wrSpeedMult, breakthroughAdd, blockAddSeconds;
-        public double qbCooldownMult, interceptMult, catchAdd, supplyMult;
-        public double rbRewardMult, wrRewardMult, recoveryAddSeconds;
+        public int id, unlockLeague;
+        public string name, summary;
+        public double rbSpeedMult = 1, olSpeedMult = 1, breakthroughAdd, blockTimeMult = 1;
+        public double qbCooldownMult = 1, interceptAdd, catchAdd, supplyMult = 1, cheerCooldownMult = 1;
+        public double wrRewardMult = 1, bigPlayChance, wrWaitAdd, failRecoveryAddSeconds;
     }
     [Serializable] public sealed class MilestoneUpgradeDefinition
     {
         public string id, name, condition, targetKey, effect;
         public int targetValue;
-        public long price;
         public double value;
     }
     [Serializable] public sealed class Rules
@@ -65,6 +66,7 @@ namespace LazyKickers.Core
     [Serializable] public sealed class GameConfig
     {
         public const int SeasonBonusReaderLevel = 9;
+        public const int PrestigeTreeReaderLevel = 10;
         public string contentVersion, buildNumber, verificationLabel;
         public int schemaVersion, saveReaderLevel, availableLeagues;
         public RoleDefinition[] roles;
@@ -87,7 +89,7 @@ namespace LazyKickers.Core
         public void Validate()
         {
             Require(contentVersion == "1.0.0" && schemaVersion == 1, "構成の版が一致しません。");
-            Require(saveReaderLevel >= 1 && saveReaderLevel <= SeasonBonusReaderLevel, "保存互換レベルが不正です。");
+            Require(saveReaderLevel >= 1 && saveReaderLevel <= PrestigeTreeReaderLevel, "保存互換レベルが不正です。");
             Require(roles?.Length == 4 && upgrades?.Length == 6 && leagues?.Length >= 8 && achievements?.Length == 15, "定義数が一致しません。");
             Require(availableLeagues >= 1 && availableLeagues <= leagues.Length, "工程リーグ範囲が不正です。");
             Require(rules != null && rules.lanes?.Length == 3, "3レーンの定義が必要です。");
@@ -98,7 +100,7 @@ namespace LazyKickers.Core
             Require(rules.fieldWidth == 100 && rules.fieldHeight == 60 && rules.startX == 5, "フィールド座標が不正です。");
             Require(rules.inventoryCap == 50 && rules.ballPoolCap == 160 && rules.allyCap == 200 && rules.defenseCap == 30, "構成上限が不正です。");
             Require(rules.maxCatchUp == 5 && rules.saveInterval > 0 && rules.suspendThreshold == 10, "更新と保存の間隔が不正です。");
-            Require(rules.moneyCap == 9000000000000000 && rules.maxPrestige >= 3 && rules.offlineCap == 28800 && rules.offlineEfficiency == .5, "経済と不在上限が不正です。");
+            Require(rules.moneyCap == 9000000000000000 && rules.maxPrestige >= 3 && rules.maxPrestige <= 999 && rules.offlineCap == 28800 && rules.offlineEfficiency == .5, "経済と不在上限が不正です。");
             Require(rules.celebrationSeconds > 0 && rules.recoverySeconds > 0 && rules.supplyGrowth > 1 && !float.IsInfinity(rules.supplyGrowth), "待機・供給設定が不正です。");
             string[] roleIds = { "rb", "ol", "qb", "wr" };
             string[] upgradeIds = { "rb_level", "ol_level", "qb_level", "wr_level", "supply_level", "reward_level" };
@@ -127,6 +129,9 @@ namespace LazyKickers.Core
                 int total = 0;
                 foreach (int n in l.defenseCounts) { Require(n >= 0, "守備数が不正です。"); total += n; }
                 Require(total % 3 == 0 && total <= rules.defenseCap && (i != 0 || total == 0), "守備は3レーンへ均等配置します。");
+                Require(l.defenseSpeedMult >= 0 && l.interceptMax >= 0 && l.interceptMax <= 1 && l.tackleCooldownMult >= 0
+                    && l.blockResistanceAdd >= 0 && IsFinite(l.defenseSpeedMult) && IsFinite(l.tackleCooldownMult) && IsFinite(l.blockResistanceAdd),
+                    "EXギミックが不正です。");
             }
             foreach (var a in achievements) Require(a != null && ids.Add(a.id) && a.target > 0, "実績の定義が不正です。");
             ValidateTactics(ids, roleIds, upgradeIds);
@@ -137,18 +142,18 @@ namespace LazyKickers.Core
         void ValidateTactics(System.Collections.Generic.HashSet<string> ids, string[] roleIds, string[] upgradeIds)
         {
             Require(tactics != null && tactics.Length > 0, "戦術の定義が必要です。");
-            bool hasBalanced = false;
-            foreach (var t in tactics)
+            for (int i = 0; i < tactics.Length; i++)
             {
-                Require(t != null && !string.IsNullOrEmpty(t.id) && !string.IsNullOrEmpty(t.name) && ids.Add(t.id), "戦術ID/名称が不正です。");
-                Require(t.unlockLeague >= 1 && t.unlockLeague <= leagues.Length, "戦術の解放リーグが不正です。");
-                Require(IsPositiveFinite(t.rbSpeedMult) && IsPositiveFinite(t.wrSpeedMult) && IsPositiveFinite(t.qbCooldownMult)
-                    && IsPositiveFinite(t.interceptMult) && IsPositiveFinite(t.supplyMult) && IsPositiveFinite(t.rbRewardMult)
+                var t = tactics[i];
+                Require(t != null && t.id == i && !string.IsNullOrEmpty(t.name), "戦術ID/名称が不正です。");
+                Require(t.unlockLeague >= 1 && t.unlockLeague <= leagues.Length && (i != 0 || t.unlockLeague == 1), "戦術の解放リーグが不正です。");
+                Require(IsPositiveFinite(t.rbSpeedMult) && IsPositiveFinite(t.olSpeedMult) && IsPositiveFinite(t.blockTimeMult)
+                    && IsPositiveFinite(t.qbCooldownMult) && IsPositiveFinite(t.supplyMult) && IsPositiveFinite(t.cheerCooldownMult)
                     && IsPositiveFinite(t.wrRewardMult), "戦術の倍率が不正です。");
-                Require(IsFinite(t.breakthroughAdd) && IsFinite(t.blockAddSeconds) && IsFinite(t.catchAdd) && IsFinite(t.recoveryAddSeconds), "戦術の加算値が不正です。");
-                if (t.id == "balanced") hasBalanced = true;
+                Require(IsFinite(t.breakthroughAdd) && IsFinite(t.interceptAdd) && IsFinite(t.catchAdd) && IsFinite(t.wrWaitAdd)
+                    && t.wrWaitAdd >= 0 && t.bigPlayChance >= 0 && t.bigPlayChance <= 1 && t.failRecoveryAddSeconds >= 0
+                    && IsFinite(t.failRecoveryAddSeconds), "戦術の加算値が不正です。");
             }
-            Require(hasBalanced, "基本戦術balancedの定義が必要です。");
         }
         void ValidateMilestones(System.Collections.Generic.HashSet<string> ids, string[] roleIds, string[] upgradeIds)
         {
@@ -156,9 +161,8 @@ namespace LazyKickers.Core
             foreach (var m in milestones)
             {
                 Require(m != null && !string.IsNullOrEmpty(m.id) && !string.IsNullOrEmpty(m.name) && ids.Add(m.id), "マイルストーンID/名称が不正です。");
-                Require(m.targetValue > 0 && m.price > 0 && !string.IsNullOrEmpty(m.effect) && IsFinite(m.value), "マイルストーン値が不正です。");
-                bool validCondition = m.condition == "roleCount" || m.condition == "upgradeLevel"
-                    || m.condition == "teamCount" || m.condition == "allUpgradesMin";
+                Require(m.targetValue > 0 && !string.IsNullOrEmpty(m.effect) && IsFinite(m.value), "マイルストーン値が不正です。");
+                bool validCondition = m.condition == "roleCount" || m.condition == "upgradeLevel" || m.condition == "teamCount";
                 Require(validCondition, "マイルストーン条件が不正です。");
                 if (m.condition == "roleCount") Require(Array.IndexOf(roleIds, m.targetKey) >= 0, "マイルストーン対象役割が不正です。");
                 else if (m.condition == "upgradeLevel") Require(Array.IndexOf(upgradeIds, m.targetKey) >= 0, "マイルストーン対象強化が不正です。");

@@ -5,6 +5,18 @@ namespace LazyKickers.Progression
 {
     public static class ProgressionService
     {
+        /// <summary>League goal after B4 (early-league skip) halves L1–L3 or L1–L5.</summary>
+        public static long RequiredTD(GameConfig config, GameState state, int league)
+        {
+            long value = config.leagues[league - 1].requiredTD;
+            return PrestigeTree.HalvesLeague(state.Node(PrestigeTree.B4), league) ? Math.Max(1, value / 2) : value;
+        }
+        public static long RequiredCoins(GameConfig config, GameState state, int league)
+        {
+            long value = config.leagues[league - 1].requiredCoins;
+            return PrestigeTree.HalvesLeague(state.Node(PrestigeTree.B4), league) ? Math.Max(1, value / 2) : value;
+        }
+
         public static bool Evaluate(GameConfig config, GameState state)
         {
             int maxLeagues = Math.Min(config.availableLeagues, Math.Min(config.leagues.Length, state.leagues.Length));
@@ -14,9 +26,9 @@ namespace LazyKickers.Progression
                 if (state.leagues[i].cleared) state.highestLeague = Math.Max(state.highestLeague, i + 2);
             int index = state.currentLeague - 1;
             if (index < 0 || index >= maxLeagues) return false;
-            var definition = config.leagues[index];
             var progress = state.leagues[index];
-            if (progress.cleared || progress.td < definition.requiredTD || progress.earnedCoins < definition.requiredCoins) return false;
+            if (progress.cleared || progress.td < RequiredTD(config, state, state.currentLeague)
+                || progress.earnedCoins < RequiredCoins(config, state, state.currentLeague)) return false;
             progress.cleared = true;
             if (state.currentLeague < maxLeagues) state.highestLeague = Math.Max(state.highestLeague, state.currentLeague + 1);
             int championLeague = Math.Min(8, config.availableLeagues);
@@ -25,13 +37,15 @@ namespace LazyKickers.Progression
                 state.champion = true;
                 if (state.firstClearSeconds < 0) state.firstClearSeconds = state.seasonSeconds;
             }
+            // EX first clears award prestige points once per profile.
+            if (state.currentLeague >= 9 && state.currentLeague <= 12) state.exFirstClearMask |= 1 << (state.currentLeague - 9);
             return true;
         }
 
+        /// <summary>EX leagues (L9–L12) open in order once L8 is cleared; no prestige node is required.</summary>
         public static bool CanMove(GameConfig config, GameState state, int target)
             => target >= 1 && target <= config.availableLeagues && target <= config.leagues.Length
-                && target <= state.leagues.Length && target <= state.highestLeague && target != state.currentLeague
-                && (target <= 8 || PrestigePreview.ExUnlocked(state.metaTiers));
+                && target <= state.leagues.Length && target <= state.highestLeague && target != state.currentLeague;
 
         public static void ApplyMove(GameConfig config, GameState candidate, int target)
         {
@@ -40,9 +54,6 @@ namespace LazyKickers.Progression
             for (int i = 0; i < roleCount; i++) if (config.roles[i].unlockLeague <= target) candidate.roleUnlocked[i] = true;
             candidate.offline.ResetSamples();
         }
-
-        public static void ApplyPrestige(GameState candidate, PrestigePreview opening)
-            => ApplyPrestige(null, candidate, opening);
 
         public static void ApplyPrestige(GameConfig config, GameState candidate, PrestigePreview opening)
         {
@@ -54,38 +65,24 @@ namespace LazyKickers.Progression
                 && candidate.leagues[finalLeagueIndex].cleared;
             candidate.firstEndingSeen |= candidate.champion && finalCleared;
             candidate.prestigeCount = opening.PrestigeCount;
-            candidate.rewardBonusTier = opening.RewardTier;
-            candidate.supplyBonusTier = opening.SupplyTier;
-            candidate.cashBonusTier = opening.CashTier;
-            if (candidate.metaTiers == null || candidate.metaTiers.Length != 9)
-                candidate.metaTiers = new int[9];
-            else
-                Array.Clear(candidate.metaTiers, 0, candidate.metaTiers.Length);
-            if (opening.MetaTiers != null)
-            {
-                int copyCount = Math.Min(candidate.metaTiers.Length, opening.MetaTiers.Length);
-                Array.Copy(opening.MetaTiers, candidate.metaTiers, copyCount);
-            }
-            if (candidate.milestonesPurchased == null || candidate.milestonesPurchased.Length != 16)
-                candidate.milestonesPurchased = new bool[16];
-            else
-                Array.Clear(candidate.milestonesPurchased, 0, candidate.milestonesPurchased.Length);
-            candidate.activeTactic = "balanced";
+            candidate.rewardBonusTier = candidate.supplyBonusTier = candidate.cashBonusTier = 0;
+            candidate.prestigeNodes = PrestigeTree.Copy(opening.Nodes);
+            candidate.activeTactic = 0;
             candidate.adBoostRemaining = 0;
             candidate.coins = opening.StartingCoins;
             candidate.currentLeague = candidate.highestLeague = 1;
             Array.Clear(candidate.paidHires, 0, candidate.paidHires.Length);
             Array.Clear(candidate.levels, 0, candidate.levels.Length);
-            int starterTier = candidate.metaTiers[3];
-            if (starterTier >= 1)
+            // A2: roles stay unlocked across seasons, so the node also staffs them for kickoff.
+            int starter = candidate.Node(PrestigeTree.A2);
+            if (starter >= 1)
             {
                 candidate.roleUnlocked[1] = true;
                 candidate.paidHires[1] = 3;
             }
-            if (starterTier >= 2)
+            if (starter >= 2)
             {
-                candidate.roleUnlocked[2] = true;
-                candidate.roleUnlocked[3] = true;
+                candidate.roleUnlocked[2] = candidate.roleUnlocked[3] = true;
                 candidate.paidHires[2] = 1;
                 candidate.paidHires[3] = 3;
             }

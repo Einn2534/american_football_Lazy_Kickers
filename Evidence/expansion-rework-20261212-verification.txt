@@ -1,0 +1,50 @@
+PASS config shape
+PASS caps preserved
+PASS legacy tiers -> prestigeNodes  | 3,0,0,0,2,0,0,0,1,0,0,0
+PASS legacy tiers cleared
+PASS leagues[12], tactic 0, autoFlags
+PASS migrated save passes StateValidation
+PASS migration idempotent
+PASS over-allocated legacy trimmed  | 2,0,0,0,0,0,0,0,0,0,0,0
+PASS 15 base points at 300k TD
+PASS log threshold 1M
+PASS log thresholds to 100M
+PASS EX first clear +16
+PASS A2 needs A1 Lv2
+PASS A2 with A1 Lv2 ok
+PASS C4 point TD +75%
+PASS preview cost A1x2(1)+A2x1(2)  | 4
+PASS prestige cap 99
+PASS L1 defense  | total=0 lanes=0/0/0 types=0/0/0
+PASS L2 defense  | total=3 lanes=1/1/1 types=3/0/0
+PASS L3 defense  | total=6 lanes=2/2/2 types=6/0/0
+PASS L4 defense  | total=9 lanes=3/3/3 types=6/3/0
+PASS L5 defense  | total=12 lanes=4/4/4 types=6/3/3
+PASS L6 defense  | total=18 lanes=6/6/6 types=9/6/3
+PASS L7 defense  | total=24 lanes=8/8/8 types=12/6/6
+PASS L8 defense  | total=30 lanes=10/10/10 types=12/12/6
+PASS L9 defense  | total=30 lanes=10/10/10 types=10/12/8
+PASS L10 defense  | total=30 lanes=10/10/10 types=8/10/12
+PASS L11 defense  | total=30 lanes=10/10/10 types=10/10/10
+PASS L12 defense  | total=30 lanes=10/10/10 types=6/12/12
+PASS tactic unlock leagues L1,L4-L8
+PASS tactic gating by highest league
+PASS SetTactic resets samples
+PASS power run modifiers
+PASS locked tactic rejected
+PASS all 16 milestones from hires/levels
+PASS RB milestones
+PASS reward milestones  | 2.25
+PASS supply/QB milestones
+PASS team150 cheer upgrade
+PASS no milestone at start
+PASS 15 achievements = +75%  | 10 -> 18
+PASS 1 achievement still pays at L1 (10 -> 11)  | 11
+PASS same seed -> same result
+PASS permanent 2x excluded from income samples  | base 4548/4548 coins 4548/9096
+PASS big-play bonus added after RecordBaseReward  | income=2256 sampled=1752 bigPlays=21
+PASS B4 Lv2 halves L1-L5 only
+PASS auto hire/upgrade over 30 min  | buys=42 rejects=0 rb=15 lv=9,0,0,0,10,8 league=1 cheerCD=7.0
+PASS B2 Lv2 auto cheer, CD 14s
+PASS EX4 200 allies/30 defenders tick cost  | 0.061 ms/tick, TD=40, bigPlays=2
+ALL PASSED

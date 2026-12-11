@@ -107,8 +107,9 @@ namespace LazyKickers.Save
                     }
                 }
                 // Only profiles with a permanent bonus require a reader that preserves it.
-                int minimumLevel = snapshot.rewardBonusTier > 0 || snapshot.supplyBonusTier > 0 || snapshot.cashBonusTier > 0
-                    ? GameConfig.SeasonBonusReaderLevel
+                bool treeBonus = PrestigeTree.TotalCost(snapshot.prestigeNodes) > 0 || snapshot.exFirstClearMask != 0;
+                int minimumLevel = treeBonus
+                    ? GameConfig.PrestigeTreeReaderLevel
                     : Math.Min(config.saveReaderLevel, GameConfig.SeasonBonusReaderLevel - 1);
                 var envelope=new SaveEnvelope { minimumReaderLevel=minimumLevel,saveId=reset?Guid.NewGuid().ToString("N"):current?.saveId ?? Guid.NewGuid().ToString("N"),
                     saveRevision=reset?1:Revision+1,payload=SaveCodec.Clone(snapshot),preservedPreviousFiles=preserved };

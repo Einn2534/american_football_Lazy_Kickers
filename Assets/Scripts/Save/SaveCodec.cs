@@ -110,6 +110,7 @@ namespace LazyKickers.Save
             if(HeaderInteger(root,"schemaVersion",0)!=1 || HeaderInteger(root,"minimumReaderLevel",1)<1 || root["payload"]?.Type!=JTokenType.Object || root["saveRevision"]?.Type!=JTokenType.Integer) throw new InvalidDataException("保存の構造が不正です。");
             string checksum=HeaderString(root,"checksum");
             if(!string.Equals(checksum,Hash(root["payload"].ToString(Formatting.None)),StringComparison.Ordinal)) throw new InvalidDataException("保存のチェックサムが一致しません。");
+            MigrateRawPayload((JObject)root["payload"]);
             var envelope=root.ToObject<SaveEnvelope>(JsonSerializer.Create(Settings));
             if(envelope.minimumReaderLevel<1 || envelope.contentVersion!="1.0.0" || !Guid.TryParse(envelope.saveId,out _) || envelope.saveRevision<1 || envelope.saveRevision==long.MaxValue) throw new InvalidDataException("保存ヘッダーが不正です。");
             if(envelope.preservedPreviousFiles==null) envelope.preservedPreviousFiles=new string[0];
@@ -117,6 +118,17 @@ namespace LazyKickers.Save
                 if(hash==null || hash.Length!=64 || !System.Text.RegularExpressions.Regex.IsMatch(hash,"^[0-9a-f]{64}$")) throw new InvalidDataException("退避記録が不正です。");
             MigratePayload(envelope.payload);
             StateValidation.Validate(envelope.payload,config); return envelope;
+        }
+        // Runs after the checksum check: rewrites fields whose JSON type changed.
+        static void MigrateRawPayload(JObject payload)
+        {
+            if(payload==null)return;
+            // activeTactic was a string id ("balanced", "power_run", ...) before tactics became 0-5.
+            var tactic=payload["activeTactic"];
+            if(tactic!=null && tactic.Type!=JTokenType.Integer) payload["activeTactic"]=0;
+            // The nine-node meta tree was replaced by prestigeNodes; its points return to the pool.
+            payload.Remove("metaTiers");
+            payload.Remove("milestonesPurchased");
         }
         static void MigratePayload(GameState state)
         {
@@ -129,11 +141,21 @@ namespace LazyKickers.Save
             PadArray(ref state.tutorial,8,()=>new TutorialFlag());
             PadArray(ref state.roleTD,4);
             PadArray(ref state.seasonRoleTD,4);
-            if(state.milestonesPurchased==null) state.milestonesPurchased=new bool[16];
-            else PadArray(ref state.milestonesPurchased,16);
-            if(state.metaTiers==null) state.metaTiers=new int[PrestigePreview.MetaNodeCount];
-            else PadArray(ref state.metaTiers,PrestigePreview.MetaNodeCount);
-            if(string.IsNullOrEmpty(state.activeTactic)) state.activeTactic="balanced";
+            if(state.autoFlags==null) state.autoFlags=new bool[3];
+            else PadArray(ref state.autoFlags,3);
+            if(state.prestigeNodes==null) state.prestigeNodes=new int[PrestigeTree.NodeCount];
+            else PadArray(ref state.prestigeNodes,PrestigeTree.NodeCount);
+            // Legacy tiers become the three branch roots: A1 reward, B1 supply, C1 cash.
+            if(state.rewardBonusTier>0 || state.supplyBonusTier>0 || state.cashBonusTier>0)
+            {
+                state.prestigeNodes[PrestigeTree.A1]=Math.Max(state.prestigeNodes[PrestigeTree.A1],state.rewardBonusTier);
+                state.prestigeNodes[PrestigeTree.B1]=Math.Max(state.prestigeNodes[PrestigeTree.B1],state.supplyBonusTier);
+                state.prestigeNodes[PrestigeTree.C1]=Math.Max(state.prestigeNodes[PrestigeTree.C1],state.cashBonusTier);
+                state.rewardBonusTier=state.supplyBonusTier=state.cashBonusTier=0;
+            }
+            if(state.prestigeNodes.Length==PrestigeTree.NodeCount && !PrestigeTree.ValidAllocation(state,state.prestigeNodes))
+                state.prestigeNodes=PrestigeTree.Sanitize(state,state.prestigeNodes);
+            if(state.activeTactic<0) state.activeTactic=0;
             if(state.offline!=null)
             {
                 PadArray(ref state.offline.baseBuckets,300);

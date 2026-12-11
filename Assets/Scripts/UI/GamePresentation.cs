@@ -50,6 +50,9 @@ namespace LazyKickers.UI
         FieldEffects effects;
         GameSettings presentedSettings;
         UnityEngine.UI.Button cheerButton,boostButton,tacticButton,menuPrestige,pauseButton;
+        GameObject autoCard;
+        TextMeshProUGUI autoLabel;
+        readonly UnityEngine.UI.Button[] autoButtons=new UnityEngine.UI.Button[3];
         GameObject teamPage,equipmentPage,leaguePage,pausePanel;
         readonly List<UnityEngine.UI.Button> leagueButtons=new List<UnityEngine.UI.Button>();
         UnityEngine.UI.Button resume,retrySave;
@@ -148,6 +151,7 @@ namespace LazyKickers.UI
             roleDetailBack=ui.Button(detail,"CloseRoleDetails","購入一覧へ戻る",new Vector2(.25f,.02f),new Vector2(.75f,.18f),CloseRoleDetails);
             roleDetailRoot.SetActive(false);
             BuildEquipmentCard(equipmentContent,4,0,config);BuildEquipmentCard(equipmentContent,5,0,config);
+            BuildAutoCard(equipmentContent);
             milestoneViews=config.milestones!=null ? new MilestoneView[config.milestones.Length] : Array.Empty<MilestoneView>();
             equipmentPage.SetActive(false);
             leaguePage.SetActive(false);
@@ -239,59 +243,82 @@ namespace LazyKickers.UI
         {
             var tactics=Simulation.Config.tactics;
             if(tactics==null || tactics.Length==0)return;
-            int highest=Session.State.highestLeague;
-            var unlocked=new List<TacticDefinition>(tactics.Length);
-            for(int i=0;i<tactics.Length;i++)
-                if(tactics[i]!=null && tactics[i].unlockLeague<=highest)unlocked.Add(tactics[i]);
-            if(unlocked.Count==0)return;
-            int current=-1;
-            for(int i=0;i<unlocked.Count;i++)
-                if(unlocked[i].id==Session.State.activeTactic){current=i;break;}
-            var next=unlocked[(current+1)%unlocked.Count];
-            Session.SetTactic(next.id);
+            var s=Session.State;
+            for(int step=1;step<=tactics.Length;step++)
+            {
+                int next=(s.activeTactic+step)%tactics.Length;
+                if(!SimulationModifiers.TacticUnlocked(Simulation.Config,s,next))continue;
+                Session.SetTactic(next);
+                break;
+            }
             Refresh();
-        }
-        static string FormatTacticSummary(TacticDefinition t)
-        {
-            var parts=new List<string>(4);
-            void AddMult(string label,double mult)
-            {
-                if(Math.Abs(mult-1.0)<1e-6)return;
-                int pct=(int)Math.Round((mult-1.0)*100);
-                parts.Add(label+(pct>=0 ? $"+{pct}%" : $"{pct}%"));
-            }
-            AddMult("RB報酬",t.rbRewardMult);
-            AddMult("WR報酬",t.wrRewardMult);
-            AddMult("供給",t.supplyMult);
-            AddMult("RB速",t.rbSpeedMult);
-            AddMult("WR速",t.wrSpeedMult);
-            if(Math.Abs(t.breakthroughAdd)>1e-6)
-                parts.Add("突破"+(t.breakthroughAdd>0 ? $"+{t.breakthroughAdd*100:0}%" : $"{t.breakthroughAdd*100:0}%"));
-            if(Math.Abs(t.catchAdd)>1e-6)
-                parts.Add("捕球"+(t.catchAdd>0 ? $"+{t.catchAdd*100:0}%" : $"{t.catchAdd*100:0}%"));
-            if(Math.Abs(t.qbCooldownMult-1.0)>1e-6)
-            {
-                int pct=(int)Math.Round((t.qbCooldownMult-1.0)*100);
-                parts.Add("QB間隔"+(pct>=0 ? $"+{pct}%" : $"{pct}%"));
-            }
-            if(parts.Count==0)return "標準バランス";
-            return parts.Count<=3 ? string.Join("・",parts) : $"{parts[0]}・{parts[1]}・{parts[2]}";
         }
         static string FormatMilestoneEffect(MilestoneUpgradeDefinition m)
         {
             switch(m.effect)
             {
                 case "rbSpeedMult": return $"RB速度 +{(m.value-1)*100:0.#}%";
-                case "breakthroughAdd": return $"RB突破 +{m.value*100:0.#}%";
-                case "rbRewardMult": return $"RB報酬 +{(m.value-1)*100:0.#}%";
-                case "blockAddSeconds": return $"OL封鎖 +{m.value:0.##}秒";
-                case "qbCooldownMult": return $"QB待機 {(m.value-1)*100:0.#}%";
-                case "catchAdd": return $"WR捕球 +{m.value*100:0.#}%";
-                case "wrRewardMult": return $"WR報酬 +{(m.value-1)*100:0.#}%";
-                case "supplyMult": return $"ボール供給 +{(m.value-1)*100:0.#}%";
-                case "allRewardMult": return $"全TD報酬 +{(m.value-1)*100:0.#}%";
-                case "allSpeedMult": return $"全選手速度 +{(m.value-1)*100:0.#}%";
-                default: return $"{m.effect} {m.value:0.##}";
+                case "rbRewardMult": return $"RBのTD報酬 ×{m.value:0.##}";
+                case "tackleImmunityAdd": return $"突破後の無敵 +{m.value:0.#}秒";
+                case "rbBigPlayChance": return $"RBのTDで{m.value*100:0}%ビッグプレイ";
+                case "blockAddSeconds": return $"ブロック持続 +{m.value:0.#}秒";
+                case "olRestAdd": return $"OL休憩 {m.value:0.#}秒";
+                case "allRewardMult": return $"全TD報酬 ×{m.value:0.##}";
+                case "passSpeedMult": return $"パス速度 +{(m.value-1)*100:0.#}%";
+                case "passPrepareSeconds": return $"パス準備 {m.value:0.##}秒";
+                case "interceptAdd": return $"被インターセプト {m.value*100:0.#}%";
+                case "wrRewardMult": return $"WRのTD報酬 ×{m.value:0.##}";
+                case "supplyMult": return $"供給速度 ×{m.value:0.##}";
+                case "supplyMaster": return $"在庫上限2倍・供給速度 ×{m.value:0.##}";
+                case "cheerUpgrade": return "応援 +50%・5秒";
+                default: return m.effect;
+            }
+        }
+        string MilestoneUnit(MilestoneUpgradeDefinition m)=>m.condition=="upgradeLevel"?"Lv":"人";
+        /// <summary>"次の節目まであと○" line for a role (roleCount) or upgrade (upgradeLevel) card.</summary>
+        string NextMilestoneLine(string condition,string key,bool brief=false)
+        {
+            var c=Simulation.Config;
+            int index=MilestoneTracker.NextMilestone(c,Session.State,condition,key);
+            if(index<0)return c.milestones!=null && c.milestones.Length>0 ? "節目すべて達成" : "";
+            var m=c.milestones[index];
+            int remaining=Math.Max(0,m.targetValue-MilestoneTracker.MilestoneProgress(c,Session.State,index));
+            return brief ? $"次の節目まであと{remaining}{MilestoneUnit(m)}" : $"次の節目まであと{remaining}{MilestoneUnit(m)}：{FormatMilestoneEffect(m)}";
+        }
+        void BuildAutoCard(Transform parent)
+        {
+            var card=ui.FlowCard("AutoManagement",parent,300);
+            autoCard=card.gameObject;
+            ui.Icon(card,10,new Vector2(.02f,.75f),new Vector2(.18f,.95f));
+            autoLabel=ui.Label(card,"",26,new Vector2(.20f,.40f),new Vector2(.96f,.98f));
+            string[] names={"AutoHire","AutoUpgrade","AutoPromote"};
+            for(int i=0;i<3;i++)
+            {
+                int index=i;float left=.03f+i*.32f;
+                autoButtons[i]=MainButton(card,names[i],"",new Vector2(left,.04f),new Vector2(left+.30f,.35f),()=>ToggleAuto(index),hasAvailabilityRule:true);
+            }
+            autoCard.SetActive(false);
+        }
+        void ToggleAuto(int index)
+        {
+            if(!Session.AutoFlagAvailable(index))return;
+            Session.SetAutoFlag(index,!Session.AutoFlag(index));
+            Refresh();
+        }
+        void RefreshAutoCard()
+        {
+            bool visible=Session.AutoFlagAvailable(0);
+            if(autoCard.activeSelf!=visible){autoCard.SetActive(visible);layoutDirty=true;}
+            if(!visible)return;
+            string[] labels={"自動雇用","自動強化","自動昇格"};
+            autoLabel.text=phonePortrait ? "<b>オート運営</b>\n<size=80%>1秒ごとに安い順で購入</size>" : "オート運営（B3）\n1秒ごとに安い順で購入";
+            for(int i=0;i<3;i++)
+            {
+                bool available=Session.AutoFlagAvailable(i);
+                autoButtons[i].GetComponentInChildren<TextMeshProUGUI>(true).text=available
+                    ? labels[i]+"\n"+(Session.AutoFlag(i)?"<color=#70EEB7>ON</color>":"OFF")
+                    : labels[i]+"\n<size=76%>B3 Lv"+(i+1)+"</size>";
+                autoButtons[i].interactable=available && !Blocked;
             }
         }
         void BuildRoleCard(Transform parent,int role,GameConfig config)
@@ -358,7 +385,7 @@ namespace LazyKickers.UI
             var card=ui.FlowCard("Milestone"+index,equipmentContent,300);
             ui.Icon(card,5,new Vector2(.02f,.75f),new Vector2(.18f,.95f));
             var label=ui.Label(card,"",26,new Vector2(.20f,.40f),new Vector2(.96f,.98f));
-            var button=MainButton(card,"BuyMilestone"+index,"",new Vector2(.03f,.04f),new Vector2(.97f,.35f),()=>Session.EnqueueMilestone(target),hasAvailabilityRule:true);
+            var button=MainButton(card,"Milestone"+index+"Status","",new Vector2(.03f,.04f),new Vector2(.97f,.35f),()=>{},hasAvailabilityRule:true);
             var text=button.GetComponentInChildren<TextMeshProUGUI>();text.fontSize=text.fontSizeMax=30;ui.Important(text);
             if(ui.TouchLayout && phonePortrait)
             {
@@ -370,20 +397,20 @@ namespace LazyKickers.UI
             layoutDirty=true;
             return view;
         }
+        /// <summary>Milestones are free: show every reached one plus the next one of each line.</summary>
         void RefreshMilestones()
         {
-            var milestones=Simulation.Config.milestones;
+            var c=Simulation.Config;var milestones=c.milestones;
             if(milestones==null || milestones.Length==0)return;
             var s=Session.State;
             for(int i=0;i<milestones.Length;i++)
             {
                 var def=milestones[i];
                 if(def==null)continue;
-                bool purchased=s.milestonesPurchased!=null && i<s.milestonesPurchased.Length && s.milestonesPurchased[i];
-                var quote=Session.Economy.QuoteMilestone(s,i);
-                bool unlocked=purchased || quote.reason!=PurchaseReason.Locked;
+                bool reached=MilestoneTracker.IsMilestoneUnlocked(c,s,i);
+                bool next=!reached && MilestoneTracker.NextMilestone(c,s,def.condition,def.targetKey)==i;
                 var view=milestoneViews[i];
-                if(!unlocked)
+                if(!reached && !next)
                 {
                     if(view!=null && view.card.activeSelf){view.card.SetActive(false);layoutDirty=true;}
                     continue;
@@ -391,34 +418,16 @@ namespace LazyKickers.UI
                 if(view==null)view=EnsureMilestoneCard(i);
                 if(!view.card.activeSelf){view.card.SetActive(true);layoutDirty=true;}
                 string effect=FormatMilestoneEffect(def);
-                string status=purchased ? $"<color=#70EEB7>✓ {effect}</color>" : effect;
+                string target=def.condition=="teamCount" ? $"チーム{def.targetValue}人" :
+                    def.condition=="upgradeLevel" ? $"{(def.targetKey=="supply_level"?"ボール供給":"TD報酬")} Lv{def.targetValue}" :
+                    $"{def.targetKey.ToUpperInvariant()} {def.targetValue}人";
+                string status=reached ? $"<color=#70EEB7>✓ {effect}</color>" : effect;
                 view.label.text=phonePortrait
-                    ? $"<b>{def.name}</b>\n<size=80%>{status}</size>"
-                    : $"{def.name}\n{status}";
-                if(purchased || quote.reason==PurchaseReason.Limit)
-                {
-                    view.buttonText.text="購入済み";
-                    view.button.interactable=false;
-                }
-                else if(quote.reason==PurchaseReason.Available)
-                {
-                    view.buttonText.text=phonePortrait
-                        ? $"購入\n{quote.cost:N0}<size=76%>コイン</size>"
-                        : $"購入\n{quote.cost:N0}コイン";
-                    view.button.interactable=!Blocked;
-                }
-                else if(quote.reason==PurchaseReason.Insufficient)
-                {
-                    view.buttonText.text=phonePortrait
-                        ? $"{quote.nextCost:N0}<size=76%>コイン</size>\n<size=72%>あと {quote.nextCost-s.coins:N0}</size>"
-                        : $"必要 {quote.nextCost:N0}コイン\n不足 {quote.nextCost-s.coins:N0}コイン";
-                    view.button.interactable=false;
-                }
-                else
-                {
-                    view.buttonText.text="購入不可";
-                    view.button.interactable=false;
-                }
+                    ? $"<b>{def.name}</b>　<size=78%>{target}</size>\n<size=80%>{status}</size>"
+                    : $"{def.name}（{target}）\n{status}";
+                int remaining=Math.Max(0,def.targetValue-MilestoneTracker.MilestoneProgress(c,s,i));
+                view.buttonText.text=reached ? "達成済み・効果発動中" : $"次の節目まであと{remaining}{MilestoneUnit(def)}";
+                view.button.interactable=false;
             }
         }
         void PurchaseButton(Transform parent,string name,PurchaseKind kind,int index,Vector2 min,Vector2 max)
@@ -580,9 +589,7 @@ namespace LazyKickers.UI
                 }
                 if(!Session.Frozen)
                 {
-                    int speedTier=Session.State.metaTiers!=null && Session.State.metaTiers.Length>4 ? Session.State.metaTiers[4] : 0;
-                    double speedFactor=PrestigePreview.SimulationSpeedFactor(speedTier);
-                    Clock.Advance(Math.Max(0,elapsed)*speedFactor,step);
+                    Clock.Advance(Math.Max(0,elapsed),step);
                 }
             }
             RefreshOfflinePanel();
@@ -630,28 +637,16 @@ namespace LazyKickers.UI
             }
             boostButton.interactable=!adFree && !Blocked && !store.AdBusy && !capped && store.Available;
 
-            var tactics=Simulation.Config.tactics;
             bool tacticVisible=IsTacticVisible();
-            if(tacticVisible && tactics!=null)
+            if(tacticVisible)
             {
-                TacticDefinition active=null;
-                int unlockedCount=0;
-                for(int i=0;i<tactics.Length;i++)
-                {
-                    var t=tactics[i];
-                    if(t==null || t.unlockLeague>s.highestLeague)continue;
-                    unlockedCount++;
-                    if(active==null || t.id==s.activeTactic)active=t;
-                }
+                var active=SimulationModifiers.ActiveTactic(Simulation.Config,s);
                 var tacticLabel=tacticButton.GetComponentInChildren<TextMeshProUGUI>(true);
                 if(active!=null)
-                {
-                    string summary=FormatTacticSummary(active);
                     tacticLabel.text=phonePortrait
-                        ? $"戦術：{active.name}　<size=78%>{summary}</size>"
-                        : $"戦術：{active.name}\n<size=76%>{summary}</size>";
-                }
-                tacticButton.interactable=!Blocked && unlockedCount>0;
+                        ? $"戦術：{active.name}　<size=78%>{active.summary}</size>"
+                        : $"戦術：{active.name}\n<size=76%>{active.summary}</size>";
+                tacticButton.interactable=!Blocked;
             }
             else
             {
@@ -670,12 +665,14 @@ namespace LazyKickers.UI
             }
             if (ui.TouchLayout) UpdatePhoneOrientation();
             RefreshMilestones();
+            RefreshAutoCard();
             RefreshGuidance();LayoutPurchases();
-            stageInfo.text=$"TD {progress.td:N0} / {league.requiredTD:N0}　累計収益 {MoneyText.Compact(progress.earnedCoins)} / {MoneyText.Compact(league.requiredCoins)} コイン";
+            long requiredTD=Session.RequiredTD(s.currentLeague),requiredCoins=Session.RequiredCoins(s.currentLeague);
+            stageInfo.text=$"TD {progress.td:N0} / {requiredTD:N0}　累計収益 {MoneyText.Compact(progress.earnedCoins)} / {MoneyText.Compact(requiredCoins)} コイン";
             leagueInfo.text=$"L{s.currentLeague} {league.name}\n報酬{league.multiplier}倍・守備{Simulation.DefenseCount}人\n移動は無料。進捗は保持します。";
             header.text=verificationPrefix+$"L{s.currentLeague} {league.name}　{MoneyText.Compact(s.coins)} コイン";
-            metrics.text=$"{MoneyText.Rate(Simulation.Recent.CoinsPerSecond)} コイン/秒　{Simulation.Recent.TouchdownsPerMinute} TD/分\n{Simulation.AgentCount}人　在庫{Simulation.Supply.Inventory}/50　優勝特典{s.prestigeCount}/{c.rules.maxPrestige}";
-            for(int i=0;i<4;i++)roleLabels[i].text=RoleDescription(i);
+            metrics.text=$"{MoneyText.Rate(Simulation.Recent.CoinsPerSecond)} コイン/秒　{Simulation.Recent.TouchdownsPerMinute} TD/分\n{Simulation.AgentCount}人　在庫{Simulation.Supply.Inventory}/{Simulation.Supply.Cap}　優勝特典{s.prestigeCount}　実績+{Simulation.Modifiers.achievementCount*5}%";
+            for(int i=0;i<4;i++)roleLabels[i].text=RoleDescription(i)+"\n<size=78%>"+NextMilestoneLine("roleCount",c.roles[i].id)+"</size>";
             if(detailRole>=0)roleDetailText.text=RoleDescription(detailRole,true);
             int PreviewLevel(int upgrade)
             {
@@ -696,13 +693,14 @@ namespace LazyKickers.UI
                         + (detail.Length == 0 ? "" : "\n<size=82%>"+detail+"</size>");
                 }
                 supplyLabel.text = EquipmentValue(4,"ボール供給",supply.ToString("F2"),nextSupply.ToString("F2"),"球/秒",
-                    $"在庫 {Simulation.Supply.Inventory}/{c.rules.inventoryCap}");
-                rewardLabel.text = EquipmentValue(5,"TD報酬",reward.ToString("N0"),nextReward.ToString("N0"),"コイン/TD");
+                    $"在庫 {Simulation.Supply.Inventory}/{Simulation.Supply.Cap}　"+NextMilestoneLine("upgradeLevel","supply_level",true));
+                rewardLabel.text = EquipmentValue(5,"TD報酬",reward.ToString("N0"),nextReward.ToString("N0"),"コイン/TD",
+                    NextMilestoneLine("upgradeLevel","reward_level",true));
             }
             else
             {
-                supplyLabel.text=$"ボール供給 Lv{s.levels[4]}/{c.upgrades[4].maxLevel}\n{supply:F2} → {nextSupply:F2} 球/秒\n在庫 {Simulation.Supply.Inventory}/{c.rules.inventoryCap}";
-                rewardLabel.text=$"TD報酬 Lv{s.levels[5]}/{c.upgrades[5].maxLevel}\n{reward:N0} → {nextReward:N0} コイン/TD\n応援中は通常報酬に25%追加";
+                supplyLabel.text=$"ボール供給 Lv{s.levels[4]}/{c.upgrades[4].maxLevel}\n{supply:F2} → {nextSupply:F2} 球/秒\n在庫 {Simulation.Supply.Inventory}/{Simulation.Supply.Cap}\n<size=80%>{NextMilestoneLine("upgradeLevel","supply_level")}</size>";
+                rewardLabel.text=$"TD報酬 Lv{s.levels[5]}/{c.upgrades[5].maxLevel}\n{reward:N0} → {nextReward:N0} コイン/TD\n応援中は通常報酬に{Simulation.Modifiers.CheerPercent}%追加\n<size=80%>{NextMilestoneLine("upgradeLevel","reward_level")}</size>";
             }
             // Conditional buttons apply their final state with their quote, cooldown or unlock below.
             // Enabling them here for even one setter call starts a visible ColorTint transition.
@@ -710,23 +708,21 @@ namespace LazyKickers.UI
             foreach(var control in controls)
                 if(!control.hasAvailabilityRule)control.button.interactable=canPlay;
             if (phonePortrait) RefreshPhoneMatch();
-            bool exUnlocked=PrestigePreview.ExUnlocked(s.metaTiers);
             for(int i=0;i<leagueButtons.Count;i++)
             {
                 int target=i+1;var b=leagueButtons[i];var definition=c.leagues[i];var record=s.leagues[i];
-                bool exLocked=target>8 && !exUnlocked;
                 if (phonePortrait)
                 {
                     string cleared = record.cleared ? "　✓" : "";
-                    leagueLabels[i].text=$"<b>L{target} {definition.name}</b>{cleared}\nTD {record.td:N0}/{definition.requiredTD:N0}　収益 {MoneyText.Compact(record.earnedCoins)}/{MoneyText.Compact(definition.requiredCoins)}\n報酬 ×{definition.multiplier}　守備 {definition.defenseCounts[0]}/{definition.defenseCounts[1]}/{definition.defenseCounts[2]}・D{definition.defenseRating}";
+                    leagueLabels[i].text=$"<b>L{target} {definition.name}</b>{cleared}\nTD {record.td:N0}/{Session.RequiredTD(target):N0}　収益 {MoneyText.Compact(record.earnedCoins)}/{MoneyText.Compact(Session.RequiredCoins(target))}\n報酬 ×{definition.multiplier}{ExGimmick(definition)}　守備 {definition.defenseCounts[0]}/{definition.defenseCounts[1]}/{definition.defenseCounts[2]}・D{definition.defenseRating}";
                 }
                 else
                 {
-                    string status=target==s.currentLeague?"現在地":record.cleared?"クリア済み":exLocked?"未解放：転生でEX解放":target<=s.highestLeague?"解放済み":$"未解放：L{target-1}クリア";
-                    leagueLabels[i].text=$"L{target} {definition.name}\n{status}\nTD {record.td:N0}/{definition.requiredTD:N0}\n累計 {record.earnedCoins:N0}/{definition.requiredCoins:N0}\n守備 {definition.defenseCounts[0]}/{definition.defenseCounts[1]}/{definition.defenseCounts[2]}・D{definition.defenseRating}";
+                    string status=target==s.currentLeague?"現在地":record.cleared?"クリア済み":target<=s.highestLeague?"解放済み":$"未解放：L{target-1}クリア";
+                    leagueLabels[i].text=$"L{target} {definition.name}{ExGimmick(definition)}\n{status}\nTD {record.td:N0}/{Session.RequiredTD(target):N0}\n累計 {record.earnedCoins:N0}/{Session.RequiredCoins(target):N0}\n守備 {definition.defenseCounts[0]}/{definition.defenseCounts[1]}/{definition.defenseCounts[2]}・D{definition.defenseRating}";
                 }
-                b.GetComponentInChildren<TextMeshProUGUI>().text=target==s.currentLeague?"現在地":exLocked?"転生でEX解放":target<=s.highestLeague?"無料で移動":$"L{target-1}クリアで解放";
-                b.interactable=!Blocked&&!exLocked&&target<=s.highestLeague&&target!=s.currentLeague;
+                b.GetComponentInChildren<TextMeshProUGUI>().text=target==s.currentLeague?"現在地":target<=s.highestLeague?"無料で移動":$"L{target-1}クリアで解放";
+                b.interactable=!Blocked&&target<=s.highestLeague&&target!=s.currentLeague;
             }
             foreach(var view in purchases)
             {
@@ -753,12 +749,21 @@ namespace LazyKickers.UI
             }
             string cheer = ui.TouchLayout ? "応援" : "応援 [Space]";
             cheerButton.GetComponentInChildren<TextMeshProUGUI>(true).text=phonePortrait
-                ? (Simulation.CheerRemaining>1e-9?$"応援中\n{Math.Ceiling(Simulation.CheerRemaining)}秒":s.cheerCooldownRemaining>1e-9?$"応援\nあと {Math.Ceiling(s.cheerCooldownRemaining)}秒":"応援 +25%")
-                : Simulation.CheerRemaining>1e-9?$"応援中 {Simulation.CheerRemaining:F1}秒・再使用 {s.cheerCooldownRemaining:F1}秒":s.cheerCooldownRemaining>1e-9?$"{cheer} あと {s.cheerCooldownRemaining:F1}秒":cheer+" 3秒間 +25%";
+                ? (Simulation.CheerRemaining>1e-9?$"応援中\n{Math.Ceiling(Simulation.CheerRemaining)}秒":s.cheerCooldownRemaining>1e-9?$"応援\nあと {Math.Ceiling(s.cheerCooldownRemaining)}秒":$"応援 +{Simulation.Modifiers.CheerPercent}%")
+                : Simulation.CheerRemaining>1e-9?$"応援中 {Simulation.CheerRemaining:F1}秒・再使用 {s.cheerCooldownRemaining:F1}秒":s.cheerCooldownRemaining>1e-9?$"{cheer} あと {s.cheerCooldownRemaining:F1}秒":cheer+$" {Simulation.Modifiers.cheerSeconds:0}秒間 +{Simulation.Modifiers.CheerPercent}%";
             cheerButton.interactable=!Blocked&&s.cheerCooldownRemaining<=1e-9;
             RefreshBoostAndTactic();
             audio?.SetPreferences(s.settings);
             RefreshProgressionPanels();RefreshOfflinePanel();RefreshUtility();
+        }
+        static string ExGimmick(LeagueDefinition l)
+        {
+            var parts=new List<string>(4);
+            if(l.defenseSpeedMult>0)parts.Add($"敵速度×{l.defenseSpeedMult:0.##}");
+            if(l.interceptMax>0)parts.Add($"INT上限{l.interceptMax*100:0}%");
+            if(l.tackleCooldownMult>0)parts.Add($"タックルCD{(l.tackleCooldownMult-1)*100:0}%");
+            if(l.blockResistanceAdd>0)parts.Add($"ブロック耐性+{l.blockResistanceAdd:0.#}秒");
+            return parts.Count==0 ? "" : "　<size=78%><color=#FF9C7A>"+string.Join("・",parts)+"</color></size>";
         }
         string RoleDescription(int role,bool details=false)
         {

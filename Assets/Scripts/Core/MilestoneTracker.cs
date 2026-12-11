@@ -7,7 +7,8 @@ namespace LazyKickers.Core
         static readonly string[] DefaultRoleIds = { "rb", "ol", "qb", "wr" };
         static readonly string[] DefaultUpgradeIds = { "rb_level", "ol_level", "qb_level", "wr_level", "supply_level", "reward_level" };
 
-        // Only badges and guide flags: never currency, stats, unlocks or progression.
+        // Badges and guide flags. Each unlocked badge also adds 5% to every TD reward
+        // through SimulationModifiers; no currency or unlock is granted here.
         public static int Evaluate(GameConfig config, GameState state)
         {
             int count = TotalTeamCount(config, state);
@@ -92,16 +93,58 @@ namespace LazyKickers.Core
                 }
                 case "teamCount":
                     return TotalTeamCount(config, state) >= milestone.targetValue;
-                case "allUpgradesMin":
-                {
-                    if (state.levels == null || state.levels.Length == 0) return false;
-                    for (int i = 0; i < state.levels.Length; i++)
-                        if (state.levels[i] < milestone.targetValue) return false;
-                    return true;
-                }
                 default:
                     return false;
             }
+        }
+        public static int UnlockedAchievements(GameState state)
+        {
+            int count = 0;
+            if (state?.achievements != null) foreach (bool unlocked in state.achievements) if (unlocked) count++;
+            return count;
+        }
+        /// <summary>Current value a milestone condition is measured against.</summary>
+        public static int MilestoneProgress(GameConfig config, GameState state, int index)
+        {
+            var milestone = config?.milestones != null && index >= 0 && index < config.milestones.Length ? config.milestones[index] : null;
+            if (milestone == null || state == null) return 0;
+            switch (milestone.condition)
+            {
+                case "roleCount":
+                {
+                    int role = FindRoleIndex(config, milestone.targetKey);
+                    if (role < 0) return 0;
+                    int free = config.roles != null && role < config.roles.Length ? config.roles[role].freeCount : (role == 0 ? 1 : 0);
+                    return free + state.paidHires[role];
+                }
+                case "upgradeLevel":
+                {
+                    int upgrade = FindUpgradeIndex(config, milestone.targetKey);
+                    return upgrade < 0 ? 0 : state.levels[upgrade];
+                }
+                case "teamCount": return TotalTeamCount(config, state);
+                default: return 0;
+            }
+        }
+        /// <summary>The next locked milestone for a role card (roleCount) or an upgrade card (upgradeLevel); -1 when none.</summary>
+        public static int NextMilestone(GameConfig config, GameState state, string condition, string key)
+        {
+            if (config?.milestones == null) return -1;
+            int best = -1;
+            for (int i = 0; i < config.milestones.Length; i++)
+            {
+                var m = config.milestones[i];
+                if (m == null || m.condition != condition || (key != null && m.targetKey != key) || IsMilestoneUnlocked(config, state, i)) continue;
+                if (best < 0 || m.targetValue < config.milestones[best].targetValue) best = i;
+            }
+            return best;
+        }
+        public static int UnlockedMilestones(GameConfig config, GameState state)
+        {
+            int count = 0;
+            if (config?.milestones != null)
+                for (int i = 0; i < config.milestones.Length; i++) if (IsMilestoneUnlocked(config, state, i)) count++;
+            return count;
         }
         public static int NextGuide(GameState state)
         {

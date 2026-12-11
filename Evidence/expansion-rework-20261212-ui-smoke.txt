@@ -1,0 +1,31 @@
+PASS phone profile saved
+PASS phone tactic bar shows active tactic  | 戦術：ビッグプレイ / <size=76%>TD時15%で報酬3倍・WR位置+5／失敗時回復+0.5秒</size>
+  info offline=False frozen=False error=
+PASS phone tactic cycles 5 -> 0 (wraps)  | 0
+PASS phone tactic cycles 0 -> 1  | 1
+PASS phone auto card visible with B3  | オート運営（B3） / 1秒ごとに安い順で購入 | 自動雇用 / <color=#70EEB7>ON</color> | 自動強化 / OFF | 自動昇格 / <size=76%>B3 Lv3</size>
+PASS phone auto upgrade toggled and saved  | True,True,False
+PASS phone auto promote locked at B3 Lv2
+PASS phone milestone cards are display-only  | 13 cards; RB快足（RB 10人） / <color=#70EEB7>✓ RB速度 +10%</color> | 達成済み・効果発動中
+PASS phone role card shows next milestone  | RB 運ぶ 33/80人 / 能力 Lv10/30 / <size=78%>次の節目まであと17人：突破後の無敵 +0.3秒</size> | 説明 | L1で解放 | 増員 1件 / 合計 2,627コイン | 強化 1件 / 合計 2,505コイン
+PASS phone EX1 unlocked after L8  | L9 EX1 招待カップ　<size=78%><color=#FF9C7A>敵速度×1.15</color></size> / 解放済み / TD 0/80,000 / 累計 0/250,000,000 / 守備 10/12/8・D12 | 無料で移動
+PASS phone prestige tree opens  | 転生 | 残り ★3 / 16 | 次の★　★用TD 2,000,000 / 3,000,000 | A 攻撃 | B テンポ | C 経済 | <b>A1 報酬強化</b> <size=78%>Lv3/5</size> / <size=86%><color=#70EEB7>全TD報酬 +60%　次:★1</color></size> | － | ＋ | <b>A2 初期ロール解禁</b> <size=78%>Lv0/2</size> / <size=86%><color=#70EEB7>開幕ロールを解禁　次:★2</color></size> | － | ＋ | <b>A3 ビッグプレイ体質</b>
+PASS phone C4 row shows prerequisite  | <b>C4 クラブ配当</b> <size=78%>Lv0/3</size> / <size=86%><color=#70EEB7><color=#BDD4E1>前提: C3 割引スカウト Lv2</color></color></size> | － | ＋
+PASS phone prestige panel navigation without exceptions
+PASS phone auto run 10 min, tap at boundary  | buys=244 rejects=0 tap=True hires=79,40,20,60 levels=30,30,30,30,30,30
+PASS desktop profile saved
+PASS desktop tactic bar shows active tactic  | 戦術：ビッグプレイ / <size=76%>TD時15%で報酬3倍・WR位置+5／失敗時回復+0.5秒</size>
+  info offline=False frozen=False error=
+PASS desktop tactic cycles 5 -> 0 (wraps)  | 0
+PASS desktop tactic cycles 0 -> 1  | 1
+PASS desktop auto card visible with B3  | オート運営（B3） / 1秒ごとに安い順で購入 | 自動雇用 / <color=#70EEB7>ON</color> | 自動強化 / OFF | 自動昇格 / <size=76%>B3 Lv3</size>
+PASS desktop auto upgrade toggled and saved  | True,True,False
+PASS desktop auto promote locked at B3 Lv2
+PASS desktop milestone cards are display-only  | 13 cards; RB快足（RB 10人） / <color=#70EEB7>✓ RB速度 +10%</color> | 達成済み・効果発動中
+PASS desktop role card shows next milestone  | RB 運ぶ 33/80人 / 能力 Lv10/30 / <size=78%>次の節目まであと17人：突破後の無敵 +0.3秒</size> | 説明 | 増員 1件 / 合計 2,627コイン | 強化 1件 / 合計 2,505コイン
+PASS desktop EX1 unlocked after L8  | L9 EX1 招待カップ　<size=78%><color=#FF9C7A>敵速度×1.15</color></size> / 解放済み / TD 0/80,000 / 累計 0/250,000,000 / 守備 10/12/8・D12 | 無料で移動
+PASS desktop prestige tree opens  | 転生 | 残り ★3 / 16 | 次の★　★用TD 2,000,000 / 3,000,000 | A 攻撃 | B テンポ | C 経済 | <b>A1 報酬強化</b> <size=78%>Lv3/5</size> / <size=86%><color=#70EEB7>全TD報酬 +60%　次:★1</color></size> | － | ＋ | <b>A2 初期ロール解禁</b> <size=78%>Lv0/2</size> / <size=86%><color=#70EEB7>開幕ロールを解禁　次:★2</color></size> | － | ＋ | <b>A3 ビッグプレイ体質</b>
+PASS desktop C4 row shows prerequisite  | <b>C4 クラブ配当</b> <size=78%>Lv0/3</size> / <size=86%><color=#70EEB7><color=#BDD4E1>前提: C3 割引スカウト Lv2</color></color></size> | － | ＋
+PASS desktop prestige panel navigation without exceptions
+PASS desktop auto run 10 min, tap at boundary  | buys=244 rejects=0 tap=True hires=79,40,20,60 levels=30,30,30,30,30,30
+ALL PASSED

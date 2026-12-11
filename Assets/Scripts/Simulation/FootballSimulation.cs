@@ -86,108 +86,38 @@ namespace LazyKickers.Simulation
         public readonly OnlineWindow Recent = new OnlineWindow();
         public double CheerRemaining { get; private set; }
 
-        double modRbSpeed = 1.0, modWrSpeed = 1.0, modSupply = 1.0;
-        double modRbReward = 1.0, modWrReward = 1.0;
-        double modBreakthroughAdd, modBlockAdd;
-        double modQbCooldownMult = 1.0, modInterceptMult = 1.0;
-        double modCatchAdd, modRecoveryAdd;
-        int modInventoryCap;
-        double modQbRangeAdd, modBlockSupportMax;
+        public SimulationModifiers Modifiers => mods;
+        SimulationModifiers mods;
+        public long BigPlays { get; private set; }
 
         public double SupplyPerSecond(int level)
-            => Config.rules.baseSupply * Math.Pow(Config.rules.supplyGrowth, level)
-                * PrestigePreview.SupplyFactor(State.supplyBonusTier) * modSupply;
+            => Config.rules.baseSupply * Math.Pow(Config.rules.supplyGrowth, level) * mods.supply;
+        /// <summary>
+        /// Reward before role, cheer, match-boost and big-play factors. Prestige, achievements,
+        /// milestones, A4 and C4 are persistent, so offline income samples include them.
+        /// </summary>
         public long BaseTouchdownReward(int level)
-            => PrestigePreview.TouchdownReward(Config, State.currentLeague, level, State.prestigeCount, State.rewardBonusTier);
-
-        static double ScalePositiveMult(double value, double mastery)
-            => value > 1.0 ? 1.0 + (value - 1.0) * mastery : value;
-        static double ScaleInverseMult(double value, double mastery)
-            => value < 1.0 ? Math.Max(0.1, 1.0 - (1.0 - value) * mastery) : value;
+        {
+            long cap = Config.rules.moneyCap;
+            long reward = PrestigePreview.TouchdownReward(Config, State.currentLeague, level, State.prestigeCount, State.Node(PrestigeTree.A1));
+            // Achievements: exact integer percent (100 + 5 per badge), divided once with the other factors
+            // so a small early reward still gains from each badge.
+            int achievementPercent = 100 + mods.achievementCount * 5;
+            if (reward > cap / achievementPercent) return cap;
+            double scaled = reward * achievementPercent * mods.allReward / 100.0;
+            return scaled >= cap ? cap : Math.Max(1L, (long)Math.Round(scaled, MidpointRounding.AwayFromZero));
+        }
 
         public void SyncModifiers()
         {
-            modRbSpeed = 1.0;
-            modWrSpeed = 1.0;
-            modSupply = 1.0;
-            modRbReward = 1.0;
-            modWrReward = 1.0;
-            modBreakthroughAdd = 0.0;
-            modBlockAdd = 0.0;
-            modQbCooldownMult = 1.0;
-            modInterceptMult = 1.0;
-            modCatchAdd = 0.0;
-            modRecoveryAdd = 0.0;
-            modInventoryCap = Config.rules.inventoryCap;
-            modQbRangeAdd = 0.0;
-            modBlockSupportMax = Config.rules.blockSupportMax;
-
-            int masteryTier = State.metaTiers != null && State.metaTiers.Length > 6 ? State.metaTiers[6] : 0;
-            double mastery = PrestigePreview.TacticMasteryFactor(masteryTier);
-
-            if (Config.tactics != null && !string.IsNullOrEmpty(State.activeTactic))
-            {
-                for (int i = 0; i < Config.tactics.Length; i++)
-                {
-                    var t = Config.tactics[i];
-                    if (t == null || t.id != State.activeTactic) continue;
-                    if (t.rbSpeedMult > 0) modRbSpeed *= ScalePositiveMult(t.rbSpeedMult, mastery);
-                    if (t.wrSpeedMult > 0) modWrSpeed *= ScalePositiveMult(t.wrSpeedMult, mastery);
-                    if (t.supplyMult > 0) modSupply *= ScalePositiveMult(t.supplyMult, mastery);
-                    if (t.rbRewardMult > 0) modRbReward *= ScalePositiveMult(t.rbRewardMult, mastery);
-                    if (t.wrRewardMult > 0) modWrReward *= ScalePositiveMult(t.wrRewardMult, mastery);
-                    modBreakthroughAdd += t.breakthroughAdd > 0 ? t.breakthroughAdd * mastery : t.breakthroughAdd;
-                    modBlockAdd += t.blockAddSeconds > 0 ? t.blockAddSeconds * mastery : t.blockAddSeconds;
-                    if (t.qbCooldownMult > 0) modQbCooldownMult *= ScaleInverseMult(t.qbCooldownMult, mastery);
-                    if (t.interceptMult > 0) modInterceptMult *= ScaleInverseMult(t.interceptMult, mastery);
-                    modCatchAdd += t.catchAdd > 0 ? t.catchAdd * mastery : t.catchAdd;
-                    modRecoveryAdd += t.recoveryAddSeconds < 0 ? t.recoveryAddSeconds * mastery : t.recoveryAddSeconds;
-                    break;
-                }
-            }
-
-            if (Config.milestones != null && State.milestonesPurchased != null)
-            {
-                int limit = Math.Min(Config.milestones.Length, State.milestonesPurchased.Length);
-                for (int i = 0; i < limit; i++)
-                {
-                    if (!State.milestonesPurchased[i]) continue;
-                    var m = Config.milestones[i];
-                    if (m == null) continue;
-                    ApplyMilestoneEffect(m.effect, m.value);
-                }
-            }
-
-            Supply?.SetCap(modInventoryCap);
-        }
-
-        void ApplyMilestoneEffect(string effect, double value)
-        {
-            switch (effect)
-            {
-                case "rbSpeedMult": modRbSpeed *= value; break;
-                case "wrSpeedMult": modWrSpeed *= value; break;
-                case "allSpeedMult": modRbSpeed *= value; modWrSpeed *= value; break;
-                case "supplyMult": modSupply *= value; break;
-                case "rbRewardMult": modRbReward *= value; break;
-                case "wrRewardMult": modWrReward *= value; break;
-                case "allRewardMult": modRbReward *= value; modWrReward *= value; break;
-                case "breakthroughAdd": modBreakthroughAdd += value; break;
-                case "blockAddSeconds": modBlockAdd += value; break;
-                case "qbCooldownMult": modQbCooldownMult *= value; break;
-                case "interceptMult": modInterceptMult *= value; break;
-                case "catchAdd": modCatchAdd += value; break;
-                case "recoveryAddSeconds": modRecoveryAdd += value; break;
-                case "inventoryCapAdd": modInventoryCap += (int)Math.Round(value); break;
-                case "qbRangeAdd": modQbRangeAdd += value; break;
-                case "blockSupportMaxAdd": modBlockSupportMax += value; break;
-            }
+            mods = SimulationModifiers.Compute(Config, State);
+            Supply?.SetCap(mods.inventoryCap);
         }
 
         internal bool TryStartCheer()
         {
             if (State.cheerCooldownRemaining > 1e-9) return false;
-            State.cheerCooldownRemaining = 20; CheerRemaining = 3;
+            State.cheerCooldownRemaining = mods.cheerCooldownSeconds; CheerRemaining = mods.cheerSeconds;
             Feedback?.Invoke(new SimulationFeedback(FeedbackKind.Cheer, 1, 50)); return true;
         }
         public void EndCheer() => CheerRemaining = 0;
@@ -211,7 +141,7 @@ namespace LazyKickers.Simulation
             Array.Clear(Balls, 0, Balls.Length); ActiveAttackCount = 0;
             Array.Clear(Agents, 0, Agents.Length);
             SyncModifiers();
-            Supply = new SupplyAccumulator(modInventoryCap);
+            Supply = new SupplyAccumulator(mods.inventoryCap);
             FirstTDSeconds = -1;
             AgentCount = 0; SyncRoster(); BuildDefense();
         }
@@ -225,8 +155,6 @@ namespace LazyKickers.Simulation
             State.cheerCooldownRemaining = Math.Max(0, State.cheerCooldownRemaining - dt);
             if (State.adBoostRemaining > 0) State.adBoostRemaining = Math.Max(0, State.adBoostRemaining - dt);
             if (State.shopRewardCooldownRemaining > 0) State.shopRewardCooldownRemaining = Math.Max(0, State.shopRewardCooldownRemaining - dt);
-            if (State.metaTiers != null && State.metaTiers.Length > 2 && State.metaTiers[2] > 0 && State.cheerCooldownRemaining <= 1e-9)
-                TryStartCheer();
             State.onlineSeconds += dt;
             State.seasonSeconds += dt;
             IncomeSamples.AdvanceTick(State.offline);
@@ -242,7 +170,7 @@ namespace LazyKickers.Simulation
                         if (a.state == AgentState.Celebrating)
                         {
                             a.state = AgentState.Recovering;
-                            a.stateRemaining = Math.Max(0.05, Config.rules.recoverySeconds + modRecoveryAdd);
+                            a.stateRemaining = Math.Max(0.05, Config.rules.recoverySeconds + (a.lastAttackFailed ? mods.failRecoveryAdd : 0));
                         }
                         else if (a.role == 1) { a.state = AgentState.Seeking; a.targetDefense = -1; }
                         else { a.state = a.role == 3 ? AgentState.RouteToWait : AgentState.Waiting; a.x = a.previousX = Config.rules.startX; a.waitingSince = Tick; }
@@ -260,7 +188,7 @@ namespace LazyKickers.Simulation
                 ref var a = ref Agents[i];
                 if (a.state == AgentState.Carrying)
                 {
-                    double speedMult = a.role == 0 ? modRbSpeed : a.role == 3 ? modWrSpeed : 1.0;
+                    double speedMult = a.role == 0 ? mods.rbSpeed : a.role == 3 ? mods.wrSpeed : 1.0;
                     a.x += Config.roles[a.role].baseSpeed * (1 + Config.rules.rbSpeedPerLevel * State.levels[a.role]) * speedMult * dt;
                 }
             }
@@ -366,24 +294,23 @@ namespace LazyKickers.Simulation
             {
                 int role = Agents[ownerIndex].role;
                 long cap = Config.rules.moneyCap;
-                double roleRewardMult = role == 0 ? modRbReward : role == 3 ? modWrReward : 1.0;
+                double roleRewardMult = role == 0 ? mods.rbReward : role == 3 ? mods.wrReward : 1.0;
                 double scaledBase = BaseTouchdownReward(State.levels[5]) * roleRewardMult;
                 long baseReward = scaledBase >= cap ? cap : Math.Max(1L, (long)Math.Round(scaledBase));
-                // Offline income is quoted from this pre-boost amount, so match-only 2x never reaches it.
+                // Offline income is quoted from this amount, so cheer, match 2x and big plays never reach it.
                 IncomeSamples.RecordBaseReward(State.offline, baseReward, cap);
 
                 long reward = baseReward;
-                if (CheerRemaining > 1e-9) reward = Amount.Add(reward, reward / 4, cap);
+                if (CheerRemaining > 1e-9) reward = Amount.Add(reward, mods.CheerBonus(baseReward), cap);
                 // The permanent pack and the 20-minute ad boost are the same 2x; they never stack.
                 if (State.adFreeBoostOwned || State.adBoostRemaining > 1e-9) reward = Amount.Add(reward, reward, cap);
 
-                long tdCount = 1;
-                int superTier = State.metaTiers != null && State.metaTiers.Length > 5 ? State.metaTiers[5] : 0;
-                double superChance = PrestigePreview.SuperTdChance(superTier);
-                if (superChance > 0 && Draw() < superChance)
+                const long tdCount = 1;
+                double bigPlayChance = mods.bigPlayChance + (role == 0 ? mods.rbBigPlayChance : 0);
+                if (bigPlayChance > 0 && Draw() < bigPlayChance)
                 {
-                    reward = reward > cap / 5 ? cap : reward * 5;
-                    tdCount = 2;
+                    reward = reward > cap / 3 ? cap : reward * 3;
+                    BigPlays++;
                 }
 
                 reward = Math.Min(reward, Math.Max(0, cap - State.coins));

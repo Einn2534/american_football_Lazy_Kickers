@@ -13,13 +13,14 @@ namespace LazyKickers.Core
             Money(s.blocks, c); Money(s.catches, c); Money(s.passAttempts, c); Money(s.seasonTD, c); Money(s.seasonIncome, c);
             Length(s.paidHires, 4); Length(s.levels, 6); Length(s.leagues, c.leagues.Length); Length(s.roleUnlocked, 4);
             Length(s.achievements, 15); Length(s.tutorial, 8); Length(s.roleTD, 4); Length(s.seasonRoleTD, 4);
-            Length(s.milestonesPurchased, c.milestones != null ? c.milestones.Length : 16);
-            Length(s.metaTiers, PrestigePreview.MetaNodeCount);
-            for (int i = 0; i < PrestigePreview.MetaNodeCount; i++)
-                Require(s.metaTiers[i] >= 0 && s.metaTiers[i] <= PrestigePreview.MetaMaxLevel(i), "メタ強化レベルが不正です。");
-            Require(PrestigePreview.ValidAllocation(PrestigePreview.EarnedPoints(s.lifetimeTD, s.prestigeCount),
-                s.rewardBonusTier, s.supplyBonusTier, s.cashBonusTier, s.metaTiers), "転生ポイントの配分が不正です。");
-            Require(s.coins <= s.lifetimeIncome + PrestigePreview.StartingCash(s.cashBonusTier)
+            Length(s.prestigeNodes, PrestigeTree.NodeCount); Length(s.autoFlags, 3);
+            Require(s.rewardBonusTier == 0 && s.supplyBonusTier == 0 && s.cashBonusTier == 0, "旧転生特典が移行されていません。");
+            Require(PrestigeTree.ValidShape(s.prestigeNodes), "転生ツリーのレベルまたは前提条件が不正です。");
+            Require(PrestigeTree.ValidAllocation(s, s.prestigeNodes), "転生ポイントの配分が不正です。");
+            Require(s.exFirstClearMask >= 0 && s.exFirstClearMask <= 15, "EX初回クリア記録が不正です。");
+            // Bound by the largest opening purse any build granted (the 9-node tree paid up to 100,000).
+            long openingBound = Math.Max(PrestigeTree.StartingCash(PrestigeTree.MaxLevel(PrestigeTree.C1), s.prestigeCount), 100000);
+            Require(s.coins <= s.lifetimeIncome + openingBound
                 && s.lifetimeOfflineIncome <= s.lifetimeIncome, "残高と通算入金が矛盾しています。");
             Require(s.seasonTD <= s.lifetimeTD && s.seasonIncome <= s.lifetimeIncome && s.catches <= s.passAttempts, "通算記録と詳細記録が矛盾しています。");
             Require(s.currentLeague >= 1 && s.currentLeague <= c.availableLeagues && s.highestLeague >= s.currentLeague && s.highestLeague <= c.availableLeagues, "リーグ範囲が不正です。");
@@ -32,7 +33,7 @@ namespace LazyKickers.Core
             }
             for (int i = 0; i < 6; i++)
             {
-                int maxLevel = PrestigePreview.MaxUpgradeLevel(c.upgrades[i].maxLevel, s.metaTiers[7]);
+                int maxLevel = c.upgrades[i].maxLevel;
                 Require(s.levels[i] >= 0 && s.levels[i] <= maxLevel && (i >= 4 || s.levels[i] == 0 || s.roleUnlocked[i]), "強化レベルが不正です。");
             }
             foreach (var p in s.leagues) { Require(p != null, "リーグ記録がありません。"); Money(p.td, c); Money(p.earnedCoins, c); }
@@ -43,15 +44,8 @@ namespace LazyKickers.Core
             FiniteNonnegative(s.shopRewardCooldownRemaining);
             Require(s.shopRewardCooldownRemaining <= 600, "応援ボーナスの待ち時間が不正です。");
             Require(s.lastOfflineDoubledSequence >= 0, "不在報酬倍増記録が不正です。");
-            Require(!string.IsNullOrEmpty(s.activeTactic), "戦術が未設定です。");
-            if (c.tactics != null && c.tactics.Length > 0)
-            {
-                bool tacticExists = false;
-                for (int i = 0; i < c.tactics.Length; i++)
-                    if (c.tactics[i] != null && c.tactics[i].id == s.activeTactic) { tacticExists = true; break; }
-                Require(tacticExists, "未定義の戦術が指定されています。");
-            }
-            Require(s.cheerCooldownRemaining <= 20 && (s.firstClearSeconds == -1 || s.firstClearSeconds >= 0) && !double.IsNaN(s.firstClearSeconds) && !double.IsInfinity(s.firstClearSeconds), "時間記録が不正です。");
+            Require(s.activeTactic >= 0 && (c.tactics == null || s.activeTactic < c.tactics.Length), "未定義の戦術が指定されています。");
+            Require(s.cheerCooldownRemaining <= SimulationModifiers.BaseCheerCooldownSeconds && (s.firstClearSeconds == -1 || s.firstClearSeconds >= 0) && !double.IsNaN(s.firstClearSeconds) && !double.IsInfinity(s.firstClearSeconds), "時間記録が不正です。");
             Require(s.lastSessionState == "running" || s.lastSessionState == "paused" || s.lastSessionState == "exited", "実行状態が不正です。");
             ParseUtc(s.savedAtUtc); ParseUtc(s.accountedThroughUtc);
             Require(s.settings != null && s.offline != null, "設定/収益記録がありません。");

@@ -8,7 +8,7 @@ namespace LazyKickers.Simulation
 {
     public sealed partial class GameSession
     {
-        struct PurchaseCommand { public PurchaseKind kind; public int index, league; public PurchaseAmount amount; public bool isMilestone; }
+        struct PurchaseCommand { public PurchaseKind kind; public int index, league; public PurchaseAmount amount; public bool auto; }
         readonly PurchaseCommand[] commands = new PurchaseCommand[64];
         readonly GameConfig config;
         readonly SaveStore store;
@@ -26,16 +26,14 @@ namespace LazyKickers.Simulation
         public string SaveError { get; private set; }
         public string LastSuccessUtc => store?.LastSuccessUtc;
         public PurchaseQuote LastPurchase { get; private set; }
-        public double SimulationSpeed => PrestigePreview.SimulationSpeedFactor(
-            State?.metaTiers != null && State.metaTiers.Length > 4 ? State.metaTiers[4] : 0);
         public event Action<PurchaseKind, int, PurchaseQuote> Purchased;
-        public event Action<int, PurchaseQuote> MilestonePurchased;
+        public event Action<PurchaseKind, int, PurchaseQuote> AutoPurchased;
         public event Action<PurchaseReason> PurchaseRejected;
         public event Action<long, string> Saved;
         public event Action<int> LeagueChanged;
         public event Action<int> LeagueCleared;
         public event Action<int> PrestigeChanged;
-        public event Action<string> TacticChanged;
+        public event Action<int> TacticChanged;
         public event Action ResultConfirmed;
         public event Action SaveAttemptFinished;
         public event Action<int> AchievementUnlocked;
@@ -58,26 +56,6 @@ namespace LazyKickers.Simulation
             if (Paused || Frozen || saving || transitionQueued || count == commands.Length) return false;
             commands[(head + count) % commands.Length] = new PurchaseCommand { kind = kind, index = index, amount = amount }; count++; return true;
         }
-        public bool EnqueueMilestone(int index)
-        {
-            if (!PrepareExternalCommand()) return false;
-            if (Paused || Frozen || saving || transitionQueued || count == commands.Length) return false;
-            commands[(head + count) % commands.Length] = new PurchaseCommand { index = index, isMilestone = true }; count++; return true;
-        }
-        public bool TryPurchaseMilestone(int index)
-        {
-            if (!PrepareExternalCommand() || Frozen || saving || transitionQueued || OfflineActive) return false;
-            bool purchased = Economy.TryPurchaseMilestone(State, index, out var receipt);
-            LastPurchase = receipt;
-            if (purchased)
-            {
-                Simulation.SyncModifiers();
-                EvaluateMilestones();
-                MilestonePurchased?.Invoke(index, receipt);
-            }
-            else PurchaseRejected?.Invoke(receipt.reason);
-            return purchased;
-        }
         public bool EnqueueLeague(int target)
         {
             if (!PrepareExternalCommand()) return false;
@@ -92,16 +70,78 @@ namespace LazyKickers.Simulation
             Simulation.Step();
             if (ProgressionService.Evaluate(config, State))
             {
-                int clearedLeague = State.currentLeague;
-                LeagueCleared?.Invoke(clearedLeague);
-                int nextLeague = clearedLeague + 1;
-                if (State.metaTiers != null && State.metaTiers.Length > 3 && State.metaTiers[3] >= 3
-                    && ProgressionService.CanMove(config, State, nextLeague))
-                {
-                    EnqueueLeague(nextLeague);
-                }
+                // A4 counts this season's cleared leagues.
+                Simulation.SyncModifiers();
+                LeagueCleared?.Invoke(State.currentLeague);
             }
             EvaluateMilestones();
+            RunAutoManagement();
+        }
+
+        // ---- B2/B3 auto management: judged once per second (20 ticks) ----
+        const int AutoIntervalTicks = 20, AutoPurchasesPerSecond = 6;
+        int autoTicks;
+        readonly System.Collections.Generic.List<(PurchaseKind kind, int index, long cost)> autoCandidates =
+            new System.Collections.Generic.List<(PurchaseKind, int, long)>(10);
+        public bool AutoFlag(int index)
+            => State.autoFlags != null && index >= 0 && index < State.autoFlags.Length && State.autoFlags[index];
+        /// <summary>B3 Lv1 unlocks auto hire (0), Lv2 auto upgrade (1), Lv3 auto promotion (2).</summary>
+        public bool AutoFlagAvailable(int index) => index >= 0 && index < 3 && State.Node(PrestigeTree.B3) > index;
+        void RunAutoManagement()
+        {
+            if (++autoTicks < AutoIntervalTicks) return;
+            autoTicks = 0;
+            if (Paused || Frozen || saving || transitionQueued || OfflineActive) return;
+            if (Simulation.Modifiers.autoCheer && State.cheerCooldownRemaining <= 1e-9) Simulation.TryStartCheer();
+            if (AutoFlagAvailable(2) && AutoFlag(2) && TryAutoPromote()) { ProcessCommands(); return; }
+            bool hire = AutoFlagAvailable(0) && AutoFlag(0), upgrade = AutoFlagAvailable(1) && AutoFlag(1);
+            if (!hire && !upgrade) return;
+            autoCandidates.Clear();
+            if (hire)
+                for (int i = 0; i < 4; i++)
+                {
+                    var quote = Economy.Quote(State, PurchaseKind.Hire, i, PurchaseAmount.One);
+                    if (quote.reason == PurchaseReason.Available) autoCandidates.Add((PurchaseKind.Hire, i, quote.cost));
+                }
+            if (upgrade)
+                for (int i = 0; i < 6; i++)
+                {
+                    var quote = Economy.Quote(State, PurchaseKind.Upgrade, i, PurchaseAmount.One);
+                    if (quote.reason == PurchaseReason.Available) autoCandidates.Add((PurchaseKind.Upgrade, i, quote.cost));
+                }
+            // Cheapest first, within today's wallet, so no queued purchase is rejected.
+            autoCandidates.Sort((x, y) => x.cost != y.cost ? x.cost.CompareTo(y.cost) : x.kind != y.kind ? x.kind.CompareTo(y.kind) : x.index.CompareTo(y.index));
+            long budget = State.coins;
+            int queued = 0;
+            foreach (var candidate in autoCandidates)
+            {
+                if (queued >= AutoPurchasesPerSecond || count >= commands.Length - 8) break;
+                if (candidate.cost > budget) break;
+                budget -= candidate.cost;
+                commands[(head + count) % commands.Length] = new PurchaseCommand { kind = candidate.kind, index = candidate.index, amount = PurchaseAmount.One, auto = true };
+                count++; queued++;
+            }
+            // Drain within this tick so player taps (tactic, rewards, prestige) never meet a busy queue.
+            if (queued > 0) ProcessCommands();
+        }
+        bool TryAutoPromote()
+        {
+            int current = State.currentLeague, next = current + 1;
+            if (next > State.leagues.Length || !State.leagues[current - 1].cleared || State.leagues[next - 1].cleared) return false;
+            if (count >= commands.Length || !ProgressionService.CanMove(config, State, next)) return false;
+            commands[(head + count) % commands.Length] = new PurchaseCommand { league = next }; count++; transitionQueued = true;
+            return true;
+        }
+        public WriteStatus SetAutoFlag(int index, bool enabled)
+        {
+            if (!AutoFlagAvailable(index)) return WriteStatus.Failed;
+            if (AutoFlag(index) == enabled) return WriteStatus.Saved;
+            if (store == null) { State.autoFlags[index] = enabled; return WriteStatus.Saved; }
+            return UpdatePresentationState(s =>
+            {
+                if (s.autoFlags == null || s.autoFlags.Length != 3) s.autoFlags = new bool[3];
+                s.autoFlags[index] = enabled;
+            });
         }
         void ProcessCommands()
         {
@@ -114,23 +154,15 @@ namespace LazyKickers.Simulation
                     if (Frozen) return;
                     continue;
                 }
-                if (command.isMilestone)
+                bool purchased = Economy.TryPurchase(State, command.kind, command.index, command.amount, !command.auto, out var receipt);
+                if (!command.auto) LastPurchase = receipt;
+                if (purchased)
                 {
-                    bool purchasedMilestone = Economy.TryPurchaseMilestone(State, command.index, out var milestoneReceipt);
-                    LastPurchase = milestoneReceipt;
-                    if (purchasedMilestone)
-                    {
-                        Simulation.SyncModifiers();
-                        EvaluateMilestones();
-                        MilestonePurchased?.Invoke(command.index, milestoneReceipt);
-                    }
-                    else PurchaseRejected?.Invoke(milestoneReceipt.reason);
-                    continue;
+                    Simulation.SyncRoster(); EvaluateMilestones(); Simulation.SyncModifiers();
+                    if (command.auto) AutoPurchased?.Invoke(command.kind, command.index, receipt);
+                    else Purchased?.Invoke(command.kind, command.index, receipt);
                 }
-                bool purchased = Economy.TryPurchase(State, command.kind, command.index, command.amount, out var receipt);
-                LastPurchase = receipt;
-                if (purchased) { Simulation.SyncRoster(); EvaluateMilestones(); Purchased?.Invoke(command.kind, command.index, receipt); }
-                else PurchaseRejected?.Invoke(receipt.reason);
+                else if (!command.auto) PurchaseRejected?.Invoke(receipt.reason);
             }
         }
         void MoveLeague(int target)
@@ -140,12 +172,11 @@ namespace LazyKickers.Simulation
             CommitImportant(candidate, TransitionKind.League);
         }
         public bool CanPrestige(string seasonId) => seasonId == State.seasonId;
-        public PrestigePreview PreviewPrestige()
-            => PreviewPrestige(State.rewardBonusTier, State.supplyBonusTier, State.cashBonusTier, State.metaTiers);
-        public PrestigePreview PreviewPrestige(int rewardTier, int supplyTier, int cashTier)
-            => PreviewPrestige(rewardTier, supplyTier, cashTier, State.metaTiers);
-        public PrestigePreview PreviewPrestige(int rewardTier, int supplyTier, int cashTier, int[] metaTiers)
-            => new PrestigePreview(config, State, rewardTier, supplyTier, cashTier, metaTiers);
+        /// <summary>League goals after B4 halves the early leagues.</summary>
+        public long RequiredTD(int league) => ProgressionService.RequiredTD(config, State, league);
+        public long RequiredCoins(int league) => ProgressionService.RequiredCoins(config, State, league);
+        public PrestigePreview PreviewPrestige() => PreviewPrestige(State.prestigeNodes);
+        public PrestigePreview PreviewPrestige(int[] nodes) => new PrestigePreview(config, State, nodes);
         public WriteStatus UpdateSettings(Action<GameSettings> edit)
             => UpdatePresentationState(s => edit(s.settings));
         public WriteStatus SetAdFreeBoostOwned(bool owned)
@@ -159,17 +190,9 @@ namespace LazyKickers.Simulation
             }
             return UpdatePresentationState(s => s.adFreeBoostOwned = owned);
         }
-        public WriteStatus SetTactic(string tacticId)
+        public WriteStatus SetTactic(int tacticId)
         {
-            if (string.IsNullOrEmpty(tacticId)) return WriteStatus.Failed;
-            if (config.tactics != null)
-            {
-                TacticDefinition found = null;
-                for (int i = 0; i < config.tactics.Length; i++)
-                    if (config.tactics[i] != null && config.tactics[i].id == tacticId) { found = config.tactics[i]; break; }
-                if (found == null) return WriteStatus.Failed;
-                if (tacticId != "balanced" && found.unlockLeague > State.highestLeague) return WriteStatus.Failed;
-            }
+            if (!SimulationModifiers.TacticUnlocked(config, State, tacticId)) return WriteStatus.Failed;
             if (State.activeTactic == tacticId) return WriteStatus.Saved;
             if (store == null)
             {
@@ -228,15 +251,13 @@ namespace LazyKickers.Simulation
             var candidate = SaveCodec.Clone(State); edit(candidate);
             return CommitImportant(candidate, TransitionKind.Settings);
         }
-        public WriteStatus ConfirmPrestige(string seasonId)
-            => ConfirmPrestige(seasonId, State.rewardBonusTier, State.supplyBonusTier, State.cashBonusTier, State.metaTiers);
-        public WriteStatus ConfirmPrestige(string seasonId, int rewardTier, int supplyTier, int cashTier)
-            => ConfirmPrestige(seasonId, rewardTier, supplyTier, cashTier, State.metaTiers);
-        public WriteStatus ConfirmPrestige(string seasonId, int rewardTier, int supplyTier, int cashTier, int[] metaTiers)
+        public WriteStatus ConfirmPrestige(string seasonId) => ConfirmPrestige(seasonId, State.prestigeNodes);
+        /// <summary>Starts a new season with the requested node allocation (free respec every season).</summary>
+        public WriteStatus ConfirmPrestige(string seasonId, int[] nodes)
         {
             if (!PrepareExternalCommand()) return WriteStatus.Failed;
             if (store == null || saving || Frozen || OfflineActive || transitionQueued || count > 0 || !CanPrestige(seasonId)) return WriteStatus.Failed;
-            var opening = PreviewPrestige(rewardTier, supplyTier, cashTier, metaTiers);
+            var opening = PreviewPrestige(PrestigeTree.Copy(nodes));
             if (!opening.Valid) return WriteStatus.Failed;
             var candidate = SaveCodec.Clone(State);
             ProgressionService.ApplyPrestige(config, candidate, opening);
@@ -295,6 +316,7 @@ namespace LazyKickers.Simulation
                 State.firstEndingSeen = committed.firstEndingSeen; State.seasonResultSeen = committed.seasonResultSeen;
                 State.adFreeBoostOwned = committed.adFreeBoostOwned;
                 State.activeTactic = committed.activeTactic;
+                State.autoFlags = committed.autoFlags;
                 ApplySaveMetadata();
                 State.achievements = committed.achievements; State.tutorial = committed.tutorial;
                 State.settings = committed.settings;
@@ -320,7 +342,14 @@ namespace LazyKickers.Simulation
             else if (kind == TransitionKind.Prestige) PrestigeChanged?.Invoke(State.prestigeCount);
             else if (kind == TransitionKind.Result) ResultConfirmed?.Invoke();
         }
-        void EvaluateMilestones() => AnnounceAchievements(MilestoneTracker.Evaluate(config, State));
+        void EvaluateMilestones()
+        {
+            int unlocked = MilestoneTracker.Evaluate(config, State);
+            if (unlocked == 0) return;
+            // Each achievement adds 5% to the base reward.
+            Simulation.SyncModifiers();
+            AnnounceAchievements(unlocked);
+        }
         void AnnounceAchievements(int bits) { for (int i = 0; i < 15; i++) if ((bits & (1 << i)) != 0) AchievementUnlocked?.Invoke(i); }
         bool pausing;
         public void SetPaused(bool value)

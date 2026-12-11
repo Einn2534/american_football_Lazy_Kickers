@@ -168,6 +168,7 @@ namespace LazyKickers.UI
                     var view = milestoneViews[i];
                     if (view != null && view.card.activeSelf) LayoutPhoneMilestoneCard(view, portrait);
                 }
+                if (autoCard.activeSelf) LayoutPhoneAutoCard(portrait);
                 for (int i=0; i<roleLabels.Count; i++)
                 {
                     Transform card = roleLabels[i].transform.parent;
@@ -204,7 +205,8 @@ namespace LazyKickers.UI
                 int count=role.freeCount+Session.State.paidHires[index];
                 string name = $"<b>{role.name}</b> ›";
                 info.text = locked ? name : name + "\n<size=82%>" + (ReceiptVisible(index)
-                    ? $"<color=#70EEB7>✓ {shopReceipt}</color>" : $"{count}人　Lv{Session.State.levels[index]}") + "</size>";
+                    ? $"<color=#70EEB7>✓ {shopReceipt}</color>" : $"{count}人　Lv{Session.State.levels[index]}") + "</size>"
+                    + "\n<size=70%><color=#BDD4E1>" + NextMilestoneLine("roleCount", role.id, true) + "</color></size>";
                 info.textWrappingMode=TextWrappingModes.Normal;
                 info.fontSizeMax=26;
                 UiFactory.Place(info.transform.parent,.024f,.035f,.457f,.965f);
@@ -244,6 +246,35 @@ namespace LazyKickers.UI
                 UiFactory.Place(icon,.02f,.75f,.18f,.95f);
                 UiFactory.Place(label.transform,.20f,.40f,.96f,.98f);
                 UiFactory.Place(button,.03f,.04f,.97f,.35f);
+            }
+        }
+
+        void LayoutPhoneAutoCard(bool portrait)
+        {
+            var card = autoCard.transform;
+            var icon = card.Find("Icon10");
+            autoLabel.alignment = portrait ? TextAlignmentOptions.MidlineLeft : TextAlignmentOptions.Center;
+            if (portrait)
+            {
+                PhoneArt.Apply(card.GetComponent<Image>(), PhoneSprite.CardPanel);
+                UiFactory.Place(icon,.022f,.35f,.119f,.68f);
+                UiFactory.Place(autoLabel.transform,.133f,.035f,.40f,.965f);
+                for (int i = 0; i < 3; i++)
+                {
+                    UiFactory.StylePhoneButton(autoButtons[i], false);
+                    float left = .41f + i * .19f;
+                    UiFactory.Place(autoButtons[i].transform,left,.13f,left+.18f,.87f);
+                }
+            }
+            else
+            {
+                UiFactory.Place(icon,.02f,.75f,.18f,.95f);
+                UiFactory.Place(autoLabel.transform,.20f,.40f,.96f,.98f);
+                for (int i = 0; i < 3; i++)
+                {
+                    float left = .03f + i * .32f;
+                    UiFactory.Place(autoButtons[i].transform,left,.04f,left+.30f,.35f);
+                }
             }
         }
 
@@ -378,15 +409,16 @@ namespace LazyKickers.UI
             header.text = MoneyText.Compact(state.coins)+" <size=52%>コイン</size>";
             metrics.text = MoneyText.Rate(Simulation.Recent.CoinsPerSecond)+" コイン/秒\n"+Simulation.Recent.TouchdownsPerMinute+" TD/分";
             int maxLeague = Math.Min(Simulation.Config.availableLeagues, Simulation.Config.leagues.Length);
-            if (maxLeague > 8 && !PrestigePreview.ExUnlocked(state.metaTiers)) maxLeague = 8;
             string nextLeague=state.currentLeague<maxLeague
                 ? (state.highestLeague>state.currentLeague ? $"L{state.currentLeague+1}へ移動可" : $"→ L{state.currentLeague+1}")
                 : (state.champion ? "優勝" : "優勝まで");
             stageInfo.text = $"<color=#F9CA65>L{state.currentLeague}</color>　{league.name}　<size=78%><color=#BDD4E1>{nextLeague}</color></size>";
-            tdGoalText.text = $"TD　<b>{MoneyText.Compact(progress.td)} / {MoneyText.Compact(league.requiredTD)}</b>";
-            incomeGoalText.text = $"収益　<b>{MoneyText.Compact(progress.earnedCoins)} / {MoneyText.Compact(league.requiredCoins)}</b>";
-            leagueProgressFill.anchorMax = new Vector2(Mathf.Clamp01((float)progress.td/league.requiredTD),1);
-            incomeProgressFill.anchorMax = new Vector2(Mathf.Clamp01((float)progress.earnedCoins/league.requiredCoins),1);
+            long requiredTD = Session.RequiredTD(state.currentLeague);
+            long requiredCoins = Session.RequiredCoins(state.currentLeague);
+            tdGoalText.text = $"TD　<b>{MoneyText.Compact(progress.td)} / {MoneyText.Compact(requiredTD)}</b>";
+            incomeGoalText.text = $"収益　<b>{MoneyText.Compact(progress.earnedCoins)} / {MoneyText.Compact(requiredCoins)}</b>";
+            leagueProgressFill.anchorMax = new Vector2(Mathf.Clamp01((float)progress.td/requiredTD),1);
+            incomeProgressFill.anchorMax = new Vector2(Mathf.Clamp01((float)progress.earnedCoins/requiredCoins),1);
 
             var quote = Session.Economy.Quote(state,PurchaseKind.Hire,0,PurchaseAmount.One);
             int runners=Simulation.Config.roles[0].freeCount+state.paidHires[0];

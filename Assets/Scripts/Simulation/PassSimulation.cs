@@ -9,7 +9,7 @@ namespace LazyKickers.Simulation
         public long Interceptions { get; private set; }
         int[][] laneReceiverCache;
         readonly int[] laneReceiverCounts = new int[3];
-        double ReceiverWaitX => Math.Min(Config.rules.maxWRWaitX, Config.rules.baseWRWaitX + State.levels[2] + modQbRangeAdd);
+        double ReceiverWaitX => Math.Min(Config.rules.maxWRWaitX + mods.wrWaitAdd, Config.rules.baseWRWaitX + State.levels[2] + mods.wrWaitAdd);
         void RebuildReceiverCache()
         {
             if (laneReceiverCache == null)
@@ -43,7 +43,7 @@ namespace LazyKickers.Simulation
             if ((uint)lane >= 3u || laneReceiverCache == null) return FindReceiver(qb);
             int[] list = laneReceiverCache[lane];
             int count = laneReceiverCounts[lane];
-            double maxRange = Config.rules.qbBaseRange + State.levels[2] + modQbRangeAdd + 1e-9;
+            double maxRange = Config.rules.qbBaseRange + State.levels[2] + mods.wrWaitAdd + 1e-9;
             int candidate = -1;
             for (int n = 0; n < count; n++)
             {
@@ -57,7 +57,7 @@ namespace LazyKickers.Simulation
         int FindReceiver(int qb)
         {
             int candidate = -1; ref var source = ref Agents[qb];
-            double maxRange = Config.rules.qbBaseRange + State.levels[2] + modQbRangeAdd + 1e-9;
+            double maxRange = Config.rules.qbBaseRange + State.levels[2] + mods.wrWaitAdd + 1e-9;
             for (int i = 0; i < AgentCount; i++)
             {
                 ref var wr = ref Agents[i];
@@ -73,18 +73,18 @@ namespace LazyKickers.Simulation
                 ref var a = ref Agents[i]; if (a.role != 3 || a.ballSlot >= 0 || a.reservedBallSlot >= 0) continue;
                 if (a.state == AgentState.AwaitPass && Math.Abs(a.x - ReceiverWaitX) > 1e-9) a.state = AgentState.RouteToWait;
                 if (a.state != AgentState.RouteToWait) continue;
-                a.x = Toward(a.x, ReceiverWaitX, Config.roles[3].baseSpeed * (1 + Config.rules.rbSpeedPerLevel * State.levels[3]) * modWrSpeed * dt);
+                a.x = Toward(a.x, ReceiverWaitX, Config.roles[3].baseSpeed * (1 + Config.rules.rbSpeedPerLevel * State.levels[3]) * mods.wrSpeed * dt);
                 if (Math.Abs(a.x - ReceiverWaitX) <= 1e-9) { a.state = AgentState.AwaitPass; a.waitingSince = Tick; }
             }
         }
         void PreparePass(int qb, int receiver, int slot)
         {
             ref var source = ref Agents[qb]; ref var wr = ref Agents[receiver]; ref var ball = ref Balls[slot];
-            source.state = AgentState.Preparing; source.stateRemaining = Config.rules.passPrepareSeconds;
+            source.state = AgentState.Preparing; source.stateRemaining = mods.passPrepareSeconds;
             wr.reservedBallSlot = slot; wr.linkedAttack = ball.attackId;
             ball.sourceQBIndex = qb; ball.targetWRIndex = receiver; ball.state = BallState.Preparing;
             ball.x = ball.previousX = source.x; ball.destinationX = wr.x;
-            ball.flightSeconds = (ball.destinationX - source.x) / Config.rules.passSpeed;
+            ball.flightSeconds = (ball.destinationX - source.x) / (Config.rules.passSpeed * mods.passSpeedMult);
         }
         void UpdatePassTimers(double dt)
         {
@@ -111,7 +111,7 @@ namespace LazyKickers.Simulation
                     if (!ValidReceiver(slot)) { ResolveAttack(ball.attackId, ball.ballId, AttackResult.Cancelled); continue; }
                     ball.state = BallState.Flying; ball.ownerIndex = -1; ball.flightElapsed = 0;
                     a.state = AgentState.QbCooldown;
-                    a.stateRemaining = (Config.rules.qbCooldown / (1 + Config.rules.qbCooldownPerLevel * State.levels[2])) * modQbCooldownMult;
+                    a.stateRemaining = (Config.rules.qbCooldown / (1 + Config.rules.qbCooldownPerLevel * State.levels[2])) * mods.qbCooldownMult;
                     State.passAttempts = Amount.Add(State.passAttempts, 1, Config.rules.moneyCap);
                     Feedback?.Invoke(new SimulationFeedback(FeedbackKind.Throw, a.lane, a.x, 2));
                 }
@@ -164,13 +164,13 @@ namespace LazyKickers.Simulation
                         double baseIntercept = Clamp(
                             Config.rules.interceptBase + Config.rules.interceptPerDefense * Config.leagues[State.currentLeague - 1].defenseRating
                             - Config.rules.interceptPerWRLevel * State.levels[3],
-                            Config.rules.interceptMin, Config.rules.interceptMax);
-                        double probability = Clamp(baseIntercept * modInterceptMult, 0.0, Config.rules.interceptMax);
+                            Config.rules.interceptMin, mods.interceptMax);
+                        double probability = Clamp(baseIntercept + mods.interceptAdd, 0.0, mods.interceptMax);
                         if (Draw() < probability) { Interceptions++; ResolveAttack(ball.attackId, ball.ballId, AttackResult.Intercepted); continue; }
                     }
                 }
                 if (ball.flightElapsed + 1e-9 < ball.flightSeconds) continue;
-                double catchProbability = Clamp(Config.rules.catchBase + Config.rules.catchPerLevel * State.levels[3] + modCatchAdd, 0.0, 1.0);
+                double catchProbability = Clamp(Config.rules.catchBase + Config.rules.catchPerLevel * State.levels[3] + mods.catchAdd, 0.0, 1.0);
                 if (Draw() >= catchProbability)
                 { ResolveAttack(ball.attackId, ball.ballId, AttackResult.CatchMiss); continue; }
                 int receiver = ball.targetWRIndex; ReleasePassLinks(slot, false);
