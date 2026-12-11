@@ -1,5 +1,13 @@
 apply plugin: 'com.android.library'
 
+def testAdPublisherPrefix = 'ca-app-pub-3940256099942544'
+def defaultTestAdApp = 'ca-app-pub-3940256099942544~3347511713'
+def defaultTestAdUnit = 'ca-app-pub-3940256099942544/5224354917'
+
+def resolvedAdApp = (providers.environmentVariable('SHIBA_BUILD_AD_APP').orNull ?: '').trim() ?: defaultTestAdApp
+def resolvedAdUnit = (providers.environmentVariable('SHIBA_BUILD_AD_UNIT').orNull ?: '').trim() ?: defaultTestAdUnit
+def resolvedBillingKey = (providers.environmentVariable('SHIBA_BUILD_BILLING_KEY').orNull ?: '').trim()
+
 android {
     namespace 'jp.lazykickers.store'
     compileSdk getProperty('unity.compileSdkVersion') as int
@@ -7,14 +15,31 @@ android {
     defaultConfig {
         minSdk getProperty('unity.minSdkVersion') as int
         consumerProguardFiles 'consumer-rules.pro'
-        resValue 'string', 'club_ads_app', (providers.environmentVariable('SHIBA_BUILD_AD_APP').orNull ?: 'ca-app-pub-3940256099942544~3347511713')
-        resValue 'string', 'club_reward_unit', (providers.environmentVariable('SHIBA_BUILD_AD_UNIT').orNull ?: 'ca-app-pub-3940256099942544/5224354917')
-        resValue 'string', 'club_license_public_key', (providers.environmentVariable('SHIBA_BUILD_BILLING_KEY').orNull ?: '')
+        resValue 'string', 'club_ads_app', resolvedAdApp
+        resValue 'string', 'club_reward_unit', resolvedAdUnit
+        resValue 'string', 'club_license_public_key', resolvedBillingKey
     }
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17
         targetCompatibility JavaVersion.VERSION_17
     }
+}
+
+def verifyReleaseStoreConfig = tasks.register('verifyReleaseStoreConfig') {
+    doLast {
+        if (resolvedBillingKey.isEmpty()) {
+            throw new GradleException('Release build requires SHIBA_BUILD_BILLING_KEY to be set.')
+        }
+        if (resolvedAdApp.startsWith(testAdPublisherPrefix) || resolvedAdUnit.startsWith(testAdPublisherPrefix)) {
+            throw new GradleException('Release build cannot use test AdMob IDs (set production SHIBA_BUILD_AD_APP and SHIBA_BUILD_AD_UNIT).')
+        }
+    }
+}
+
+tasks.matching { task ->
+    task.name != 'verifyReleaseStoreConfig' && task.name.toLowerCase(java.util.Locale.ROOT).contains('release')
+}.configureEach {
+    dependsOn(verifyReleaseStoreConfig)
 }
 
 dependencies {

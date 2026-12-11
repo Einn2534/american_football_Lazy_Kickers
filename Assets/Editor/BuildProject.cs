@@ -31,10 +31,12 @@ namespace LazyKickers.Editor
                 EditorSceneManager.SaveScene(scene, path);
             }
             EditorBuildSettings.scenes = new[] { "Bootstrap", "Title", "Game" }.Select(n => new EditorBuildSettingsScene("Assets/Scenes/" + n + ".unity", true)).ToArray();
-            PlayerSettings.companyName = "LazyKickersProject";
-            PlayerSettings.productName = "アメフト放置ゲーム";
-            PlayerSettings.bundleVersion = "1.0.0";
-            PlayerSettings.SetApplicationIdentifier(UnityEditor.Build.NamedBuildTarget.Standalone, "jp.lazykickers.footballidle");
+            if (string.IsNullOrWhiteSpace(PlayerSettings.companyName) ||
+                string.IsNullOrWhiteSpace(PlayerSettings.productName) ||
+                string.IsNullOrWhiteSpace(PlayerSettings.bundleVersion))
+                throw new InvalidOperationException("Project SettingsのCompany Name、Product Name、Versionを設定してください。");
+            if (string.IsNullOrWhiteSpace(PlayerSettings.GetApplicationIdentifier(UnityEditor.Build.NamedBuildTarget.Standalone)))
+                PlayerSettings.SetApplicationIdentifier(UnityEditor.Build.NamedBuildTarget.Standalone, "jp.lazykickers.footballidle");
             PlayerSettings.defaultScreenWidth = 1920;
             PlayerSettings.defaultScreenHeight = 1080;
             PlayerSettings.fullScreenMode = FullScreenMode.Windowed;

@@ -25,11 +25,31 @@ namespace LazyKickers.Editor
                 throw new BuildFailedException("Androidへ切り替えてからビルドしてください。");
             if ((int)PlayerSettings.Android.targetSdkVersion < 36 || PlayerSettings.Android.bundleVersionCode < 6)
                 throw new BuildFailedException("Androidの対象APIを36以上、バージョンコードを6以上に設定してください。");
-            if (release && (!PlayerSettings.Android.useCustomKeystore ||
-                string.IsNullOrWhiteSpace(PlayerSettings.Android.keystoreName) ||
-                string.IsNullOrWhiteSpace(PlayerSettings.Android.keyaliasName) ||
-                string.Equals(PlayerSettings.Android.keyaliasName, "androiddebugkey", StringComparison.OrdinalIgnoreCase)))
-                throw new BuildFailedException("Publishing Settingsで所有するアップロード鍵を選び、パスワードを入力してください。");
+
+            if (release)
+            {
+                string defines = PlayerSettings.GetScriptingDefineSymbols(NamedBuildTarget.Android) ?? string.Empty;
+                bool hasQaDefine = defines
+                    .Split(new[] { ';' }, StringSplitOptions.RemoveEmptyEntries)
+                    .Any(symbol => string.Equals(symbol.Trim(), "LAZYKICKERS_QA", StringComparison.Ordinal));
+                if (hasQaDefine)
+                    throw new BuildFailedException("リリースビルドではスクリプト定義シンボル LAZYKICKERS_QA を無効にしてください。");
+
+                if (PlayerSettings.GetScriptingBackend(NamedBuildTarget.Android) != ScriptingImplementation.IL2CPP)
+                    throw new BuildFailedException("リリースビルドではAndroidのScripting BackendをIL2CPPに設定してください。");
+                if ((PlayerSettings.Android.targetArchitectures & AndroidArchitecture.ARM64) == 0)
+                    throw new BuildFailedException("リリースビルドではAndroidのTarget ArchitecturesにARM64を含めてください。");
+                if (!PlayerSettings.Android.minifyRelease)
+                    throw new BuildFailedException("リリースビルドではPublishing SettingsのMinify Releaseを有効にしてください。");
+
+                if (!PlayerSettings.Android.useCustomKeystore ||
+                    string.IsNullOrWhiteSpace(PlayerSettings.Android.keystoreName) ||
+                    string.IsNullOrWhiteSpace(PlayerSettings.Android.keyaliasName) ||
+                    string.Equals(PlayerSettings.Android.keyaliasName, "androiddebugkey", StringComparison.OrdinalIgnoreCase) ||
+                    string.IsNullOrWhiteSpace(PlayerSettings.Android.keystorePass) ||
+                    string.IsNullOrWhiteSpace(PlayerSettings.Android.keyaliasPass))
+                    throw new BuildFailedException("Publishing Settingsで所有するアップロード鍵を選び、キーストアおよびエイリアスのパスワードを入力してください。");
+            }
 
             var args = Environment.GetCommandLineArgs();
             int index = Array.IndexOf(args, "-buildOutput");
@@ -42,6 +62,8 @@ namespace LazyKickers.Editor
             Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(output)));
             bool previousBundle = EditorUserBuildSettings.buildAppBundle;
             bool previousExport = EditorUserBuildSettings.exportAsGoogleAndroidProject;
+            bool previousDevelopment = EditorUserBuildSettings.development;
+            AndroidCreateSymbols previousCreateSymbols = EditorUserBuildSettings.androidCreateSymbols;
             bool previousCustomKeystore = PlayerSettings.Android.useCustomKeystore;
             const string app = "SHIBA_BUILD_AD_APP", unit = "SHIBA_BUILD_AD_UNIT", key = "SHIBA_BUILD_BILLING_KEY";
             string oldApp = Environment.GetEnvironmentVariable(app);
@@ -65,8 +87,15 @@ namespace LazyKickers.Editor
                 Environment.SetEnvironmentVariable(app, appId);
                 Environment.SetEnvironmentVariable(unit, adUnit);
                 Environment.SetEnvironmentVariable(key, publicKey);
-                if (bundle && !release)
+                if (release)
+                {
+                    EditorUserBuildSettings.development = false;
+                    EditorUserBuildSettings.androidCreateSymbols = AndroidCreateSymbols.Public;
+                }
+                else
+                {
                     PlayerSettings.Android.useCustomKeystore = false;
+                }
                 EditorUserBuildSettings.buildAppBundle = bundle;
                 EditorUserBuildSettings.exportAsGoogleAndroidProject = false;
                 var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions
@@ -86,6 +115,8 @@ namespace LazyKickers.Editor
                 Environment.SetEnvironmentVariable(key, oldKey);
                 if (PlayerSettings.Android.useCustomKeystore != previousCustomKeystore)
                     PlayerSettings.Android.useCustomKeystore = previousCustomKeystore;
+                EditorUserBuildSettings.development = previousDevelopment;
+                EditorUserBuildSettings.androidCreateSymbols = previousCreateSymbols;
                 EditorUserBuildSettings.buildAppBundle = previousBundle;
                 EditorUserBuildSettings.exportAsGoogleAndroidProject = previousExport;
             }
