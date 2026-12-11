@@ -1,0 +1,348 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="50" result="Passed" total="50" passed="50" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-11 19:55:35Z" end-time="2026-12-11 19:55:37Z" duration="2.3792423">
+  <test-suite type="TestSuite" id="1000" name="芝まちタッチダウン" fullname="芝まちタッチダウン" runstate="Runnable" testcasecount="50" result="Passed" start-time="2026-12-11 19:55:35Z" end-time="2026-12-11 19:55:37Z" duration="2.379242" total="50" passed="50" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1059" name="LazyKickers.FocusedEditMode.dll" fullname="F:/Unity/american_football_Lazy_Kickers/Library/ScriptAssemblies/LazyKickers.FocusedEditMode.dll" runstate="Runnable" testcasecount="50" result="Passed" start-time="2026-12-11 19:55:35Z" end-time="2026-12-11 19:55:37Z" duration="2.370227" total="50" passed="50" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="28504" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1060" name="LazyKickers" fullname="LazyKickers" runstate="Runnable" testcasecount="50" result="Passed" start-time="2026-12-11 19:55:35Z" end-time="2026-12-11 19:55:37Z" duration="2.369828" total="50" passed="50" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1061" name="Tests" fullname="LazyKickers.Tests" runstate="Runnable" testcasecount="50" result="Passed" start-time="2026-12-11 19:55:35Z" end-time="2026-12-11 19:55:37Z" duration="2.369666" total="50" passed="50" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1001" name="CoreBoundaryTests" fullname="LazyKickers.Tests.CoreBoundaryTests" classname="LazyKickers.Tests.CoreBoundaryTests" runstate="Runnable" testcasecount="16" result="Passed" start-time="2026-12-11 19:55:35Z" end-time="2026-12-11 19:55:35Z" duration="0.108960" total="16" passed="16" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="ParameterizedMethod" id="1013" name="ExtraBlockersInTheSameLaneExtendOneBlock" fullname="LazyKickers.Tests.CoreBoundaryTests.ExtraBlockersInTheSameLaneExtendOneBlock" classname="LazyKickers.Tests.CoreBoundaryTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-11 19:55:35Z" end-time="2026-12-11 19:55:35Z" duration="0.075034" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1009" name="ExtraBlockersInTheSameLaneExtendOneBlock(3,0,1.45d)" fullname="LazyKickers.Tests.CoreBoundaryTests.ExtraBlockersInTheSameLaneExtendOneBlock(3,0,1.45d)" methodname="ExtraBlockersInTheSameLaneExtendOneBlock" classname="LazyKickers.Tests.CoreBoundaryTests" runstate="Runnable" seed="788342920" result="Passed" start-time="2026-12-11 19:55:35Z" end-time="2026-12-11 19:55:35Z" duration="0.068390" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1010" name="ExtraBlockersInTheSameLaneExtendOneBlock(6,1,2.05d)" fullname="LazyKickers.Tests.CoreBoundaryTests.ExtraBlockersInTheSameLaneExtendOneBlock(6,1,2.05d)" methodname="ExtraBlockersInTheSameLaneExtendOneBlock" classname="LazyKickers.Tests.CoreBoundaryTests" runstate="Runnable" seed="1053001007" result="Passed" start-time="2026-12-11 19:55:35Z" end-time="2026-12-11 19:55:35Z" duration="0.000919" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1011" name="ExtraBlockersInTheSameLaneExtendOneBlock(9,2,2.35d)" fullname="LazyKickers.Tests.CoreBoundaryTests.ExtraBlockersInTheSameLaneExtendOneBlock(9,2,2.35d)" methodname="ExtraBlockersInTheSameLaneExtendOneBlock" classname="LazyKickers.Tests.CoreBoundaryTests" runstate="Runnable" seed="1479571125" result="Passed" start-time="2026-12-11 19:55:35Z" end-time="2026-12-11 19:55:35Z" duration="0.000351" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1012" name="ExtraBlockersInTheSameLaneExtendOneBlock(40,13,3.01d)" fullname="LazyKickers.Tests.CoreBoundaryTests.ExtraBlockersInTheSameLaneExtendOneBlock(40,13,3.01d)" methodname="ExtraBlockersInTheSameLaneExtendOneBlock" classname="LazyKickers.Tests.CoreBoundaryTests" runstate="Runnable" seed="801259480" result="Passed" start-time="2026-12-11 19:55:35Z" end-time="2026-12-11 19:55:35Z" duration="0.000427" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-case id="1016" name="FieldRebuildCancelsFlyingPassWithoutRewardOrStaleReservation" fullname="LazyKickers.Tests.CoreBoundaryTests.FieldRebuildCancelsFlyingPassWithoutRewardOrStaleReservation" methodname="FieldRebuildCancelsFlyingPassWithoutRewardOrStaleReservation" classname="LazyKickers.Tests.CoreBoundaryTests" runstate="Runnable" seed="1471190680" result="Passed" start-time="2026-12-11 19:55:35Z" end-time="2026-12-11 19:55:35Z" duration="0.002018" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1014" name="LiveHireJoinsAnExistingBlockAndRebuildClearsItsSupport" fullname="LazyKickers.Tests.CoreBoundaryTests.LiveHireJoinsAnExistingBlockAndRebuildClearsItsSupport" methodname="LiveHireJoinsAnExistingBlockAndRebuildClearsItsSupport" classname="LazyKickers.Tests.CoreBoundaryTests" runstate="Runnable" seed="523531242" result="Passed" start-time="2026-12-11 19:55:35Z" end-time="2026-12-11 19:55:35Z" duration="0.003010" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1008" name="M3_QA08_BlockStartsBeforeTackleAndLocksBothParticipants" fullname="LazyKickers.Tests.CoreBoundaryTests.M3_QA08_BlockStartsBeforeTackleAndLocksBothParticipants" methodname="M3_QA08_BlockStartsBeforeTackleAndLocksBothParticipants" classname="LazyKickers.Tests.CoreBoundaryTests" runstate="Runnable" seed="53067182" result="Passed" start-time="2026-12-11 19:55:35Z" end-time="2026-12-11 19:55:35Z" duration="0.001779" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1018" name="PermanentPackDoublesMatchIncomeOnlyAndNeverStacksWithAdBoost" fullname="LazyKickers.Tests.CoreBoundaryTests.PermanentPackDoublesMatchIncomeOnlyAndNeverStacksWithAdBoost" methodname="PermanentPackDoublesMatchIncomeOnlyAndNeverStacksWithAdBoost" classname="LazyKickers.Tests.CoreBoundaryTests" runstate="Runnable" seed="1615423484" result="Passed" start-time="2026-12-11 19:55:35Z" end-time="2026-12-11 19:55:35Z" duration="0.000866" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1002" name="QA02_DuplicateScoreAndOldGenerationCannotCredit" fullname="LazyKickers.Tests.CoreBoundaryTests.QA02_DuplicateScoreAndOldGenerationCannotCredit" methodname="QA02_DuplicateScoreAndOldGenerationCannotCredit" classname="LazyKickers.Tests.CoreBoundaryTests" runstate="Runnable" seed="1193668064" result="Passed" start-time="2026-12-11 19:55:35Z" end-time="2026-12-11 19:55:35Z" duration="0.000639" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1003" name="QA03_GoalWinsEvenWhenFailureNotificationArrivesFirstAtBoundary" fullname="LazyKickers.Tests.CoreBoundaryTests.QA03_GoalWinsEvenWhenFailureNotificationArrivesFirstAtBoundary" methodname="QA03_GoalWinsEvenWhenFailureNotificationArrivesFirstAtBoundary" classname="LazyKickers.Tests.CoreBoundaryTests" runstate="Runnable" seed="932058787" result="Passed" start-time="2026-12-11 19:55:35Z" end-time="2026-12-11 19:55:35Z" duration="0.000519" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1004" name="QA04_FullStockCannotAccumulateBacklog" fullname="LazyKickers.Tests.CoreBoundaryTests.QA04_FullStockCannotAccumulateBacklog" methodname="QA04_FullStockCannotAccumulateBacklog" classname="LazyKickers.Tests.CoreBoundaryTests" runstate="Runnable" seed="1140204324" result="Passed" start-time="2026-12-11 19:55:35Z" end-time="2026-12-11 19:55:35Z" duration="0.001521" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1007" name="QA05_AllWrReservedStillAllowsRbToTakeAndScore" fullname="LazyKickers.Tests.CoreBoundaryTests.QA05_AllWrReservedStillAllowsRbToTakeAndScore" methodname="QA05_AllWrReservedStillAllowsRbToTakeAndScore" classname="LazyKickers.Tests.CoreBoundaryTests" runstate="Runnable" seed="543681619" result="Passed" start-time="2026-12-11 19:55:35Z" end-time="2026-12-11 19:55:35Z" duration="0.003038" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1005" name="QA05_QbWithoutWrNeverOccupiesBallsAndRbKeepsScoring" fullname="LazyKickers.Tests.CoreBoundaryTests.QA05_QbWithoutWrNeverOccupiesBallsAndRbKeepsScoring" methodname="QA05_QbWithoutWrNeverOccupiesBallsAndRbKeepsScoring" classname="LazyKickers.Tests.CoreBoundaryTests" runstate="Runnable" seed="1146661275" result="Passed" start-time="2026-12-11 19:55:35Z" end-time="2026-12-11 19:55:35Z" duration="0.009019" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1006" name="QA06_TwoSameLaneQbsReserveOnlyOneWrAndOneBall" fullname="LazyKickers.Tests.CoreBoundaryTests.QA06_TwoSameLaneQbsReserveOnlyOneWrAndOneBall" methodname="QA06_TwoSameLaneQbsReserveOnlyOneWrAndOneBall" classname="LazyKickers.Tests.CoreBoundaryTests" runstate="Runnable" seed="1856225463" result="Passed" start-time="2026-12-11 19:55:35Z" end-time="2026-12-11 19:55:35Z" duration="0.000745" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1015" name="QA09_SameAttackCannotRerollSameDefenderAfterCooldown" fullname="LazyKickers.Tests.CoreBoundaryTests.QA09_SameAttackCannotRerollSameDefenderAfterCooldown" methodname="QA09_SameAttackCannotRerollSameDefenderAfterCooldown" classname="LazyKickers.Tests.CoreBoundaryTests" runstate="Runnable" seed="741185829" result="Passed" start-time="2026-12-11 19:55:35Z" end-time="2026-12-11 19:55:35Z" duration="0.000967" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1017" name="WalletCapCreditsOnlyActualMoneyButKeepsSpecifiedBaseRewardSample" fullname="LazyKickers.Tests.CoreBoundaryTests.WalletCapCreditsOnlyActualMoneyButKeepsSpecifiedBaseRewardSample" methodname="WalletCapCreditsOnlyActualMoneyButKeepsSpecifiedBaseRewardSample" classname="LazyKickers.Tests.CoreBoundaryTests" runstate="Runnable" seed="1382151500" result="Passed" start-time="2026-12-11 19:55:35Z" end-time="2026-12-11 19:55:35Z" duration="0.000834" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1019" name="PreferenceAndIncomeTests" fullname="LazyKickers.Tests.PreferenceAndIncomeTests" classname="LazyKickers.Tests.PreferenceAndIncomeTests" runstate="Runnable" testcasecount="34" result="Passed" start-time="2026-12-11 19:55:35Z" end-time="2026-12-11 19:55:37Z" duration="2.259842" total="34" passed="34" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1057" name="ApprovedEconomyReadsOldSavesAndPreventsOldBuildsOverwritingNewOnes" fullname="LazyKickers.Tests.PreferenceAndIncomeTests.ApprovedEconomyReadsOldSavesAndPreventsOldBuildsOverwritingNewOnes" methodname="ApprovedEconomyReadsOldSavesAndPreventsOldBuildsOverwritingNewOnes" classname="LazyKickers.Tests.PreferenceAndIncomeTests" runstate="Runnable" seed="1203312105" result="Passed" start-time="2026-12-11 19:55:35Z" end-time="2026-12-11 19:55:35Z" duration="0.202870" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1038" name="BackgroundCheckpointIncludesQueuedPurchaseAndFreezesUntilForeground" fullname="LazyKickers.Tests.PreferenceAndIncomeTests.BackgroundCheckpointIncludesQueuedPurchaseAndFreezesUntilForeground" methodname="BackgroundCheckpointIncludesQueuedPurchaseAndFreezesUntilForeground" classname="LazyKickers.Tests.PreferenceAndIncomeTests" runstate="Runnable" seed="1048418800" result="Passed" start-time="2026-12-11 19:55:35Z" end-time="2026-12-11 19:55:35Z" duration="0.054534" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="1028" name="ChampionPrestigeCapsOnlyTheVictoryBonusAndRoundsOnce" fullname="LazyKickers.Tests.PreferenceAndIncomeTests.ChampionPrestigeCapsOnlyTheVictoryBonusAndRoundsOnce" classname="LazyKickers.Tests.PreferenceAndIncomeTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-11 19:55:35Z" end-time="2026-12-11 19:55:35Z" duration="0.205121" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1025" name="ChampionPrestigeCapsOnlyTheVictoryBonusAndRoundsOnce(0,1,15)" fullname="LazyKickers.Tests.PreferenceAndIncomeTests.ChampionPrestigeCapsOnlyTheVictoryBonusAndRoundsOnce(0,1,15)" methodname="ChampionPrestigeCapsOnlyTheVictoryBonusAndRoundsOnce" classname="LazyKickers.Tests.PreferenceAndIncomeTests" runstate="Runnable" seed="523801164" result="Passed" start-time="2026-12-11 19:55:35Z" end-time="2026-12-11 19:55:35Z" duration="0.068186" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1026" name="ChampionPrestigeCapsOnlyTheVictoryBonusAndRoundsOnce(9,10,42)" fullname="LazyKickers.Tests.PreferenceAndIncomeTests.ChampionPrestigeCapsOnlyTheVictoryBonusAndRoundsOnce(9,10,42)" methodname="ChampionPrestigeCapsOnlyTheVictoryBonusAndRoundsOnce" classname="LazyKickers.Tests.PreferenceAndIncomeTests" runstate="Runnable" seed="1182374085" result="Passed" start-time="2026-12-11 19:55:35Z" end-time="2026-12-11 19:55:35Z" duration="0.067852" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1027" name="ChampionPrestigeCapsOnlyTheVictoryBonusAndRoundsOnce(10,10,42)" fullname="LazyKickers.Tests.PreferenceAndIncomeTests.ChampionPrestigeCapsOnlyTheVictoryBonusAndRoundsOnce(10,10,42)" methodname="ChampionPrestigeCapsOnlyTheVictoryBonusAndRoundsOnce" classname="LazyKickers.Tests.PreferenceAndIncomeTests" runstate="Runnable" seed="632086485" result="Passed" start-time="2026-12-11 19:55:35Z" end-time="2026-12-11 19:55:35Z" duration="0.068320" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-case id="1056" name="CheerBonusIsExcludedFromOfflineRateAndCooldownSurvivesSaveRestart" fullname="LazyKickers.Tests.PreferenceAndIncomeTests.CheerBonusIsExcludedFromOfflineRateAndCooldownSurvivesSaveRestart" methodname="CheerBonusIsExcludedFromOfflineRateAndCooldownSurvivesSaveRestart" classname="LazyKickers.Tests.PreferenceAndIncomeTests" runstate="Runnable" seed="532920194" result="Passed" start-time="2026-12-11 19:55:35Z" end-time="2026-12-11 19:55:35Z" duration="0.064265" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="1034" name="ClubRewardCrossesProcessDeathAroundTheUnityCallback" fullname="LazyKickers.Tests.PreferenceAndIncomeTests.ClubRewardCrossesProcessDeathAroundTheUnityCallback" classname="LazyKickers.Tests.PreferenceAndIncomeTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-11 19:55:35Z" end-time="2026-12-11 19:55:35Z" duration="0.109407" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1032" name="ClubRewardCrossesProcessDeathAroundTheUnityCallback(False)" fullname="LazyKickers.Tests.PreferenceAndIncomeTests.ClubRewardCrossesProcessDeathAroundTheUnityCallback(False)" methodname="ClubRewardCrossesProcessDeathAroundTheUnityCallback" classname="LazyKickers.Tests.PreferenceAndIncomeTests" runstate="Runnable" seed="535817772" result="Passed" start-time="2026-12-11 19:55:35Z" end-time="2026-12-11 19:55:35Z" duration="0.061034" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1033" name="ClubRewardCrossesProcessDeathAroundTheUnityCallback(True)" fullname="LazyKickers.Tests.PreferenceAndIncomeTests.ClubRewardCrossesProcessDeathAroundTheUnityCallback(True)" methodname="ClubRewardCrossesProcessDeathAroundTheUnityCallback" classname="LazyKickers.Tests.PreferenceAndIncomeTests" runstate="Runnable" seed="1333701657" result="Passed" start-time="2026-12-11 19:55:35Z" end-time="2026-12-11 19:55:35Z" duration="0.047798" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-case id="1029" name="ClubRewardReceiptPaysOnceAcrossRestartWithoutChangingMatchOrOfflineIncome" fullname="LazyKickers.Tests.PreferenceAndIncomeTests.ClubRewardReceiptPaysOnceAcrossRestartWithoutChangingMatchOrOfflineIncome" methodname="ClubRewardReceiptPaysOnceAcrossRestartWithoutChangingMatchOrOfflineIncome" classname="LazyKickers.Tests.PreferenceAndIncomeTests" runstate="Runnable" seed="596438546" result="Passed" start-time="2026-12-11 19:55:35Z" end-time="2026-12-11 19:55:35Z" duration="0.051254" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1031" name="ClubRewardSurvivesFailureAndUncertainCommitWithOneCredit" fullname="LazyKickers.Tests.PreferenceAndIncomeTests.ClubRewardSurvivesFailureAndUncertainCommitWithOneCredit" methodname="ClubRewardSurvivesFailureAndUncertainCommitWithOneCredit" classname="LazyKickers.Tests.PreferenceAndIncomeTests" runstate="Runnable" seed="1422670540" result="Passed" start-time="2026-12-11 19:55:35Z" end-time="2026-12-11 19:55:36Z" duration="0.090118" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1020" name="CompactMoneyUsesOneDecimalWithoutRoundingUpTheWallet" fullname="LazyKickers.Tests.PreferenceAndIncomeTests.CompactMoneyUsesOneDecimalWithoutRoundingUpTheWallet" methodname="CompactMoneyUsesOneDecimalWithoutRoundingUpTheWallet" classname="LazyKickers.Tests.PreferenceAndIncomeTests" runstate="Runnable" seed="813084375" result="Passed" start-time="2026-12-11 19:55:36Z" end-time="2026-12-11 19:55:36Z" duration="0.004988" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1023" name="EarlyPrestigePublishesOnceAfterCommitAndDoesNotAwardVictory" fullname="LazyKickers.Tests.PreferenceAndIncomeTests.EarlyPrestigePublishesOnceAfterCommitAndDoesNotAwardVictory" methodname="EarlyPrestigePublishesOnceAfterCommitAndDoesNotAwardVictory" classname="LazyKickers.Tests.PreferenceAndIncomeTests" runstate="Runnable" seed="421680315" result="Passed" start-time="2026-12-11 19:55:36Z" end-time="2026-12-11 19:55:36Z" duration="0.067064" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1052" name="EmptyBackupAllowsContinuingTheIntactProfileAndPreservesItsBytes" fullname="LazyKickers.Tests.PreferenceAndIncomeTests.EmptyBackupAllowsContinuingTheIntactProfileAndPreservesItsBytes" methodname="EmptyBackupAllowsContinuingTheIntactProfileAndPreservesItsBytes" classname="LazyKickers.Tests.PreferenceAndIncomeTests" runstate="Runnable" seed="784858721" result="Passed" start-time="2026-12-11 19:55:36Z" end-time="2026-12-11 19:55:36Z" duration="0.130705" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1049" name="FailedOfflineCommitKeepsItsQuoteAndWalletAcrossRetryWait" fullname="LazyKickers.Tests.PreferenceAndIncomeTests.FailedOfflineCommitKeepsItsQuoteAndWalletAcrossRetryWait" methodname="FailedOfflineCommitKeepsItsQuoteAndWalletAcrossRetryWait" classname="LazyKickers.Tests.PreferenceAndIncomeTests" runstate="Runnable" seed="1831935508" result="Passed" start-time="2026-12-11 19:55:36Z" end-time="2026-12-11 19:55:36Z" duration="0.071187" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1042" name="FailedSettingsNeverPublishAndRetryKeepsNewlyEarnedCoins" fullname="LazyKickers.Tests.PreferenceAndIncomeTests.FailedSettingsNeverPublishAndRetryKeepsNewlyEarnedCoins" methodname="FailedSettingsNeverPublishAndRetryKeepsNewlyEarnedCoins" classname="LazyKickers.Tests.PreferenceAndIncomeTests" runstate="Runnable" seed="1118259035" result="Passed" start-time="2026-12-11 19:55:36Z" end-time="2026-12-11 19:55:36Z" duration="0.056602" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1051" name="FutureAndBothCorruptFilesCannotBeAutomaticallyOverwritten" fullname="LazyKickers.Tests.PreferenceAndIncomeTests.FutureAndBothCorruptFilesCannotBeAutomaticallyOverwritten" methodname="FutureAndBothCorruptFilesCannotBeAutomaticallyOverwritten" classname="LazyKickers.Tests.PreferenceAndIncomeTests" runstate="Runnable" seed="1171614712" result="Passed" start-time="2026-12-11 19:55:36Z" end-time="2026-12-11 19:55:36Z" duration="0.110089" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="1037" name="IncompleteOrUnrelatedClubRewardDoesNotPayTheCurrentSeason" fullname="LazyKickers.Tests.PreferenceAndIncomeTests.IncompleteOrUnrelatedClubRewardDoesNotPayTheCurrentSeason" classname="LazyKickers.Tests.PreferenceAndIncomeTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-11 19:55:36Z" end-time="2026-12-11 19:55:36Z" duration="0.050117" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1035" name="IncompleteOrUnrelatedClubRewardDoesNotPayTheCurrentSeason(False)" fullname="LazyKickers.Tests.PreferenceAndIncomeTests.IncompleteOrUnrelatedClubRewardDoesNotPayTheCurrentSeason(False)" methodname="IncompleteOrUnrelatedClubRewardDoesNotPayTheCurrentSeason" classname="LazyKickers.Tests.PreferenceAndIncomeTests" runstate="Runnable" seed="1622555190" result="Passed" start-time="2026-12-11 19:55:36Z" end-time="2026-12-11 19:55:36Z" duration="0.025202" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1036" name="IncompleteOrUnrelatedClubRewardDoesNotPayTheCurrentSeason(True)" fullname="LazyKickers.Tests.PreferenceAndIncomeTests.IncompleteOrUnrelatedClubRewardDoesNotPayTheCurrentSeason(True)" methodname="IncompleteOrUnrelatedClubRewardDoesNotPayTheCurrentSeason" classname="LazyKickers.Tests.PreferenceAndIncomeTests" runstate="Runnable" seed="17325248" result="Passed" start-time="2026-12-11 19:55:36Z" end-time="2026-12-11 19:55:36Z" duration="0.024083" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-case id="1058" name="LegacySeasonsDefaultToZeroAndCashBonusRequiresNewReader" fullname="LazyKickers.Tests.PreferenceAndIncomeTests.LegacySeasonsDefaultToZeroAndCashBonusRequiresNewReader" methodname="LegacySeasonsDefaultToZeroAndCashBonusRequiresNewReader" classname="LazyKickers.Tests.PreferenceAndIncomeTests" runstate="Runnable" seed="1143929662" result="Passed" start-time="2026-12-11 19:55:36Z" end-time="2026-12-11 19:55:36Z" duration="0.066261" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="1041" name="LongMobileAbsenceUsesTheSavedPauseStateAndSettlesOnlyOnce" fullname="LazyKickers.Tests.PreferenceAndIncomeTests.LongMobileAbsenceUsesTheSavedPauseStateAndSettlesOnlyOnce" classname="LazyKickers.Tests.PreferenceAndIncomeTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-11 19:55:36Z" end-time="2026-12-11 19:55:36Z" duration="0.192706" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1039" name="LongMobileAbsenceUsesTheSavedPauseStateAndSettlesOnlyOnce(False)" fullname="LazyKickers.Tests.PreferenceAndIncomeTests.LongMobileAbsenceUsesTheSavedPauseStateAndSettlesOnlyOnce(False)" methodname="LongMobileAbsenceUsesTheSavedPauseStateAndSettlesOnlyOnce" classname="LazyKickers.Tests.PreferenceAndIncomeTests" runstate="Runnable" seed="28317534" result="Passed" start-time="2026-12-11 19:55:36Z" end-time="2026-12-11 19:55:36Z" duration="0.096289" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1040" name="LongMobileAbsenceUsesTheSavedPauseStateAndSettlesOnlyOnce(True)" fullname="LazyKickers.Tests.PreferenceAndIncomeTests.LongMobileAbsenceUsesTheSavedPauseStateAndSettlesOnlyOnce(True)" methodname="LongMobileAbsenceUsesTheSavedPauseStateAndSettlesOnlyOnce" classname="LazyKickers.Tests.PreferenceAndIncomeTests" runstate="Runnable" seed="121263955" result="Passed" start-time="2026-12-11 19:55:36Z" end-time="2026-12-11 19:55:36Z" duration="0.095802" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-case id="1045" name="PendingTitlePreferencesRequireBothSaveIdentityAndRevisionAndAreConsumed" fullname="LazyKickers.Tests.PreferenceAndIncomeTests.PendingTitlePreferencesRequireBothSaveIdentityAndRevisionAndAreConsumed" methodname="PendingTitlePreferencesRequireBothSaveIdentityAndRevisionAndAreConsumed" classname="LazyKickers.Tests.PreferenceAndIncomeTests" runstate="Runnable" seed="162912752" result="Passed" start-time="2026-12-11 19:55:36Z" end-time="2026-12-11 19:55:36Z" duration="0.022753" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1021" name="PrestigeSuppressesBasicAutoGuidesWithoutDiscardingHistory" fullname="LazyKickers.Tests.PreferenceAndIncomeTests.PrestigeSuppressesBasicAutoGuidesWithoutDiscardingHistory" methodname="PrestigeSuppressesBasicAutoGuidesWithoutDiscardingHistory" classname="LazyKickers.Tests.PreferenceAndIncomeTests" runstate="Runnable" seed="1792924148" result="Passed" start-time="2026-12-11 19:55:36Z" end-time="2026-12-11 19:55:36Z" duration="0.002892" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1022" name="PrestigeWithoutVictoriesEarnsPointsAtLifetimeTouchdownThresholds" fullname="LazyKickers.Tests.PreferenceAndIncomeTests.PrestigeWithoutVictoriesEarnsPointsAtLifetimeTouchdownThresholds" methodname="PrestigeWithoutVictoriesEarnsPointsAtLifetimeTouchdownThresholds" classname="LazyKickers.Tests.PreferenceAndIncomeTests" runstate="Runnable" seed="1893069186" result="Passed" start-time="2026-12-11 19:55:36Z" end-time="2026-12-11 19:55:36Z" duration="0.005113" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="1055" name="RecoveringACorruptPrimaryKeepsTheValidBackupThroughTheNextSave" fullname="LazyKickers.Tests.PreferenceAndIncomeTests.RecoveringACorruptPrimaryKeepsTheValidBackupThroughTheNextSave" classname="LazyKickers.Tests.PreferenceAndIncomeTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-11 19:55:36Z" end-time="2026-12-11 19:55:37Z" duration="0.189833" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1053" name="RecoveringACorruptPrimaryKeepsTheValidBackupThroughTheNextSave(&quot;{broken&quot;)" fullname="LazyKickers.Tests.PreferenceAndIncomeTests.RecoveringACorruptPrimaryKeepsTheValidBackupThroughTheNextSave(&quot;{broken&quot;)" methodname="RecoveringACorruptPrimaryKeepsTheValidBackupThroughTheNextSave" classname="LazyKickers.Tests.PreferenceAndIncomeTests" runstate="Runnable" seed="960435238" result="Passed" start-time="2026-12-11 19:55:36Z" end-time="2026-12-11 19:55:36Z" duration="0.093519" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1054" name="RecoveringACorruptPrimaryKeepsTheValidBackupThroughTheNextSave(&quot;&quot;)" fullname="LazyKickers.Tests.PreferenceAndIncomeTests.RecoveringACorruptPrimaryKeepsTheValidBackupThroughTheNextSave(&quot;&quot;)" methodname="RecoveringACorruptPrimaryKeepsTheValidBackupThroughTheNextSave" classname="LazyKickers.Tests.PreferenceAndIncomeTests" runstate="Runnable" seed="1174840233" result="Passed" start-time="2026-12-11 19:55:36Z" end-time="2026-12-11 19:55:37Z" duration="0.095737" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-case id="1046" name="ReducedMutedPresentationAndStandardHaveIdenticalOnlineIncome" fullname="LazyKickers.Tests.PreferenceAndIncomeTests.ReducedMutedPresentationAndStandardHaveIdenticalOnlineIncome" methodname="ReducedMutedPresentationAndStandardHaveIdenticalOnlineIncome" classname="LazyKickers.Tests.PreferenceAndIncomeTests" runstate="Runnable" seed="968521674" result="Passed" start-time="2026-12-11 19:55:37Z" end-time="2026-12-11 19:55:37Z" duration="0.019643" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1047" name="RepeatedScoreDoesNotDuplicateTheNewHudWindowOrEconomy" fullname="LazyKickers.Tests.PreferenceAndIncomeTests.RepeatedScoreDoesNotDuplicateTheNewHudWindowOrEconomy" methodname="RepeatedScoreDoesNotDuplicateTheNewHudWindowOrEconomy" classname="LazyKickers.Tests.PreferenceAndIncomeTests" runstate="Runnable" seed="1256565446" result="Passed" start-time="2026-12-11 19:55:37Z" end-time="2026-12-11 19:55:37Z" duration="0.002020" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1024" name="RestartKeepsUnspentPointsAndReplacesStartingCashWithoutCreditingGoals" fullname="LazyKickers.Tests.PreferenceAndIncomeTests.RestartKeepsUnspentPointsAndReplacesStartingCashWithoutCreditingGoals" methodname="RestartKeepsUnspentPointsAndReplacesStartingCashWithoutCreditingGoals" classname="LazyKickers.Tests.PreferenceAndIncomeTests" runstate="Runnable" seed="51590190" result="Passed" start-time="2026-12-11 19:55:37Z" end-time="2026-12-11 19:55:37Z" duration="0.117111" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1044" name="ReversedExitAndTitlePreferencesSurviveUncertainResolutionTogether" fullname="LazyKickers.Tests.PreferenceAndIncomeTests.ReversedExitAndTitlePreferencesSurviveUncertainResolutionTogether" methodname="ReversedExitAndTitlePreferencesSurviveUncertainResolutionTogether" classname="LazyKickers.Tests.PreferenceAndIncomeTests" runstate="Runnable" seed="1994421315" result="Passed" start-time="2026-12-11 19:55:37Z" end-time="2026-12-11 19:55:37Z" duration="0.084082" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1030" name="ShopRewardQuotesTwentyTouchdownsAndStartsCooldownThatOnlyMatchTimeDrains" fullname="LazyKickers.Tests.PreferenceAndIncomeTests.ShopRewardQuotesTwentyTouchdownsAndStartsCooldownThatOnlyMatchTimeDrains" methodname="ShopRewardQuotesTwentyTouchdownsAndStartsCooldownThatOnlyMatchTimeDrains" classname="LazyKickers.Tests.PreferenceAndIncomeTests" runstate="Runnable" seed="675383758" result="Passed" start-time="2026-12-11 19:55:37Z" end-time="2026-12-11 19:55:37Z" duration="0.055985" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1048" name="UncertainDepartureCheckpointRetainsTheAbsenceUntilItCanBeReconciled" fullname="LazyKickers.Tests.PreferenceAndIncomeTests.UncertainDepartureCheckpointRetainsTheAbsenceUntilItCanBeReconciled" methodname="UncertainDepartureCheckpointRetainsTheAbsenceUntilItCanBeReconciled" classname="LazyKickers.Tests.PreferenceAndIncomeTests" runstate="Runnable" seed="464191889" result="Passed" start-time="2026-12-11 19:55:37Z" end-time="2026-12-11 19:55:37Z" duration="0.102797" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1043" name="UncertainSettingsResolveWithoutRebuildingAnActiveAttack" fullname="LazyKickers.Tests.PreferenceAndIncomeTests.UncertainSettingsResolveWithoutRebuildingAnActiveAttack" methodname="UncertainSettingsResolveWithoutRebuildingAnActiveAttack" classname="LazyKickers.Tests.PreferenceAndIncomeTests" runstate="Runnable" seed="1451737398" result="Passed" start-time="2026-12-11 19:55:37Z" end-time="2026-12-11 19:55:37Z" duration="0.045050" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1050" name="UnknownOfflineCommitReconcilesOnceAndCloseCannotCreditAgain" fullname="LazyKickers.Tests.PreferenceAndIncomeTests.UnknownOfflineCommitReconcilesOnceAndCloseCannotCreditAgain" methodname="UnknownOfflineCommitReconcilesOnceAndCloseCannotCreditAgain" classname="LazyKickers.Tests.PreferenceAndIncomeTests" runstate="Runnable" seed="1668842819" result="Passed" start-time="2026-12-11 19:55:37Z" end-time="2026-12-11 19:55:37Z" duration="0.078240" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Saving results to: C:/Users/einn/AppData/Local/Temp/claude/s/795055831850/scratchpad/editmode.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

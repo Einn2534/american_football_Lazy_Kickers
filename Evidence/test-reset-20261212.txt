@@ -1,0 +1,5 @@
+User requested deletion when EditMode/PlayMode count exceeds 50 (2026-12-12). Last completed result: EditMode 50/50, PlayMode 21/21 (71/71; Evidence/test-reset-20261212-editmode.xml, -playmode.xml). Source retained in Git commit a765775. Deleted test source files=4
+F:\Unity\american_football_Lazy_Kickers\Assets\Tests\FocusedEditMode\CoreBoundaryTests.cs
+F:\Unity\american_football_Lazy_Kickers\Assets\Tests\FocusedEditMode\PreferenceAndIncomeTests.cs
+F:\Unity\american_football_Lazy_Kickers\Assets\Tests\FocusedPlayMode\RoleExplanationTests.cs
+F:\Unity\american_football_Lazy_Kickers\Assets\Tests\FocusedPlayMode\SettingsRetryTests.cs

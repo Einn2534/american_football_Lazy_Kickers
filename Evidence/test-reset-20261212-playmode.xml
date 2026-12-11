@@ -1,0 +1,241 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="21" result="Passed" total="21" passed="21" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-11 19:56:01Z" end-time="2026-12-11 19:56:17Z" duration="16.3039717">
+  <test-suite type="TestSuite" id="1028" name="芝まちタッチダウン" fullname="芝まちタッチダウン" runstate="Runnable" testcasecount="21" result="Passed" start-time="2026-12-11 19:56:01Z" end-time="2026-12-11 19:56:17Z" duration="16.303972" total="21" passed="21" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="PlayMode" />
+    </properties>
+    <test-suite type="Assembly" id="1024" name="LazyKickers.FocusedPlayMode.dll" fullname="F:/Unity/american_football_Lazy_Kickers/Library/ScriptAssemblies/LazyKickers.FocusedPlayMode.dll" runstate="Runnable" testcasecount="21" result="Passed" start-time="2026-12-11 19:56:01Z" end-time="2026-12-11 19:56:17Z" duration="16.295917" total="21" passed="21" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="31020" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+        <property name="EditorOnly" value="False" />
+      </properties>
+      <test-suite type="TestSuite" id="1025" name="LazyKickers" fullname="LazyKickers" runstate="Runnable" testcasecount="21" result="Passed" start-time="2026-12-11 19:56:01Z" end-time="2026-12-11 19:56:17Z" duration="16.294698" total="21" passed="21" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1026" name="Tests" fullname="LazyKickers.Tests" runstate="Runnable" testcasecount="21" result="Passed" start-time="2026-12-11 19:56:01Z" end-time="2026-12-11 19:56:17Z" duration="16.293989" total="21" passed="21" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1001" name="RoleExplanationTests" fullname="LazyKickers.Tests.RoleExplanationTests" classname="LazyKickers.Tests.RoleExplanationTests" runstate="Runnable" testcasecount="16" result="Passed" start-time="2026-12-11 19:56:01Z" end-time="2026-12-11 19:56:17Z" duration="15.768567" total="16" passed="16" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1008" name="EmptyLeagueNoticeAndDismissalKeepPortraitControlsInPlace" fullname="LazyKickers.Tests.RoleExplanationTests.EmptyLeagueNoticeAndDismissalKeepPortraitControlsInPlace" methodname="EmptyLeagueNoticeAndDismissalKeepPortraitControlsInPlace" classname="LazyKickers.Tests.RoleExplanationTests" runstate="Runnable" seed="846586469" result="Passed" start-time="2026-12-11 19:56:01Z" end-time="2026-12-11 19:56:03Z" duration="1.835160" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[GAME_SESSION build=M8.4 coins=0 paidRB=0 supply=0
+]]></output>
+            </test-case>
+            <test-case id="1014" name="EquipmentShowsExactPricesAcrossTheThousandBoundary" fullname="LazyKickers.Tests.RoleExplanationTests.EquipmentShowsExactPricesAcrossTheThousandBoundary" methodname="EquipmentShowsExactPricesAcrossTheThousandBoundary" classname="LazyKickers.Tests.RoleExplanationTests" runstate="Runnable" seed="1252882906" result="Passed" start-time="2026-12-11 19:56:03Z" end-time="2026-12-11 19:56:03Z" duration="0.779495" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[GAME_SESSION build=M8.4 coins=1078 paidRB=0 supply=0
+PURCHASE kind=Upgrade index=5 count=1 cost=1079 coins=0
+]]></output>
+            </test-case>
+            <test-case id="1012" name="FirstLeaguePrestigeIsPreviewedCancelableAndCommittedOnce" fullname="LazyKickers.Tests.RoleExplanationTests.FirstLeaguePrestigeIsPreviewedCancelableAndCommittedOnce" methodname="FirstLeaguePrestigeIsPreviewedCancelableAndCommittedOnce" classname="LazyKickers.Tests.RoleExplanationTests" runstate="Runnable" seed="1965815638" result="Passed" start-time="2026-12-11 19:56:03Z" end-time="2026-12-11 19:56:04Z" duration="0.957672" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[GAME_SESSION build=M8.4 coins=70 paidRB=1 supply=0
+SAVE_SUCCESS revision=2 session=paused coins=70 paidRB=1 supply=0
+SAVE_SUCCESS revision=3 session=paused coins=70 paidRB=1 supply=0
+SAVE_SUCCESS revision=4 session=paused coins=70 paidRB=1 supply=0
+SAVE_SUCCESS revision=5 session=paused coins=100 paidRB=0 supply=0
+PRESTIGE_COMMITTED p=0 season=b9e5dc744e5249cd9d0452aee24654bb coins=100 roster=1
+SAVE_SUCCESS revision=6 session=running coins=100 paidRB=0 supply=0
+]]></output>
+            </test-case>
+            <test-case id="1010" name="FirstScorePaysForASecondRunnerAndGuidesTheNextUpgrade" fullname="LazyKickers.Tests.RoleExplanationTests.FirstScorePaysForASecondRunnerAndGuidesTheNextUpgrade" methodname="FirstScorePaysForASecondRunnerAndGuidesTheNextUpgrade" classname="LazyKickers.Tests.RoleExplanationTests" runstate="Runnable" seed="899457877" result="Passed" start-time="2026-12-11 19:56:04Z" end-time="2026-12-11 19:56:07Z" duration="2.125315" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[GAME_SESSION build=M8.4 coins=0 paidRB=0 supply=0
+GAME_FIRST_TD wall=0.334 sim=9.900 td=1 coins=12 roster=1
+FIRST_TD_FROM_UI_ACTION seconds=-1.000 build=M8.4
+PURCHASE kind=Hire index=0 count=1 cost=30 coins=2
+PURCHASE kind=Upgrade index=5 count=1 cost=80 coins=2
+]]></output>
+            </test-case>
+            <test-case id="1007" name="FirstSupplyFallsBeforeTheRunnerDisplaysAHeldBall" fullname="LazyKickers.Tests.RoleExplanationTests.FirstSupplyFallsBeforeTheRunnerDisplaysAHeldBall" methodname="FirstSupplyFallsBeforeTheRunnerDisplaysAHeldBall" classname="LazyKickers.Tests.RoleExplanationTests" runstate="Runnable" seed="1144322231" result="Passed" start-time="2026-12-11 19:56:07Z" end-time="2026-12-11 19:56:07Z" duration="0.456730" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[GAME_SESSION build=M8.4 coins=0 paidRB=0 supply=0
+]]></output>
+            </test-case>
+            <test-case id="1002" name="FocusingAndClosingEachRoleKeepsThePurchaseGridAndFocusUsable" fullname="LazyKickers.Tests.RoleExplanationTests.FocusingAndClosingEachRoleKeepsThePurchaseGridAndFocusUsable" methodname="FocusingAndClosingEachRoleKeepsThePurchaseGridAndFocusUsable" classname="LazyKickers.Tests.RoleExplanationTests" runstate="Runnable" seed="1478774599" result="Passed" start-time="2026-12-11 19:56:07Z" end-time="2026-12-11 19:56:08Z" duration="0.820143" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[GAME_SESSION build=M8.4 coins=0 paidRB=0 supply=0
+]]></output>
+            </test-case>
+            <test-case id="1006" name="GuidanceKeepsTheFieldAndPurchaseViewportSeparate" fullname="LazyKickers.Tests.RoleExplanationTests.GuidanceKeepsTheFieldAndPurchaseViewportSeparate" methodname="GuidanceKeepsTheFieldAndPurchaseViewportSeparate" classname="LazyKickers.Tests.RoleExplanationTests" runstate="Runnable" seed="1443758002" result="Passed" start-time="2026-12-11 19:56:08Z" end-time="2026-12-11 19:56:08Z" duration="0.418859" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[GAME_SESSION build=M8.4 coins=0 paidRB=0 supply=0
+]]></output>
+            </test-case>
+            <test-case id="1017" name="PhoneShopLeavesTheFieldVisibleAndRespondsToTaps" fullname="LazyKickers.Tests.RoleExplanationTests.PhoneShopLeavesTheFieldVisibleAndRespondsToTaps" methodname="PhoneShopLeavesTheFieldVisibleAndRespondsToTaps" classname="LazyKickers.Tests.RoleExplanationTests" runstate="Runnable" seed="1750564005" result="Passed" start-time="2026-12-11 19:56:08Z" end-time="2026-12-11 19:56:10Z" duration="1.499216" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[GAME_SESSION build=M8.4 coins=100 paidRB=0 supply=0
+PURCHASE kind=Hire index=0 count=1 cost=30 coins=70
+]]></output>
+            </test-case>
+            <test-case id="1011" name="PortraitStartsOnTheFieldAndItsShopCanBuyTenRunningBacks" fullname="LazyKickers.Tests.RoleExplanationTests.PortraitStartsOnTheFieldAndItsShopCanBuyTenRunningBacks" methodname="PortraitStartsOnTheFieldAndItsShopCanBuyTenRunningBacks" classname="LazyKickers.Tests.RoleExplanationTests" runstate="Runnable" seed="731604143" result="Passed" start-time="2026-12-11 19:56:10Z" end-time="2026-12-11 19:56:10Z" duration="0.457383" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[GAME_SESSION build=M8.4 coins=100000 paidRB=0 supply=0
+PURCHASE kind=Hire index=0 count=10 cost=613 coins=99387
+]]></output>
+            </test-case>
+            <test-case id="1015" name="QuickHireChargesTheDisplayedSinglePriceAfterTenOrMaxIsSelected" fullname="LazyKickers.Tests.RoleExplanationTests.QuickHireChargesTheDisplayedSinglePriceAfterTenOrMaxIsSelected" methodname="QuickHireChargesTheDisplayedSinglePriceAfterTenOrMaxIsSelected" classname="LazyKickers.Tests.RoleExplanationTests" runstate="Runnable" seed="357070935" result="Passed" start-time="2026-12-11 19:56:10Z" end-time="2026-12-11 19:56:11Z" duration="1.130684" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[GAME_SESSION build=M8.4 coins=1000000 paidRB=0 supply=0
+PURCHASE kind=Hire index=0 count=1 cost=30 coins=999970
+PURCHASE kind=Hire index=0 count=1 cost=35 coins=999935
+]]></output>
+            </test-case>
+            <test-case id="1016" name="QuickHireHonorsInsufficientFundsAndTheRosterLimit" fullname="LazyKickers.Tests.RoleExplanationTests.QuickHireHonorsInsufficientFundsAndTheRosterLimit" methodname="QuickHireHonorsInsufficientFundsAndTheRosterLimit" classname="LazyKickers.Tests.RoleExplanationTests" runstate="Runnable" seed="1152711508" result="Passed" start-time="2026-12-11 19:56:11Z" end-time="2026-12-11 19:56:12Z" duration="1.132596" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[GAME_SESSION build=M8.4 coins=1627619 paidRB=78 supply=0
+PURCHASE kind=Hire index=0 count=1 cost=1627620 coins=1627620
+]]></output>
+            </test-case>
+            <test-case id="1003" name="ReturningFromAClubAdClosesThePersistedZeroSettlementOnlyForThatAbsence" fullname="LazyKickers.Tests.RoleExplanationTests.ReturningFromAClubAdClosesThePersistedZeroSettlementOnlyForThatAbsence" methodname="ReturningFromAClubAdClosesThePersistedZeroSettlementOnlyForThatAbsence" classname="LazyKickers.Tests.RoleExplanationTests" runstate="Runnable" seed="1051834964" result="Passed" start-time="2026-12-11 19:56:12Z" end-time="2026-12-11 19:56:14Z" duration="1.263321" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[GAME_SESSION build=M8.4 coins=20 paidRB=0 supply=0
+SAVE_SUCCESS revision=2 session=paused coins=20 paidRB=0 supply=0
+SAVE_SUCCESS revision=3 session=paused coins=20 paidRB=0 supply=0
+SAVE_SUCCESS revision=4 session=paused coins=20 paidRB=0 supply=0
+SAVE_SUCCESS revision=5 session=paused coins=20 paidRB=0 supply=0
+SAVE_SUCCESS revision=6 session=paused coins=30 paidRB=0 supply=0
+SAVE_SUCCESS revision=7 session=paused coins=30 paidRB=0 supply=0
+SAVE_SUCCESS revision=8 session=paused coins=30 paidRB=0 supply=0
+OFFLINE_PANEL origin=2026-12-11T19:58:13.0506357Z end=2026-12-11T20:00:13.0506357Z coins=0 committed=True
+]]></output>
+            </test-case>
+            <test-case id="1013" name="RunnerBatchPricesFitOnTheSecondLineWithBottomPadding" fullname="LazyKickers.Tests.RoleExplanationTests.RunnerBatchPricesFitOnTheSecondLineWithBottomPadding" methodname="RunnerBatchPricesFitOnTheSecondLineWithBottomPadding" classname="LazyKickers.Tests.RoleExplanationTests" runstate="Runnable" seed="246593351" result="Passed" start-time="2026-12-11 19:56:14Z" end-time="2026-12-11 19:56:15Z" duration="1.125961" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[GAME_SESSION build=M8.4 coins=20000000 paidRB=0 supply=0
+PURCHASE kind=Upgrade index=0 count=10 cost=6333 coins=19993667
+]]></output>
+            </test-case>
+            <test-case id="1004" name="UnavailableClubStoreReturnsToPausedGameWithoutGrantingCoins" fullname="LazyKickers.Tests.RoleExplanationTests.UnavailableClubStoreReturnsToPausedGameWithoutGrantingCoins" methodname="UnavailableClubStoreReturnsToPausedGameWithoutGrantingCoins" classname="LazyKickers.Tests.RoleExplanationTests" runstate="Runnable" seed="1599134912" result="Passed" start-time="2026-12-11 19:56:15Z" end-time="2026-12-11 19:56:15Z" duration="0.158534" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[GAME_SESSION build=M8.4 coins=0 paidRB=0 supply=0
+]]></output>
+            </test-case>
+            <test-case id="1009" name="UnchangedDisabledButtonsKeepTheirTintAcrossMatchRefreshes" fullname="LazyKickers.Tests.RoleExplanationTests.UnchangedDisabledButtonsKeepTheirTintAcrossMatchRefreshes" methodname="UnchangedDisabledButtonsKeepTheirTintAcrossMatchRefreshes" classname="LazyKickers.Tests.RoleExplanationTests" runstate="Runnable" seed="1039639645" result="Passed" start-time="2026-12-11 19:56:15Z" end-time="2026-12-11 19:56:15Z" duration="0.467239" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[GAME_SESSION build=M8.4 coins=0 paidRB=0 supply=0
+GAME_FIRST_TD wall=0.316 sim=9.900 td=1 coins=10 roster=1
+FIRST_TD_FROM_UI_ACTION seconds=-1.000 build=M8.4
+PURCHASE kind=Hire index=0 count=1 cost=30 coins=0
+]]></output>
+            </test-case>
+            <test-case id="1005" name="VerifiedOwnershipResponseChangesTheRenderedFieldAndPersistsOnlyTheCosmetic" fullname="LazyKickers.Tests.RoleExplanationTests.VerifiedOwnershipResponseChangesTheRenderedFieldAndPersistsOnlyTheCosmetic" methodname="VerifiedOwnershipResponseChangesTheRenderedFieldAndPersistsOnlyTheCosmetic" classname="LazyKickers.Tests.RoleExplanationTests" runstate="Runnable" seed="1208749458" result="Passed" start-time="2026-12-11 19:56:15Z" end-time="2026-12-11 19:56:17Z" duration="1.126543" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[GAME_SESSION build=M8.4 coins=60 paidRB=0 supply=0
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1018" name="SettingsRetryTests" fullname="LazyKickers.Tests.SettingsRetryTests" classname="LazyKickers.Tests.SettingsRetryTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-12-11 19:56:17Z" end-time="2026-12-11 19:56:17Z" duration="0.523951" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1023" name="CancellingPointerDiscardsAStaleDragWithoutChangingSettings" fullname="LazyKickers.Tests.SettingsRetryTests.CancellingPointerDiscardsAStaleDragWithoutChangingSettings" methodname="CancellingPointerDiscardsAStaleDragWithoutChangingSettings" classname="LazyKickers.Tests.SettingsRetryTests" runstate="Runnable" seed="30127264" result="Passed" start-time="2026-12-11 19:56:17Z" end-time="2026-12-11 19:56:17Z" duration="0.133139" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1022" name="CorruptProfileShowsTheTitleAndRequiresConfirmationToReplaceIt" fullname="LazyKickers.Tests.SettingsRetryTests.CorruptProfileShowsTheTitleAndRequiresConfirmationToReplaceIt" methodname="CorruptProfileShowsTheTitleAndRequiresConfirmationToReplaceIt" classname="LazyKickers.Tests.SettingsRetryTests" runstate="Runnable" seed="1920241608" result="Passed" start-time="2026-12-11 19:56:17Z" end-time="2026-12-11 19:56:17Z" duration="0.125877" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[PROFILE_PATH C:\Users\einn\AppData\Local\Temp\LazyKickersFocusedTests\900519612d07477ba522ff5f4177f480
+BOOT_OK content=1.0.0 build=M8.4 editor=6000.6.9f1
+]]></output>
+            </test-case>
+            <test-case id="1019" name="FailedScaleChangeRetriesTheDesiredValueRatherThanTheOldValue" fullname="LazyKickers.Tests.SettingsRetryTests.FailedScaleChangeRetriesTheDesiredValueRatherThanTheOldValue" methodname="FailedScaleChangeRetriesTheDesiredValueRatherThanTheOldValue" classname="LazyKickers.Tests.SettingsRetryTests" runstate="Runnable" seed="297212690" result="Passed" start-time="2026-12-11 19:56:17Z" end-time="2026-12-11 19:56:17Z" duration="0.083197" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1020" name="ResolvingAnUncertainToggleDoesNotToggleTheConfirmedSettingBack" fullname="LazyKickers.Tests.SettingsRetryTests.ResolvingAnUncertainToggleDoesNotToggleTheConfirmedSettingBack" methodname="ResolvingAnUncertainToggleDoesNotToggleTheConfirmedSettingBack" classname="LazyKickers.Tests.SettingsRetryTests" runstate="Runnable" seed="783755121" result="Passed" start-time="2026-12-11 19:56:17Z" end-time="2026-12-11 19:56:17Z" duration="0.083116" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1021" name="SuccessfulTitleSettingClearsOnlyItsOwnFailure" fullname="LazyKickers.Tests.SettingsRetryTests.SuccessfulTitleSettingClearsOnlyItsOwnFailure" methodname="SuccessfulTitleSettingClearsOnlyItsOwnFailure" classname="LazyKickers.Tests.SettingsRetryTests" runstate="Runnable" seed="1184993315" result="Passed" start-time="2026-12-11 19:56:17Z" end-time="2026-12-11 19:56:17Z" duration="0.066611" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[PROFILE_PATH C:\Users\einn\AppData\Local\Temp\LazyKickersFocusedTests\38f4603dc8dd4beea580e0fc43755b57
+Saving results to: C:/Users/einn/AppData/Local/Temp/claude/s/795055831850/scratchpad/playmode.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>
