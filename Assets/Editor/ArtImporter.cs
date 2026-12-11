@@ -25,6 +25,11 @@ namespace LazyKickers.Editor
                 importer.textureCompression=TextureImporterCompression.Uncompressed;
                 importer.maxTextureSize=2048;importer.spritePixelsPerUnit=64;
                 importer.alphaIsTransparency=true;importer.npotScale=TextureImporterNPOTScale.None;
+                var androidSettings=importer.GetPlatformTextureSettings("Android");
+                androidSettings.overridden=true;
+                androidSettings.maxTextureSize=1024;
+                androidSettings.format=TextureImporterFormat.ASTC_4x4;
+                importer.SetPlatformTextureSettings(androidSettings);
                 importer.SaveAndReimport();
                 if(!sheet)continue;
                 var factory=new SpriteDataProviderFactories();factory.Init();
