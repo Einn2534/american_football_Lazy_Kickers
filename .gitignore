@@ -16,3 +16,29 @@
 /.qa-venv/
 /.qa-venv311/
 __pycache__/
+
+# Signing keys and secrets
+*.keystore
+*.jks
+*.p12
+*.pem
+*.key
+.env
+.env.*
+local.properties
+
+# Large verification data / QA artifacts
+# Keep small text/JSON build reports tracked as needed; exclude heavy captures, archives, and packaged outputs.
+/Evidence/**/*.mp4
+/Evidence/**/*.mov
+/Evidence/**/*.webm
+/Evidence/**/*.avi
+/Evidence/**/*.gif
+/Evidence/**/*.zip
+/Evidence/**/*.tar.gz
+/Evidence/**/*.log
+*.aab
+*.apk
+*.symbols.zip
+# Uncomment the line below if all local verification captures under Evidence should be excluded:
+# /Evidence/
