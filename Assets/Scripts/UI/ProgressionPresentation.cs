@@ -1,3 +1,4 @@
+using System;
 using LazyKickers.Core;
 using LazyKickers.Save;
 using TMPro;
@@ -13,14 +14,24 @@ namespace LazyKickers.UI
         UnityEngine.UI.Button resultContinue,resultNext,prestigeConfirm,prestigeBack,prestigeOpen,resultOpen;
         UnityEngine.UI.Button resultRetry,prestigeRetry;
         string prestigeSeason;
-        bool prestigeFromResult,prestigeFromMenu,resumeAfterPrestige;
+        bool prestigeFromResult,prestigeFromMenu,resumeAfterPrestige,showingFirstEnding;
         GameObject prestigeChoices,prestigeReview;
         TextMeshProUGUI pointsText,nextPointText,championText,reviewNumbers;
         RectTransform pointsFill;
         UnityEngine.UI.Button reviewButton;
         readonly int[] allocation=new int[3];
-        readonly TextMeshProUGUI[] benefitText=new TextMeshProUGUI[3];
-        readonly UnityEngine.UI.Button[] minus=new UnityEngine.UI.Button[3],plus=new UnityEngine.UI.Button[3];
+        readonly int[] metaAllocation=new int[9];
+        readonly GameObject[] prestigeNodeRows=new GameObject[12];
+        readonly TextMeshProUGUI[] benefitText=new TextMeshProUGUI[12];
+        readonly UnityEngine.UI.Button[] minus=new UnityEngine.UI.Button[12],plus=new UnityEngine.UI.Button[12];
+        readonly UnityEngine.UI.Button[] prestigeTabButtons=new UnityEngine.UI.Button[3];
+        // Tab 0 (経済): Base 0..2 + Meta 0..1 (5 nodes)
+        // Tab 1 (自動化): Meta 2..4 (3 nodes)
+        // Tab 2 (上級): Meta 5..8 (4 nodes)
+        static readonly int[] PrestigeNodeTabs={0,0,0,0,0,1,1,1,2,2,2,2};
+        static readonly int[] PrestigeNodeSlots={0,1,2,3,4,0,1,2,0,1,2,3};
+        static readonly int[] PrestigeTabCounts={5,3,4};
+        int prestigeTab;
         CanvasGroup endingTeam;
         readonly UnityEngine.UI.Image[] endingPortraits=new UnityEngine.UI.Image[4];
         readonly TextMeshProUGUI[] endingCounts=new TextMeshProUGUI[4];
@@ -28,6 +39,7 @@ namespace LazyKickers.UI
         bool ProgressionModalOpen=>(resultPanel?.activeSelf??false)||(prestigePanel?.activeSelf??false);
         void BuildProgressionPanels(Transform parent,GameConfig config)
         {
+            Session.LeagueCleared+=OnProgressionLeagueCleared;
             resultOpen=MainButton(leagueActions,"OpenResult","優勝結果",new Vector2(.02f,.54f),new Vector2(.98f,.96f),ShowResult,hasAvailabilityRule:true);
             prestigeOpen=MainButton(leagueActions,"OpenPrestige","転生",new Vector2(.02f,.04f),new Vector2(.98f,.46f),()=>ShowPrestige(false),hasAvailabilityRule:true);
             var result=ui.Panel("ResultPanel",parent,new Color(.025f,.06f,.1f,.99f),Vector2.zero,Vector2.one);
@@ -53,33 +65,72 @@ namespace LazyKickers.UI
             prestigePanel=confirmation.gameObject;prestigePanel.SetActive(false);
         }
 
+        void OnProgressionLeagueCleared(int league)
+        {
+            int maxAvailable=Math.Min(Simulation.Config.availableLeagues,Simulation.Config.leagues.Length);
+            if(league<8)return;
+            if(league>=maxAvailable)
+            {
+                audio?.Champion();
+                if(league>8)
+                    AddNotice("LEAGUE_EX_CLEAR",$"L{league} {Simulation.Config.leagues[league-1].name} 制覇！");
+                return;
+            }
+            if(PrestigePreview.ExUnlocked(Session.State.metaTiers))
+            {
+                audio?.Play(GameSound.Promote);
+                AddNotice("LEAGUE"+league,$"L{league+1} {Simulation.Config.leagues[league].name} 解放",league+1);
+            }
+        }
+
         void BuildPrestigePanel(RectTransform panel)
         {
             var choices=ui.Panel("PrestigeChoices",panel,Color.clear,Vector2.zero,Vector2.one);
             prestigeChoices=choices.gameObject;
-            var heading=ui.Label(choices,"転生",42,new Vector2(.06f,.89f),new Vector2(.43f,.98f));
+            var heading=ui.Label(choices,"転生",42,new Vector2(.06f,.895f),new Vector2(.43f,.98f));
             heading.alignment=TextAlignmentOptions.MidlineLeft;
             heading.fontStyle=FontStyles.Bold;
-            pointsText=ui.Label(choices,"",36,new Vector2(.43f,.89f),new Vector2(.94f,.98f));
+            pointsText=ui.Label(choices,"",36,new Vector2(.43f,.895f),new Vector2(.94f,.98f));
             pointsText.color=StadiumGold;
             pointsText.alignment=TextAlignmentOptions.MidlineRight;
-            nextPointText=ui.Label(choices,"",27,new Vector2(.06f,.82f),new Vector2(.94f,.89f));
-            var track=ui.Panel("PointTrack",choices,StadiumNavy,new Vector2(.07f,.80f),new Vector2(.93f,.818f));
+            nextPointText=ui.Label(choices,"",26,new Vector2(.06f,.835f),new Vector2(.94f,.895f));
+            var track=ui.Panel("PointTrack",choices,StadiumNavy,new Vector2(.07f,.815f),new Vector2(.93f,.830f));
             pointsFill=ui.Panel("PointFill",track,StadiumGold,Vector2.zero,Vector2.one);
-            for(int i=0;i<3;i++)
+
+            string[] tabLabels={"経済","自動化","上級"};
+            for(int t=0;t<3;t++)
             {
-                int index=i;
-                float bottom=.606f-.168f*i;
-                var row=ui.Panel("Benefit"+i,choices,StadiumNavy,new Vector2(.05f,bottom),new Vector2(.95f,bottom+.15f));
+                int tabIndex=t;
+                float left=.05f+t*.305f;
+                prestigeTabButtons[t]=ui.Button(choices,"PrestigeTab"+t,tabLabels[t],new Vector2(left,.745f),new Vector2(left+.29f,.805f),()=>ShowPrestigeTab(tabIndex));
+            }
+
+            for(int i=0;i<12;i++)
+            {
+                int nodeIndex=i;
+                int tab=PrestigeNodeTabs[i];
+                int slot=PrestigeNodeSlots[i];
+                int count=PrestigeTabCounts[tab];
+                float rowHeight=count==5 ? .086f : count==4 ? .108f : .124f;
+                float gap=count==5 ? .010f : .012f;
+                float top=.732f-(rowHeight+gap)*slot;
+                float bottom=top-rowHeight;
+                string rowName=i<3 ? "Benefit"+i : "MetaBenefit"+(i-3);
+                string decName=i<3 ? "DecreaseBenefit"+i : "DecreaseMeta"+(i-3);
+                string incName=i<3 ? "IncreaseBenefit"+i : "IncreaseMeta"+(i-3);
+                int iconIndex=i==0 ? 5 : i==1 ? 4 : i==2 ? 6 : (tab==0 ? 6 : tab==1 ? 10 : 8);
+                var row=ui.Panel(rowName,choices,StadiumNavy,new Vector2(.05f,bottom),new Vector2(.95f,top));
                 if(ui.TouchLayout)PhoneArt.Apply(row.GetComponent<UnityEngine.UI.Image>(),PhoneSprite.CardPanel);
-                ui.Icon(row,i==0 ? 5 : i==1 ? 4 : 6,new Vector2(.018f,.22f),new Vector2(.122f,.78f));
-                benefitText[i]=ui.Label(row,"",29,new Vector2(.126f,.045f),new Vector2(.61f,.955f));
+                ui.Icon(row,iconIndex,new Vector2(.018f,.16f),new Vector2(.114f,.84f));
+                benefitText[i]=ui.Label(row,"",26,new Vector2(.122f,.04f),new Vector2(.61f,.96f));
                 benefitText[i].alignment=TextAlignmentOptions.MidlineLeft;
                 benefitText[i].margin=Vector4.zero;
-                minus[i]=ui.Button(row,"DecreaseBenefit"+i,"－",new Vector2(.615f,.14f),new Vector2(.78f,.86f),()=>AdjustAllocation(index,-1));
-                plus[i]=ui.Button(row,"IncreaseBenefit"+i,"＋",new Vector2(.8f,.14f),new Vector2(.98f,.86f),()=>AdjustAllocation(index,1));
+                minus[i]=ui.Button(row,decName,"－",new Vector2(.615f,.10f),new Vector2(.78f,.90f),()=>AdjustAllocation(nodeIndex,-1));
+                plus[i]=ui.Button(row,incName,"＋",new Vector2(.80f,.10f),new Vector2(.98f,.90f),()=>AdjustAllocation(nodeIndex,1));
+                prestigeNodeRows[i]=row.gameObject;
+                row.gameObject.SetActive(tab==0);
             }
-            championText=ui.Label(choices,"",25,new Vector2(.05f,.18f),new Vector2(.95f,.255f));
+            championText=ui.Label(choices,"",25,new Vector2(.05f,.185f),new Vector2(.95f,.252f));
             championText.color=StadiumMuted;
             reviewButton=ui.Button(choices,"ReviewPrestige","転生を確認",new Vector2(.4f,.075f),new Vector2(.95f,.175f),()=>ShowPrestigeReview(true));
 
@@ -87,24 +138,43 @@ namespace LazyKickers.UI
             prestigeReview=review.gameObject;
             heading=ui.Label(review,"転生しますか？",40,new Vector2(.05f,.86f),new Vector2(.95f,.97f));
             heading.fontStyle=FontStyles.Bold;
-            var summary=ui.Panel("NewSeason",review,StadiumNavy,new Vector2(.06f,.525f),new Vector2(.94f,.835f));
+            var summary=ui.Panel("NewSeason",review,StadiumNavy,new Vector2(.06f,.505f),new Vector2(.94f,.845f));
             if(ui.TouchLayout)PhoneArt.Apply(summary.GetComponent<UnityEngine.UI.Image>(),PhoneSprite.CardPanel);
-            ui.Icon(summary,0,new Vector2(.045f,.24f),new Vector2(.27f,.76f));
-            reviewNumbers=ui.Label(summary,"",30,new Vector2(.29f,.03f),new Vector2(.98f,.97f));
+            ui.Icon(summary,0,new Vector2(.045f,.24f),new Vector2(.24f,.76f));
+            reviewNumbers=ui.Label(summary,"",28,new Vector2(.26f,.03f),new Vector2(.98f,.97f));
             reviewNumbers.alignment=TextAlignmentOptions.MidlineLeft;
-            prestigeText=ui.Label(review,"",26,new Vector2(.06f,.295f),new Vector2(.94f,.52f));
+            prestigeText=ui.Label(review,"",26,new Vector2(.06f,.295f),new Vector2(.94f,.50f));
             // Keep the destructive button away from the previous page's tap position.
             prestigeConfirm=ui.Button(review,"ConfirmPrestige","転生する",new Vector2(.18f,.192f),new Vector2(.82f,.29f),ConfirmPrestige);
             prestigeBack=ui.Button(panel,"CancelPrestige","戻る",new Vector2(.05f,.075f),new Vector2(.38f,.175f),ProgressionBack);
             prestigeRetry=ui.Button(panel,"RetryPrestigeSave","保存を再試行",new Vector2(.40f,.075f),new Vector2(.95f,.175f),RetrySave);
         }
 
-        PrestigePreview PreviewAllocation() => Session.PreviewPrestige(allocation[0],allocation[1],allocation[2]);
+        PrestigePreview PreviewAllocation()
+            => new PrestigePreview(Simulation.Config,Session.State,allocation[0],allocation[1],allocation[2],metaAllocation);
+
+        PrestigePreview PreviewCandidate(int nodeIndex,int delta)
+        {
+            int r=allocation[0],sup=allocation[1],c=allocation[2];
+            var meta=(int[])metaAllocation.Clone();
+            if(nodeIndex==0)r+=delta;
+            else if(nodeIndex==1)sup+=delta;
+            else if(nodeIndex==2)c+=delta;
+            else meta[nodeIndex-3]+=delta;
+            return new PrestigePreview(Simulation.Config,Session.State,r,sup,c,meta);
+        }
+
+        void ShowPrestigeTab(int tab)
+        {
+            prestigeTab=Mathf.Clamp(tab,0,2);
+            RefreshProgressionPanels();
+        }
 
         void AdjustAllocation(int index,int delta)
         {
             if(!prestigeChoices.activeInHierarchy || !(delta>0 ? plus[index] : minus[index]).interactable)return;
-            allocation[index]+=delta;
+            if(index<3)allocation[index]+=delta;
+            else metaAllocation[index-3]+=delta;
             RefreshProgressionPanels();
         }
 
@@ -116,6 +186,23 @@ namespace LazyKickers.UI
             EventSystem.current.SetSelectedGameObject(prestigeBack.gameObject);
         }
 
+        static string MetaNodeDetail(int m,int lv)
+        {
+            switch(m)
+            {
+                case 0: return $"購入コスト -{lv*5}%";
+                case 1: return $"不在効率 +{lv*8}% / 上限 +{lv*2}時間";
+                case 2: return lv>0 ? "自動応援ON" : "応援を自動発動";
+                case 3: return lv>0 ? $"開幕＆自動昇格 Lv{lv}" : "開幕補助・自動昇格";
+                case 4: return $"試合速度 {PrestigePreview.SimulationSpeedFactor(lv):F2}倍";
+                case 5: return $"スーパーTD Lv{lv}";
+                case 6: return $"戦術効果強化 Lv{lv}";
+                case 7: return $"設備上限 +{lv*10}";
+                case 8: return lv>0 ? "EX(L9〜L12) 解放" : "EX(L9〜L12) 解禁";
+                default: return "";
+            }
+        }
+
         void RefreshPrestige(bool allowed)
         {
             var s=Session.State;
@@ -123,38 +210,71 @@ namespace LazyKickers.UI
             bool retry=Session.SaveError!=null || Session.Frozen;
             prestigeRetry.gameObject.SetActive(retry);
             reviewButton.gameObject.SetActive(!retry);
-            bool ready=allowed && !retry && next.Valid && Session.CanPrestige(prestigeSeason);
+            bool hasMeta=false;
+            if(s.metaTiers!=null)
+                for(int i=0;i<s.metaTiers.Length;i++)if(s.metaTiers[i]>0){hasMeta=true;break;}
+            bool hasMeaningfulGain=s.champion || next.TotalPoints>0 || s.rewardBonusTier>0 || s.supplyBonusTier>0 || s.cashBonusTier>0 || hasMeta;
+            bool ready=allowed && !retry && next.Valid && hasMeaningfulGain && Session.CanPrestige(prestigeSeason);
             bool reviewing=prestigeReview.activeSelf;
             reviewButton.interactable=ready;
             prestigeConfirm.interactable=ready && reviewing;
             UiFactory.Place(prestigeBack.transform,reviewing && !retry ? .18f : .05f,.075f,reviewing && !retry ? .82f : .38f,.175f);
             if(reviewing)
             {
+                string metaSummary="";
+                for(int m=0;m<9;m++)
+                {
+                    if(metaAllocation[m]<=0)continue;
+                    metaSummary+=(metaSummary.Length>0 ? " / " : "\n強化: ")+$"{PrestigePreview.MetaNodeName(m)} Lv{metaAllocation[m]}";
+                }
+                if(PrestigePreview.ExUnlocked(metaAllocation))metaSummary+="\n<color=#70EEB7>EXリーグ解放</color>";
                 string unspent=next.UnspentPoints>0 ? $"\n★{next.UnspentPoints} 持ち越し" : "";
-                reviewNumbers.text=$"<b>L1　走者1人</b>\n所持金 {s.coins:N0} → {next.StartingCoins:N0}\n初TD <color=#FFD46B>{next.FirstTouchdownCoins}コイン</color>\n補給 {next.SupplyMultiplier:F2}倍"+unspent;
+                reviewNumbers.text=$"<b>L1　走者1人</b>\n所持金 {s.coins:N0} → {next.StartingCoins:N0}\n初TD <color=#FFD46B>{next.FirstTouchdownCoins}コイン</color>\n補給 {next.SupplyMultiplier:F2}倍"+metaSummary+unspent;
                 prestigeText.text=Session.SaveError ??
                     "増員・選手と設備のLv・リーグ進捗をリセット\n★・役割解放・実績・通算記録を引き継ぎます\n<color=#FFD46B>この操作は取り消せません</color>";
                 return;
             }
             pointsText.text=$"残り ★{next.UnspentPoints}";
             nextPointText.text=next.NextPointTD==0 ? $"通算 {s.lifetimeTD:N0} TD　★上限" : $"次の★　通算 {s.lifetimeTD:N0} / {next.NextPointTD:N0} TD";
-            pointsFill.anchorMax=new Vector2(next.NextPointTD==0 ? 1f : (float)s.lifetimeTD/next.NextPointTD,1);
-            benefitText[0].text=BenefitLabel("TD報酬",0,$"{next.RewardMultiplier:F2}倍　{next.FirstTouchdownCoins}コイン");
-            benefitText[1].text=BenefitLabel("ボール補給",1,$"{next.SupplyMultiplier:F2}倍");
-            benefitText[2].text=BenefitLabel("開始コイン",2,$"{next.StartingCoins:N0}コイン");
-            championText.text=Session.SaveError ?? (next.PrestigeCount>s.prestigeCount ?
-                $"優勝特典　{1+s.prestigeCount*.25:F2} → {1+next.PrestigeCount*.25:F2}倍" : "★は転生のたびに振り直せます");
+            pointsFill.anchorMax=new Vector2(next.NextPointTD==0 ? 1f : Mathf.Clamp01((float)s.lifetimeTD/next.NextPointTD),1);
+            for(int t=0;t<3;t++)
+            {
+                if(ui.TouchLayout)UiFactory.StylePhoneButton(prestigeTabButtons[t],t==prestigeTab);
+                else UiFactory.Select(prestigeTabButtons[t],t==prestigeTab);
+            }
+            for(int i=0;i<12;i++)prestigeNodeRows[i].SetActive(PrestigeNodeTabs[i]==prestigeTab);
+
+            benefitText[0].text=BenefitLabel("TD報酬",allocation[0],PrestigePreview.MaxRewardTier,$"{next.RewardMultiplier:F2}倍　{next.FirstTouchdownCoins}コイン");
+            benefitText[1].text=BenefitLabel("ボール補給",allocation[1],PrestigePreview.MaxSupplyTier,$"{next.SupplyMultiplier:F2}倍");
+            benefitText[2].text=BenefitLabel("開始コイン",allocation[2],PrestigePreview.MaxCashTier,$"{next.StartingCoins:N0}コイン");
             for(int i=0;i<3;i++)
             {
+                int maxLv=i==0 ? PrestigePreview.MaxRewardTier : i==1 ? PrestigePreview.MaxSupplyTier : PrestigePreview.MaxCashTier;
                 minus[i].interactable=ready && allocation[i]>0;
-                plus[i].interactable=ready && next.UnspentPoints>0 && allocation[i]<PrestigePreview.MaxTier;
+                plus[i].interactable=ready && allocation[i]<maxLv && PreviewCandidate(i,1).Valid;
             }
+            for(int m=0;m<9;m++)
+            {
+                int nodeIndex=m+3;
+                int lv=metaAllocation[m];
+                int maxLv=PrestigePreview.MetaMaxLevel(m);
+                string nodeName=PrestigePreview.MetaNodeName(m);
+                var plusPreview=lv<maxLv ? PreviewCandidate(nodeIndex,1) : default;
+                bool canPlus=ready && lv<maxLv && plusPreview.Valid;
+                string summary=MetaNodeDetail(m,lv);
+                string detail=lv>=maxLv ? $"{summary} (MAX)" : $"{summary}　次:★{PrestigePreview.MetaCost(m,lv+1)}";
+                benefitText[nodeIndex].text=BenefitLabel(nodeName,lv,maxLv,detail);
+                minus[nodeIndex].interactable=ready && lv>0;
+                plus[nodeIndex].interactable=canPlus;
+            }
+            championText.text=Session.SaveError ?? (!hasMeaningfulGain ? "最初のTDを達成して★を獲得すると転生できます" : next.PrestigeCount>s.prestigeCount ?
+                $"優勝特典　{1+s.prestigeCount*.25:F2} → {1+next.PrestigeCount*.25:F2}倍" : "★は転生のたびに振り直せます");
         }
 
-        string BenefitLabel(string title,int index,string value)
+        static string BenefitLabel(string title,int levelValue,int maxLevel,string value)
         {
-            string level=allocation[index]==PrestigePreview.MaxTier ? "MAX" : "Lv"+allocation[index];
-            return $"<b>{title}</b> <size=78%>{level}</size>\n<size=88%><color=#70EEB7>{value}</color></size>";
+            string level=levelValue>=maxLevel ? "MAX" : $"Lv{levelValue}/{maxLevel}";
+            return $"<b>{title}</b> <size=78%>{level}</size>\n<size=86%><color=#70EEB7>{value}</color></size>";
         }
 
         void UpdateProgressionPanels()
@@ -177,6 +297,7 @@ namespace LazyKickers.UI
             if(!PrepareExternalAction())return;
             if(!Session.State.champion || Session.Frozen || Session.OfflineActive)return;
             SetPaused(true);resultPanel.SetActive(true);prestigePanel.SetActive(false);pausePanel.SetActive(false);RefreshProgressionPanels();
+            showingFirstEnding=!Session.State.firstEndingSeen;
             endingStarted=Time.unscaledTime;
             endingTeam.alpha=Session.State.firstEndingSeen?1:0;
             endingTeam.transform.localScale=Vector3.one*(Session.State.firstEndingSeen?1:.9f);
@@ -205,9 +326,12 @@ namespace LazyKickers.UI
             var state=Session.State;
             prestigeSeason=state.seasonId;
             prestigeFromResult=fromResult;
+            prestigeTab=0;
             allocation[0]=state.rewardBonusTier;
             allocation[1]=state.supplyBonusTier;
             allocation[2]=state.cashBonusTier;
+            for(int i=0;i<9;i++)
+                metaAllocation[i]=state.metaTiers!=null && i<state.metaTiers.Length ? state.metaTiers[i] : 0;
             pausePanel.SetActive(false);
             resultPanel.SetActive(false);
             prestigePanel.SetActive(true);
@@ -216,7 +340,7 @@ namespace LazyKickers.UI
         void ConfirmPrestige()
         {
             if(!prestigeReview.activeInHierarchy || !prestigeConfirm.interactable)return;
-            if(Session.ConfirmPrestige(prestigeSeason,allocation[0],allocation[1],allocation[2])!=WriteStatus.Saved)
+            if(Session.ConfirmPrestige(prestigeSeason,allocation[0],allocation[1],allocation[2],(int[])metaAllocation.Clone())!=WriteStatus.Saved)
                 RefreshProgressionPanels();
         }
         void OnPrestigeChanged(int count)
@@ -227,7 +351,7 @@ namespace LazyKickers.UI
             notices.RemoveAll(n=>!n.id.StartsWith("ACH") || n.id=="ACH0");
             ResetVisit();
             audio?.SetLeague(1);
-            string heading=count>0 ? $"優勝特典 {count}/3　{1+count*.25:F2}倍" : "転生　L1";
+            string heading=count>0 ? $"優勝特典 {count}/{Simulation.Config.rules.maxPrestige}　{1+count*.25:F2}倍" : "転生　L1";
             AddNotice("SEASON_MULTIPLIER",$"{heading}\n1 TD　{Simulation.BaseTouchdownReward(0)}コイン");
             UnityEngine.Debug.Log("PRESTIGE_COMMITTED p="+count+" season="+Session.State.seasonId+" coins="+Session.State.coins+" roster="+Simulation.AgentCount);
         }
@@ -238,7 +362,7 @@ namespace LazyKickers.UI
             {
                 if(prestigeReview.activeSelf){ShowPrestigeReview(false);return;}
                 prestigePanel.SetActive(false);
-                if(prestigeFromResult){resultPanel.SetActive(true);EventSystem.current.SetSelectedGameObject(resultContinue.gameObject);}
+                if(prestigeFromResult){resultPanel.SetActive(true);RefreshProgressionPanels();EventSystem.current.SetSelectedGameObject(resultContinue.gameObject);}
                 else if(prestigeFromMenu){pausePanel.SetActive(true);EventSystem.current.SetSelectedGameObject(menuPrestige.gameObject);}
                 else SetPaused(false);
             }
@@ -254,14 +378,25 @@ namespace LazyKickers.UI
                 endingCounts[role].text=Simulation.Config.roles[role].id.ToUpperInvariant()+" "+count+"人";
                 endingPortraits[role].color=count>0?Color.white:new Color(.35f,.4f,.45f,1);
             }
-            resultText.text=(s.firstEndingSeen?"シーズン優勝！":"初めての優勝！")+$"\n8リーグを制覇しました\nチーム RB{1+s.paidHires[0]} / OL{s.paidHires[1]} / QB{s.paidHires[2]} / WR{s.paidHires[3]}\n初回クリア {TimeText(s.firstClearSeconds)}\n今季TD {s.seasonTD:N0} / 最多得点 {Simulation.Config.roles[best].name}\n優勝特典 {s.prestigeCount}/3　{(4+s.prestigeCount)/4.0:F2}倍"+(Session.SaveError==null?"":"\n"+Session.SaveError);
+            int rbCount=Simulation.Config.roles[0].freeCount+s.paidHires[0];
+            int olCount=Simulation.Config.roles[1].freeCount+s.paidHires[1];
+            int qbCount=Simulation.Config.roles[2].freeCount+s.paidHires[2];
+            int wrCount=Simulation.Config.roles[3].freeCount+s.paidHires[3];
+            int maxAvailable=Math.Min(Simulation.Config.availableLeagues,Simulation.Config.leagues.Length);
+            bool exUnlocked=PrestigePreview.ExUnlocked(s.metaTiers);
+            bool exCleared=maxAvailable>8 && s.leagues.Length>=maxAvailable && s.leagues[maxAvailable-1].cleared;
+            string clearLine=exCleared
+                ? $"EX全{maxAvailable}リーグを制覇しました"
+                : (maxAvailable>8 && exUnlocked ? "L8制覇！EXリーグ解放中" : $"{Math.Min(8,maxAvailable)}リーグを制覇しました");
+            bool firstLabel=resultPanel.activeSelf ? showingFirstEnding : !s.firstEndingSeen;
+            resultText.text=(firstLabel?"初めての優勝！":"シーズン優勝！")+$"\n{clearLine}\nチーム RB{rbCount} / OL{olCount} / QB{qbCount} / WR{wrCount}\n初回クリア {TimeText(s.firstClearSeconds)}\n今季TD {s.seasonTD:N0} / 最多得点 {Simulation.Config.roles[best].name}\n優勝特典 {s.prestigeCount}/{Simulation.Config.rules.maxPrestige}　{(4+s.prestigeCount)/4.0:F2}倍"+(Session.SaveError==null?"":"\n"+Session.SaveError);
             resultOpen.interactable=!Blocked && s.champion;
             prestigeOpen.interactable=!Blocked && Session.CanPrestige(s.seasonId);
             menuPrestige.interactable=!Session.Frozen&&!Session.OfflineActive&&Session.CanPrestige(s.seasonId);
             LayoutPhonePauseActions(Session.Frozen || Session.SaveError!=null,menuPrestige.interactable);
             if(menuPrestige.gameObject.activeInHierarchy || prestigeOpen.gameObject.activeInHierarchy)
             {
-                int available=Session.PreviewPrestige().UnspentPoints;
+                int available=new PrestigePreview(Simulation.Config,s,s.rewardBonusTier,s.supplyBonusTier,s.cashBonusTier,s.metaTiers).UnspentPoints;
                 string label=available>0 ? $"転生　★{available}" : "転生";
                 menuPrestige.GetComponentInChildren<TextMeshProUGUI>(true).text=label;
                 prestigeOpen.GetComponentInChildren<TextMeshProUGUI>(true).text=label;
@@ -270,7 +405,9 @@ namespace LazyKickers.UI
             resultContinue.interactable=frontAllowed;resultNext.interactable=frontAllowed && Session.CanPrestige(s.seasonId);
             prestigeBack.interactable=frontAllowed;
             if(prestigePanel.activeSelf)RefreshPrestige(frontAllowed);
-            resultRetry.interactable=prestigeRetry.interactable=!Session.OfflineActive && (Session.Frozen || Session.SaveError!=null);
+            bool showRetry=!Session.OfflineActive && (Session.Frozen || Session.SaveError!=null);
+            resultRetry.interactable=prestigeRetry.interactable=showRetry;
+            resultRetry.gameObject.SetActive(showRetry);
         }
     }
 }

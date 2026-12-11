@@ -6,9 +6,11 @@ namespace LazyKickers.UI
 {
     public sealed partial class GamePresentation
     {
-        GameObject clubStorePanel,nightMarkings;
-        Button clubBack,clubBuy,clubWatch,clubPrivacy;
-        TextMeshProUGUI adOffer,adMessage,colorDetails,storeMessage,buyCaption;
+        GameObject clubStorePanel,nightMarkings,clubPrivacyRow;
+        Button clubBack,clubBuy,clubBuyAdFree,clubWatch,clubPrivacy;
+        TextMeshProUGUI adFreeDetails,adFreeBuyCaption,adOffer,adMessage,colorDetails,storeMessage,buyCaption,watchCaption;
+        long lastClubQuote=-1;
+        string lastClubKey;
         bool ClubStoreOpen=>clubStorePanel!=null && clubStorePanel.activeSelf;
 
         void BuildClubStore(Transform parent)
@@ -27,29 +29,50 @@ namespace LazyKickers.UI
             var panel=ui.Panel("ClubStorePanel",parent,Color.white,Vector2.zero,Vector2.one);
             panel.GetComponent<Image>().raycastTarget=true;
             clubStorePanel=panel.gameObject;
-            ui.Label(panel,"クラブショップ",46,new Vector2(.07f,.935f),new Vector2(.93f,.995f)).fontStyle=FontStyles.Bold;
-            adOffer=ui.Label(panel,"",32,new Vector2(.065f,.815f),new Vector2(.935f,.928f));
-            clubWatch=ui.Button(panel,"WatchClubAd","動画広告を見る",new Vector2(.085f,.725f),new Vector2(.915f,.813f),()=>{
-                if(PrepareExternalAction() && !Session.Frozen && !OfflineModalOpen)ClubStore.Shared.Watch(Session);
+            ui.Label(panel,"クラブショップ",46,new Vector2(.07f,.93f),new Vector2(.93f,.995f)).fontStyle=FontStyles.Bold;
+
+            var content=ui.ScrollContent("ClubStoreScroll",panel,new Vector2(.05f,.12f),new Vector2(.95f,.925f));
+
+            var adFreeCard=ui.FlowCard("AdFreeBoostCard",content,220);
+            adFreeDetails=ui.Label(adFreeCard,"",28,new Vector2(.04f,.48f),new Vector2(.96f,.95f));
+            clubBuyAdFree=ui.Button(adFreeCard,"BuyAdFreeBoost","",new Vector2(.06f,.08f),new Vector2(.94f,.44f),()=>{
+                ClubStore.Shared.Buy(ClubStore.SkuAdFree);
                 RefreshClubStore();
             });
-            adMessage=ui.Label(panel,"",25,new Vector2(.065f,.602f),new Vector2(.935f,.72f));
-            colorDetails=ui.Label(panel,"",32,new Vector2(.065f,.483f),new Vector2(.935f,.599f));
-            clubBuy=ui.Button(panel,"BuyClubColors","",new Vector2(.085f,.385f),new Vector2(.915f,.476f),()=>{
+            adFreeBuyCaption=clubBuyAdFree.GetComponentInChildren<TextMeshProUGUI>();
+
+            var colorsCard=ui.FlowCard("ClubColorsCard",content,220);
+            colorDetails=ui.Label(colorsCard,"",28,new Vector2(.04f,.48f),new Vector2(.96f,.95f));
+            clubBuy=ui.Button(colorsCard,"BuyClubColors","",new Vector2(.06f,.08f),new Vector2(.94f,.44f),()=>{
                 var store=ClubStore.Shared;
-                if(store.OwnsColors)store.ToggleTheme();else store.Buy();
+                if(store.OwnsColors)store.ToggleTheme();else store.Buy(ClubStore.SkuColors);
                 RefreshClubStore();
             });
             buyCaption=clubBuy.GetComponentInChildren<TextMeshProUGUI>();
-            storeMessage=ui.Label(panel,"",25,new Vector2(.065f,.29f),new Vector2(.935f,.38f));
-            ui.Button(panel,"RestoreClubColors","購入を復元・価格を更新",new Vector2(.085f,.207f),new Vector2(.915f,.286f),()=>{
+
+            var adCard=ui.FlowCard("ClubAdCard",content,260);
+            adOffer=ui.Label(adCard,"",28,new Vector2(.04f,.60f),new Vector2(.96f,.96f));
+            clubWatch=ui.Button(adCard,"WatchClubAd","動画広告を見る",new Vector2(.06f,.30f),new Vector2(.94f,.58f),()=>{
+                if(PrepareExternalAction() && !Session.Frozen && !OfflineModalOpen)ClubStore.Shared.Watch(Session);
+                RefreshClubStore(true);
+            });
+            watchCaption=clubWatch.GetComponentInChildren<TextMeshProUGUI>();
+            adMessage=ui.Label(adCard,"",22,new Vector2(.04f,.04f),new Vector2(.96f,.28f));
+
+            var statusCard=ui.FlowCard("ClubStoreStatusCard",content,170);
+            storeMessage=ui.Label(statusCard,"",22,new Vector2(.04f,.52f),new Vector2(.96f,.95f));
+            ui.Button(statusCard,"RestoreClubColors","購入を復元・価格を更新",new Vector2(.06f,.08f),new Vector2(.94f,.48f),()=>{
                 ClubStore.Shared.Refresh();RefreshClubStore();
             });
-            clubPrivacy=ui.Button(panel,"ClubAdPrivacy","広告のプライバシー設定",new Vector2(.085f,.124f),new Vector2(.915f,.199f),()=>{
+
+            var privacyCard=ui.FlowCard("ClubAdPrivacyRow",content,90);
+            clubPrivacyRow=privacyCard.gameObject;
+            clubPrivacy=ui.Button(privacyCard,"ClubAdPrivacy","広告のプライバシー設定",new Vector2(.04f,.08f),new Vector2(.96f,.92f),()=>{
                 ClubStore.Shared.PrivacyOptions();RefreshClubStore();
             });
-            clubBack=ui.Button(panel,"CloseClubStore","戻る",new Vector2(.085f,.025f),new Vector2(.915f,.115f),CloseClubStore);
-            ui.StylePhoneDialog(clubStorePanel);
+
+            clubBack=ui.Button(panel,"CloseClubStore","戻る",new Vector2(.085f,.02f),new Vector2(.915f,.105f),CloseClubStore);
+            ui.StylePhoneDialog(clubStorePanel,clubBuyAdFree);
             clubStorePanel.SetActive(false);
             ClubStore.Shared.Refresh();
             ApplyClubColors();
@@ -78,20 +101,42 @@ namespace LazyKickers.UI
             if(clubStorePanel==null)return;
             ClubStore.Shared.Poll(Session);
             ApplyClubColors();
-            if(ClubStoreOpen)RefreshClubStore();
+            if(ClubStoreOpen)RefreshClubStore(false);
         }
-        void RefreshClubStore()
+        void RefreshClubStore(bool force=true)
         {
             var store=ClubStore.Shared;
             long quote=ClubStore.Quote(Session);
-            adOffer.text=$"応援ボーナス　＋{quote:N0} コイン\n動画を最後まで見ると財布に加算";
-            clubWatch.interactable=store.Available && !store.AdBusy && quote>0 && !Session.Frozen && !Session.OfflineActive;
-            adMessage.text=store.AdStatus+(store.RewardStatus.Length==0?"":"\n"+store.RewardStatus);
+            bool coolingDown=ClubStore.ShopRewardCoolingDown(Session);
+            int cooldownSeconds=(int)System.Math.Ceiling(Session.State.shopRewardCooldownRemaining);
+            string key=$"{cooldownSeconds}|{store.Available}|{store.AdBusy}|{store.OwnsColors}|{store.OwnsAdFreeBoost}|{store.CanBuyColors}|{store.CanBuyAdFree}|{store.NightColors}|{store.PrivacyRequired}|{store.PriceColors}|{store.PriceAdFree}|{store.StoreStatus}|{store.AdStatus}|{store.RewardStatus}|{Session.Frozen}|{Session.OfflineActive}";
+            if(!force && quote==lastClubQuote && key==lastClubKey)return;
+            lastClubQuote=quote;lastClubKey=key;
+
+            adFreeDetails.text="広告削除＋恒久2倍パック\n全広告なしで報酬を受け取り、収益が常に2倍";
+            adFreeBuyCaption.text=store.OwnsAdFreeBoost?"購入済み（恒久2倍・有効）":
+                string.IsNullOrEmpty(store.PriceAdFree)?"価格を確認できていません":$"買い切り　{store.PriceAdFree}";
+            clubBuyAdFree.interactable=store.CanBuyAdFree;
+
             colorDetails.text="クラブカラー「宵の芝」\n紺と金に着せ替え。試合と育成は無料";
             buyCaption.text=store.OwnsColors?(store.NightColors?"通常の芝に戻す":"宵の芝に替える"):
-                string.IsNullOrEmpty(store.Price)?"価格を確認できていません":$"買い切り　{store.Price}";
-            clubBuy.interactable=store.OwnsColors || store.CanBuy;
-            storeMessage.text=(store.OwnsColors?"購入済み　":"")+store.StoreStatus;
+                string.IsNullOrEmpty(store.PriceColors)?"価格を確認できていません":$"買い切り　{store.PriceColors}";
+            clubBuy.interactable=store.OwnsColors || store.CanBuyColors;
+
+            if(watchCaption!=null)watchCaption.text=store.AdBusy?(store.OwnsAdFreeBoost?"保存中...":"準備中..."):
+                coolingDown?$"次まで {cooldownSeconds/60}:{cooldownSeconds%60:00}":
+                (store.OwnsAdFreeBoost?"ボーナスを受け取る":"動画広告を見る");
+            adOffer.text=coolingDown
+                ? $"応援ボーナス　＋{quote:N0} コイン\n試合を進めると {cooldownSeconds/60}:{cooldownSeconds%60:00} 後に再受取"
+                : store.OwnsAdFreeBoost
+                ? $"応援ボーナス　＋{quote:N0} コイン\n広告なしで財布に加算（10分ごと）"
+                : $"応援ボーナス　＋{quote:N0} コイン\n動画を最後まで見ると財布に加算（10分ごと）";
+            clubWatch.interactable=(store.Available || store.OwnsAdFreeBoost) && !store.AdBusy && quote>0 && !coolingDown && !Session.Frozen && !Session.OfflineActive;
+            adMessage.text=store.AdStatus+(store.RewardStatus.Length==0?"":"\n"+store.RewardStatus);
+
+            string ownedPrefix=(store.OwnsAdFreeBoost || store.OwnsColors)?"購入済みあり　":"";
+            storeMessage.text=ownedPrefix+store.StoreStatus;
+            if(clubPrivacyRow!=null)clubPrivacyRow.SetActive(store.PrivacyRequired);
             clubPrivacy.interactable=store.Available;
             ApplyClubColors();
         }

@@ -176,5 +176,13 @@ namespace LazyKickers.Tests
             Assert.That(sim.State.lifetimeTD,Is.EqualTo(1));long basis=0;foreach(var value in sim.State.offline.baseBuckets)basis+=value;
             Assert.That(basis,Is.EqualTo(10),"Spec10/18 samples pre-cheer baseReward independently from the clipped wallet deposit");
         }
+        [Test] public void PermanentPackDoublesMatchIncomeOnlyAndNeverStacksWithAdBoost()
+        {
+            var sim=Fresh();sim.State.adFreeBoostOwned=true;sim.State.adBoostRemaining=7200;long before=sim.State.coins;
+            Advance(sim,200);
+            Assert.That(sim.State.lifetimeTD,Is.EqualTo(1));long basis=0;foreach(var value in sim.State.offline.baseBuckets)basis+=value;
+            Assert.That(basis,Is.EqualTo(sim.BaseTouchdownReward(0)),"Offline income samples the reward before the pack's 2x");
+            Assert.That(sim.State.coins-before,Is.EqualTo(basis*2),"Pack 2x and ad 2x are one multiplier, never 4x");
+        }
     }
 }

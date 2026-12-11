@@ -521,7 +521,7 @@ namespace LazyKickers.Tests
                     Assert.That(session.Paused,Is.False);
                     Assert.That(store.ReadCommittedState().seasonId,Is.EqualTo(newSeason));
                     Assert.That(newSeason,Is.Not.EqualTo(state.seasonId));
-                    Assert.That(session.State.coins,Is.EqualTo(30));
+                    Assert.That(session.State.coins,Is.EqualTo(100));
                     Assert.That(session.Simulation.BaseTouchdownReward(0),Is.EqualTo(12));
                     Assert.That(session.Simulation.AgentCount,Is.EqualTo(1));
                     Assert.That(session.State.prestigeCount,Is.Zero);

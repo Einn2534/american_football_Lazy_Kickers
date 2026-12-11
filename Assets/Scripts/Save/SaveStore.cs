@@ -82,7 +82,7 @@ namespace LazyKickers.Save
         {
             EnsureOpen();
             if(saving) { Error="保存中です。"; return WriteStatus.Failed; }
-            if(HasPending) return ResolvePending();
+            if(HasPending) { if(reset) { Error="保留中の保存が確定していないため、新規プロフィールを作成できません。先に保留保存を確認してください。"; return WriteStatus.Failed; } return ResolvePending(); }
             if(!CanWrite && !reset) { Error="既存保存を保全中です。新規開始には確認が必要です。"; return WriteStatus.Failed; }
             saving=true;
             try
@@ -174,7 +174,7 @@ namespace LazyKickers.Save
         }
         public GameState ReadCommittedState() => current==null?null:SaveCodec.Clone(current.payload);
         static bool Expected(Exception e) => e is IOException || e is InvalidDataException || e is UnauthorizedAccessException || e is JsonException || e is ArgumentException || e is OverflowException || e is CryptographicException;
-        static bool KnownCorruption(Exception error,string text)=>text!=null && (error is InvalidDataException || error is JsonException);
+        static bool KnownCorruption(Exception error,string text)=>(error is InvalidDataException) || (text!=null && error is JsonException);
         string ReadKnownHash(string path) {try{return files.HashFile(path);}catch(Exception e) when(Expected(e)){return null;}}
         void EnsureOpen() { if(disposed) throw new ObjectDisposedException(nameof(SaveStore)); }
         public void Dispose() { if(disposed) return; disposed=true; ownership.Dispose(); }

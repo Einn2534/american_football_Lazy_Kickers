@@ -145,7 +145,7 @@ namespace LazyKickers.UI
             var root=Panel(name,parent,Color.clear,min,max);var scroll=root.gameObject.AddComponent<UnityEngine.UI.ScrollRect>();
             var viewport=Panel("Viewport",root,new Color(.13f,.17f,.17f),Vector2.zero,new Vector2(.98f,1));
             viewport.GetComponent<UnityEngine.UI.Image>().raycastTarget=true;
-            viewport.gameObject.AddComponent<UnityEngine.UI.Mask>().showMaskGraphic=true;
+            viewport.gameObject.AddComponent<UnityEngine.UI.RectMask2D>();
             var go=new GameObject("Content",typeof(RectTransform),typeof(UnityEngine.UI.ContentSizeFitter));
             var content=go.GetComponent<RectTransform>();content.SetParent(viewport,false);content.anchorMin=new Vector2(0,1);content.anchorMax=Vector2.one;content.pivot=new Vector2(.5f,1);content.sizeDelta=Vector2.zero;
             if(grid)
@@ -183,11 +183,11 @@ namespace LazyKickers.UI
             root.GetComponent<UnityEngine.UI.Image>().raycastTarget=true;
             var fill=Panel("Fill",root,new Color(.23f,.68f,.75f),Vector2.zero,Vector2.one);
             var handleArea=Panel("HandleArea",root,Color.clear,new Vector2(.02f,0),new Vector2(.98f,1));
-            var handle=Panel("Handle",handleArea,new Color(1,.81f,.35f),Vector2.zero,new Vector2(0,1));handle.sizeDelta=new Vector2(28,0);
+            var handle=Panel("Handle",handleArea,new Color(1,.81f,.35f),Vector2.zero,new Vector2(0,1));handle.sizeDelta=new Vector2(TouchLayout ? 48 : 28,0);
             handle.GetComponent<UnityEngine.UI.Image>().raycastTarget=true;
             var slider=root.gameObject.AddComponent<UnityEngine.UI.Slider>();slider.fillRect=fill;slider.handleRect=handle;
             slider.targetGraphic=handle.GetComponent<UnityEngine.UI.Image>();slider.minValue=0;slider.maxValue=1;slider.SetValueWithoutNotify(value);
-            slider.navigation=new UnityEngine.UI.Navigation{mode=UnityEngine.UI.Navigation.Mode.None};root.gameObject.AddComponent<UiFocusOutline>().Initialize();
+            slider.navigation=new UnityEngine.UI.Navigation{mode=UnityEngine.UI.Navigation.Mode.None};if(!TouchLayout)root.gameObject.AddComponent<UiFocusOutline>().Initialize();
             slider.onValueChanged.AddListener(v=>changed(v));return slider;
         }
         public RectTransform Panel(string name, Transform parent, Color color, Vector2 min, Vector2 max)

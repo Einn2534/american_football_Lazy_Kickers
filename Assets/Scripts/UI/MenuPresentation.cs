@@ -67,7 +67,7 @@ namespace LazyKickers.UI
         {
             if(!PrepareExternalAction()||Session.Frozen||OfflineModalOpen)return;
             utilityReturnPaused=Clock.Paused;helpFromSettings=false;
-            SetPaused(page!=0);pausePanel.SetActive(false);
+            SetPaused(utilityReturnPaused || page!=0);pausePanel.SetActive(false);
             settingsView.Root.SetActive(page==2);utilityPanel.SetActive(page!=2);
             recordScroll.SetActive(page==0);helpScroll.SetActive(page==1);utilityTitle.text=page==0?"記録と実績":"遊び方";
             RefreshUtility();EventSystem.current.SetSelectedGameObject(GameObject.Find(page==2?"CloseSettings":"CloseUtility"));

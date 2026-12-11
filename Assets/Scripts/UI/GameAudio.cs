@@ -44,8 +44,8 @@ namespace LazyKickers.UI
         {
             if(settings==null)return;
             float master=Mathf.Clamp01(settings.masterVolume);
-            // Even twelve coherent .82-peak effects plus music stay below full scale.
-            foreach(var voice in voices)if(voice!=null)voice.volume=.065f*master*Mathf.Clamp01(settings.effectsVolume);
+            // Balanced SE gain with voice stealing keeps mobile speaker playback audible.
+            foreach(var voice in voices)if(voice!=null)voice.volume=.28f*master*Mathf.Clamp01(settings.effectsVolume);
             if(music!=null)music.volume=.32f*master*Mathf.Clamp01(settings.musicVolume);
         }
         public void SetLeague(int value)
@@ -60,11 +60,18 @@ namespace LazyKickers.UI
             int index=(int)sound;double now=Time.realtimeSinceStartupAsDouble;
             if(now-lastPlayed[index]<.1 || clips[index]==null)return;
             lastPlayed[index]=now;
-            for(int i=0;i<voices.Length;i++)if(!voices[i].isPlaying)
+            int target=-1;
+            for(int i=0;i<voices.Length;i++)if(!voices[i].isPlaying){target=i;break;}
+            if(target<0)
             {
-                voices[i].clip=clips[index];
-                voices[i].pitch=sound==GameSound.TD?TdPitches[tdPitch++%3]:1f;
-                voices[i].Play();return;
+                float maxTime=-1f;
+                for(int i=0;i<voices.Length;i++)if(voices[i].time>maxTime){maxTime=voices[i].time;target=i;}
+            }
+            if(target>=0)
+            {
+                voices[target].clip=clips[index];
+                voices[target].pitch=sound==GameSound.TD?TdPitches[tdPitch++%3]:1f;
+                voices[target].Play();
             }
         }
         public void Champion()
@@ -73,7 +80,7 @@ namespace LazyKickers.UI
         }
         void Update()
         {
-            if(championMusic&&music!=null&&!music.isPlaying)SetLeague(league);
+            if(championMusic&&music!=null&&!music.isPlaying&&Application.isFocused&&!AudioListener.pause)SetLeague(league);
         }
     }
 }

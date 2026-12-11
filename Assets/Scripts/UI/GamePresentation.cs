@@ -19,6 +19,14 @@ namespace LazyKickers.UI
             public PurchaseKind kind; public int index;
             public UnityEngine.UI.Button button; public TextMeshProUGUI text;
         }
+        sealed class MilestoneView
+        {
+            public int index;
+            public GameObject card;
+            public TextMeshProUGUI label;
+            public UnityEngine.UI.Button button;
+            public TextMeshProUGUI buttonText;
+        }
         public GameSession Session { get; private set; }
         public FootballSimulation Simulation => Session?.Simulation;
         public SimulationClock Clock { get; private set; }
@@ -28,6 +36,11 @@ namespace LazyKickers.UI
         readonly UnityEngine.UI.Button[] tabButtons=new UnityEngine.UI.Button[3],amountButtons=new UnityEngine.UI.Button[3];
         int selectedTab;
         float dockTop;
+        bool layoutDirty=true;
+        Vector2 lastLayoutSize;
+        float lastLayoutScale=-1f;
+        bool lastLayoutPortrait,lastLayoutShopOpen,lastLayoutTacticVisible;
+        int lastLayoutTab=-1,lastLayoutUiScale=-1;
         TextMeshProUGUI header,saveStatus,pauseHeading,stageInfo,leagueInfo;
         TextMeshProUGUI metrics;
         RectTransform teamContent,equipmentContent,leagueContent,leagueActions;
@@ -36,7 +49,7 @@ namespace LazyKickers.UI
         GameAudio audio;
         FieldEffects effects;
         GameSettings presentedSettings;
-        UnityEngine.UI.Button cheerButton,menuPrestige,pauseButton;
+        UnityEngine.UI.Button cheerButton,boostButton,tacticButton,menuPrestige,pauseButton;
         GameObject teamPage,equipmentPage,leaguePage,pausePanel;
         readonly List<UnityEngine.UI.Button> leagueButtons=new List<UnityEngine.UI.Button>();
         UnityEngine.UI.Button resume,retrySave;
@@ -45,6 +58,7 @@ namespace LazyKickers.UI
         readonly List<(UnityEngine.UI.Button button, bool hasAvailabilityRule)> controls =
             new List<(UnityEngine.UI.Button, bool)>();
         readonly List<PurchaseView> purchases=new List<PurchaseView>();
+        MilestoneView[] milestoneViews=Array.Empty<MilestoneView>();
         readonly List<TextMeshProUGUI> roleLabels=new List<TextMeshProUGUI>();
         GameObject roleSummaryRoot,roleDetailRoot;
         RectTransform roleDetailScroll;
@@ -68,6 +82,12 @@ namespace LazyKickers.UI
         DateTime lastProcessedUtc;
         public DateTime LastProcessedUtc=>lastProcessedUtc;
         bool Blocked => Clock.Paused || Session.Frozen || OfflineModalOpen || UtilityOpen;
+        bool IsTacticVisible()
+        {
+            if(Session==null)return false;
+            var tactics=Simulation.Config.tactics;
+            return Session.State.highestLeague>=4 && tactics!=null && tactics.Length>0;
+        }
         public void Initialize(GameConfig config,GameSession session) => Initialize(config, session, Application.isMobilePlatform);
         public void Initialize(GameConfig config, GameSession session, bool touchLayout)
         {
@@ -98,7 +118,7 @@ namespace LazyKickers.UI
             effects=effectsGo.GetComponent<FieldEffects>();effects.Initialize(field,ui);
             BuildStockRack(field.transform);
             UpdateStockRack();
-            stageInfo=ui.Label(bg,"",30,new Vector2(.01f,.855f),new Vector2(.73f,.922f));ui.Important(stageInfo);
+            stageInfo=ui.Label(bg,"",30,new Vector2(.01f,.855f),new Vector2(.55f,.922f));ui.Important(stageInfo);
             stageInfo.lineSpacing=-6;
             saveStatus=ui.Label(bg,"",27,new Vector2(.01f,0),new Vector2(.80f,.055f));
             var shopParent=ui.TouchLayout ? BuildPhoneShopContainers(bg) : bg;
@@ -109,7 +129,8 @@ namespace LazyKickers.UI
             equipmentContent=ui.ScrollContent("EquipmentScroll",equipmentPage.transform,Vector2.zero,Vector2.one,true);
             leagueContent=ui.ScrollContent("LeagueScroll",leaguePage.transform,Vector2.zero,Vector2.one);
             leagueInfo=ui.Label(ui.FlowCard("LeagueSummary",leagueContent,200),"",28,Vector2.zero,Vector2.one);
-            for(int n=1;n<=config.availableLeagues;n++)
+            int leagueCount=Math.Min(config.availableLeagues,config.leagues.Length);
+            for(int n=1;n<=leagueCount;n++)
             {
                 int target=n;var card=ui.FlowCard("League"+n,leagueContent,300);
                 leagueLabels.Add(ui.Label(card,"",28,new Vector2(.04f,.27f),new Vector2(.96f,.98f)));
@@ -127,6 +148,7 @@ namespace LazyKickers.UI
             roleDetailBack=ui.Button(detail,"CloseRoleDetails","購入一覧へ戻る",new Vector2(.25f,.02f),new Vector2(.75f,.18f),CloseRoleDetails);
             roleDetailRoot.SetActive(false);
             BuildEquipmentCard(equipmentContent,4,0,config);BuildEquipmentCard(equipmentContent,5,0,config);
+            milestoneViews=config.milestones!=null ? new MilestoneView[config.milestones.Length] : Array.Empty<MilestoneView>();
             equipmentPage.SetActive(false);
             leaguePage.SetActive(false);
             var dockControls=ui.Panel("PurchaseControls",shopParent,Color.clear,new Vector2(.008f,.325f),new Vector2(.992f,.385f));
@@ -137,8 +159,11 @@ namespace LazyKickers.UI
             amountButtons[1]=MainButton(dockControls,"BuyTen","10",new Vector2(.565f,0),new Vector2(.645f,1),()=>SetAmount(PurchaseAmount.Ten));
             amountButtons[2]=MainButton(dockControls,"BuyMax","MAX",new Vector2(.65f,0),new Vector2(.75f,1),()=>SetAmount(PurchaseAmount.Max));
             pauseButton=MainButton(ui.TouchLayout ? bg : dockControls,"Pause","メニュー",new Vector2(.80f,0),new Vector2(1,1),()=>SetPaused(true));
-            cheerButton=MainButton(bg,"Cheer","応援",new Vector2(.74f,.855f),new Vector2(.992f,.922f),()=>Session.TryCheer(),hasAvailabilityRule:true);
+            cheerButton=MainButton(bg,"Cheer","応援",new Vector2(.75f,.855f),new Vector2(.992f,.922f),()=>Session.TryCheer(),hasAvailabilityRule:true);
             ui.ButtonIcon(cheerButton,11);
+            boostButton=MainButton(bg,"BoostButton","2倍ブースト",new Vector2(.56f,.855f),new Vector2(.74f,.922f),OnBoostClicked,hasAvailabilityRule:true);
+            tacticButton=MainButton(bg,"TacticButton","戦術",new Vector2(.41f,.855f),new Vector2(.57f,.922f),CycleTactic,hasAvailabilityRule:true);
+            tacticButton.gameObject.SetActive(false);
             scoreCoin=ui.Icon(scoreBar,6,new Vector2(.01f,.20f),new Vector2(.035f,.80f)).rectTransform;
             ui.ButtonIcon(GameObject.Find("LeagueTab").GetComponent<UnityEngine.UI.Button>(),8);
             BuildGuidance(bg);
@@ -205,6 +230,70 @@ namespace LazyKickers.UI
             controls.Add((button,hasAvailabilityRule));
             return button;
         }
+        void OnBoostClicked()
+        {
+            ClubStore.Shared.WatchBoost(Session);
+            Refresh();
+        }
+        void CycleTactic()
+        {
+            var tactics=Simulation.Config.tactics;
+            if(tactics==null || tactics.Length==0)return;
+            int highest=Session.State.highestLeague;
+            var unlocked=new List<TacticDefinition>(tactics.Length);
+            for(int i=0;i<tactics.Length;i++)
+                if(tactics[i]!=null && tactics[i].unlockLeague<=highest)unlocked.Add(tactics[i]);
+            if(unlocked.Count==0)return;
+            int current=-1;
+            for(int i=0;i<unlocked.Count;i++)
+                if(unlocked[i].id==Session.State.activeTactic){current=i;break;}
+            var next=unlocked[(current+1)%unlocked.Count];
+            Session.SetTactic(next.id);
+            Refresh();
+        }
+        static string FormatTacticSummary(TacticDefinition t)
+        {
+            var parts=new List<string>(4);
+            void AddMult(string label,double mult)
+            {
+                if(Math.Abs(mult-1.0)<1e-6)return;
+                int pct=(int)Math.Round((mult-1.0)*100);
+                parts.Add(label+(pct>=0 ? $"+{pct}%" : $"{pct}%"));
+            }
+            AddMult("RB報酬",t.rbRewardMult);
+            AddMult("WR報酬",t.wrRewardMult);
+            AddMult("供給",t.supplyMult);
+            AddMult("RB速",t.rbSpeedMult);
+            AddMult("WR速",t.wrSpeedMult);
+            if(Math.Abs(t.breakthroughAdd)>1e-6)
+                parts.Add("突破"+(t.breakthroughAdd>0 ? $"+{t.breakthroughAdd*100:0}%" : $"{t.breakthroughAdd*100:0}%"));
+            if(Math.Abs(t.catchAdd)>1e-6)
+                parts.Add("捕球"+(t.catchAdd>0 ? $"+{t.catchAdd*100:0}%" : $"{t.catchAdd*100:0}%"));
+            if(Math.Abs(t.qbCooldownMult-1.0)>1e-6)
+            {
+                int pct=(int)Math.Round((t.qbCooldownMult-1.0)*100);
+                parts.Add("QB間隔"+(pct>=0 ? $"+{pct}%" : $"{pct}%"));
+            }
+            if(parts.Count==0)return "標準バランス";
+            return parts.Count<=3 ? string.Join("・",parts) : $"{parts[0]}・{parts[1]}・{parts[2]}";
+        }
+        static string FormatMilestoneEffect(MilestoneUpgradeDefinition m)
+        {
+            switch(m.effect)
+            {
+                case "rbSpeedMult": return $"RB速度 +{(m.value-1)*100:0.#}%";
+                case "breakthroughAdd": return $"RB突破 +{m.value*100:0.#}%";
+                case "rbRewardMult": return $"RB報酬 +{(m.value-1)*100:0.#}%";
+                case "blockAddSeconds": return $"OL封鎖 +{m.value:0.##}秒";
+                case "qbCooldownMult": return $"QB待機 {(m.value-1)*100:0.#}%";
+                case "catchAdd": return $"WR捕球 +{m.value*100:0.#}%";
+                case "wrRewardMult": return $"WR報酬 +{(m.value-1)*100:0.#}%";
+                case "supplyMult": return $"ボール供給 +{(m.value-1)*100:0.#}%";
+                case "allRewardMult": return $"全TD報酬 +{(m.value-1)*100:0.#}%";
+                case "allSpeedMult": return $"全選手速度 +{(m.value-1)*100:0.#}%";
+                default: return $"{m.effect} {m.value:0.##}";
+            }
+        }
         void BuildRoleCard(Transform parent,int role,GameConfig config)
         {
             var card=ui.FlowCard("Role"+role,parent,300);
@@ -262,13 +351,83 @@ namespace LazyKickers.UI
             if(upgrade==4)supplyLabel=label; else rewardLabel=label;
             PurchaseButton(card,"Upgrade"+upgrade,PurchaseKind.Upgrade,upgrade,new Vector2(.03f,.04f),new Vector2(.97f,.35f));
         }
+        MilestoneView EnsureMilestoneCard(int index)
+        {
+            if(milestoneViews[index]!=null)return milestoneViews[index];
+            int target=index;
+            var card=ui.FlowCard("Milestone"+index,equipmentContent,300);
+            ui.Icon(card,5,new Vector2(.02f,.75f),new Vector2(.18f,.95f));
+            var label=ui.Label(card,"",26,new Vector2(.20f,.40f),new Vector2(.96f,.98f));
+            var button=MainButton(card,"BuyMilestone"+index,"",new Vector2(.03f,.04f),new Vector2(.97f,.35f),()=>Session.EnqueueMilestone(target),hasAvailabilityRule:true);
+            var text=button.GetComponentInChildren<TextMeshProUGUI>();text.fontSize=text.fontSizeMax=30;ui.Important(text);
+            if(ui.TouchLayout && phonePortrait)
+            {
+                PhoneArt.Apply(card.GetComponent<UnityEngine.UI.Image>(),PhoneSprite.CardPanel);
+                UiFactory.StylePhoneButton(button,false);
+            }
+            var view=new MilestoneView{index=index,card=card.gameObject,label=label,button=button,buttonText=text};
+            milestoneViews[index]=view;
+            layoutDirty=true;
+            return view;
+        }
+        void RefreshMilestones()
+        {
+            var milestones=Simulation.Config.milestones;
+            if(milestones==null || milestones.Length==0)return;
+            var s=Session.State;
+            for(int i=0;i<milestones.Length;i++)
+            {
+                var def=milestones[i];
+                if(def==null)continue;
+                bool purchased=s.milestonesPurchased!=null && i<s.milestonesPurchased.Length && s.milestonesPurchased[i];
+                var quote=Session.Economy.QuoteMilestone(s,i);
+                bool unlocked=purchased || quote.reason!=PurchaseReason.Locked;
+                var view=milestoneViews[i];
+                if(!unlocked)
+                {
+                    if(view!=null && view.card.activeSelf){view.card.SetActive(false);layoutDirty=true;}
+                    continue;
+                }
+                if(view==null)view=EnsureMilestoneCard(i);
+                if(!view.card.activeSelf){view.card.SetActive(true);layoutDirty=true;}
+                string effect=FormatMilestoneEffect(def);
+                string status=purchased ? $"<color=#70EEB7>✓ {effect}</color>" : effect;
+                view.label.text=phonePortrait
+                    ? $"<b>{def.name}</b>\n<size=80%>{status}</size>"
+                    : $"{def.name}\n{status}";
+                if(purchased || quote.reason==PurchaseReason.Limit)
+                {
+                    view.buttonText.text="購入済み";
+                    view.button.interactable=false;
+                }
+                else if(quote.reason==PurchaseReason.Available)
+                {
+                    view.buttonText.text=phonePortrait
+                        ? $"購入\n{quote.cost:N0}<size=76%>コイン</size>"
+                        : $"購入\n{quote.cost:N0}コイン";
+                    view.button.interactable=!Blocked;
+                }
+                else if(quote.reason==PurchaseReason.Insufficient)
+                {
+                    view.buttonText.text=phonePortrait
+                        ? $"{quote.nextCost:N0}<size=76%>コイン</size>\n<size=72%>あと {quote.nextCost-s.coins:N0}</size>"
+                        : $"必要 {quote.nextCost:N0}コイン\n不足 {quote.nextCost-s.coins:N0}コイン";
+                    view.button.interactable=false;
+                }
+                else
+                {
+                    view.buttonText.text="購入不可";
+                    view.button.interactable=false;
+                }
+            }
+        }
         void PurchaseButton(Transform parent,string name,PurchaseKind kind,int index,Vector2 min,Vector2 max)
         {
             var button=MainButton(parent,name,"",min,max,()=>Session.EnqueuePurchase(kind,index,amount),hasAvailabilityRule:true);
             var text=button.GetComponentInChildren<TextMeshProUGUI>();text.fontSize=text.fontSizeMax=34;ui.Important(text);
             purchases.Add(new PurchaseView {kind=kind,index=index,button=button,text=text});
         }
-        void ShowTab(int tab) { selectedTab=tab;teamPage.SetActive(tab==0); equipmentPage.SetActive(tab==1);leaguePage.SetActive(tab==2);Refresh(); }
+        void ShowTab(int tab) { if(selectedTab!=tab)layoutDirty=true; selectedTab=tab;teamPage.SetActive(tab==0); equipmentPage.SetActive(tab==1);leaguePage.SetActive(tab==2);Refresh(); }
         void ShowRoleDetails(int role)
         {
             detailRole=role;roleDetailText.text=RoleDescription(role,true);
@@ -292,6 +451,22 @@ namespace LazyKickers.UI
         {
             var root=(RectTransform)ui.Root;
             float height=Mathf.Max(1,root.rect.height),width=Mathf.Max(1,root.rect.width);
+            float scaleFactor=ui.Canvas.scaleFactor;
+            bool portrait=width<height;
+            bool tacticVisible=IsTacticVisible();
+            int uiScale=Session.State.settings.uiScale;
+            if(!layoutDirty && Mathf.Approximately(width,lastLayoutSize.x) && Mathf.Approximately(height,lastLayoutSize.y) &&
+                Mathf.Approximately(scaleFactor,lastLayoutScale) && portrait==lastLayoutPortrait &&
+                portraitShopOpen==lastLayoutShopOpen && selectedTab==lastLayoutTab && uiScale==lastLayoutUiScale &&
+                tacticVisible==lastLayoutTacticVisible)
+            {
+                UpdatePurchaseSelection();
+                return;
+            }
+            layoutDirty=false;
+            lastLayoutSize=new Vector2(width,height);lastLayoutScale=scaleFactor;
+            lastLayoutPortrait=portrait;lastLayoutShopOpen=portraitShopOpen;
+            lastLayoutTab=selectedTab;lastLayoutUiScale=uiScale;lastLayoutTacticVisible=tacticVisible;
             if (ui.TouchLayout)
             {
                 LayoutPhonePurchases(width < height);
@@ -307,8 +482,20 @@ namespace LazyKickers.UI
             roleDetailScroll.offsetMin=new Vector2(0,57*unit);
             Vertical((RectTransform)roleDetailBack.transform,4*unit,51*unit);
             var score=(RectTransform)header.transform.parent;score.anchorMin=new Vector2(.008f,1-80*unit/height);
-            var progress=(RectTransform)stageInfo.transform;progress.anchorMin=new Vector2(.01f,1-126*unit/height);progress.anchorMax=new Vector2(.73f,1-82*unit/height);
-            var cheer=(RectTransform)cheerButton.transform;cheer.anchorMin=new Vector2(.74f,1-126*unit/height);cheer.anchorMax=new Vector2(.992f,1-82*unit/height);
+            float barBottom=1-126*unit/height,barTop=1-82*unit/height;
+            var progress=(RectTransform)stageInfo.transform;
+            progress.anchorMin=new Vector2(.01f,barBottom);progress.anchorMax=new Vector2(tacticVisible ? .40f : .55f,barTop);
+            tacticButton.gameObject.SetActive(tacticVisible);
+            if(tacticVisible)
+            {
+                var tactic=(RectTransform)tacticButton.transform;
+                tactic.anchorMin=new Vector2(.41f,barBottom);tactic.anchorMax=new Vector2(.57f,barTop);
+            }
+            boostButton.gameObject.SetActive(true);
+            var boost=(RectTransform)boostButton.transform;
+            boost.anchorMin=new Vector2(tacticVisible ? .58f : .56f,barBottom);boost.anchorMax=new Vector2(tacticVisible ? .75f : .74f,barTop);
+            var cheer=(RectTransform)cheerButton.transform;
+            cheer.anchorMin=new Vector2(tacticVisible ? .76f : .75f,barBottom);cheer.anchorMax=new Vector2(.992f,barTop);
             var saved=(RectTransform)saveStatus.transform;saved.anchorMax=new Vector2(.80f,footer);
             var bar=(RectTransform)tabButtons[0].transform.parent;
             bar.anchorMin=new Vector2(.008f,dockTop+.005f);bar.anchorMax=new Vector2(.992f,dockTop+50*unit/height);
@@ -391,11 +578,18 @@ namespace LazyKickers.UI
                     if(Input.GetKeyDown(KeyCode.Alpha1))ShowTab(0);if(Input.GetKeyDown(KeyCode.Alpha2))ShowTab(1);if(Input.GetKeyDown(KeyCode.Alpha3))ShowTab(2);
                     if(Input.GetKeyDown(KeyCode.Space)&&!Session.TryCheer())audio?.Play(GameSound.Denied);
                 }
-                if(!Session.Frozen)Clock.Advance(Math.Max(0,elapsed),step);
+                if(!Session.Frozen)
+                {
+                    int speedTier=Session.State.metaTiers!=null && Session.State.metaTiers.Length>4 ? Session.State.metaTiers[4] : 0;
+                    double speedFactor=PrestigePreview.SimulationSpeedFactor(speedTier);
+                    Clock.Advance(Math.Max(0,elapsed)*speedFactor,step);
+                }
             }
             RefreshOfflinePanel();
             UpdateProgressionPanels();
-            field.Interpolation=Mathf.Clamp01((float)(Clock.Remainder/Simulation.Config.rules.tickSeconds)); field.SetVerticesDirty();
+            if(ui.TouchLayout)UpdatePhoneOrientation();
+            if(!Clock.Paused && !OfflineModalOpen && !ProgressionModalOpen && !UtilityOpen && !ClubStoreOpen)
+            { field.Interpolation=Mathf.Clamp01((float)(Clock.Remainder/Simulation.Config.rules.tickSeconds)); field.SetDynamicLayersDirty(); }
             UpdateStockRack();
             if(!Clock.Paused && !Session.Frozen && Session.State.onlineSeconds-lastSaveAttempt>=Simulation.Config.rules.saveInterval)
             {lastSaveAttempt=Session.State.onlineSeconds;Session.SaveSnapshot("running");}
@@ -408,6 +602,62 @@ namespace LazyKickers.UI
             if (portraitShopOpen) AnimatePhoneShop();
             if(now>=nextReport){Report("GAME_HEARTBEAT");nextReport+=60;}
         }
+        void RefreshBoostAndTactic()
+        {
+            var s=Session.State;
+            var store=ClubStore.Shared;
+            bool adFree=s.adFreeBoostOwned || store.OwnsAdFreeBoost;
+            bool capped=s.adBoostRemaining>=7200-1e-9;
+            var boostLabel=boostButton.GetComponentInChildren<TextMeshProUGUI>(true);
+            if(adFree)
+            {
+                boostLabel.text=phonePortrait ? "恒久2倍\n有効" : "恒久2倍 有効";
+            }
+            else if(store.AdBusy)
+            {
+                boostLabel.text=phonePortrait ? "広告\n準備中" : "広告準備中...";
+            }
+            else if(s.adBoostRemaining>1e-9)
+            {
+                int totalSec=(int)Math.Ceiling(s.adBoostRemaining);
+                string timer=$"{totalSec/60:00}:{totalSec%60:00}";
+                if(capped) boostLabel.text=phonePortrait ? $"2倍 {timer}\n(上限)" : $"2倍 {timer} (上限)";
+                else boostLabel.text=phonePortrait ? $"2倍 {timer}\n(+20分)" : $"2倍 {timer} (+20分)";
+            }
+            else
+            {
+                boostLabel.text=phonePortrait ? "2倍\nブースト" : "2倍ブースト (+20分)";
+            }
+            boostButton.interactable=!adFree && !Blocked && !store.AdBusy && !capped && store.Available;
+
+            var tactics=Simulation.Config.tactics;
+            bool tacticVisible=IsTacticVisible();
+            if(tacticVisible && tactics!=null)
+            {
+                TacticDefinition active=null;
+                int unlockedCount=0;
+                for(int i=0;i<tactics.Length;i++)
+                {
+                    var t=tactics[i];
+                    if(t==null || t.unlockLeague>s.highestLeague)continue;
+                    unlockedCount++;
+                    if(active==null || t.id==s.activeTactic)active=t;
+                }
+                var tacticLabel=tacticButton.GetComponentInChildren<TextMeshProUGUI>(true);
+                if(active!=null)
+                {
+                    string summary=FormatTacticSummary(active);
+                    tacticLabel.text=phonePortrait
+                        ? $"戦術：{active.name}　<size=78%>{summary}</size>"
+                        : $"戦術：{active.name}\n<size=76%>{summary}</size>";
+                }
+                tacticButton.interactable=!Blocked && unlockedCount>0;
+            }
+            else
+            {
+                tacticButton.interactable=false;
+            }
+        }
         void Refresh()
         {
             if(Session==null)return;
@@ -419,11 +669,12 @@ namespace LazyKickers.UI
                 presentedSettings=s.settings;
             }
             if (ui.TouchLayout) UpdatePhoneOrientation();
+            RefreshMilestones();
             RefreshGuidance();LayoutPurchases();
             stageInfo.text=$"TD {progress.td:N0} / {league.requiredTD:N0}　累計収益 {MoneyText.Compact(progress.earnedCoins)} / {MoneyText.Compact(league.requiredCoins)} コイン";
             leagueInfo.text=$"L{s.currentLeague} {league.name}\n報酬{league.multiplier}倍・守備{Simulation.DefenseCount}人\n移動は無料。進捗は保持します。";
             header.text=verificationPrefix+$"L{s.currentLeague} {league.name}　{MoneyText.Compact(s.coins)} コイン";
-            metrics.text=$"{MoneyText.Rate(Simulation.Recent.CoinsPerSecond)} コイン/秒　{Simulation.Recent.TouchdownsPerMinute} TD/分\n{Simulation.AgentCount}人　在庫{Simulation.Supply.Inventory}/50　優勝特典{s.prestigeCount}/3";
+            metrics.text=$"{MoneyText.Rate(Simulation.Recent.CoinsPerSecond)} コイン/秒　{Simulation.Recent.TouchdownsPerMinute} TD/分\n{Simulation.AgentCount}人　在庫{Simulation.Supply.Inventory}/50　優勝特典{s.prestigeCount}/{c.rules.maxPrestige}";
             for(int i=0;i<4;i++)roleLabels[i].text=RoleDescription(i);
             if(detailRole>=0)roleDetailText.text=RoleDescription(detailRole,true);
             int PreviewLevel(int upgrade)
@@ -459,9 +710,11 @@ namespace LazyKickers.UI
             foreach(var control in controls)
                 if(!control.hasAvailabilityRule)control.button.interactable=canPlay;
             if (phonePortrait) RefreshPhoneMatch();
+            bool exUnlocked=PrestigePreview.ExUnlocked(s.metaTiers);
             for(int i=0;i<leagueButtons.Count;i++)
             {
                 int target=i+1;var b=leagueButtons[i];var definition=c.leagues[i];var record=s.leagues[i];
+                bool exLocked=target>8 && !exUnlocked;
                 if (phonePortrait)
                 {
                     string cleared = record.cleared ? "　✓" : "";
@@ -469,11 +722,11 @@ namespace LazyKickers.UI
                 }
                 else
                 {
-                    string status=target==s.currentLeague?"現在地":record.cleared?"クリア済み":target<=s.highestLeague?"解放済み":$"未解放：L{target-1}クリア";
+                    string status=target==s.currentLeague?"現在地":record.cleared?"クリア済み":exLocked?"未解放：転生でEX解放":target<=s.highestLeague?"解放済み":$"未解放：L{target-1}クリア";
                     leagueLabels[i].text=$"L{target} {definition.name}\n{status}\nTD {record.td:N0}/{definition.requiredTD:N0}\n累計 {record.earnedCoins:N0}/{definition.requiredCoins:N0}\n守備 {definition.defenseCounts[0]}/{definition.defenseCounts[1]}/{definition.defenseCounts[2]}・D{definition.defenseRating}";
                 }
-                b.GetComponentInChildren<TextMeshProUGUI>().text=target==s.currentLeague?"現在地":target<=s.highestLeague?"無料で移動":$"L{target-1}クリアで解放";
-                b.interactable=!Blocked&&target<=s.highestLeague&&target!=s.currentLeague;
+                b.GetComponentInChildren<TextMeshProUGUI>().text=target==s.currentLeague?"現在地":exLocked?"転生でEX解放":target<=s.highestLeague?"無料で移動":$"L{target-1}クリアで解放";
+                b.interactable=!Blocked&&!exLocked&&target<=s.highestLeague&&target!=s.currentLeague;
             }
             foreach(var view in purchases)
             {
@@ -503,6 +756,7 @@ namespace LazyKickers.UI
                 ? (Simulation.CheerRemaining>1e-9?$"応援中\n{Math.Ceiling(Simulation.CheerRemaining)}秒":s.cheerCooldownRemaining>1e-9?$"応援\nあと {Math.Ceiling(s.cheerCooldownRemaining)}秒":"応援 +25%")
                 : Simulation.CheerRemaining>1e-9?$"応援中 {Simulation.CheerRemaining:F1}秒・再使用 {s.cheerCooldownRemaining:F1}秒":s.cheerCooldownRemaining>1e-9?$"{cheer} あと {s.cheerCooldownRemaining:F1}秒":cheer+" 3秒間 +25%";
             cheerButton.interactable=!Blocked&&s.cheerCooldownRemaining<=1e-9;
+            RefreshBoostAndTactic();
             audio?.SetPreferences(s.settings);
             RefreshProgressionPanels();RefreshOfflinePanel();RefreshUtility();
         }
@@ -612,6 +866,6 @@ namespace LazyKickers.UI
             else if(Session.OfflineActive)Session.InvalidateOfflineIncomeSamples();
         }
         void OnApplicationQuit(){if(Session!=null)Report("GAME_EXIT");}
-        void OnDestroy(){if(Session!=null){Simulation.Touchdown-=OnTouchdown;Simulation.Feedback-=OnFeedback;Session.AchievementUnlocked-=OnAchievement;Session.LeagueCleared-=OnLeagueCleared;Session.PurchaseRejected-=OnPurchaseRejected;Session.Purchased-=OnPurchased;Session.Saved-=OnSaved;Session.LeagueChanged-=OnLeagueChanged;Session.PrestigeChanged-=OnPrestigeChanged;Session.SaveAttemptFinished-=OnSaveAttemptFinished;if(Session.BeforeExternalCommand==inputBoundary)Session.BeforeExternalCommand=null;}ui?.Dispose();}
+        void OnDestroy(){if(Session!=null){Simulation.Touchdown-=OnTouchdown;Simulation.Feedback-=OnFeedback;Session.AchievementUnlocked-=OnAchievement;Session.LeagueCleared-=OnLeagueCleared;Session.LeagueCleared-=OnProgressionLeagueCleared;Session.PurchaseRejected-=OnPurchaseRejected;Session.Purchased-=OnPurchased;Session.Saved-=OnSaved;Session.LeagueChanged-=OnLeagueChanged;Session.PrestigeChanged-=OnPrestigeChanged;Session.SaveAttemptFinished-=OnSaveAttemptFinished;if(Session.BeforeExternalCommand==inputBoundary)Session.BeforeExternalCommand=null;}ui?.Dispose();}
     }
 }

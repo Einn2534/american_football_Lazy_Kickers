@@ -105,6 +105,7 @@ namespace LazyKickers.UI
         }
         public void OnSelect(BaseEventData data)
         {
+            if (Application.isMobilePlatform) return;
             if (data is PointerEventData pointer && pointer.pointerId >= 0) return;
             if(outline!=null)outline.enabled=true;UiNavigation.Reveal(transform);
         }

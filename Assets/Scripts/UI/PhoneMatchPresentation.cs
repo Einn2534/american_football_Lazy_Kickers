@@ -1,3 +1,5 @@
+using System;
+using LazyKickers.Core;
 using LazyKickers.Economy;
 using TMPro;
 using UnityEngine;
@@ -46,6 +48,8 @@ namespace LazyKickers.UI
             amountButtons[1].GetComponentInChildren<TextMeshProUGUI>().text = "×10";
             leagueProgressTrack = ui.Panel("LeagueProgress", background, new Color(.09f,.15f,.13f), Vector2.zero, Vector2.one);
             leagueProgressFill = ui.Panel("LeagueProgressFill", leagueProgressTrack, new Color(.98f,.78f,.30f), Vector2.zero, Vector2.one);
+            UiFactory.StylePhoneButton(boostButton, false);
+            UiFactory.StylePhoneButton(tacticButton, false);
         }
 
         void HireOneRunningBack()
@@ -141,14 +145,17 @@ namespace LazyKickers.UI
         {
             field.UsePortraitTurf = portrait;
             bool matchActions = portrait && !portraitShopOpen;
+            bool tacticVisible = IsTacticVisible();
             quickHire.gameObject.SetActive(matchActions);
             openTeamShop.gameObject.SetActive(matchActions);
             pauseButton.gameObject.SetActive(!portraitShopOpen);
             cheerButton.gameObject.SetActive(!portraitShopOpen);
+            boostButton.gameObject.SetActive(!portraitShopOpen);
+            tacticButton.gameObject.SetActive(!portraitShopOpen && tacticVisible);
             leagueProgressTrack.gameObject.SetActive(portrait);
             leagueInfo.transform.parent.gameObject.SetActive(!portrait);
-            if (portrait) LayoutPortraitMatch();
-            else LayoutLandscapeMatch();
+            if (portrait) LayoutPortraitMatch(tacticVisible);
+            else LayoutLandscapeMatch(tacticVisible);
 
             if (!portrait || portraitShopOpen)
             {
@@ -156,6 +163,11 @@ namespace LazyKickers.UI
                 SetGrid(equipmentContent,1,portrait ? 152 : 240);
                 LayoutPhoneEquipmentCard(supplyLabel, 4, portrait);
                 LayoutPhoneEquipmentCard(rewardLabel, 5, portrait);
+                for (int i=0; i<milestoneViews.Length; i++)
+                {
+                    var view = milestoneViews[i];
+                    if (view != null && view.card.activeSelf) LayoutPhoneMilestoneCard(view, portrait);
+                }
                 for (int i=0; i<roleLabels.Count; i++)
                 {
                     Transform card = roleLabels[i].transform.parent;
@@ -235,6 +247,27 @@ namespace LazyKickers.UI
             }
         }
 
+        static void LayoutPhoneMilestoneCard(MilestoneView view, bool portrait)
+        {
+            var card = view.card.transform;
+            var icon = card.Find("Icon5");
+            view.label.alignment = portrait ? TextAlignmentOptions.MidlineLeft : TextAlignmentOptions.Center;
+            if (portrait)
+            {
+                PhoneArt.Apply(card.GetComponent<Image>(), PhoneSprite.CardPanel);
+                UiFactory.StylePhoneButton(view.button, false);
+                UiFactory.Place(icon,.022f,.35f,.119f,.68f);
+                UiFactory.Place(view.label.transform,.133f,.035f,.642f,.965f);
+                UiFactory.Place(view.button.transform,.655f,.13f,.977f,.87f);
+            }
+            else
+            {
+                UiFactory.Place(icon,.02f,.75f,.18f,.95f);
+                UiFactory.Place(view.label.transform,.20f,.40f,.96f,.98f);
+                UiFactory.Place(view.button.transform,.03f,.04f,.97f,.35f);
+            }
+        }
+
         static void FormatPhonePrice(TextMeshProUGUI label, string verb, PurchaseQuote quote, bool roster)
         {
             // Applying UI scale resets the font floor. Allow long roster totals to fit without wrapping.
@@ -250,7 +283,7 @@ namespace LazyKickers.UI
             }
         }
 
-        void LayoutPortraitMatch()
+        void LayoutPortraitMatch(bool tacticVisible)
         {
             UiFactory.Place(header.transform.parent,.012f,.825f,.988f,.995f);
             UiFactory.Place(scoreCoin,.044f,.625f,.152f,.925f);
@@ -260,11 +293,21 @@ namespace LazyKickers.UI
             UiFactory.Place(leagueProgressTrack,.058f,.835f,.471f,.846f);
             float fieldBottom = portraitShopOpen ? .58f : .323f;
             UiFactory.Place(fieldFrame,.012f,fieldBottom,.988f,.823f);
-            UiFactory.Place(guidancePanel.transform,.018f,.232f,.982f,.319f);
-            UiFactory.Place(quickHire.transform,.033f,.128f,.967f,.222f);
-            UiFactory.Place(openTeamShop.transform,.034f,.04f,.337f,.118f);
-            UiFactory.Place(cheerButton.transform,.348f,.04f,.66f,.118f);
-            UiFactory.Place(pauseButton.transform,.671f,.04f,.966f,.118f);
+            if (tacticVisible)
+            {
+                UiFactory.Place(guidancePanel.transform,.018f,.246f,.982f,.319f);
+                UiFactory.Place(tacticButton.transform,.033f,.196f,.967f,.242f);
+                UiFactory.Place(quickHire.transform,.033f,.124f,.967f,.191f);
+            }
+            else
+            {
+                UiFactory.Place(guidancePanel.transform,.018f,.232f,.982f,.319f);
+                UiFactory.Place(quickHire.transform,.033f,.128f,.967f,.222f);
+            }
+            UiFactory.Place(openTeamShop.transform,.025f,.04f,.255f,.118f);
+            UiFactory.Place(cheerButton.transform,.265f,.04f,.495f,.118f);
+            UiFactory.Place(boostButton.transform,.505f,.04f,.745f,.118f);
+            UiFactory.Place(pauseButton.transform,.755f,.04f,.975f,.118f);
             UiFactory.Place(saveStatus.transform,.035f,.002f,.963f,.036f);
             if (!portraitShopOpen) return;
 
@@ -285,7 +328,7 @@ namespace LazyKickers.UI
             AnimatePhoneShop();
         }
 
-        void LayoutLandscapeMatch()
+        void LayoutLandscapeMatch(bool tacticVisible)
         {
             UiFactory.Place(header.transform.parent,.01f,.90f,.99f,.995f);
             UiFactory.Place(scoreCoin,.01f,.20f,.035f,.80f);
@@ -294,14 +337,25 @@ namespace LazyKickers.UI
             UiFactory.Place(stageInfo.transform,.015f,.78f,.545f,.895f);
             UiFactory.Place(fieldFrame,.012f,.21f,.548f,.775f);
             UiFactory.Place(saveStatus.transform,.012f,0,.55f,.07f);
-            UiFactory.Place(cheerButton.transform,.015f,.075f,.332f,.203f);
-            UiFactory.Place(pauseButton.transform,.342f,.075f,.546f,.203f);
+            if (tacticVisible)
+            {
+                UiFactory.Place(cheerButton.transform,.015f,.075f,.165f,.203f);
+                UiFactory.Place(boostButton.transform,.172f,.075f,.315f,.203f);
+                UiFactory.Place(tacticButton.transform,.322f,.075f,.442f,.203f);
+                UiFactory.Place(pauseButton.transform,.449f,.075f,.546f,.203f);
+            }
+            else
+            {
+                UiFactory.Place(cheerButton.transform,.015f,.075f,.210f,.203f);
+                UiFactory.Place(boostButton.transform,.218f,.075f,.390f,.203f);
+                UiFactory.Place(pauseButton.transform,.398f,.075f,.546f,.203f);
+            }
             UiFactory.Place(phonePurchaseBar,.56f,.664f,.988f,.895f);
             for (int i=0; i<3; i++)
             {
                 float left = i/3f, right = (i+1)/3f-.006f;
                 UiFactory.Place(tabButtons[i].transform,left,.52f,right,1);
-                amountButtons[i].gameObject.SetActive(true);
+                amountButtons[i].gameObject.SetActive(selectedTab != 2);
                 UiFactory.Place(amountButtons[i].transform,left,0,right,.48f);
             }
             const float listTop = .49f;
@@ -323,7 +377,9 @@ namespace LazyKickers.UI
             var progress = state.leagues[state.currentLeague-1];
             header.text = MoneyText.Compact(state.coins)+" <size=52%>コイン</size>";
             metrics.text = MoneyText.Rate(Simulation.Recent.CoinsPerSecond)+" コイン/秒\n"+Simulation.Recent.TouchdownsPerMinute+" TD/分";
-            string nextLeague=state.currentLeague<Simulation.Config.leagues.Length
+            int maxLeague = Math.Min(Simulation.Config.availableLeagues, Simulation.Config.leagues.Length);
+            if (maxLeague > 8 && !PrestigePreview.ExUnlocked(state.metaTiers)) maxLeague = 8;
+            string nextLeague=state.currentLeague<maxLeague
                 ? (state.highestLeague>state.currentLeague ? $"L{state.currentLeague+1}へ移動可" : $"→ L{state.currentLeague+1}")
                 : (state.champion ? "優勝" : "優勝まで");
             stageInfo.text = $"<color=#F9CA65>L{state.currentLeague}</color>　{league.name}　<size=78%><color=#BDD4E1>{nextLeague}</color></size>";

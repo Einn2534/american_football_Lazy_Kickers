@@ -62,8 +62,8 @@ namespace LazyKickers.UI
             if(guide==0)return "右端でタッチダウン（TD）";
             if(guide==1)
             {
-                return lastTouchdownCoins>=0 ? $"タッチダウン！　＋{lastTouchdownCoins:N0}コイン"
-                    : $"1 TD　{Simulation.BaseTouchdownReward(state.levels[5]):N0}コイン";
+                return lastTouchdownCoins>=0 ? $"タッチダウン！　＋{lastTouchdownCoins:N0}コイン（下で走者を増員）"
+                    : $"1 TD　{Simulation.BaseTouchdownReward(state.levels[5]):N0}コイン（下のボタンで走者を増員）";
             }
             if(guide==2 && state.paidHires[0]>0)
             {

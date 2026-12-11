@@ -44,10 +44,11 @@ namespace LazyKickers.UI
         void Update()
         {
             if(owner==null||owner.Simulation==null)return;float dt=Time.unscaledDeltaTime;var settings=owner.Simulation.State.settings;
+            bool anyParticle=false;
             for(int i=0;i<particles.Length;i++)
             {
-                if(settings.reducedEffects&&i>=16){particles[i].life=0;continue;}
-                if(particles[i].life<=0)continue;particles[i].life-=dt;particles[i].offset+=particles[i].velocity*dt;
+                if(settings.reducedEffects&&i>=16){if(particles[i].life>0){particles[i].life=0;anyParticle=true;}continue;}
+                if(particles[i].life<=0)continue;particles[i].life-=dt;particles[i].offset+=particles[i].velocity*dt;anyParticle=true;
             }
             Vector2 shake=settings.shake&&!settings.reducedEffects&&Time.unscaledTime<shakeUntil?
                 new Vector2(Mathf.Sin(Time.unscaledTime*91)*2,Mathf.Cos(Time.unscaledTime*73)*2):Vector2.zero;
@@ -57,7 +58,7 @@ namespace LazyKickers.UI
             {
                 var number=numbers[i];if(!settings.numbers||i>=limit)number.life=0;
                 else if(number.life>0){number.life-=dt;number.position.y+=24*dt;number.text.rectTransform.anchoredPosition=number.position;number.text.alpha=Mathf.Clamp01(number.life/.7f);}
-                if(number.life<=0)number.text.gameObject.SetActive(false);
+                if(number.life<=0 && number.text.gameObject.activeSelf)number.text.gameObject.SetActive(false);
             }
             flush+=dt;
             if(flush>=.2f)
@@ -68,13 +69,13 @@ namespace LazyKickers.UI
                     if(settings.numbers&&pending[lane]>0)for(int i=0;i<limit;i++)if(numbers[i].life<=0)
                     {
                         var number=numbers[i];number.life=.7f;number.position=owner.Position(100,lane);
-                        number.position.x-=125;number.text.text="TD ＋"+pending[lane].ToString("N0");number.text.alpha=1;
+                        number.position.x-=125;number.text.SetText("TD ＋{0:N0}",pending[lane]);number.text.alpha=1;
                         number.text.rectTransform.anchoredPosition=number.position;number.text.gameObject.SetActive(true);break;
                     }
                     pending[lane]=0;
                 }
             }
-            SetVerticesDirty();
+            if(anyParticle)SetVerticesDirty();
         }
         protected override void OnPopulateMesh(UnityEngine.UI.VertexHelper mesh)
         {

@@ -3,7 +3,7 @@
   "buildNumber": "M8.4",
   "schemaVersion": 1,
   "saveReaderLevel": 9,
-  "availableLeagues": 8,
+  "availableLeagues": 12,
   "roles": [
     {
       "id": "rb",
@@ -579,6 +579,58 @@
         12,
         6
       ]
+    },
+    {
+      "id": 9,
+      "name": "EX1 ワールドオープン",
+      "multiplier": 45,
+      "defenseRating": 13,
+      "requiredTD": 120000,
+      "requiredCoins": 1500000000,
+      "defenseCounts": [
+        6,
+        18,
+        6
+      ]
+    },
+    {
+      "id": 10,
+      "name": "EX2 インターナショナル",
+      "multiplier": 75,
+      "defenseRating": 16,
+      "requiredTD": 250000,
+      "requiredCoins": 12000000000,
+      "defenseCounts": [
+        6,
+        9,
+        15
+      ]
+    },
+    {
+      "id": 11,
+      "name": "EX3 グローバルボウル",
+      "multiplier": 125,
+      "defenseRating": 20,
+      "requiredTD": 500000,
+      "requiredCoins": 75000000000,
+      "defenseCounts": [
+        18,
+        6,
+        6
+      ]
+    },
+    {
+      "id": 12,
+      "name": "EX4 レジェンド・ボウル",
+      "multiplier": 210,
+      "defenseRating": 24,
+      "requiredTD": 1000000,
+      "requiredCoins": 400000000000,
+      "defenseCounts": [
+        10,
+        10,
+        10
+      ]
     }
   ],
   "achievements": [
@@ -718,7 +770,7 @@
     "suspendThreshold": 10,
     "offlineCap": 28800,
     "offlineEfficiency": 0.5,
-    "maxPrestige": 3,
+    "maxPrestige": 10,
     "moneyCap": 9000000000000000,
     "rbSpeedPerLevel": 0.04,
     "olSpeedPerLevel": 0.02,
@@ -759,5 +811,265 @@
     "interceptMax": 0.25,
     "interceptRadius": 4,
     "interceptCooldown": 1.5
-  }
+  },
+  "tactics": [
+    {
+      "id": "balanced",
+      "name": "バランス",
+      "unlockLeague": 4,
+      "rbSpeedMult": 1.0,
+      "wrSpeedMult": 1.0,
+      "breakthroughAdd": 0.0,
+      "blockAddSeconds": 0.0,
+      "qbCooldownMult": 1.0,
+      "interceptMult": 1.0,
+      "catchAdd": 0.0,
+      "supplyMult": 1.0,
+      "rbRewardMult": 1.0,
+      "wrRewardMult": 1.0,
+      "recoveryAddSeconds": 0.0
+    },
+    {
+      "id": "power_run",
+      "name": "パワーラン",
+      "unlockLeague": 4,
+      "rbSpeedMult": 1.15,
+      "wrSpeedMult": 0.9,
+      "breakthroughAdd": 0.08,
+      "blockAddSeconds": 0.4,
+      "qbCooldownMult": 1.25,
+      "interceptMult": 1.0,
+      "catchAdd": 0.0,
+      "supplyMult": 1.0,
+      "rbRewardMult": 1.2,
+      "wrRewardMult": 0.85,
+      "recoveryAddSeconds": 0.0
+    },
+    {
+      "id": "air_raid",
+      "name": "エアレイド",
+      "unlockLeague": 4,
+      "rbSpeedMult": 0.9,
+      "wrSpeedMult": 1.2,
+      "breakthroughAdd": -0.05,
+      "blockAddSeconds": 0.0,
+      "qbCooldownMult": 0.75,
+      "interceptMult": 0.8,
+      "catchAdd": 0.04,
+      "supplyMult": 1.0,
+      "rbRewardMult": 0.85,
+      "wrRewardMult": 1.25,
+      "recoveryAddSeconds": 0.0
+    },
+    {
+      "id": "west_coast",
+      "name": "ウェストコースト",
+      "unlockLeague": 5,
+      "rbSpeedMult": 1.05,
+      "wrSpeedMult": 1.1,
+      "breakthroughAdd": 0.03,
+      "blockAddSeconds": 0.2,
+      "qbCooldownMult": 0.85,
+      "interceptMult": 0.65,
+      "catchAdd": 0.06,
+      "supplyMult": 1.05,
+      "rbRewardMult": 1.0,
+      "wrRewardMult": 1.1,
+      "recoveryAddSeconds": -0.3
+    },
+    {
+      "id": "hurry_up",
+      "name": "ハリーアップ",
+      "unlockLeague": 6,
+      "rbSpeedMult": 1.2,
+      "wrSpeedMult": 1.2,
+      "breakthroughAdd": -0.04,
+      "blockAddSeconds": -0.2,
+      "qbCooldownMult": 0.7,
+      "interceptMult": 1.15,
+      "catchAdd": -0.03,
+      "supplyMult": 1.3,
+      "rbRewardMult": 0.95,
+      "wrRewardMult": 0.95,
+      "recoveryAddSeconds": -0.5
+    },
+    {
+      "id": "big_play",
+      "name": "ビッグプレイ",
+      "unlockLeague": 7,
+      "rbSpeedMult": 1.1,
+      "wrSpeedMult": 1.15,
+      "breakthroughAdd": 0.1,
+      "blockAddSeconds": 0.3,
+      "qbCooldownMult": 1.1,
+      "interceptMult": 1.2,
+      "catchAdd": -0.02,
+      "supplyMult": 0.9,
+      "rbRewardMult": 1.35,
+      "wrRewardMult": 1.4,
+      "recoveryAddSeconds": 0.4
+    }
+  ],
+  "milestones": [
+    {
+      "id": "MS01",
+      "name": "RB基本走法",
+      "condition": "roleCount",
+      "targetKey": "rb",
+      "targetValue": 10,
+      "price": 2000,
+      "effect": "rbSpeedMult",
+      "value": 1.15
+    },
+    {
+      "id": "MS02",
+      "name": "RB突破ドリル",
+      "condition": "roleCount",
+      "targetKey": "rb",
+      "targetValue": 25,
+      "price": 25000,
+      "effect": "breakthroughAdd",
+      "value": 0.05
+    },
+    {
+      "id": "MS03",
+      "name": "RBエース軍団",
+      "condition": "roleCount",
+      "targetKey": "rb",
+      "targetValue": 50,
+      "price": 500000,
+      "effect": "rbRewardMult",
+      "value": 1.25
+    },
+    {
+      "id": "MS04",
+      "name": "OL壁の連携",
+      "condition": "roleCount",
+      "targetKey": "ol",
+      "targetValue": 10,
+      "price": 15000,
+      "effect": "blockAddSeconds",
+      "value": 0.3
+    },
+    {
+      "id": "MS05",
+      "name": "OL鉄壁ライン",
+      "condition": "roleCount",
+      "targetKey": "ol",
+      "targetValue": 25,
+      "price": 350000,
+      "effect": "blockAddSeconds",
+      "value": 0.5
+    },
+    {
+      "id": "MS06",
+      "name": "QBクイックリリース",
+      "condition": "roleCount",
+      "targetKey": "qb",
+      "targetValue": 5,
+      "price": 40000,
+      "effect": "qbCooldownMult",
+      "value": 0.85
+    },
+    {
+      "id": "MS07",
+      "name": "QB司令塔",
+      "condition": "roleCount",
+      "targetKey": "qb",
+      "targetValue": 15,
+      "price": 800000,
+      "effect": "qbCooldownMult",
+      "value": 0.8
+    },
+    {
+      "id": "MS08",
+      "name": "WRルート精密化",
+      "condition": "roleCount",
+      "targetKey": "wr",
+      "targetValue": 15,
+      "price": 60000,
+      "effect": "catchAdd",
+      "value": 0.04
+    },
+    {
+      "id": "MS09",
+      "name": "WRエアマスター",
+      "condition": "roleCount",
+      "targetKey": "wr",
+      "targetValue": 40,
+      "price": 1500000,
+      "effect": "wrRewardMult",
+      "value": 1.3
+    },
+    {
+      "id": "MS10",
+      "name": "高速ボール供給",
+      "condition": "upgradeLevel",
+      "targetKey": "supply_level",
+      "targetValue": 10,
+      "price": 30000,
+      "effect": "supplyMult",
+      "value": 1.2
+    },
+    {
+      "id": "MS11",
+      "name": "無限ボール供給網",
+      "condition": "upgradeLevel",
+      "targetKey": "supply_level",
+      "targetValue": 25,
+      "price": 3000000,
+      "effect": "supplyMult",
+      "value": 1.35
+    },
+    {
+      "id": "MS12",
+      "name": "スポンサー契約",
+      "condition": "upgradeLevel",
+      "targetKey": "reward_level",
+      "targetValue": 10,
+      "price": 50000,
+      "effect": "allRewardMult",
+      "value": 1.25
+    },
+    {
+      "id": "MS13",
+      "name": "メガ放映権",
+      "condition": "upgradeLevel",
+      "targetKey": "reward_level",
+      "targetValue": 25,
+      "price": 10000000,
+      "effect": "allRewardMult",
+      "value": 1.5
+    },
+    {
+      "id": "MS14",
+      "name": "大所帯クラブ",
+      "condition": "teamCount",
+      "targetKey": "",
+      "targetValue": 50,
+      "price": 120000,
+      "effect": "allSpeedMult",
+      "value": 1.1
+    },
+    {
+      "id": "MS15",
+      "name": "満員スタジアム",
+      "condition": "teamCount",
+      "targetKey": "",
+      "targetValue": 150,
+      "price": 5000000,
+      "effect": "allRewardMult",
+      "value": 1.35
+    },
+    {
+      "id": "MS16",
+      "name": "総合トレーニング完了",
+      "condition": "allUpgradesMin",
+      "targetKey": "",
+      "targetValue": 20,
+      "price": 25000000,
+      "effect": "allRewardMult",
+      "value": 1.5
+    }
+  ]
 }

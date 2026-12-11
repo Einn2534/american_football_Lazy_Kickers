@@ -39,11 +39,16 @@ namespace LazyKickers.Tests
         }
         GameSession Funded()
         {Assert.That(store.NewProfile(new GameState{coins=100,lifetimeIncome=100}),Is.EqualTo(WriteStatus.Saved));return new GameSession(config,store.ReadCommittedState(),store);}
-        [Test] public void PrestigePointsAccrueOnlyAtLifetimeTouchdownThresholds()
+        [Test] public void PrestigeWithoutVictoriesEarnsPointsAtLifetimeTouchdownThresholds()
         {
             var state = new GameState();
             var game = new GameSession(config, state);
-            long[] thresholds = { 1, 10, 30, 60, 100, 300, 600, 1000, 3000, 6000, 10000, 30000, 60000, 100000, 300000 };
+            long[] thresholds =
+            {
+                1, 10, 30, 60, 100, 300, 600, 1000, 3000, 6000,
+                10000, 30000, 60000, 100000, 300000, 600000, 1000000, 2000000, 3500000, 6000000,
+                10000000, 20000000, 35000000, 60000000, 100000000
+            };
             for (int i = 0; i < thresholds.Length; i++)
             {
                 state.lifetimeTD = thresholds[i] - 1;
@@ -53,13 +58,13 @@ namespace LazyKickers.Tests
                 Assert.That(game.PreviewPrestige().TotalPoints, Is.EqualTo(i + 1));
             }
             state.lifetimeTD = config.rules.moneyCap;
-            var maximum = game.PreviewPrestige(5, 5, 5);
+            var maximum = game.PreviewPrestige(10, 10, 5);
             Assert.That(maximum.Valid, Is.True);
             Assert.That(maximum.NextPointTD, Is.Zero);
             Assert.That(maximum.UnspentPoints, Is.Zero);
-            Assert.That(maximum.SupplyMultiplier, Is.EqualTo(1.5));
-            Assert.That(maximum.RewardMultiplier, Is.EqualTo(2));
-            Assert.That(maximum.StartingCoins, Is.EqualTo(3000));
+            Assert.That(maximum.SupplyMultiplier, Is.EqualTo(2));
+            Assert.That(maximum.RewardMultiplier, Is.EqualTo(3));
+            Assert.That(maximum.StartingCoins, Is.EqualTo(100000));
         }
 
         [Test] public void EarlyPrestigePublishesOnceAfterCommitAndDoesNotAwardVictory()
@@ -108,13 +113,13 @@ namespace LazyKickers.Tests
             Assert.That(game.ConfirmPrestige(state.seasonId, 0, 0, 2), Is.EqualTo(WriteStatus.Saved));
             for (int i = 0; i < 2; i++)
             {
-                Assert.That(game.State.coins, Is.EqualTo(100));
+                Assert.That(game.State.coins, Is.EqualTo(500));
                 Assert.That(game.PreviewPrestige().UnspentPoints, Is.EqualTo(1));
                 Assert.That(game.ConfirmPrestige(game.State.seasonId), Is.EqualTo(WriteStatus.Saved));
             }
             Assert.That(game.ConfirmPrestige(game.State.seasonId, 1, 1, 1), Is.EqualTo(WriteStatus.Saved));
             var saved = store.Load().state;
-            Assert.That(saved.coins, Is.EqualTo(30));
+            Assert.That(saved.coins, Is.EqualTo(100));
             Assert.That(saved.seasonIncome, Is.Zero);
             Assert.That(saved.leagues[0].earnedCoins, Is.Zero);
             Assert.That(saved.lifetimeIncome, Is.EqualTo(300));
@@ -127,8 +132,8 @@ namespace LazyKickers.Tests
         }
 
         [TestCase(0, 1, 15)]
-        [TestCase(2, 3, 21)]
-        [TestCase(3, 3, 21)]
+        [TestCase(9, 10, 42)]
+        [TestCase(10, 10, 42)]
         public void ChampionPrestigeCapsOnlyTheVictoryBonusAndRoundsOnce(int before, int after, int reward)
         {
             var state = new GameState
@@ -141,7 +146,7 @@ namespace LazyKickers.Tests
             foreach (var league in state.leagues) league.cleared = true;
             Assert.That(store.NewProfile(state), Is.EqualTo(WriteStatus.Saved));
             var game = new GameSession(config, store.ReadCommittedState(), store);
-            Assert.That(game.ConfirmPrestige(state.seasonId, 0, 6, 0), Is.EqualTo(WriteStatus.Failed));
+            Assert.That(game.ConfirmPrestige(state.seasonId, 0, 11, 0), Is.EqualTo(WriteStatus.Failed));
             Assert.That(game.PreviewPrestige(1, 0, 0).FirstTouchdownCoins, Is.EqualTo(reward));
             Assert.That(game.ConfirmPrestige(state.seasonId, 1, 0, 0), Is.EqualTo(WriteStatus.Saved));
             Assert.That(game.Simulation.BaseTouchdownReward(0), Is.EqualTo(reward));
@@ -151,7 +156,7 @@ namespace LazyKickers.Tests
             Assert.That(saved.firstClearSeconds, Is.EqualTo(state.firstClearSeconds));
             Assert.That(saved.prestigeCount, Is.EqualTo(after));
             Assert.That(saved.achievements[12], Is.True);
-            Assert.That(saved.achievements[14], Is.EqualTo(after == 3));
+            Assert.That(saved.achievements[14], Is.EqualTo(after >= 3));
             Assert.That(saved.champion, Is.False);
             Assert.That(saved.roleUnlocked, Is.EqualTo(state.roleUnlocked));
             Assert.That(saved.currentLeague, Is.EqualTo(1));
@@ -180,6 +185,19 @@ namespace LazyKickers.Tests
             Assert.That(restored.ReceiveClubReward(season,receipt,amount),Is.EqualTo(WriteStatus.Saved));
             Assert.That(restored.State.coins,Is.EqualTo(100+amount));
             Assert.That(store.Revision,Is.EqualTo(revision+1));
+        }
+        [Test] public void ShopRewardQuotesTwentyTouchdownsAndStartsCooldownThatOnlyMatchTimeDrains()
+        {
+            var game=Funded();game.SetPaused(true);
+            long amount=ClubStore.Quote(game);
+            Assert.That(amount,Is.EqualTo(game.Simulation.BaseTouchdownReward(0)*20),"No measured rate yet: 20 base TDs");
+            Assert.That(ClubStore.ShopRewardCoolingDown(game),Is.False);
+            Assert.That(game.ReceiveClubReward(game.State.seasonId,Guid.NewGuid().ToString("N"),amount),Is.EqualTo(WriteStatus.Saved));
+            Assert.That(ClubStore.ShopRewardCoolingDown(game),Is.True);
+            Assert.That(game.State.shopRewardCooldownRemaining,Is.EqualTo(GameSession.ShopRewardCooldownSeconds));
+            Assert.That(store.Load().state.shopRewardCooldownRemaining,Is.EqualTo(GameSession.ShopRewardCooldownSeconds));
+            for(int i=0;i<20;i++)game.Simulation.Step();
+            Assert.That(game.State.shopRewardCooldownRemaining,Is.LessThan(GameSession.ShopRewardCooldownSeconds));
         }
         [Test] public void ClubRewardSurvivesFailureAndUncertainCommitWithOneCredit()
         {
@@ -527,10 +545,10 @@ namespace LazyKickers.Tests
             var current = SaveCodec.Decode(saved, config);
             Assert.That(current.minimumReaderLevel, Is.EqualTo(9));
             Assert.That(current.payload.lifetimeIncome, Is.EqualTo(10));
-            Assert.That(current.payload.coins, Is.EqualTo(30));
-            current.payload.coins = 41;
+            Assert.That(current.payload.coins, Is.EqualTo(100));
+            current.payload.coins = 111;
             Assert.Throws<InvalidDataException>(() => StateValidation.Validate(current.payload, config));
-            current.payload.coins = 30;
+            current.payload.coins = 100;
             current.payload.cashBonusTier = 2;
             Assert.Throws<InvalidDataException>(() => StateValidation.Validate(current.payload, config));
 

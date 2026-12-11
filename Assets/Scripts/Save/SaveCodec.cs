@@ -61,7 +61,6 @@ namespace LazyKickers.Save
         }
         public static bool IsFuture(string text,int supportedReaderLevel=1)
         {
-            // 未対応ヘッダーを見つけたらpayloadの解析前に停止する。
             using(var reader=new JsonTextReader(new StringReader(text)) {DateParseHandling=DateParseHandling.None,MaxDepth=32})
             {
                 try
@@ -79,7 +78,11 @@ namespace LazyKickers.Save
                             if(reader.TokenType==JsonToken.StartObject || reader.TokenType==JsonToken.StartArray)throw new FutureSaveException();
                             header[name]=reader.Value==null?JValue.CreateNull():JToken.FromObject(reader.Value);
                             if(name=="schemaVersion" && HeaderInteger(header,name,0)>1)return true;
-                            if(name=="minimumReaderLevel") {long level=HeaderInteger(header,name,1);if(level<1)throw new FutureSaveException();if(level>supportedReaderLevel)return true;}
+                            if(name=="minimumReaderLevel")
+                            {
+                                long level=HeaderInteger(header,name,1);
+                                if(level>supportedReaderLevel)return true;
+                            }
                             if(name=="contentVersion")
                             {
                                 if(header[name].Type!=JTokenType.String)throw new FutureSaveException();
@@ -104,15 +107,47 @@ namespace LazyKickers.Save
         {
             if(IsFuture(text,config.saveReaderLevel)) throw new FutureSaveException();
             var root=Parse(text);
-            if(HeaderInteger(root,"schemaVersion",0)!=1 || root["payload"]?.Type!=JTokenType.Object || root["saveRevision"]?.Type!=JTokenType.Integer) throw new InvalidDataException("保存の構造が不正です。");
+            if(HeaderInteger(root,"schemaVersion",0)!=1 || HeaderInteger(root,"minimumReaderLevel",1)<1 || root["payload"]?.Type!=JTokenType.Object || root["saveRevision"]?.Type!=JTokenType.Integer) throw new InvalidDataException("保存の構造が不正です。");
             string checksum=HeaderString(root,"checksum");
             if(!string.Equals(checksum,Hash(root["payload"].ToString(Formatting.None)),StringComparison.Ordinal)) throw new InvalidDataException("保存のチェックサムが一致しません。");
             var envelope=root.ToObject<SaveEnvelope>(JsonSerializer.Create(Settings));
-            if(envelope.contentVersion!="1.0.0" || !Guid.TryParse(envelope.saveId,out _) || envelope.saveRevision<1 || envelope.saveRevision==long.MaxValue) throw new InvalidDataException("保存ヘッダーが不正です。");
+            if(envelope.minimumReaderLevel<1 || envelope.contentVersion!="1.0.0" || !Guid.TryParse(envelope.saveId,out _) || envelope.saveRevision<1 || envelope.saveRevision==long.MaxValue) throw new InvalidDataException("保存ヘッダーが不正です。");
             if(envelope.preservedPreviousFiles==null) envelope.preservedPreviousFiles=new string[0];
             foreach(var hash in envelope.preservedPreviousFiles)
                 if(hash==null || hash.Length!=64 || !System.Text.RegularExpressions.Regex.IsMatch(hash,"^[0-9a-f]{64}$")) throw new InvalidDataException("退避記録が不正です。");
+            MigratePayload(envelope.payload);
             StateValidation.Validate(envelope.payload,config); return envelope;
+        }
+        static void MigratePayload(GameState state)
+        {
+            if(state==null)return;
+            PadArray(ref state.paidHires,4);
+            PadArray(ref state.levels,6);
+            PadArray(ref state.leagues,12,()=>new LeagueProgress());
+            PadArray(ref state.roleUnlocked,4);
+            PadArray(ref state.achievements,15);
+            PadArray(ref state.tutorial,8,()=>new TutorialFlag());
+            PadArray(ref state.roleTD,4);
+            PadArray(ref state.seasonRoleTD,4);
+            if(state.milestonesPurchased==null) state.milestonesPurchased=new bool[16];
+            else PadArray(ref state.milestonesPurchased,16);
+            if(state.metaTiers==null) state.metaTiers=new int[PrestigePreview.MetaNodeCount];
+            else PadArray(ref state.metaTiers,PrestigePreview.MetaNodeCount);
+            if(string.IsNullOrEmpty(state.activeTactic)) state.activeTactic="balanced";
+            if(state.offline!=null)
+            {
+                PadArray(ref state.offline.baseBuckets,300);
+                PadArray(ref state.offline.tickBuckets,6000);
+            }
+        }
+        static void PadArray<T>(ref T[] array,int targetLength,Func<T> createDefault=null)
+        {
+            if(array==null || array.Length>=targetLength)return;
+            var padded=new T[targetLength];
+            Array.Copy(array,padded,array.Length);
+            if(createDefault!=null)
+                for(int i=array.Length;i<targetLength;i++) padded[i]=createDefault();
+            array=padded;
         }
         public static GameState Clone(GameState state) => JsonConvert.DeserializeObject<GameState>(JsonConvert.SerializeObject(state,Settings),Settings);
     }

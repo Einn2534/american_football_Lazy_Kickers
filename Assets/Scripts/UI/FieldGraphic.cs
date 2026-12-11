@@ -12,6 +12,14 @@ namespace LazyKickers.UI
         // Rows in the 960×540 field art that contain only repeatable turf and end-zone stripes.
         const int TurfHeight = 488, TextureWidth = 960, TextureHeight = 540, StripePeriod = 24;
         static readonly int[] TurfRepeatRows = { 96, 192, 300, 408 };
+        // Calm gold / deep green tints for EX leagues (L9-L12) that stay distinct from the blue night-turf theme.
+        static readonly Color[] ExLeagueTints =
+        {
+            new Color(.96f, .92f, .78f, 1f),
+            new Color(.82f, .94f, .84f, 1f),
+            new Color(.95f, .86f, .70f, 1f),
+            new Color(.80f, .90f, .82f, 1f)
+        };
         internal bool UsePortraitTurf { get; set; }
         public float Interpolation;
         public FootballSimulation Simulation {get=>simulation;set{simulation=value;if(layers.Count==0)CreateLayers();SetVerticesDirty();}}
@@ -94,12 +102,31 @@ namespace LazyKickers.UI
             r.anchorMin=Vector2.zero;r.anchorMax=Vector2.one;r.offsetMin=r.offsetMax=Vector2.zero;
             var layer=go.GetComponent<T>();layer.raycastTarget=false;layers.Add(layer);return layer;
         }
+        Color ActiveTurfColor()
+        {
+            if (shownLeague <= 8) return color;
+            Color tint = ExLeagueTints[(shownLeague - 9) % ExLeagueTints.Length];
+            return new Color(color.r * tint.r, color.g * tint.g, color.b * tint.b, color.a);
+        }
+        public void SetDynamicLayersDirty()
+        {
+            if(Simulation!=null&&shownLeague!=Simulation.State.currentLeague)
+            {
+                var previous=background;
+                shownLeague=Simulation.State.currentLeague;
+                int artIndex=shownLeague>8 ? ((shownLeague-1)%4)+5 : shownLeague;
+                background=Resources.Load<Texture2D>("Art/Field"+artIndex);
+                if(previous!=null&&previous!=background)Resources.UnloadAsset(previous);
+                base.SetVerticesDirty();
+                SetMaterialDirty();
+            }
+            if(layers==null)return;
+            foreach(var layer in layers)if(layer!=null)layer.SetVerticesDirty();
+        }
         public override void SetVerticesDirty()
         {
-            base.SetVerticesDirty();if(layers==null)return;
-            foreach(var layer in layers)if(layer!=null)layer.SetVerticesDirty();
-            if(Simulation!=null&&shownLeague!=Simulation.State.currentLeague)
-            {shownLeague=Simulation.State.currentLeague;background=Resources.Load<Texture2D>("Art/Field"+shownLeague);SetMaterialDirty();}
+            base.SetVerticesDirty();
+            SetDynamicLayersDirty();
         }
         protected override void OnPopulateMesh(UnityEngine.UI.VertexHelper mesh)
         {
@@ -110,10 +137,12 @@ namespace LazyKickers.UI
                 float sourceHeight = r.height * TextureWidth / r.width;
                 repeats = Mathf.Clamp(Mathf.RoundToInt((sourceHeight - TurfHeight) / (StripePeriod * TurfRepeatRows.Length)), 0, 12);
             }
-            if (repeats == 0) Quad(mesh,r,new Rect(0,0,1,488f/540),color);
-            else DrawPortraitTurf(mesh,r,repeats,color);
+            Color turfColor = ActiveTurfColor();
+            if (repeats == 0) Quad(mesh,r,new Rect(0,0,1,488f/540),turfColor);
+            else DrawPortraitTurf(mesh,r,repeats,turfColor);
             var stands = new Rect(r.xMin, r.yMax, r.width, Mathf.Max(0, rectTransform.rect.yMax - r.yMax));
-            Quad(mesh,stands,new Rect(0,488f/540,1,52f/540),Color.white);
+            Color standsColor = shownLeague > 8 ? ExLeagueTints[(shownLeague - 9) % ExLeagueTints.Length] : Color.white;
+            Quad(mesh,stands,new Rect(0,488f/540,1,52f/540),standsColor);
         }
         // Extend the four plain grass bands while keeping yard numbers, goalposts and midfield art proportional.
         static void DrawPortraitTurf(UnityEngine.UI.VertexHelper mesh, Rect field, int repeats, Color turfColor)

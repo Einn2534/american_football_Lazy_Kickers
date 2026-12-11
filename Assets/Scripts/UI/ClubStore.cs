@@ -5,6 +5,7 @@ using LazyKickers.Simulation;
 using UnityEngine;
 
 [assembly: InternalsVisibleTo("LazyKickers.FocusedEditMode")]
+[assembly: InternalsVisibleTo("LazyKickers.FocusedPlayMode")]
 
 namespace LazyKickers.UI
 {
@@ -12,23 +13,33 @@ namespace LazyKickers.UI
     internal sealed class ClubStore
     {
         internal static readonly ClubStore Shared=new ClubStore();
-        const string OwnedKey="clubColors.playOwned", ThemeKey="clubColors.night";
+        public const string SkuColors="shibamachi_club_colors";
+        public const string SkuAdFree="shibamachi_ad_free_boost";
+        public const string KindCoins="coins";
+        public const string KindBoost20m="boost20m";
+        public const string KindOffline2x="offline2x";
+        const long BoostDurationSeconds=1200;
+        const string OwnedKey="clubColors.playOwned", AdFreeOwnedKey="clubAdFree.playOwned", ThemeKey="clubColors.night";
         readonly string requestKey,receiptKey;
 
         [Serializable] sealed class Receipt
         {
-            public string token,season;
-            public long amount;
+            public string token,season,kind;
+            public long amount,targetSequence;
         }
         Receipt request,earned;
         string receiptStatus="";
         float nextPoll,nextSave,nextBuy;
-        bool checkedOwnership;
-        public string Price { get; private set; }
+        bool checkedColorsOwnership,checkedAdFreeOwnership;
+        public string PriceColors { get; private set; }
+        public string PriceAdFree { get; private set; }
+        public string Price=>PriceColors;
         public string StoreStatus { get; private set; }="Google Play の商品情報を確認します。";
         public string AdStatus { get; private set; }="希望するときだけ動画広告を再生できます。";
         public string RewardStatus=>receiptStatus;
         public bool OwnsColors { get; private set; }
+        public bool OwnsAdFreeBoost { get; private set; }
+        public bool PrivacyRequired { get; private set; }
         public bool NightColors=>OwnsColors && PlayerPrefs.GetInt(ThemeKey,1)==1;
         public bool AdBusy=>request!=null || earned!=null;
 #if UNITY_ANDROID && !UNITY_EDITOR
@@ -36,12 +47,15 @@ namespace LazyKickers.UI
 #endif
         bool available;
         public bool Available=>available;
-        public bool CanBuy=>available && checkedOwnership && !OwnsColors && !string.IsNullOrEmpty(Price) && Time.unscaledTime>=nextBuy;
+        public bool CanBuyColors=>available && checkedColorsOwnership && !OwnsColors && !string.IsNullOrEmpty(PriceColors) && Time.unscaledTime>=nextBuy;
+        public bool CanBuyAdFree=>available && checkedAdFreeOwnership && !OwnsAdFreeBoost && !string.IsNullOrEmpty(PriceAdFree) && Time.unscaledTime>=nextBuy;
+        public bool CanBuy=>CanBuyColors;
 
         internal ClubStore(string receiptNamespace="clubReward")
         {
             requestKey=receiptNamespace+".request";receiptKey=receiptNamespace+".earned";
             OwnsColors=PlayerPrefs.GetInt(OwnedKey,0)==1;
+            OwnsAdFreeBoost=PlayerPrefs.GetInt(AdFreeOwnedKey,0)==1;
             request=LoadReceipt(requestKey);earned=LoadReceipt(receiptKey);
         }
         static Receipt LoadReceipt(string key)
@@ -51,7 +65,11 @@ namespace LazyKickers.UI
             try
             {
                 var value=JsonUtility.FromJson<Receipt>(saved);
-                if(value!=null && Guid.TryParseExact(value.token,"N",out _) &&
+                if(value==null)return null;
+                if(string.IsNullOrEmpty(value.kind))value.kind=KindCoins;
+                bool validKind=value.kind==KindCoins || value.kind==KindBoost20m ||
+                    (value.kind==KindOffline2x && value.targetSequence>0);
+                if(validKind && Guid.TryParseExact(value.token,"N",out _) &&
                     Guid.TryParse(value.season,out _) && value.amount>0)return value;
             }
             catch(ArgumentException){}
@@ -59,7 +77,8 @@ namespace LazyKickers.UI
         }
         public void Refresh()
         {
-            Price=null;checkedOwnership=false;
+            PriceColors=null;PriceAdFree=null;
+            checkedColorsOwnership=false;checkedAdFreeOwnership=false;
 #if UNITY_ANDROID && !UNITY_EDITOR
             try
             {
@@ -81,23 +100,28 @@ namespace LazyKickers.UI
         }
         void Unavailable()
         {
-            available=false; Price=null;
+            available=false; PriceColors=null; PriceAdFree=null;
             StoreStatus="この環境では Google Play の商品を利用できません。";
             AdStatus="この環境では動画広告を利用できません。";
         }
-        void Call(string method,params object[] args)
+        bool Call(string method,params object[] args)
         {
 #if UNITY_ANDROID && !UNITY_EDITOR
-            try{bridge.Call(method,args);}
-            catch(AndroidJavaException){Unavailable();}
+            try{bridge.Call(method,args);return true;}
+            catch(AndroidJavaException){Unavailable();return false;}
+#else
+            return false;
 #endif
         }
-        public void Buy()
+        public void Buy()=>Buy(SkuColors);
+        public void Buy(string productId)
         {
-            if(!CanBuy)return;
+            string sku=string.IsNullOrEmpty(productId)?SkuColors:productId;
+            bool canBuy=sku==SkuAdFree?CanBuyAdFree:(sku==SkuColors && CanBuyColors);
+            if(!canBuy)return;
             nextBuy=Time.unscaledTime+1;
             StoreStatus="Google Play の購入画面を開いています。";
-            Call("buy");
+            Call("buy",sku);
         }
         public void ToggleTheme()
         {
@@ -109,19 +133,83 @@ namespace LazyKickers.UI
         {
             if(available)Call("privacyOptions");
         }
-        public static long Quote(GameSession game)=>Math.Min(game.Simulation.BaseTouchdownReward(game.State.levels[5]),
-            game.Simulation.Config.rules.moneyCap-game.State.coins);
+        public static long Quote(GameSession game)
+        {
+            long capRoom=Math.Max(0,game.Simulation.Config.rules.moneyCap-game.State.coins);
+            if(capRoom<=0)return 0;
+            // 20 base TDs early on; once a rate is measured, five minutes of idle income.
+            long baseTd=game.Simulation.BaseTouchdownReward(game.State.levels[5]);
+            decimal minOffer=(decimal)baseTd*20m;
+            decimal rate=LazyKickers.Core.IncomeSamples.SavedRate(game.State.offline);
+            decimal fiveMinOffer=decimal.Floor(rate*300m);
+            decimal chosen=fiveMinOffer>minOffer?fiveMinOffer:minOffer;
+            return (long)Math.Min(chosen,(decimal)capRoom);
+        }
+        public static bool ShopRewardCoolingDown(GameSession game)=>game.State.shopRewardCooldownRemaining>1e-9;
         public void Watch(GameSession game)
         {
+            if(game==null)return;
             long amount=Quote(game);
-            if(!available || AdBusy || amount<=0 || game.Frozen || game.OfflineActive || !game.Paused)return;
-            string token=BeginReward(game.State.seasonId,amount);
+            if((!available && !OwnsAdFreeBoost) || AdBusy || amount<=0 || game.Frozen || game.OfflineActive || !game.Paused ||
+                ShopRewardCoolingDown(game))return;
+            if(OwnsAdFreeBoost)
+            {
+                GrantAdFreeReward(game,game.State.seasonId,amount,KindCoins,0);
+                return;
+            }
+            string token=BeginReward(game.State.seasonId,amount,KindCoins,0);
             receiptStatus="";AdStatus="動画広告を準備しています。";
-            Call("watchAd",token);
+            if(!Call("watchAd",token)) EndRequest();
         }
-        internal string BeginReward(string season,long amount)
+        public void WatchBoost(GameSession game)
         {
-            request=new Receipt{token=Guid.NewGuid().ToString("N"),season=season,amount=amount};
+            if(game==null)return;
+            // The permanent pack already doubles every TD; the ad boost would add nothing.
+            if(!available || OwnsAdFreeBoost || game.State.adFreeBoostOwned || AdBusy || game.Frozen || game.OfflineActive)return;
+            string token=BeginReward(game.State.seasonId,BoostDurationSeconds,KindBoost20m,0);
+            receiptStatus="";AdStatus="動画広告を準備しています。";
+            if(!Call("watchAd",token)) EndRequest();
+        }
+        public void WatchOfflineDouble(GameSession game,long sequence,long bonusCoins)
+        {
+            if(game==null || sequence<=0 || bonusCoins<=0)return;
+            if((!available && !OwnsAdFreeBoost) || AdBusy || game.Frozen || !game.OfflineResultReady ||
+                game.State.lastOfflineDoubledSequence>=sequence)return;
+            if(OwnsAdFreeBoost)
+            {
+                GrantAdFreeReward(game,game.State.seasonId,bonusCoins,KindOffline2x,sequence);
+                return;
+            }
+            string token=BeginReward(game.State.seasonId,bonusCoins,KindOffline2x,sequence);
+            receiptStatus="";AdStatus="動画広告を準備しています。";
+            if(!Call("watchAd",token)) EndRequest();
+        }
+        void GrantAdFreeReward(GameSession game,string season,long amount,string kind,long targetSequence)
+        {
+            earned=new Receipt
+            {
+                token=Guid.NewGuid().ToString("N"),
+                season=season,
+                kind=kind,
+                amount=amount,
+                targetSequence=targetSequence
+            };
+            PlayerPrefs.SetString(receiptKey,JsonUtility.ToJson(earned));PlayerPrefs.Save();
+            nextSave=0;nextPoll=0;
+            receiptStatus="ボーナスを保存します。";
+            TryCommitEarned(game,Time.unscaledTime);
+        }
+        internal string BeginReward(string season,long amount)=>BeginReward(season,amount,KindCoins,0);
+        internal string BeginReward(string season,long amount,string kind,long targetSequence)
+        {
+            request=new Receipt
+            {
+                token=Guid.NewGuid().ToString("N"),
+                season=season,
+                kind=string.IsNullOrEmpty(kind)?KindCoins:kind,
+                amount=amount,
+                targetSequence=targetSequence
+            };
             PlayerPrefs.SetString(requestKey,JsonUtility.ToJson(request));PlayerPrefs.Save();
             return request.token;
         }
@@ -163,6 +251,7 @@ namespace LazyKickers.UI
         }
         public void Poll(GameSession game)
         {
+            if(game==null)return;
             float now=Time.unscaledTime;
             if(now<nextPoll)return;
             nextPoll=now+.25f;
@@ -177,22 +266,49 @@ namespace LazyKickers.UI
                 catch(AndroidJavaException){Unavailable();}
             }
 #endif
+            game.SetAdFreeBoostOwned(OwnsAdFreeBoost);
+            TryCommitEarned(game,now);
+        }
+        void TryCommitEarned(GameSession game,float now)
+        {
             if(earned==null)return;
             if(earned.season!=game.State.seasonId)
             {
                 // A newly-created game or new season cannot claim the old season's reward.
                 ClearReceipt();return;
             }
-            if(game.OfflineActive || game.IsInBackground || now<nextSave)return;
+            string kind=string.IsNullOrEmpty(earned.kind)?KindCoins:earned.kind;
+            bool isOfflineDouble=kind==KindOffline2x;
+            if((!isOfflineDouble && game.OfflineActive) || game.OfflinePending || game.OfflineClosing || game.IsInBackground || now<nextSave)return;
             nextSave=now+5;
             if(game.Frozen && game.SaveSnapshot(game.Paused?"paused":"running")!=WriteStatus.Saved)
             {
                 receiptStatus="視聴ボーナスの保存を確認しています。";return;
             }
-            var result=game.ReceiveClubReward(earned.season,earned.token,earned.amount);
+            WriteStatus result;
+            string successMessage;
+            switch(kind)
+            {
+                case KindBoost20m:
+                    result=game.ReceiveClubBoost(earned.season,earned.token,(double)earned.amount);
+                    successMessage="2倍ブースト（20分）を保存しました。";
+                    break;
+                case KindOffline2x:
+                    result=game.ReceiveOfflineDouble(earned.season,earned.token,earned.targetSequence,earned.amount);
+                    successMessage=$"不在報酬2倍　＋{earned.amount:N0} コインを保存しました。";
+                    break;
+                default:
+                    result=game.ReceiveClubReward(earned.season,earned.token,earned.amount);
+                    successMessage=$"視聴ボーナス　＋{earned.amount:N0} コインを保存しました。";
+                    break;
+            }
             if(result==WriteStatus.Saved)
             {
-                receiptStatus=$"視聴ボーナス　＋{earned.amount:N0} コインを保存しました。";
+                receiptStatus=successMessage;
+                ClearReceipt();
+            }
+            else if(isOfflineDouble && game.State.lastOfflineDoubledSequence>=earned.targetSequence)
+            {
                 ClearReceipt();
             }
             else receiptStatus="視聴は完了しました。ボーナスの保存を再試行します。";
@@ -213,20 +329,51 @@ namespace LazyKickers.UI
             string value=entry.Substring(split+1);
             switch(entry.Substring(0,split))
             {
-                case "price": Price=value;break;
+                case "price":
+                {
+                    int sub=value.IndexOf('|');
+                    if(sub>=0)
+                    {
+                        string sku=value.Substring(0,sub);
+                        string price=value.Substring(sub+1);
+                        if(sku==SkuColors)PriceColors=price;
+                        else if(sku==SkuAdFree)PriceAdFree=price;
+                    }
+                    else PriceColors=value;
+                    break;
+                }
                 case "owned":
-                    if(value!="0" && value!="1")break;
-                    checkedOwnership=true;OwnsColors=value=="1";
-                    PlayerPrefs.SetInt(OwnedKey,OwnsColors?1:0);PlayerPrefs.Save();break;
+                {
+                    int sub=value.IndexOf('|');
+                    string sku=sub>=0?value.Substring(0,sub):SkuColors;
+                    string flag=sub>=0?value.Substring(sub+1):value;
+                    if(flag!="0" && flag!="1")break;
+                    bool owned=flag=="1";
+                    if(sku==SkuColors)
+                    {
+                        checkedColorsOwnership=true;OwnsColors=owned;
+                        PlayerPrefs.SetInt(OwnedKey,OwnsColors?1:0);PlayerPrefs.Save();
+                    }
+                    else if(sku==SkuAdFree)
+                    {
+                        checkedAdFreeOwnership=true;OwnsAdFreeBoost=owned;
+                        PlayerPrefs.SetInt(AdFreeOwnedKey,OwnsAdFreeBoost?1:0);PlayerPrefs.Save();
+                    }
+                    break;
+                }
                 case "storeStatus": StoreStatus=value;break;
                 case "adStatus":
                 case "privacyStatus": AdStatus=value;break;
                 case "reward": RememberReward(value);break;
+                case "privacyRequired":
+                    PrivacyRequired=value=="1";
+                    break;
                 case "adDone":
                     if(request!=null && value==request.token)EndRequest();
                     break;
             }
-            if(checkedOwnership && !OwnsColors && !string.IsNullOrEmpty(Price) &&
+            if(((checkedColorsOwnership && !OwnsColors && !string.IsNullOrEmpty(PriceColors)) ||
+                (checkedAdFreeOwnership && !OwnsAdFreeBoost && !string.IsNullOrEmpty(PriceAdFree))) &&
                 StoreStatus=="Google Play に価格と購入履歴を問い合わせています。")
                 StoreStatus="Google Play の価格を表示しています。";
         }
