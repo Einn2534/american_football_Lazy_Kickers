@@ -129,6 +129,8 @@ namespace LazyKickers.Save
             // The nine-node meta tree was replaced by prestigeNodes; its points return to the pool.
             payload.Remove("metaTiers");
             payload.Remove("milestonesPurchased");
+            // Saves from before the star bank are converted in MigratePayload.
+            if(payload["prestigeStars"]==null) payload["prestigeStars"]=-1;
         }
         static void MigratePayload(GameState state)
         {
@@ -153,6 +155,11 @@ namespace LazyKickers.Save
                 state.prestigeNodes[PrestigeTree.C1]=Math.Max(state.prestigeNodes[PrestigeTree.C1],state.cashBonusTier);
                 state.rewardBonusTier=state.supplyBonusTier=state.cashBonusTier=0;
             }
+            // Old points (lifetime-TD thresholds, EX bonuses) plus this season's clears become banked stars.
+            // Levels already allocated stay: the bank covers them at the new rising costs.
+            if(state.prestigeStars<0)
+                state.prestigeStars=Math.Max(PrestigeTree.LegacyStars(state),
+                    PrestigeTree.ValidShape(state.prestigeNodes) ? PrestigeTree.TotalCost(state.prestigeNodes) : 0);
             if(state.prestigeNodes.Length==PrestigeTree.NodeCount && !PrestigeTree.ValidAllocation(state,state.prestigeNodes))
                 state.prestigeNodes=PrestigeTree.Sanitize(state,state.prestigeNodes);
             if(state.activeTactic<0) state.activeTactic=0;

@@ -37,7 +37,10 @@ namespace LazyKickers.Progression
                 state.champion = true;
                 if (state.firstClearSeconds < 0) state.firstClearSeconds = state.seasonSeconds;
             }
-            // EX first clears award prestige points once per profile.
+            // Each league clear banks 2^(L-1) stars (C4 adds 25% per level), every season.
+            state.prestigeStars = Amount.Add(Math.Max(0, state.prestigeStars),
+                PrestigeTree.LeagueStars(state.currentLeague, state.Node(PrestigeTree.C4)), config.rules.moneyCap);
+            // EX first clears are still recorded for the profile.
             if (state.currentLeague >= 9 && state.currentLeague <= 12) state.exFirstClearMask |= 1 << (state.currentLeague - 9);
             return true;
         }

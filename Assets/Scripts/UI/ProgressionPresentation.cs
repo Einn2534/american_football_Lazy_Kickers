@@ -25,7 +25,11 @@ namespace LazyKickers.UI
         readonly TextMeshProUGUI[] benefitText=new TextMeshProUGUI[PrestigeTree.NodeCount];
         readonly UnityEngine.UI.Button[] minus=new UnityEngine.UI.Button[PrestigeTree.NodeCount],plus=new UnityEngine.UI.Button[PrestigeTree.NodeCount];
         readonly UnityEngine.UI.Button[] prestigeTabButtons=new UnityEngine.UI.Button[3];
-        UnityEngine.UI.Button prestigeReset;
+        UnityEngine.UI.Button prestigeReset,prestigeStep;
+        // Step of the ＋/－ buttons: 1, 10, or as far as the stars and prerequisites allow.
+        static readonly int[] StepSizes={1,10,PrestigeTree.UnlimitedLevel};
+        static readonly string[] StepLabels={"×1","×10","MAX"};
+        int prestigeStepMode;
         // Tab = branch (A attack, B tempo, C economy); four nodes per branch.
         int prestigeTab;
         CanvasGroup endingTeam;
@@ -64,16 +68,15 @@ namespace LazyKickers.UI
         void OnProgressionLeagueCleared(int league)
         {
             int maxAvailable=Math.Min(Simulation.Config.availableLeagues,Simulation.Config.leagues.Length);
+            // The stars were banked in ProgressionService.Evaluate with the same formula.
+            long stars=PrestigeTree.LeagueStars(league,Session.State.Node(PrestigeTree.C4));
+            AddNotice("LEAGUE_STARS"+league,$"<color=#FFD46B><b>L{league} 制覇！　★+{stars:N0}</b></color>\n転生用の★ 合計{PrestigeTree.EarnedPoints(Session.State):N0}");
             if(league<8)return;
             if(league>=maxAvailable)
             {
                 audio?.Champion();
-                if(league>8)
-                    AddNotice("LEAGUE_EX_CLEAR",$"L{league} {Simulation.Config.leagues[league-1].name} 制覇！　初回クリアで★+{PrestigeTree.ExClearBonusFor(league)}");
                 return;
             }
-            if(league>8 && PrestigeTree.ExClearBonusFor(league)>0)
-                AddNotice("LEAGUE_EX_CLEAR"+league,$"L{league} 制覇！　初回クリアで★+{PrestigeTree.ExClearBonusFor(league)}");
             audio?.Play(GameSound.Promote);
             AddNotice("LEAGUE"+league,$"L{league+1} {Simulation.Config.leagues[league].name} 解放",league+1);
         }
@@ -96,9 +99,10 @@ namespace LazyKickers.UI
             for(int t=0;t<3;t++)
             {
                 int tabIndex=t;
-                float left=.05f+t*.305f;
-                prestigeTabButtons[t]=ui.Button(choices,"PrestigeTab"+t,tabLabels[t],new Vector2(left,.745f),new Vector2(left+.29f,.805f),()=>ShowPrestigeTab(tabIndex));
+                float left=.05f+t*.235f;
+                prestigeTabButtons[t]=ui.Button(choices,"PrestigeTab"+t,tabLabels[t],new Vector2(left,.745f),new Vector2(left+.225f,.805f),()=>ShowPrestigeTab(tabIndex));
             }
+            prestigeStep=ui.Button(choices,"PrestigeStep","",new Vector2(.755f,.745f),new Vector2(.95f,.805f),CyclePrestigeStep);
 
             for(int i=0;i<PrestigeTree.NodeCount;i++)
             {
@@ -163,11 +167,30 @@ namespace LazyKickers.UI
             RefreshProgressionPanels();
         }
 
+        void CyclePrestigeStep()
+        {
+            if(!prestigeChoices.activeInHierarchy)return;
+            prestigeStepMode=(prestigeStepMode+1)%StepSizes.Length;
+            RefreshProgressionPanels();
+        }
+
         void AdjustAllocation(int index,int delta)
         {
             if(!prestigeChoices.activeInHierarchy || !(delta>0 ? plus[index] : minus[index]).interactable)return;
-            nodeAllocation[index]+=delta;
+            // Move one level at a time so every intermediate allocation stays affordable and keeps prerequisites.
+            int limit=delta>0 ? PrestigeTree.MaxLevel(index) : 0;
+            for(int step=0;step<StepSizes[prestigeStepMode] && nodeAllocation[index]!=limit;step++)
+            {
+                if(!PreviewCandidate(index,delta).Valid)break;
+                nodeAllocation[index]+=delta;
+            }
             RefreshProgressionPanels();
+        }
+
+        static void SetButtonText(UnityEngine.UI.Button button,string value)
+        {
+            var label=button.GetComponentInChildren<TextMeshProUGUI>(true);
+            if(label.text!=value)label.text=value;
         }
 
         void ShowPrestigeReview(bool reviewing)
@@ -201,21 +224,26 @@ namespace LazyKickers.UI
                     if(nodeAllocation[i]<=0)continue;
                     nodeSummary+=(nodeSummary.Length>0 ? " / " : "\n")+$"{PrestigeTree.Name(i)} Lv{nodeAllocation[i]}";
                 }
-                string unspent=next.UnspentPoints>0 ? $"\n★{next.UnspentPoints} 持ち越し" : "";
+                string unspent=next.UnspentPoints>0 ? $"\n★{next.UnspentPoints:N0} 持ち越し" : "";
                 reviewNumbers.text=$"<b>L1　走者1人</b>\n所持金 {s.coins:N0} → {next.StartingCoins:N0}\n初TD <color=#FFD46B>{next.FirstTouchdownCoins}コイン</color>\n補給 {next.SupplyMultiplier:F2}倍"+nodeSummary+unspent;
                 prestigeText.text=Session.SaveError ??
                     "増員・選手と設備のLv・リーグ進捗をリセット\n★・役割解放・実績・通算記録を引き継ぎます\n<color=#FFD46B>この操作は取り消せません</color>";
                 return;
             }
-            pointsText.text=$"残り ★{next.UnspentPoints} / {next.TotalPoints}";
-            string exBonus=s.exFirstClearMask!=0 ? $"　EX初回 ★+{PrestigeTree.ExBonusPoints(s.exFirstClearMask)}" : "";
-            nextPointText.text=$"次の★　★用TD {next.PointTD:N0} / {next.NextPointTD:N0}"+exBonus;
-            pointsFill.anchorMax=new Vector2(next.NextPointTD==0 ? 1f : Mathf.Clamp01((float)next.PointTD/next.NextPointTD),1);
+            pointsText.text=$"残り ★{next.UnspentPoints:N0} / {next.TotalPoints:N0}";
+            nextPointText.text=next.NextStarLeague>0
+                ? $"次の★　L{next.NextStarLeague}制覇で <color=#FFD46B>★+{next.NextLeagueStars:N0}</color>　TD {next.NextLeagueTD:N0} / {next.NextLeagueRequiredTD:N0}"
+                : "今季の全リーグを制覇しました";
+            pointsFill.anchorMax=new Vector2(next.NextStarLeague==0 || next.NextLeagueRequiredTD<=0 ? 1f : Mathf.Clamp01((float)next.NextLeagueTD/next.NextLeagueRequiredTD),1);
             for(int t=0;t<3;t++)
             {
                 if(ui.TouchLayout)UiFactory.StylePhoneButton(prestigeTabButtons[t],t==prestigeTab);
                 else UiFactory.Select(prestigeTabButtons[t],t==prestigeTab);
             }
+            SetButtonText(prestigeStep,"増減 "+StepLabels[prestigeStepMode]);
+            prestigeStep.interactable=ready;
+            string plusLabel=prestigeStepMode==0 ? "＋" : prestigeStepMode==1 ? "＋10" : "MAX";
+            string minusLabel=prestigeStepMode==0 ? "－" : prestigeStepMode==1 ? "－10" : "MIN";
             for(int i=0;i<PrestigeTree.NodeCount;i++)
             {
                 prestigeNodeRows[i].SetActive(i/4==prestigeTab);
@@ -227,19 +255,21 @@ namespace LazyKickers.UI
                 else
                 {
                     string summary=PrestigeTree.Describe(i,Math.Max(lv,0));
-                    detail=lv>=maxLv ? $"{summary} (MAX)" : $"{summary}　次:★{PrestigeTree.Cost(i,lv+1)}";
+                    detail=lv>=maxLv ? $"{summary} (MAX)" : $"{summary}　次:★{PrestigeTree.Cost(i,lv+1):N0}";
                 }
                 benefitText[i].text=BenefitLabel(PrestigeTree.Name(i),lv,maxLv,detail);
+                SetButtonText(minus[i],minusLabel);
+                SetButtonText(plus[i],plusLabel);
                 minus[i].interactable=ready && lv>0 && PreviewCandidate(i,-1).Valid;
                 plus[i].interactable=ready && lv<maxLv && PreviewCandidate(i,1).Valid;
             }
-            championText.text=Session.SaveError ?? (!hasMeaningfulGain ? "最初のTDを達成して★を獲得すると転生できます" : next.PrestigeCount>s.prestigeCount ?
+            championText.text=Session.SaveError ?? (!hasMeaningfulGain ? "L1を制覇して★を獲得すると転生できます" : next.PrestigeCount>s.prestigeCount ?
                 $"優勝特典　{1+s.prestigeCount*.25:F2} → {1+next.PrestigeCount*.25:F2}倍" : "★は転生のたびに自由に振り直せます");
         }
 
         static string BenefitLabel(string title,int levelValue,int maxLevel,string value)
         {
-            string level=levelValue>=maxLevel ? "MAX" : $"Lv{levelValue}/{maxLevel}";
+            string level=levelValue>=maxLevel ? "MAX" : maxLevel>=PrestigeTree.UnlimitedLevel ? $"Lv{levelValue}" : $"Lv{levelValue}/{maxLevel}";
             return $"<b>{title}</b> <size=78%>{level}</size>\n<size=86%><color=#70EEB7>{value}</color></size>";
         }
 
@@ -357,8 +387,8 @@ namespace LazyKickers.UI
             LayoutPhonePauseActions(Session.Frozen || Session.SaveError!=null,menuPrestige.interactable);
             if(menuPrestige.gameObject.activeInHierarchy || prestigeOpen.gameObject.activeInHierarchy)
             {
-                int available=new PrestigePreview(Simulation.Config,s,s.prestigeNodes).UnspentPoints;
-                string label=available>0 ? $"転生　★{available}" : "転生";
+                long available=new PrestigePreview(Simulation.Config,s,s.prestigeNodes).UnspentPoints;
+                string label=available>0 ? $"転生　★{available:N0}" : "転生";
                 menuPrestige.GetComponentInChildren<TextMeshProUGUI>(true).text=label;
                 prestigeOpen.GetComponentInChildren<TextMeshProUGUI>(true).text=label;
             }

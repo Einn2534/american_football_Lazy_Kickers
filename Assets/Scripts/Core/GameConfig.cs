@@ -67,6 +67,8 @@ namespace LazyKickers.Core
     {
         public const int SeasonBonusReaderLevel = 9;
         public const int PrestigeTreeReaderLevel = 10;
+        // Banked league stars and rising per-level costs: level-10 readers would recount the old points.
+        public const int StarBankReaderLevel = 11;
         public string contentVersion, buildNumber, verificationLabel;
         public int schemaVersion, saveReaderLevel, availableLeagues;
         public RoleDefinition[] roles;
@@ -89,7 +91,7 @@ namespace LazyKickers.Core
         public void Validate()
         {
             Require(contentVersion == "1.0.0" && schemaVersion == 1, "構成の版が一致しません。");
-            Require(saveReaderLevel >= 1 && saveReaderLevel <= PrestigeTreeReaderLevel, "保存互換レベルが不正です。");
+            Require(saveReaderLevel >= 1 && saveReaderLevel <= StarBankReaderLevel, "保存互換レベルが不正です。");
             Require(roles?.Length == 4 && upgrades?.Length == 6 && leagues?.Length >= 8 && achievements?.Length == 15, "定義数が一致しません。");
             Require(availableLeagues >= 1 && availableLeagues <= leagues.Length, "工程リーグ範囲が不正です。");
             Require(rules != null && rules.lanes?.Length == 3, "3レーンの定義が必要です。");
