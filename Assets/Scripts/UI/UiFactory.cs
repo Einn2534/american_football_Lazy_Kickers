@@ -13,25 +13,39 @@ namespace LazyKickers.UI
         static TMP_FontAsset sharedFont;
         static Sprite[] icons;
         static Sprite bevel;
-        static Sprite titleStadium;
-        public static readonly Color Surface=new Color(.23f,.27f,.28f);
-        public static readonly Color ButtonSurface=new Color(.50f,.57f,.59f);
-        public static readonly Color SelectedSurface=new Color(1f,.78f,.24f);
-        static Sprite Bevel
+        public static readonly Color Surface=new Color32(43,75,103,255);
+        public static readonly Color ButtonSurface=new Color32(31,123,171,255);
+        public static readonly Color SelectedSurface=new Color32(255,205,49,255);
+        static Sprite Bevel => bevel!=null ? bevel : (bevel=PixelFrame("Stadium frame",Color.white,2));
+
+        // A fixed two-pixel keyline and stepped corners stay crisp when the centre stretches.
+        internal static Sprite PixelFrame(string name,Color face,int step)
         {
-            get
+            int size=16*step;
+            var texture=new Texture2D(size,size,TextureFormat.RGBA32,false)
+                {name=name,filterMode=FilterMode.Point,wrapMode=TextureWrapMode.Clamp};
+            for(int y=0;y<size;y++)
+            for(int x=0;x<size;x++)
             {
-                if(bevel!=null)return bevel;
-                var texture=new Texture2D(12,12,TextureFormat.RGBA32,false){name="Original UI bevel",filterMode=FilterMode.Point,wrapMode=TextureWrapMode.Clamp};
-                for(int y=0;y<12;y++)for(int x=0;x<12;x++)
-                {
-                    int edge=Mathf.Min(x,Mathf.Min(y,Mathf.Min(11-x,11-y)));
-                    var tint=edge==0?new Color(.10f,.12f,.13f):edge<=2?(y>8||x<3?Color.white:new Color(.36f,.40f,.42f)):new Color(.73f,.77f,.78f);
-                    texture.SetPixel(x,y,tint);
-                }
-                texture.Apply(false,true);bevel=Sprite.Create(texture,new Rect(0,0,12,12),new Vector2(.5f,.5f),100,0,SpriteMeshType.FullRect,new Vector4(4,4,4,4));
-                bevel.name="Original silver frame";return bevel;
+                int u=x/step,v=y/step;
+                int dx=Mathf.Min(u,15-u),dy=Mathf.Min(v,15-v);
+                int edge=Mathf.Min(Mathf.Min(dx,dy),dx+dy-3);
+                Color c;
+                if(edge<0) c=Color.clear;
+                else if(edge==0) c=new Color32(10,12,31,255);
+                else if(v<=2) c=Color.Lerp(face,new Color32(20,13,55,255),.53f);
+                else if(v==3 || (edge==1 && u>7)) c=Color.Lerp(face,Color.black,.23f);
+                else if(v>=14 || edge==1) c=Color.Lerp(face,Color.white,.42f);
+                else if(v>=12) c=Color.Lerp(face,Color.white,.14f);
+                else c=face;
+                texture.SetPixel(x,y,c);
             }
+            texture.Apply(false,true);
+            float border=step*6;
+            var sprite=Sprite.Create(texture,new Rect(0,0,size,size),new Vector2(.5f,.5f),100,0,
+                SpriteMeshType.FullRect,new Vector4(border,border,border,border));
+            sprite.name=name;
+            return sprite;
         }
         public static void Select(UnityEngine.UI.Button button,bool selected)
         {
@@ -53,20 +67,6 @@ namespace LazyKickers.UI
             rect.offsetMin = rect.offsetMax = Vector2.zero;
         }
         public const string TouchControls = "縦持ちでは試合の下でRBを1人ずつ増員できます。\n「チーム」を開いて選手・設備・リーグを切り替えます。一覧は上下にスワイプ。購入数は1・10・MAXから選べます。\n応援はボタンをタップ。メニューから一時停止・保存できます。";
-        public RectTransform TitleArtwork(Transform parent, out RectTransform caption)
-        {
-            if(titleStadium==null)
-            {
-                var texture=Resources.Load<Texture2D>("Art/Field1");
-                titleStadium=Sprite.Create(texture,new Rect(0,0,texture.width,texture.height),new Vector2(.5f,.5f));
-            }
-            var art=Panel("TitleStadium",parent,Color.white,new Vector2(.025f,.17f),new Vector2(.57f,.72f));
-            art.GetComponent<UnityEngine.UI.Image>().sprite=titleStadium;
-            for(int i=0;i<4;i++)Icon(art,i,new Vector2(.08f+i*.22f,.28f),new Vector2(.25f+i*.22f,.64f));
-            Label(art,"運ぶ ・ 道を開ける ・ 投げる ・ 受け取る",28,new Vector2(.03f,.05f),new Vector2(.97f,.24f));
-            caption=Label(parent,"選手を集め、タッチダウンを重ねよう。",30,new Vector2(.025f,.08f),new Vector2(.57f,.16f)).rectTransform;
-            return art;
-        }
         public UiFactory() : this(Application.isMobilePlatform) {}
         public UiFactory(bool touchLayout)
         {
@@ -198,7 +198,7 @@ namespace LazyKickers.UI
             var image = obj.GetComponent<UnityEngine.UI.Image>(); image.color = color; image.raycastTarget = false;
             if(color.a>.8f && color!=Color.white)
             {
-                if(name=="Background")image.color=new Color(.10f,.16f,.13f);
+                if(name=="Background")image.color=new Color32(11,25,45,255);
                 else
                 {
                     if(name.EndsWith("Panel",StringComparison.Ordinal)||name=="TitleInformation"||name=="NewGameConfirmation")image.color=Surface;
@@ -226,7 +226,8 @@ namespace LazyKickers.UI
             button.navigation=new UnityEngine.UI.Navigation {mode=UnityEngine.UI.Navigation.Mode.None};
             var colors=button.colors;colors.highlightedColor=new Color(1,.94f,.72f);colors.selectedColor=new Color(1,.94f,.72f);colors.pressedColor=new Color(.70f,.76f,.68f);colors.disabledColor=new Color(.54f,.58f,.58f,.85f);button.colors=colors;
             rect.gameObject.AddComponent<UiFocusOutline>().Initialize();
-            button.onClick.AddListener(() => {GameAudio.Current?.Play(GameSound.Button);action();});Label(rect,value,30,Vector2.zero,Vector2.one);
+            button.onClick.AddListener(() => {GameAudio.Current?.Play(GameSound.Button);action();});
+            Label(rect,value,30,Vector2.zero,Vector2.one).fontStyle=FontStyles.Bold;
             if(value=="戻る")ButtonIcon(button,13);return button;
         }
         internal static void StylePhoneButton(UnityEngine.UI.Button button, bool primary)

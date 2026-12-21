@@ -95,9 +95,12 @@ namespace LazyKickers.UI
             if(!Session.Paused&&!Session.Frozen&&!stagnationShown&&s.currentLeague>=2&&s.onlineSeconds-visitStart>=30&&s.leagues[s.currentLeague-1].td==visitTD)
             {stagnationShown=true;AddNotice("STAGNATION","突破が難しいときは、\nリーグ1で資金を増やせます。",1);}
             currentGuide=notices.Count>0?-1:MilestoneTracker.NextGuide(s);
-            guidancePanel.SetActive(!portraitShopOpen);
-            if(portraitShopOpen)return;
             bool hasMessage = notices.Count > 0 || currentGuide >= 0;
+            bool visible = !portraitShopOpen && (!phonePortrait || hasMessage);
+            if (phonePortrait && guidancePanel.activeSelf != visible) layoutDirty = true;
+            guidancePanel.SetActive(visible);
+            if(portraitShopOpen)return;
+            bool previousAction = guidanceAction.gameObject.activeSelf;
             guidanceClose.gameObject.SetActive(hasMessage);
             if (!hasMessage)
             {
@@ -119,6 +122,7 @@ namespace LazyKickers.UI
                 guidanceAction.GetComponentInChildren<TextMeshProUGUI>().text=phonePortrait ? (currentGuide==2 ? "設備へ" : "全案内\nスキップ") : "全スキップ";
                 guidanceClose.GetComponentInChildren<TextMeshProUGUI>().text=phonePortrait ? "閉じる" : "案内を閉じる";
             }
+            if (phonePortrait && previousAction != guidanceAction.gameObject.activeSelf) layoutDirty = true;
         }
         void GuidanceAction()
         {

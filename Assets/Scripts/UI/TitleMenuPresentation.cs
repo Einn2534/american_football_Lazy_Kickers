@@ -40,36 +40,39 @@ namespace LazyKickers.UI
             ui.Navigation.ScopeProvider=()=>confirmation!=null&&confirmation.activeSelf?confirmation.transform:
                 titleInformation.activeSelf?titleInformation.transform:titleSettings.Root.activeSelf?titleSettings.Root.transform:ui.Root;
         }
-        void BuildPhoneTitleCover(RectTransform background)
+        void BuildTitleCover(RectTransform background)
         {
             background.GetComponent<UnityEngine.UI.Image>().color = new Color32(10,22,39,255);
             titleField = ui.Panel("KickoffCover", background, Color.clear, Vector2.zero, Vector2.one);
             var art = new GameObject("KickoffIllustration", typeof(RectTransform), typeof(UnityEngine.UI.RawImage));
             art.transform.SetParent(titleField, false);
-            UiFactory.Place(art.transform, 0, .14f, 1, 1);
+            UiFactory.Place(art.transform, 0, .19f, 1, 1);
             titleIllustration = art.GetComponent<UnityEngine.UI.RawImage>();
-            titleIllustration.texture = Resources.Load<Texture2D>("Art/ShibamachiGround");
+            titleIllustration.texture = Resources.Load<Texture2D>("Art/Kickoff22");
             titleIllustration.raycastTarget = false;
 
             var nameplate = ui.Panel("KickoffNameplate", titleField, Color.white, Vector2.zero, new Vector2(1,.19f));
-            PhoneArt.Apply(nameplate.GetComponent<UnityEngine.UI.Image>(), PhoneSprite.ScorePanel);
+            nameplate.GetComponent<UnityEngine.UI.Image>().color = new Color32(13,35,59,255);
+            ui.Panel("GoldTrim",nameplate,new Color32(255,184,61,255),new Vector2(0,.96f),Vector2.one);
+            ui.Panel("SkyTrim",nameplate,new Color32(62,180,248,255),Vector2.zero,new Vector2(1,.024f));
             titleHeading.SetParent(nameplate, false);
             var wordmark = titleHeading.GetComponent<TextMeshProUGUI>();
-            wordmark.fontStyle = FontStyles.Bold;
-            wordmark.alignment = TextAlignmentOptions.Left;
+            wordmark.fontStyle = FontStyles.Bold | FontStyles.Italic;
+            wordmark.color = new Color32(255,248,219,255);
+            wordmark.alignment = TextAlignmentOptions.Center;
             wordmark.fontSizeMax = 78;
             wordmark.textWrappingMode = TextWrappingModes.NoWrap;
             wordmark.margin = Vector4.zero;
-            UiFactory.Place(titleHeading,.065f,.09f,.95f,.93f);
+            UiFactory.Place(titleHeading,.04f,.07f,.96f,.92f);
         }
 
-        void CropPhoneCover(float width, float height)
+        void CropTitleCover(float width, float height)
         {
             var texture = titleIllustration.texture;
             if (!texture || width <= 0 || height <= 0) return;
-            float ratio = width / (height*.86f) * texture.height / texture.width;
+            float ratio = width / (height*.81f) * texture.height / texture.width;
             float u = Mathf.Min(1,ratio), v = Mathf.Min(1,1/ratio);
-            titleIllustration.uvRect = new Rect((1-u)*.65f,(1-v)*.55f,u,v);
+            titleIllustration.uvRect = new Rect((1-u)*.5f,(1-v)*.58f,u,v);
         }
 
         void LayoutPhoneTitle(bool hasNotice, bool showRetry)
@@ -86,7 +89,7 @@ namespace LazyKickers.UI
             var secondary = canContinue ? start : continued;
             UiFactory.StylePhoneButton(primary,true);
             UiFactory.StylePhoneButton(secondary,false);
-            primary.GetComponentInChildren<TextMeshProUGUI>(true).fontSizeMax = 42;
+            primary.GetComponentInChildren<TextMeshProUGUI>(true).fontSizeMax = 49;
             secondary.GetComponentInChildren<TextMeshProUGUI>(true).fontSizeMax = 32;
             message.color = new Color32(220,234,246,255);
             if (size.x < size.y)
@@ -108,8 +111,8 @@ namespace LazyKickers.UI
                     UiFactory.Place(message.transform,.055f,coverBottom,.945f,coverBottom+.112f);
                     coverBottom+=.126f;
                 }
-                UiFactory.Place(titleField,.025f,coverBottom,.975f,.99f);
-                CropPhoneCover(size.x*.95f,size.y*(.99f-coverBottom));
+                UiFactory.Place(titleField,0,coverBottom,1,1);
+                CropTitleCover(size.x,size.y*(1-coverBottom));
                 UiFactory.Place(confirmation.transform,.05f,.21f,.95f,.79f);
                 UiFactory.Place(newGamePrompt,.06f,.48f,.94f,.96f);
                 UiFactory.Place(cancelNewGame.transform,.09f,.265f,.91f,.445f);
@@ -118,7 +121,7 @@ namespace LazyKickers.UI
             else
             {
                 UiFactory.Place(titleField,.015f,.15f,.57f,.98f);
-                CropPhoneCover(size.x*.555f,size.y*.83f);
+                CropTitleCover(size.x*.555f,size.y*.83f);
                 float primaryBottom = canContinue ? .51f : .37f;
                 UiFactory.Place(primary.transform,.60f,primaryBottom,.97f,primaryBottom+.16f);
                 UiFactory.Place(secondary.transform,.60f,.36f,.97f,.49f);

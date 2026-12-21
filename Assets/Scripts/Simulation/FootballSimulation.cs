@@ -327,7 +327,7 @@ namespace LazyKickers.Simulation
                 progress.earnedCoins = Amount.Add(progress.earnedCoins, reward, cap);
                 if (FirstTDSeconds < 0) FirstTDSeconds = Seconds;
                 Touchdown?.Invoke(reward);
-                Feedback?.Invoke(new SimulationFeedback(FeedbackKind.Touchdown, Agents[ownerIndex].lane, 100, role, reward));
+                Feedback?.Invoke(new SimulationFeedback(FeedbackKind.Touchdown, Agents[ownerIndex].lane, 100, role, reward, Agents[ownerIndex].id));
             }
             else if (result != AttackResult.Cancelled) Feedback?.Invoke(new SimulationFeedback(FeedbackKind.Fail, ball.lane, hasOwner ? Agents[ownerIndex].x : ball.x));
             return true;

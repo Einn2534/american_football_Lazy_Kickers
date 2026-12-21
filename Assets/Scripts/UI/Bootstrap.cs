@@ -34,11 +34,10 @@ namespace LazyKickers.UI
             ui=new UiFactory();
             var bg=ui.Panel("Background",ui.Root,new Color(.035f,.065f,.10f),Vector2.zero,Vector2.one);
             titleHeading=ui.Label(bg,UiFactory.GameTitle,60,new Vector2(.1f,.79f),new Vector2(.9f,.93f)).rectTransform;
-            if (ui.TouchLayout) BuildPhoneTitleCover(bg);
-            else
+            BuildTitleCover(bg);
+            if (!ui.TouchLayout)
             {
-                titleField=ui.TitleArtwork(bg,out var caption);
-                caption.gameObject.SetActive(false);
+                UiFactory.Place(titleField,.025f,.12f,.57f,.96f);
                 ui.Root.Find("VersionOverlay")?.gameObject.SetActive(false);
             }
             ui.ApplyScale(host.Preferences.uiScale);
@@ -114,7 +113,19 @@ namespace LazyKickers.UI
             retry.interactable=showRetry && !modal;
             string notice=TitleNotice();
             message.text=notice;
-            if (!ui.TouchLayout) openFolder.interactable=quit.interactable=!modal;
+            if (!ui.TouchLayout)
+            {
+                openFolder.interactable=quit.interactable=!modal;
+                var size=((RectTransform)ui.Root).rect.size;
+                if(size!=lastTitleSize || lastCanContinue!=host.CanContinue)
+                {
+                    lastTitleSize=size;
+                    lastCanContinue=host.CanContinue;
+                    CropTitleCover(size.x*.545f,size.y*.84f);
+                    UiFactory.StylePhoneButton(start,!lastCanContinue);
+                    UiFactory.StylePhoneButton(continued,lastCanContinue);
+                }
+            }
             else
             {
                 retry.gameObject.SetActive(showRetry);

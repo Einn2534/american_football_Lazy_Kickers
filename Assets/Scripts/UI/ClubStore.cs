@@ -89,6 +89,11 @@ namespace LazyKickers.UI
                         bridge=new AndroidJavaObject("jp.lazykickers.store.PlayStoreBridge",activity);
                     RecoverReward(bridge.Call<string>("completedReward"));
                 }
+                else if(request?.kind==KindOffline2x)
+                {
+                    // On resume the native receipt can arrive before the dismissal event.
+                    RememberReward(bridge.Call<string>("completedReward"));
+                }
                 bridge.Call("refresh");
                 available=true;StoreStatus="Google Play に価格と購入履歴を問い合わせています。";
                 nextPoll=0;
@@ -232,6 +237,7 @@ namespace LazyKickers.UI
             if(request==null || token!=request.token || earned!=null)return;
             earned=request;
             PlayerPrefs.SetString(receiptKey,JsonUtility.ToJson(earned));PlayerPrefs.Save();
+            if(earned.kind==KindOffline2x)EndRequest();
             nextSave=0;receiptStatus="視聴完了。ボーナスを保存します。";
         }
         void EndRequest()
@@ -244,6 +250,11 @@ namespace LazyKickers.UI
 #if UNITY_ANDROID && !UNITY_EDITOR
             if(bridge!=null)bridge.Call("acknowledgeReward",token);
 #endif
+        }
+        public void CancelOfflinePreparation()
+        {
+            // Keep the token until the bridge confirms cancellation or delivers the reward.
+            if(request?.kind==KindOffline2x)LeaveShop();
         }
         public void LeaveShop()
         {

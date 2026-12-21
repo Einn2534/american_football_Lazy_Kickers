@@ -29,18 +29,18 @@ namespace LazyKickers.UI
             get
             {
                 Rect r = rectTransform.rect;
-                float stands = UsePortraitTurf ? r.width * (TextureHeight - TurfHeight) / TextureWidth : 30;
+                float stands = Mathf.Min(r.height * .145f, r.width * .115f);
                 return new Rect(r.xMin, r.yMin, r.width, Mathf.Max(1, r.height - stands));
             }
         }
         public Vector2 Position(double x,int lane,float offset=0)
         {
             Rect r=PlayArea;
-            float inset=Mathf.Clamp(r.height*.075f,18,32);
+            float inset=Mathf.Clamp(r.height*.095f,18,42);
             return new Vector2(r.xMin+inset+(float)x/100*Mathf.Max(1,r.width-2*inset),
                 r.yMin+inset+(Simulation.Config.rules.lanes[lane]+offset)/60*Mathf.Max(1,r.height-2*inset));
         }
-        internal float ActorSize => Mathf.Clamp(PlayArea.height * .15f, 36, 64);
+        internal float ActorSize => Mathf.Clamp(PlayArea.height * .19f, 36, 84);
 
         internal Vector2 ActorPosition(AgentRuntime actor)
         {
@@ -142,7 +142,9 @@ namespace LazyKickers.UI
             else DrawPortraitTurf(mesh,r,repeats,turfColor);
             var stands = new Rect(r.xMin, r.yMax, r.width, Mathf.Max(0, rectTransform.rect.yMax - r.yMax));
             Color standsColor = shownLeague > 8 ? ExLeagueTints[(shownLeague - 9) % ExLeagueTints.Length] : Color.white;
-            Quad(mesh,stands,new Rect(0,488f/540,1,52f/540),standsColor);
+            // Crop the crowd horizontally to keep spectators proportional on tall displays.
+            float span = Mathf.Clamp01(stands.width * 52f / (Mathf.Max(1,stands.height) * TextureWidth));
+            Quad(mesh,stands,new Rect((1-span)*.5f,488f/540,span,52f/540),standsColor);
         }
         // Extend the four plain grass bands while keeping yard numbers, goalposts and midfield art proportional.
         static void DrawPortraitTurf(UnityEngine.UI.VertexHelper mesh, Rect field, int repeats, Color turfColor)

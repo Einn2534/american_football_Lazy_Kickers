@@ -36,13 +36,16 @@ namespace LazyKickers.UI
             BindType(saveStatus,StadiumMuted,TextAlignmentOptions.MidlineRight,23,FontStyles.Normal);
             tdGoalText=NewBoardLabel(board,.046f,.475f);
             incomeGoalText=NewBoardLabel(board,.518f,.95f);
+            tdGoalText.color=StadiumMint;
+            incomeGoalText.color=StadiumGold;
+            tdGoalText.fontStyle=incomeGoalText.fontStyle=FontStyles.Bold;
             var secondTrack=Decor("IncomeGoalTrack",background,.518f,.835f,.944f,.846f);
             secondTrack.SetSiblingIndex(leagueProgressTrack.GetSiblingIndex()+1);
             incomeProgressFill=ui.Panel("IncomeGoalFill",secondTrack,Color.white,Vector2.zero,Vector2.one);
             BindFace(leagueProgressTrack,PhoneSprite.GaugeTrack,Color.white);
             BindFace(leagueProgressFill,PhoneSprite.GaugeFill,StadiumMint);
             BindFace(secondTrack,PhoneSprite.GaugeTrack,Color.white);
-            BindFace(incomeProgressFill,PhoneSprite.GaugeFill,Color.white);
+            BindFace(incomeProgressFill,PhoneSprite.GaugeFill,StadiumGold);
 
             // The whole lower rail sits behind the controls and below all modal panels.
             var rail=Decor("ActionRail",background,.008f,.001f,.992f,.229f);
@@ -55,16 +58,23 @@ namespace LazyKickers.UI
             var priceCoin=Decor("PurchaseCoin",quickHire.transform,.56f,.29f,.627f,.71f);
             BindFace(priceCoin,PhoneSprite.Coin,Color.white);
             UiFactory.Place(quickHire.transform.Find("Icon0"),.044f,.18f,.175f,.82f);
-            UiFactory.Place(quickHireText.transform,.629f,.15f,.93f,.85f);
-            BindType(quickHireText,StadiumGold,TextAlignmentOptions.MidlineRight,35,FontStyles.Bold);
+            UiFactory.Place(quickHireText.transform,.629f,.22f,.93f,.78f);
+            quickHireText.textWrappingMode=TextWrappingModes.NoWrap;
+            actionLabels.Add(quickHireText);
+            BindType(quickHireText,StadiumGold,TextAlignmentOptions.Right,35,FontStyles.Bold);
             quickHireTitle=ui.Label(quickHire.transform,"走者を増員",36,new Vector2(.17f,.08f),new Vector2(.535f,.92f));
             var hireTitle=quickHireTitle;
             hireTitle.color=StadiumNavy;hireTitle.fontStyle=FontStyles.Bold;hireTitle.alignment=TextAlignmentOptions.MidlineLeft;
             hireTitle.margin=Vector4.zero;
+            hireTitle.textWrappingMode=TextWrappingModes.NoWrap;
+            actionLabels.Add(hireTitle);
 
             BindNav(openTeamShop,PhoneSprite.Team);
             BindNav(cheerButton,PhoneSprite.Cheer,"Icon11");
             BindNav(pauseButton,PhoneSprite.Menu);
+            BindButton(boostButton,PhoneSprite.SecondaryButton,StadiumIvory);
+            BindActionText(boostButton,.075f,.925f);
+            BindActionText(tacticButton,.035f,.965f);
             BindFace(guidancePanel.transform,PhoneSprite.CardPanel,Color.white);
             BindButton(guidanceAction,PhoneSprite.SecondaryButton,StadiumIvory);
             BindButton(guidanceClose,PhoneSprite.SecondaryButton,StadiumIvory);
@@ -143,14 +153,31 @@ namespace LazyKickers.UI
                 (RectTransform)button.transform.Find(existingIcon);
             BindFace(rect,icon,Color.white);
             var label=button.GetComponentInChildren<TextMeshProUGUI>(true);
-            var textMin=label.rectTransform.anchorMin;
+            BindActionText(button,.27f,.93f);
             var iconMin=rect.anchorMin;var iconMax=rect.anchorMax;
             stadiumStyles.Add(on=>{
-                label.rectTransform.anchorMin=on ? new Vector2(.30f,0) : textMin;
-                if(on)UiFactory.Place(rect,.083f,.25f,.285f,.75f);
+                if(on)UiFactory.Place(rect,.065f,.25f,.255f,.75f);
                 else{rect.anchorMin=iconMin;rect.anchorMax=iconMax;}
             });
             BindType(label,StadiumIvory,TextAlignmentOptions.Center,28,FontStyles.Bold);
+        }
+
+        readonly List<TextMeshProUGUI> actionLabels=new List<TextMeshProUGUI>();
+        void BindActionText(Button button,float left,float right)
+        {
+            var label=button.GetComponentInChildren<TextMeshProUGUI>(true);
+            actionLabels.Add(label);
+            var rect=label.rectTransform;
+            var min=rect.anchorMin;
+            var max=rect.anchorMax;
+            var wrapping=label.textWrappingMode;
+            float floor=label.fontSizeMin;
+            stadiumStyles.Add(portrait=>{
+                rect.anchorMin=portrait ? new Vector2(left,min.y) : min;
+                rect.anchorMax=portrait ? new Vector2(right,max.y) : max;
+                label.textWrappingMode=portrait ? TextWrappingModes.NoWrap : wrapping;
+                if(!portrait)label.fontSizeMin=floor;
+            });
         }
 
         void BindButton(Button button,PhoneSprite sprite,Color ink)

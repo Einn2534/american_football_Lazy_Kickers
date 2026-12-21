@@ -126,6 +126,7 @@ namespace LazyKickers.UI
         {
             PrepareExternalAction();
             if(Session.CloseOfflineResult()!=WriteStatus.Saved){RefreshOfflinePanel();return;}
+            ClubStore.Shared.CancelOfflinePreparation();
             offlinePanel.SetActive(false);offlineWasVisible=false;Clock.SetPaused(Session.Paused);
             OnSaveAttemptFinished();Refresh();
             pausePanel.SetActive(Session.Paused && !ProgressionModalOpen && !UtilityOpen);
@@ -181,7 +182,8 @@ namespace LazyKickers.UI
                     else offlineDoubleCaption.text=$"動画で2倍（＋{q.coins:N0}コイン）";
                 }
             }
-            offlineClose.interactable=Session.OfflineResultReady && !Session.Frozen && !store.AdBusy;
+            // The base reward is committed. A delayed ad callback must not trap the player here.
+            offlineClose.interactable=Session.OfflineResultReady && !Session.Frozen;
             offlineRetry.interactable=Session.OfflinePending || Session.SaveError!=null || Session.Frozen;
             if (offlineAmount != null)
             {

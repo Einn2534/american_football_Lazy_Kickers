@@ -36,6 +36,8 @@ namespace LazyKickers.UI
         readonly UnityEngine.UI.Button[] tabButtons=new UnityEngine.UI.Button[3],amountButtons=new UnityEngine.UI.Button[3];
         int selectedTab;
         float dockTop;
+        bool watching;
+        TextMeshProUGUI watchLabel;
         bool layoutDirty=true;
         Vector2 lastLayoutSize;
         float lastLayoutScale=-1f;
@@ -163,6 +165,14 @@ namespace LazyKickers.UI
             amountButtons[1]=MainButton(dockControls,"BuyTen","10",new Vector2(.565f,0),new Vector2(.645f,1),()=>SetAmount(PurchaseAmount.Ten));
             amountButtons[2]=MainButton(dockControls,"BuyMax","MAX",new Vector2(.65f,0),new Vector2(.75f,1),()=>SetAmount(PurchaseAmount.Max));
             pauseButton=MainButton(ui.TouchLayout ? bg : dockControls,"Pause","メニュー",new Vector2(.80f,0),new Vector2(1,1),()=>SetPaused(true));
+            if (!ui.TouchLayout)
+            {
+                UiFactory.Place(pauseButton.transform,.87f,0,1,1);
+                var watch=MainButton(dockControls,"WatchMatch","観戦",new Vector2(.755f,0),new Vector2(.865f,1),()=>SetDock(selectedTab,!watching));
+                watchLabel=watch.GetComponentInChildren<TextMeshProUGUI>();
+                header.color=new Color32(255,221,79,255);
+                header.fontStyle=FontStyles.Bold;
+            }
             cheerButton=MainButton(bg,"Cheer","応援",new Vector2(.75f,.855f),new Vector2(.992f,.922f),()=>Session.TryCheer(),hasAvailabilityRule:true);
             ui.ButtonIcon(cheerButton,11);
             boostButton=MainButton(bg,"BoostButton","2倍ブースト",new Vector2(.56f,.855f),new Vector2(.74f,.922f),OnBoostClicked,hasAvailabilityRule:true);
@@ -436,7 +446,18 @@ namespace LazyKickers.UI
             var text=button.GetComponentInChildren<TextMeshProUGUI>();text.fontSize=text.fontSizeMax=34;ui.Important(text);
             purchases.Add(new PurchaseView {kind=kind,index=index,button=button,text=text});
         }
-        void ShowTab(int tab) { if(selectedTab!=tab)layoutDirty=true; selectedTab=tab;teamPage.SetActive(tab==0); equipmentPage.SetActive(tab==1);leaguePage.SetActive(tab==2);Refresh(); }
+        void ShowTab(int tab) => SetDock(tab,false);
+        void SetDock(int tab,bool collapse)
+        {
+            if(selectedTab!=tab || watching!=collapse) layoutDirty=true;
+            watching=collapse;
+            selectedTab=tab;
+            if(watchLabel!=null) watchLabel.text=watching?"戻る":"観戦";
+            teamPage.SetActive(!watching && tab==0);
+            equipmentPage.SetActive(!watching && tab==1);
+            leaguePage.SetActive(!watching && tab==2);
+            Refresh();
+        }
         void ShowRoleDetails(int role)
         {
             detailRole=role;roleDetailText.text=RoleDescription(role,true);
@@ -485,7 +506,7 @@ namespace LazyKickers.UI
             float unit=1/Mathf.Max(.1f,ui.Canvas.scaleFactor);
             int columns=width<1500||width*ui.Canvas.scaleFactor<1500?2:4;
             float footer=Mathf.Max(.07f,36*unit/height);
-            dockTop=(columns==2?286:350)*unit/height+footer;
+            dockTop=(watching?98:columns==2?286:350)*unit/height+footer;
             LayoutPurchasePages(footer,unit/height);
             roleDetailScroll.anchorMin=new Vector2(.01f,0);
             roleDetailScroll.offsetMin=new Vector2(0,57*unit);
@@ -533,7 +554,7 @@ namespace LazyKickers.UI
             if (phonePortrait) { UpdateStadiumChips(); return; }
             for(int i=0;i<3;i++)
             {
-                UiFactory.Select(tabButtons[i],i==selectedTab);
+                UiFactory.Select(tabButtons[i],!watching && i==selectedTab);
                 UiFactory.Select(amountButtons[i],i==(amount==PurchaseAmount.One?0:amount==PurchaseAmount.Ten?1:2));
             }
         }
@@ -749,7 +770,7 @@ namespace LazyKickers.UI
             }
             string cheer = ui.TouchLayout ? "応援" : "応援 [Space]";
             cheerButton.GetComponentInChildren<TextMeshProUGUI>(true).text=phonePortrait
-                ? (Simulation.CheerRemaining>1e-9?$"応援中\n{Math.Ceiling(Simulation.CheerRemaining)}秒":s.cheerCooldownRemaining>1e-9?$"応援\nあと {Math.Ceiling(s.cheerCooldownRemaining)}秒":$"応援 +{Simulation.Modifiers.CheerPercent}%")
+                ? (Simulation.CheerRemaining>1e-9?$"応援中\n{Math.Ceiling(Simulation.CheerRemaining)}秒":s.cheerCooldownRemaining>1e-9?$"応援\nあと {Math.Ceiling(s.cheerCooldownRemaining)}秒":$"応援\n+{Simulation.Modifiers.CheerPercent}%")
                 : Simulation.CheerRemaining>1e-9?$"応援中 {Simulation.CheerRemaining:F1}秒・再使用 {s.cheerCooldownRemaining:F1}秒":s.cheerCooldownRemaining>1e-9?$"{cheer} あと {s.cheerCooldownRemaining:F1}秒":cheer+$" {Simulation.Modifiers.cheerSeconds:0}秒間 +{Simulation.Modifiers.CheerPercent}%";
             cheerButton.interactable=!Blocked&&s.cheerCooldownRemaining<=1e-9;
             RefreshBoostAndTactic();

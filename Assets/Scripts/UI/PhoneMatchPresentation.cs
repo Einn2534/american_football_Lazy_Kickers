@@ -192,7 +192,6 @@ namespace LazyKickers.UI
             var hire=card.Find("Hire"+index);
             var upgrade=card.Find("Upgrade"+index);
             var info=phoneRoleInfo[index];
-            var role=Simulation.Config.roles[index];
             bool locked=portrait && !Session.State.roleUnlocked[index];
             hire.gameObject.SetActive(!locked);
             upgrade.gameObject.SetActive(!locked);
@@ -202,11 +201,6 @@ namespace LazyKickers.UI
             var icon = card.Find("Icon"+index);
             if (portrait)
             {
-                int count=role.freeCount+Session.State.paidHires[index];
-                string name = $"<b>{role.name}</b> ›";
-                info.text = locked ? name : name + "\n<size=82%>" + (ReceiptVisible(index)
-                    ? $"<color=#70EEB7>✓ {shopReceipt}</color>" : $"{count}人　Lv{Session.State.levels[index]}") + "</size>"
-                    + "\n<size=70%><color=#BDD4E1>" + NextMilestoneLine("roleCount", role.id, true) + "</color></size>";
                 info.textWrappingMode=TextWrappingModes.Normal;
                 info.fontSizeMax=26;
                 UiFactory.Place(info.transform.parent,.024f,.035f,.457f,.965f);
@@ -316,14 +310,20 @@ namespace LazyKickers.UI
 
         void LayoutPortraitMatch(bool tacticVisible)
         {
+            // ApplyScale restores the general text floor, which is too large for the narrow buttons.
+            foreach(var label in actionLabels)label.fontSizeMin=10;
             UiFactory.Place(header.transform.parent,.012f,.825f,.988f,.995f);
             UiFactory.Place(scoreCoin,.044f,.625f,.152f,.925f);
             UiFactory.Place(header.transform,.165f,.565f,.625f,.955f);
             UiFactory.Place(metrics.transform,.626f,.56f,.958f,.965f);
             UiFactory.Place(stageInfo.transform,.055f,.890f,.95f,.922f);
             UiFactory.Place(leagueProgressTrack,.058f,.835f,.471f,.846f);
-            float fieldBottom = portraitShopOpen ? .58f : .323f;
-            UiFactory.Place(fieldFrame,.012f,fieldBottom,.988f,.823f);
+            // Keep the existing field anchors while the sheet covers the match controls.
+            if (!portraitShopOpen)
+            {
+                float fieldBottom = guidancePanel.activeSelf ? .323f : tacticVisible ? .246f : .229f;
+                UiFactory.Place(fieldFrame,0,fieldBottom,1,.825f);
+            }
             if (tacticVisible)
             {
                 UiFactory.Place(guidancePanel.transform,.018f,.246f,.982f,.319f);
@@ -335,10 +335,10 @@ namespace LazyKickers.UI
                 UiFactory.Place(guidancePanel.transform,.018f,.232f,.982f,.319f);
                 UiFactory.Place(quickHire.transform,.033f,.128f,.967f,.222f);
             }
-            UiFactory.Place(openTeamShop.transform,.025f,.04f,.255f,.118f);
-            UiFactory.Place(cheerButton.transform,.265f,.04f,.495f,.118f);
-            UiFactory.Place(boostButton.transform,.505f,.04f,.745f,.118f);
-            UiFactory.Place(pauseButton.transform,.755f,.04f,.975f,.118f);
+            UiFactory.Place(openTeamShop.transform,.018f,.035f,.252f,.119f);
+            UiFactory.Place(cheerButton.transform,.26f,.035f,.498f,.119f);
+            UiFactory.Place(boostButton.transform,.506f,.035f,.744f,.119f);
+            UiFactory.Place(pauseButton.transform,.752f,.035f,.982f,.119f);
             UiFactory.Place(saveStatus.transform,.035f,.002f,.963f,.036f);
             if (!portraitShopOpen) return;
 
@@ -401,8 +401,29 @@ namespace LazyKickers.UI
             UiFactory.Place(leaguePage.transform,left,bottom,right,top);
         }
 
+        void RefreshPhoneRoster()
+        {
+            var state=Session.State;
+            for(int i=0;i<phoneRoleInfo.Length;i++)
+            {
+                var role=Simulation.Config.roles[i];
+                string name=$"<b>{role.name}</b> ›";
+                if(!state.roleUnlocked[i])
+                {
+                    phoneRoleInfo[i].text=name;
+                    continue;
+                }
+                int count=role.freeCount+state.paidHires[i];
+                string detail=ReceiptVisible(i)
+                    ? $"<color=#70EEB7>✓ {shopReceipt}</color>"
+                    : "<color=#BDD4E1>"+NextMilestoneLine("roleCount",role.id,true)+"</color>";
+                phoneRoleInfo[i].text=$"{name}\n<size=82%>{count}人　Lv{state.levels[i]}</size>\n<size=70%>{detail}</size>";
+            }
+        }
+
         void RefreshPhoneMatch()
         {
+            if(portraitShopOpen && selectedTab==0)RefreshPhoneRoster();
             var state = Session.State;
             var league = Simulation.Config.leagues[state.currentLeague-1];
             var progress = state.leagues[state.currentLeague-1];
