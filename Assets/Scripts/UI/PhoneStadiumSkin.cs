@@ -48,7 +48,7 @@ namespace LazyKickers.UI
             BindFace(incomeProgressFill,PhoneSprite.GaugeFill,StadiumGold);
 
             // The whole lower rail sits behind the controls and below all modal panels.
-            var rail=Decor("ActionRail",background,.008f,.001f,.992f,.229f);
+            var rail=Decor("ActionRail",background,.008f,.001f,.992f,.246f);
             rail.SetAsFirstSibling();
             BindFace(rail,PhoneSprite.CardPanel,Color.white);
             BindButton(quickHire,PhoneSprite.PrimaryButton,StadiumNavy);

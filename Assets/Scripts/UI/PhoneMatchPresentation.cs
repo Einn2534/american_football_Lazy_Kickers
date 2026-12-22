@@ -319,21 +319,18 @@ namespace LazyKickers.UI
             UiFactory.Place(stageInfo.transform,.055f,.890f,.95f,.922f);
             UiFactory.Place(leagueProgressTrack,.058f,.835f,.471f,.846f);
             // Keep the existing field anchors while the sheet covers the match controls.
-            if (!portraitShopOpen)
-            {
-                float fieldBottom = guidancePanel.activeSelf ? .323f : tacticVisible ? .246f : .229f;
-                UiFactory.Place(fieldFrame,0,fieldBottom,1,.825f);
-            }
+            // The space for the tactic button is included from the start, so unlocking it does not shrink the field.
+            if (!portraitShopOpen) UiFactory.Place(fieldFrame,0,.246f,1,.825f);
+            // Notices overlay the stands and the empty turf above the top lane, so the field never resizes.
+            UiFactory.Place(guidancePanel.transform,.018f,.742f,.982f,.824f);
             if (tacticVisible)
             {
-                UiFactory.Place(guidancePanel.transform,.018f,.246f,.982f,.319f);
                 UiFactory.Place(tacticButton.transform,.033f,.196f,.967f,.242f);
                 UiFactory.Place(quickHire.transform,.033f,.124f,.967f,.191f);
             }
             else
             {
-                UiFactory.Place(guidancePanel.transform,.018f,.232f,.982f,.319f);
-                UiFactory.Place(quickHire.transform,.033f,.128f,.967f,.222f);
+                UiFactory.Place(quickHire.transform,.033f,.128f,.967f,.238f);
             }
             UiFactory.Place(openTeamShop.transform,.018f,.035f,.252f,.119f);
             UiFactory.Place(cheerButton.transform,.26f,.035f,.498f,.119f);
