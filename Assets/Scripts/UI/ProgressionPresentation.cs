@@ -225,7 +225,7 @@ namespace LazyKickers.UI
                     nodeSummary+=(nodeSummary.Length>0 ? " / " : "\n")+$"{PrestigeTree.Name(i)} Lv{nodeAllocation[i]}";
                 }
                 string unspent=next.UnspentPoints>0 ? $"\n★{next.UnspentPoints:N0} 持ち越し" : "";
-                reviewNumbers.text=$"<b>L1　走者1人</b>\n所持金 {s.coins:N0} → {next.StartingCoins:N0}\n初TD <color=#FFD46B>{next.FirstTouchdownCoins}コイン</color>\n補給 {next.SupplyMultiplier:F2}倍　TD数 {next.TouchdownMultiplier:F1}倍"+nodeSummary+unspent;
+                reviewNumbers.text=$"<b>L1　走者1人</b>\n所持金 {s.coins:N0} → {next.StartingCoins:N0}\n初TD <color=#FFD46B>{next.FirstTouchdownCoins}コイン</color>\n補給 {next.SupplyMultiplier:F2}倍　TD数 {next.TouchdownMultiplier:F2}倍"+nodeSummary+unspent;
                 prestigeText.text=Session.SaveError ??
                     "増員・選手と設備のLv・リーグ進捗をリセット\n★・役割解放・実績・通算記録を引き継ぎます\n<color=#FFD46B>この操作は取り消せません</color>";
                 return;
@@ -264,7 +264,7 @@ namespace LazyKickers.UI
                 plus[i].interactable=ready && lv<maxLv && PreviewCandidate(i,1).Valid;
             }
             championText.text=Session.SaveError ?? (!hasMeaningfulGain ? "L1を制覇して★を獲得すると転生できます" : next.PrestigeCount>s.prestigeCount ?
-                $"優勝特典　{1+s.prestigeCount*.25:F2} → {1+next.PrestigeCount*.25:F2}倍" : "★は転生のたびに自由に振り直せます");
+                $"優勝特典（コイン・TD）\n{1+s.prestigeCount*.25:F2} → {1+next.PrestigeCount*.25:F2}倍" : "★は転生のたびに自由に振り直せます");
         }
 
         static string BenefitLabel(string title,int levelValue,int maxLevel,string value)
@@ -343,7 +343,7 @@ namespace LazyKickers.UI
             notices.RemoveAll(n=>!n.id.StartsWith("ACH") || n.id=="ACH0");
             ResetVisit();
             audio?.SetLeague(1);
-            string heading=count>0 ? $"優勝特典 {count}　{1+count*.25:F2}倍" : "転生　L1";
+            string heading=count>0 ? $"優勝特典 {count}　コイン・TD {1+count*.25:F2}倍" : "転生　L1";
             AddNotice("SEASON_MULTIPLIER",$"{heading}\n1 TD　{Simulation.BaseTouchdownReward(0)}コイン");
             UnityEngine.Debug.Log("PRESTIGE_COMMITTED p="+count+" season="+Session.State.seasonId+" coins="+Session.State.coins+" roster="+Simulation.AgentCount);
         }
@@ -380,7 +380,7 @@ namespace LazyKickers.UI
                 ? $"EX全{maxAvailable}リーグを制覇しました"
                 : (maxAvailable>8 ? "L8制覇！EXリーグ解放中" : $"{Math.Min(8,maxAvailable)}リーグを制覇しました");
             bool firstLabel=resultPanel.activeSelf ? showingFirstEnding : !s.firstEndingSeen;
-            resultText.text=(firstLabel?"初めての優勝！":"シーズン優勝！")+$"\n{clearLine}\nチーム RB{rbCount} / OL{olCount} / QB{qbCount} / WR{wrCount}\n初回クリア {TimeText(s.firstClearSeconds)}\n今季TD {s.seasonTD:N0} / 最多得点 {Simulation.Config.roles[best].name}\n優勝特典 {s.prestigeCount}　{(4+s.prestigeCount)/4.0:F2}倍"+(Session.SaveError==null?"":"\n"+Session.SaveError);
+            resultText.text=(firstLabel?"初めての優勝！":"シーズン優勝！")+$"\n{clearLine}\nチーム RB{rbCount} / OL{olCount} / QB{qbCount} / WR{wrCount}\n初回クリア {TimeText(s.firstClearSeconds)}\n今季TD {s.seasonTD:N0} / 最多得点 {Simulation.Config.roles[best].name}\n優勝特典 {s.prestigeCount}　コイン・TD {(4+s.prestigeCount)/4.0:F2}倍"+(Session.SaveError==null?"":"\n"+Session.SaveError);
             resultOpen.interactable=!Blocked && s.champion;
             prestigeOpen.interactable=!Blocked && Session.CanPrestige(s.seasonId);
             menuPrestige.interactable=!Session.Frozen&&!Session.OfflineActive&&Session.CanPrestige(s.seasonId);

@@ -307,9 +307,9 @@ namespace LazyKickers.Simulation
                 // The permanent pack and the 20-minute ad boost are the same 2x; they never stack.
                 if (State.adFreeBoostOwned || State.adBoostRemaining > 1e-9) reward = Amount.Add(reward, reward, cap);
 
-                touchdownCarry += mods.touchdownTenths;
-                int tdCount = touchdownCarry / 10;
-                touchdownCarry %= 10;
+                touchdownCarry += mods.touchdownUnits;
+                int tdCount = touchdownCarry / PrestigeTree.TouchdownUnit;
+                touchdownCarry %= PrestigeTree.TouchdownUnit;
                 double bigPlayChance = mods.bigPlayChance + (role == 0 ? mods.rbBigPlayChance : 0);
                 if (bigPlayChance > 0 && Draw() < bigPlayChance)
                 {

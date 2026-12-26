@@ -202,8 +202,13 @@ namespace LazyKickers.Core
 
         // ---- Effects ----
         public static double SupplyFactor(int b1) => (10 + Clamp(b1, 0, MaxLevels[B1])) / 10.0;
-        /// <summary>B1 also counts more touchdowns per score: tenths of a TD, +20% per level (10 = one TD).</summary>
-        public static int TouchdownTenths(int b1) => 10 + 2 * Clamp(b1, 0, MaxLevels[B1]);
+        /// <summary>
+        /// Touchdowns counted per score, in twentieths of a TD (20 = one TD): +20% per B1 level,
+        /// times the same champion factor as coins (+25% per championship).
+        /// </summary>
+        public const int TouchdownUnit = 20;
+        public static int TouchdownUnits(int b1, int prestigeCount)
+            => (5 + Clamp(b1, 0, MaxLevels[B1])) * (4 + Math.Max(0, prestigeCount));
         /// <summary>4% at Lv1, approaching 40% with diminishing steps.</summary>
         public static double BigPlayChance(int a3) => 0.4 * (1 - Math.Pow(0.9, Clamp(a3, 0, MaxLevels[A3])));
         public static double WinningTeamFactor(int a4, int clearedLeagues) => 1.0 + Clamp(a4, 0, MaxLevels[A4]) * 0.15 * Math.Max(0, clearedLeagues);
@@ -267,7 +272,7 @@ namespace LazyKickers.Core
         public long UnspentPoints => TotalPoints - SpentPoints;
         public double RewardMultiplier => RewardNumerator(PrestigeCount, PrestigeTree.Level(Nodes, PrestigeTree.A1)) / 20.0;
         public double SupplyMultiplier => PrestigeTree.SupplyFactor(PrestigeTree.Level(Nodes, PrestigeTree.B1));
-        public double TouchdownMultiplier => PrestigeTree.TouchdownTenths(PrestigeTree.Level(Nodes, PrestigeTree.B1)) / 10.0;
+        public double TouchdownMultiplier => PrestigeTree.TouchdownUnits(PrestigeTree.Level(Nodes, PrestigeTree.B1), PrestigeCount) / (double)PrestigeTree.TouchdownUnit;
 
         public PrestigePreview(GameConfig config, GameState state, int[] nodes) : this()
         {

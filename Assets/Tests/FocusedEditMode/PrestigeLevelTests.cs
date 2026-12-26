@@ -90,8 +90,8 @@ namespace LazyKickers.Tests
 
         [Test] public void B1CountsMoreTouchdownsPerScoreWithoutLosingFractionsOrChangingCoins()
         {
-            Assert.That(PrestigeTree.TouchdownTenths(0), Is.EqualTo(10));
-            Assert.That(PrestigeTree.TouchdownTenths(12), Is.EqualTo(34));
+            Assert.That(PrestigeTree.TouchdownUnits(0, 0), Is.EqualTo(PrestigeTree.TouchdownUnit));
+            Assert.That(PrestigeTree.TouchdownUnits(12, 0) / (double)PrestigeTree.TouchdownUnit, Is.EqualTo(3.4).Within(1e-12));
             var plain = Play(0, 25);
             Assert.That(plain.State.lifetimeTD, Is.EqualTo(25), "without B1 every score is one TD");
             var boosted = Play(1, 25);
@@ -101,6 +101,16 @@ namespace LazyKickers.Tests
             Assert.That(state.leagues[0].td, Is.EqualTo(30));
             Assert.That(state.roleTD[0], Is.EqualTo(30));
             Assert.That(state.leagues[0].earnedCoins, Is.EqualTo(plain.State.leagues[0].earnedCoins));
+        }
+
+        [Test] public void EachChampionshipCountsAQuarterMoreTouchdownsOnTopOfB1()
+        {
+            Assert.That(Play(0, 20, champions: 1).State.lifetimeTD, Is.EqualTo(25), "20 scores at 1.25 TD each");
+            Assert.That(Play(1, 20, champions: 2).State.lifetimeTD, Is.EqualTo(36), "20 scores at 1.2 x 1.5 TD each");
+            var config = GameConfig.Load();
+            var state = new GameState { champion = true };
+            state.leagues[7].cleared = true;
+            Assert.That(new PrestigePreview(config, state, state.prestigeNodes).TouchdownMultiplier, Is.EqualTo(1.25).Within(1e-12), "the review shows the next season");
         }
 
         [Test] public void TouchdownsPerMinuteFollowsTheCountedTouchdowns()
@@ -115,9 +125,9 @@ namespace LazyKickers.Tests
             Assert.That(window.TouchdownsPerMinute, Is.EqualTo(0));
         }
 
-        static FootballSimulation Play(int b1, int scores)
+        static FootballSimulation Play(int b1, int scores, int champions = 0)
         {
-            var state = new GameState { prestigeStars = 1000 };
+            var state = new GameState { prestigeStars = 1000, prestigeCount = champions };
             state.prestigeNodes[PrestigeTree.B1] = b1;
             var simulation = new FootballSimulation(GameConfig.Load(), state);
             int scored = 0;
