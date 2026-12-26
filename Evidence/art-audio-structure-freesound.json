@@ -1,0 +1,167 @@
+{
+  "result": "pass",
+  "checks": [
+    {
+      "asset": "Assets\\Resources\\Art\\RB.png",
+      "frames": 8,
+      "sha256": "7705beb748d4e80f809cca3b3efe6b964c1e8077fda076de534a9be267646632"
+    },
+    {
+      "asset": "Assets\\Resources\\Art\\OL.png",
+      "frames": 8,
+      "sha256": "48fec194afe224b5d091dddaa56b173698d567c6057833ffee97337ccc9f62be"
+    },
+    {
+      "asset": "Assets\\Resources\\Art\\QB.png",
+      "frames": 8,
+      "sha256": "bfb5cf72ffb8dc0d507bbc670a34a6c7a75d67e81d35079dd64660739bfa8651"
+    },
+    {
+      "asset": "Assets\\Resources\\Art\\WR.png",
+      "frames": 8,
+      "sha256": "197c67ad30f92dbe253c3e1060ec3956882130121567c58aa832bb8c897d1f6c"
+    },
+    {
+      "asset": "Assets\\Resources\\Art\\Defense.png",
+      "frames": 8,
+      "sha256": "8c42a33e9e873bf85e4490a05826479ecef3b5d1d6dbf192d5126af72020755c"
+    },
+    {
+      "asset": "Assets\\Resources\\Art\\Ball.png",
+      "frames": 4,
+      "sha256": "120b012388642f62db7677e00d1a97e2ecf491e2e12ec975903cc262cb5f5fcd"
+    },
+    {
+      "asset": "Assets\\Resources\\Art\\Icons.png",
+      "frames": 14,
+      "sha256": "72117d4848a8a21d891e55e26ac2f4eabb7127e70ab074488fe9ee992c86d8b0"
+    },
+    {
+      "asset": "Assets\\Resources\\Art\\Effects.png",
+      "frames": 5,
+      "sha256": "71f95eb6e0c3067efcde7f97cdb0faad5fc8a35dde54d4166deb2782fd458ff3"
+    },
+    {
+      "asset": "Assets\\Resources\\Art\\RBHolding.png",
+      "frames": 8,
+      "sha256": "8d7ba879669ea7c48232d431dc3ebbed4b8accbaa2796a14dd81586e9b22308a"
+    },
+    {
+      "asset": "Assets\\Resources\\Art\\QBHolding.png",
+      "frames": 8,
+      "sha256": "576a024f8fa58665683ec8bcaa46e26448cecc91f666df09e53ea6713cd1c1b6"
+    },
+    {
+      "asset": "Assets\\Resources\\Art\\WRHolding.png",
+      "frames": 8,
+      "sha256": "4f637afc17e884a3ff608ee0da11a858fa3b66fb918f9e5483c28974e53d7794"
+    },
+    {
+      "asset": "Assets\\Resources\\Audio\\Bgm1.wav",
+      "seconds": 72.0,
+      "peak": 0.754150390625,
+      "rms": 0.0915075236527901,
+      "sha256": "8694330a216d33d22f241675929fe12ae605d67b7cdba7ae8e54aef5d37a10c7"
+    },
+    {
+      "asset": "Assets\\Resources\\Audio\\Bgm2.wav",
+      "seconds": 61.44,
+      "peak": 0.38812255859375,
+      "rms": 0.10975981319847877,
+      "sha256": "cf6ef3155acba5fe1227a758196dadf2b607a3e2a8cf24e0354482b1c5d4c527"
+    },
+    {
+      "asset": "Assets\\Resources\\Audio\\Block.wav",
+      "seconds": 0.36,
+      "peak": 0.786590576171875,
+      "rms": 0.22895385269566598,
+      "sha256": "692cad5a941c4c8c46997911aa8c0c226788cc9c87f379605d69164f756b3fc6"
+    },
+    {
+      "asset": "Assets\\Resources\\Audio\\Button.wav",
+      "seconds": 0.12,
+      "peak": 0.795501708984375,
+      "rms": 0.16269294386664057,
+      "sha256": "b7dfa5610deac8b15824a211cd6d8050146fb71a82879ad416e82bf3d226d329"
+    },
+    {
+      "asset": "Assets\\Resources\\Audio\\Catch.wav",
+      "seconds": 0.3,
+      "peak": 0.799957275390625,
+      "rms": 0.1499441462073456,
+      "sha256": "b047489b760666d3b6c9e1d01612c15c286c9ad724f877133c1a1ff959d9ac5a"
+    },
+    {
+      "asset": "Assets\\Resources\\Audio\\Champion.wav",
+      "seconds": 4.9,
+      "peak": 0.785308837890625,
+      "rms": 0.16407227939540342,
+      "sha256": "adb01a056578e1ec3fcb267bafe2a6830693e3bb7609e379f75b68364699d373"
+    },
+    {
+      "asset": "Assets\\Resources\\Audio\\ChampionJingle.wav",
+      "seconds": 3.8,
+      "peak": 0.5,
+      "rms": 0.08008412658270464,
+      "sha256": "f00e4001c75833e0709facb976308d593bc3b3dd791bd2541f35b2b4a056e0b8"
+    },
+    {
+      "asset": "Assets\\Resources\\Audio\\Denied.wav",
+      "seconds": 0.42,
+      "peak": 0.7171630859375,
+      "rms": 0.15516642966260244,
+      "sha256": "823e8382faa9a88240bab7e9522104ddae1fe7c7714e8dec64a81f30d6ee5b87"
+    },
+    {
+      "asset": "Assets\\Resources\\Audio\\Fail.wav",
+      "seconds": 0.8,
+      "peak": 0.795501708984375,
+      "rms": 0.11447716890188112,
+      "sha256": "b75a399e664b20c00680016f0413f6b47dddc1734f00197673cb0ee3ce2e8774"
+    },
+    {
+      "asset": "Assets\\Resources\\Audio\\Hire.wav",
+      "seconds": 1.0,
+      "peak": 0.780853271484375,
+      "rms": 0.1330459546197747,
+      "sha256": "3680416c5f45b92d127d21f50482f091c582a3e4fedb450ec9e07de52661603f"
+    },
+    {
+      "asset": "Assets\\Resources\\Audio\\Promote.wav",
+      "seconds": 1.5,
+      "peak": 0.795501708984375,
+      "rms": 0.18403735508103072,
+      "sha256": "0b4833cba0d0d56868ccefda920e27f274619cfbd1e7945198561536638eeb43"
+    },
+    {
+      "asset": "Assets\\Resources\\Audio\\Supply.wav",
+      "seconds": 0.3,
+      "peak": 0.750762939453125,
+      "rms": 0.21994082361283784,
+      "sha256": "fc0cb7c3b053f1abbdc3b55aab26b3627889ec58f2615db16a42fc3d8c1532f6"
+    },
+    {
+      "asset": "Assets\\Resources\\Audio\\TD.wav",
+      "seconds": 1.6000226757369616,
+      "peak": 0.793182373046875,
+      "rms": 0.1708955066473159,
+      "sha256": "8b71b18c53cf622a56fea28c389d615552899071f2142ce12372f60da55fa2ef"
+    },
+    {
+      "asset": "Assets\\Resources\\Audio\\Throw.wav",
+      "seconds": 0.22589569160997733,
+      "peak": 0.795501708984375,
+      "rms": 0.16230415983132646,
+      "sha256": "73a97cd4a2078f4235e15c61a123fec0cbaf2254af44d2b2529b6ba76fbfd41d"
+    },
+    {
+      "asset": "Assets\\Resources\\Audio\\Upgrade.wav",
+      "seconds": 1.1,
+      "peak": 0.795501708984375,
+      "rms": 0.1807135880416742,
+      "sha256": "f1412c62cdd2dc779142de997fbafd5d6870b71d8753a3ba2017d44b67ebd9c7"
+    }
+  ],
+  "fieldPalettes": 8,
+  "limits": "Structure, distinct frames and non-silent unclipped PCM only. In-game appearance, audible mix and accessibility require Player verification."
+}
