@@ -1,0 +1,1 @@
+15 mono clips imported. Two streamed Vorbis loops; 12 PCM effects and ADPCM champion jingle. Six clips come from CC0 Freesound recordings and nine effects are synthesized; see Docs/art-audio-source.md.

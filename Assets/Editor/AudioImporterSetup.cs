@@ -27,7 +27,7 @@ namespace LazyKickers.Editor
                 count++;
             }
             if(count!=15)throw new InvalidDataException("Expected 12 sound effects, two loops and a jingle.");
-            File.WriteAllText("Evidence/audio-import-freesound.txt","15 mono clips imported. Two streamed Vorbis loops; 12 PCM effects and ADPCM champion jingle. Built from the CC0 Freesound recordings listed in Docs/art-audio-source.md.\n");
+            File.WriteAllText("Evidence/audio-import-mixed.txt","15 mono clips imported. Two streamed Vorbis loops; 12 PCM effects and ADPCM champion jingle. Six clips come from CC0 Freesound recordings and nine effects are synthesized; see Docs/art-audio-source.md.\n");
             Debug.Log("AUDIO_IMPORT_SUCCESS clips="+count);
         }
     }

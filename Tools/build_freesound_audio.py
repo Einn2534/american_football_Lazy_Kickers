@@ -1,4 +1,6 @@
-"""Builds the 15 game clips from CC0 Freesound recordings listed in Docs/art-audio-source.md.
+"""Builds the six recorded game clips from CC0 Freesound sources listed in Docs/art-audio-source.md.
+
+The other nine effects come from Tools/synthesize_sfx.py.
 
 Usage: python Tools/build_freesound_audio.py <source folder> <output folder>
 The source folder holds clips/<freesound id>.wav (FSD50K) and loops/<freesound id>.wav (FSL10K).
@@ -70,18 +72,9 @@ def chorus(key,piano):
 
 def main():
     OUT.mkdir(parents=True,exist_ok=True)
-    finish('Button',np.pad(cut(387216,0,.10,.03,.0005),(0,int(.02*SR))),-20)
-    finish('Denied',cut(387537,0,.42,.12),-14)
     finish('Hire',cut(351304,.50,1.50,.35),-12)
-    finish('Upgrade',cut(138491,0,1.10,.25),-10)
-    finish('Supply',cut(434143,.66,.96,.12),-16)
-    finish('Throw',cut(346373,.10,.33,.06),-16)
     finish('Catch',cut(88499,3.85,4.15,.08),-18,drive=2.2)
-    finish('Fail',cut(330523,0,.80,.15),-15)
     finish('Block',layer((cut(348243,.06,.35,.08),1.),(cut(321810,.06,.42,.08),.6)),-16,drive=1.8)
-    finish('TD',layer((cut(182571,.35,1.95,.90,.01),1.),(cut(380695,1.92,2.62,.25),.55)),-11)
-    finish('Promote',cut(397353,0,1.50,.25),-9)
-    finish('Champion',cut(139972,.10,5.0,1.6,.01),-11)
     finish('ChampionJingle',cut(380696,.05,3.85,.20),-17)
     finish('Bgm1',np.concatenate([chorus('C',False),chorus('F',True),chorus('C',True)]),-22,True)
     finish('Bgm2',read('loops',383975),-22,True)
