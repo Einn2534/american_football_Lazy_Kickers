@@ -225,7 +225,7 @@ namespace LazyKickers.UI
                     nodeSummary+=(nodeSummary.Length>0 ? " / " : "\n")+$"{PrestigeTree.Name(i)} Lv{nodeAllocation[i]}";
                 }
                 string unspent=next.UnspentPoints>0 ? $"\n★{next.UnspentPoints:N0} 持ち越し" : "";
-                reviewNumbers.text=$"<b>L1　走者1人</b>\n所持金 {s.coins:N0} → {next.StartingCoins:N0}\n初TD <color=#FFD46B>{next.FirstTouchdownCoins}コイン</color>\n補給 {next.SupplyMultiplier:F2}倍"+nodeSummary+unspent;
+                reviewNumbers.text=$"<b>L1　走者1人</b>\n所持金 {s.coins:N0} → {next.StartingCoins:N0}\n初TD <color=#FFD46B>{next.FirstTouchdownCoins}コイン</color>\n補給 {next.SupplyMultiplier:F2}倍　TD数 {next.TouchdownMultiplier:F1}倍"+nodeSummary+unspent;
                 prestigeText.text=Session.SaveError ??
                     "増員・選手と設備のLv・リーグ進捗をリセット\n★・役割解放・実績・通算記録を引き継ぎます\n<color=#FFD46B>この操作は取り消せません</color>";
                 return;

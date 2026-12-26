@@ -559,7 +559,7 @@
       "name": "トップリーグ",
       "multiplier": 18,
       "defenseRating": 8,
-      "requiredTD": 26000,
+      "requiredTD": 20000,
       "requiredCoins": 16000000,
       "defenseCounts": [
         12,
@@ -572,7 +572,7 @@
       "name": "チャンピオンリーグ",
       "multiplier": 27,
       "defenseRating": 10,
-      "requiredTD": 50000,
+      "requiredTD": 30000,
       "requiredCoins": 50000000,
       "defenseCounts": [
         12,

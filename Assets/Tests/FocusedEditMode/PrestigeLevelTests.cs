@@ -2,6 +2,7 @@ using System;
 using LazyKickers.Core;
 using LazyKickers.Progression;
 using LazyKickers.Save;
+using LazyKickers.Simulation;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using NUnit.Framework;
@@ -85,6 +86,45 @@ namespace LazyKickers.Tests
             Assert.That(PrestigeTree.StartingCash(2, 2), Is.EqualTo(300));
             Assert.That(PrestigeTree.StartingCash(PrestigeTree.UnlimitedLevel, 99), Is.EqualTo(PrestigeTree.StarCap));
             Assert.That(PrestigeTree.SupplyFactor(20), Is.EqualTo(3.0).Within(1e-12));
+        }
+
+        [Test] public void B1CountsMoreTouchdownsPerScoreWithoutLosingFractionsOrChangingCoins()
+        {
+            Assert.That(PrestigeTree.TouchdownTenths(0), Is.EqualTo(10));
+            Assert.That(PrestigeTree.TouchdownTenths(12), Is.EqualTo(34));
+            var plain = Play(0, 25);
+            Assert.That(plain.State.lifetimeTD, Is.EqualTo(25), "without B1 every score is one TD");
+            var boosted = Play(1, 25);
+            var state = boosted.State;
+            Assert.That(state.lifetimeTD, Is.EqualTo(30), "25 scores at 1.2 TD each");
+            Assert.That(state.seasonTD, Is.EqualTo(30));
+            Assert.That(state.leagues[0].td, Is.EqualTo(30));
+            Assert.That(state.roleTD[0], Is.EqualTo(30));
+            Assert.That(state.leagues[0].earnedCoins, Is.EqualTo(plain.State.leagues[0].earnedCoins));
+        }
+
+        [Test] public void TouchdownsPerMinuteFollowsTheCountedTouchdowns()
+        {
+            var window = new OnlineWindow();
+            window.Advance(); window.Score(10, 3);
+            window.Advance(); window.Score(10, 1);
+            Assert.That(window.TouchdownsPerMinute, Is.EqualTo(4));
+            for (int i = 0; i < 1199; i++) window.Advance();
+            Assert.That(window.TouchdownsPerMinute, Is.EqualTo(1));
+            window.Advance();
+            Assert.That(window.TouchdownsPerMinute, Is.EqualTo(0));
+        }
+
+        static FootballSimulation Play(int b1, int scores)
+        {
+            var state = new GameState { prestigeStars = 1000 };
+            state.prestigeNodes[PrestigeTree.B1] = b1;
+            var simulation = new FootballSimulation(GameConfig.Load(), state);
+            int scored = 0;
+            simulation.Touchdown += _ => scored++;
+            for (int tick = 0; tick < 100000 && scored < scores; tick++) simulation.Step();
+            Assert.That(scored, Is.EqualTo(scores));
+            return simulation;
         }
 
         [Test] public void OldSavesKeepTheirPointsAndAllocatedLevels()

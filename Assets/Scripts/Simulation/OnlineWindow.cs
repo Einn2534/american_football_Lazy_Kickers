@@ -13,7 +13,7 @@ namespace LazyKickers.Simulation
         {
             cursor=(cursor+1)%1200;coinTotal-=coins[cursor];tdTotal-=touchdowns[cursor];coins[cursor]=0;touchdowns[cursor]=0;
         }
-        public void Score(long credited){if(cursor<0)Advance();coins[cursor]+=credited;coinTotal+=credited;touchdowns[cursor]++;tdTotal++;}
+        public void Score(long credited,int scored){if(cursor<0)Advance();coins[cursor]+=credited;coinTotal+=credited;touchdowns[cursor]+=scored;tdTotal+=scored;}
         public void Clear(){Array.Clear(coins,0,coins.Length);Array.Clear(touchdowns,0,touchdowns.Length);cursor=-1;coinTotal=tdTotal=0;}
     }
 }

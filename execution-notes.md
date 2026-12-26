@@ -242,7 +242,7 @@
 ## 次の必須作業
 
 1. 使用中PCの検証時間と別Windows環境の有無をasync質問済み、回答未取得。時間の推定や無回答を合意にしない。実S3はユーザーと実行時間を相談するまで停止。Evidence/M7.17-RealSleep-20261117012308はAPI成功だが約16.827秒でUSB controllerにより早期復帰、600秒不成立で不合格。wake timer解除・検証Player2個終了済み。時計/電源設定/入力機器設定は変更しない。再測定には実低電力区間のPower events/QPC/unbiasedとquote/raw ring/実保存の独立照合が必要。
-2. 1.10のrun/pass/balancedを新規から実時間で再測定。 通常Run-PurchasePolicyの例外時finallyを追加し元process/SafeHandleを保持、PID再取得を廃止。実finally ASTへ例外注入しheadless子2個のうち対象だけ終了することを確認（policy-runner-cleanup.json）。実Player再開時の結合確認は残る。非アクティブdesktop起動案は安全上の指摘により不採用。実Playerでの実行は時間相談が必要。中央値4〜6h目標。全実測中OSsleep禁止。
+2. 1.10のrun/pass/balancedを新規から実時間で再測定。（2026-12-27: Run-PurchasePolicyとverify_policy_runは8リーグ前提で動かないため削除。必要なら815223eを元に作り直す） 通常Run-PurchasePolicyの例外時finallyを追加し元process/SafeHandleを保持、PID再取得を廃止。実finally ASTへ例外注入しheadless子2個のうち対象だけ終了することを確認（policy-runner-cleanup.json）。実Player再開時の結合確認は残る。非アクティブdesktop起動案は安全上の指摘により不採用。実Playerでの実行は時間相談が必要。中央値4〜6h目標。全実測中OSsleep禁止。
 3. 最大200/30・1920x1080標準の前面600s p95<=20ms、実1h memory/ID/history/ball非継続増加を最終値で測る。過去2hourは未確認のまま原因/計測を調査し、新規証拠を取る。
 4. 最新通常/最大UI・実績日本語・負例UI150の再読、全操作/応援連打・移動・再開/quiet reducedの実Player結合、最新Codec全保存確認（M7.17負例とM7.16保持通しは完了）。
 5. 別Windows/EditorなしQA28は利用可能環境未取得。Sandbox/VMware/VirtualBox既知実行環境なし。同PC別folder代用禁止。他の可能作業を尽くしてから最小ユーザー対応。

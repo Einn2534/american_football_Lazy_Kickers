@@ -16,6 +16,8 @@ namespace LazyKickers.Core
         // Persistent reward factors: included in the base reward that offline income samples.
         public double rbReward, wrReward, allReward;
         public int achievementCount;
+        // Touchdowns counted per score, in tenths. Coins per score are unaffected.
+        public int touchdownTenths;
         public double breakthroughAdd, blockTimeMult, blockAddSeconds, qbCooldownMult, interceptAdd, catchAdd;
         public double cheerCooldownSeconds, cheerSeconds;
         public bool cheerUpgraded, autoCheer;
@@ -72,6 +74,7 @@ namespace LazyKickers.Core
             m.allReward *= PrestigeTree.DividendFactor(state.Node(PrestigeTree.C4));
             m.bigPlayChance += PrestigeTree.BigPlayChance(state.Node(PrestigeTree.A3));
             m.supply *= PrestigeTree.SupplyFactor(state.Node(PrestigeTree.B1));
+            m.touchdownTenths = PrestigeTree.TouchdownTenths(state.Node(PrestigeTree.B1));
             m.cheerCooldownSeconds *= PrestigeTree.CheerCooldownFactor(state.Node(PrestigeTree.B2));
             m.autoCheer = PrestigeTree.AutoCheer(state.Node(PrestigeTree.B2));
             if (m.cheerUpgraded) m.cheerSeconds = UpgradedCheerSeconds;

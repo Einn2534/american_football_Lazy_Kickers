@@ -202,6 +202,8 @@ namespace LazyKickers.Core
 
         // ---- Effects ----
         public static double SupplyFactor(int b1) => (10 + Clamp(b1, 0, MaxLevels[B1])) / 10.0;
+        /// <summary>B1 also counts more touchdowns per score: tenths of a TD, +20% per level (10 = one TD).</summary>
+        public static int TouchdownTenths(int b1) => 10 + 2 * Clamp(b1, 0, MaxLevels[B1]);
         /// <summary>4% at Lv1, approaching 40% with diminishing steps.</summary>
         public static double BigPlayChance(int a3) => 0.4 * (1 - Math.Pow(0.9, Clamp(a3, 0, MaxLevels[A3])));
         public static double WinningTeamFactor(int a4, int clearedLeagues) => 1.0 + Clamp(a4, 0, MaxLevels[A4]) * 0.15 * Math.Max(0, clearedLeagues);
@@ -233,7 +235,7 @@ namespace LazyKickers.Core
                 case A2: return level >= 2 ? "開幕からOL・QB・WR解禁" : level == 1 ? "開幕からOL解禁" : "開幕ロールを解禁";
                 case A3: return $"ビッグプレイ率 +{BigPlayChance(level) * 100:F1}%（報酬3倍）";
                 case A4: return $"今季クリア1リーグごとにTD報酬 +{level * 15:N0}%";
-                case B1: return $"ボール供給 +{level * 10:N0}%";
+                case B1: return $"ボール供給 +{level * 10:N0}%・TD数 +{level * 20:N0}%";
                 case B2: return level >= 2 ? "応援を自動発動・CD -30%" : level == 1 ? "応援を自動発動" : "応援の自動化";
                 case B3: return level >= 3 ? "自動雇用・強化・昇格" : level == 2 ? "自動雇用・強化" : level == 1 ? "自動雇用" : "オート運営";
                 case B4: return level >= 2 ? "L1〜L5の目標を半減" : level == 1 ? "L1〜L3の目標を半減" : "序盤リーグの目標を半減";
@@ -265,6 +267,7 @@ namespace LazyKickers.Core
         public long UnspentPoints => TotalPoints - SpentPoints;
         public double RewardMultiplier => RewardNumerator(PrestigeCount, PrestigeTree.Level(Nodes, PrestigeTree.A1)) / 20.0;
         public double SupplyMultiplier => PrestigeTree.SupplyFactor(PrestigeTree.Level(Nodes, PrestigeTree.B1));
+        public double TouchdownMultiplier => PrestigeTree.TouchdownTenths(PrestigeTree.Level(Nodes, PrestigeTree.B1)) / 10.0;
 
         public PrestigePreview(GameConfig config, GameState state, int[] nodes) : this()
         {

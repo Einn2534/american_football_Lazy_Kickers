@@ -89,6 +89,8 @@ namespace LazyKickers.Simulation
         public SimulationModifiers Modifiers => mods;
         SimulationModifiers mods;
         public long BigPlays { get; private set; }
+        // Fraction of a counted touchdown left over from earlier scores, in tenths (0-9).
+        int touchdownCarry;
 
         public double SupplyPerSecond(int level)
             => Config.rules.baseSupply * Math.Pow(Config.rules.supplyGrowth, level) * mods.supply;
@@ -305,7 +307,9 @@ namespace LazyKickers.Simulation
                 // The permanent pack and the 20-minute ad boost are the same 2x; they never stack.
                 if (State.adFreeBoostOwned || State.adBoostRemaining > 1e-9) reward = Amount.Add(reward, reward, cap);
 
-                const long tdCount = 1;
+                touchdownCarry += mods.touchdownTenths;
+                int tdCount = touchdownCarry / 10;
+                touchdownCarry %= 10;
                 double bigPlayChance = mods.bigPlayChance + (role == 0 ? mods.rbBigPlayChance : 0);
                 if (bigPlayChance > 0 && Draw() < bigPlayChance)
                 {
@@ -315,7 +319,7 @@ namespace LazyKickers.Simulation
 
                 reward = Math.Min(reward, Math.Max(0, cap - State.coins));
                 State.coins = Amount.Add(State.coins, reward, cap);
-                Recent.Score(reward);
+                Recent.Score(reward, tdCount);
                 State.lifetimeTD = Amount.Add(State.lifetimeTD, tdCount, cap);
                 State.lifetimeIncome = Amount.Add(State.lifetimeIncome, reward, cap);
                 State.roleTD[role] = Amount.Add(State.roleTD[role], tdCount, cap);
