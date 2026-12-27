@@ -43,7 +43,7 @@ namespace LazyKickers.UI
             for(int i=0;i<8;i++)HelpCard(help,"案内 "+(i+1),GuideText[i],220);
             HelpCard(help,"応援と表示","応援は3秒間、通常TD報酬に整数で25%を追加。再使用は20秒後です。\n金色の縁取りはボール保持者。青が味方、赤が守備です。\n守備の装飾は金の突起＝タックラー、白の2本線＝チェイサー、水色のマスク＝パスガード。",300);
             string saving = ui.TouchLayout ? "30秒ごとに自動保存します。メニューの「保存してタイトルへ」でも保存できます。" : "30秒ごとの自動保存と、正常終了時に保存します。保存して終了してください。";
-            HelpCard(help,"保存と不在報酬",saving+"\n不在報酬は最大8時間、基準収益の50%。得点数やリーグ進捗は増えません。\n精算は保存成功後に加算済みとなり、閉じる操作で再入金しません。時計の逆行は0コインで収益を再計測します。",350);
+            HelpCard(help,"保存と不在報酬",saving+"\n不在報酬は最大8時間、試合中の50%のコインとTDです。TDは今のリーグの目標にも入ります。\n精算は保存成功後に加算済みとなり、閉じる操作で再入金しません。時計の逆行は報酬0で収益を再計測します。",350);
             HelpCard(help,"転生と優勝","メニューからいつでも転生できます。L1・走者1人に戻り、所持金・強化Lv・リーグ進捗をリセット。役割解放・実績・通算記録を引き継ぎます。\n通算TDで得た★は、転生のたびにTD報酬・ボール補給・開始コインに振り直せます。\nL8優勝後の転生でTD報酬にさらに1.25・1.50・1.75倍の特典がつきます。",420);
             ui.Button(panel,"CloseUtility","戻る",new Vector2(.30f,.025f),new Vector2(.70f,.12f),CloseUtility);
             utilityPanel.SetActive(false);
@@ -89,7 +89,7 @@ namespace LazyKickers.UI
         string SettingsStatus()
         {
             var data=Session.State.offline;IncomeSamples.FreezeRate(data);
-            return "不在報酬の基準："+(data.observed?$"{data.baseCoinsPerSecond:F3} コイン/秒":"計測中")+"\n最大8時間・50%（応援の追加分は除外）\n"+(data.sampleSeconds<60?"収益を計測中です。\n":"")+(Session.SaveError??"保存済み："+Session.LastSuccessUtc)+"\n"+ui.VersionText(Simulation.Config.buildNumber);
+            return "不在報酬の基準："+(data.observed?$"{data.baseCoinsPerSecond:F3} コイン/秒":"計測中")+(data.touchdownRateTicks>0?$"・{IncomeSamples.SavedTouchdownRate(data)*60:F1} TD/分":"")+"\n最大8時間・50%（応援と2倍の追加分は除外）\n"+(data.sampleSeconds<60?"収益を計測中です。\n":"")+(Session.SaveError??"保存済み："+Session.LastSuccessUtc)+"\n"+ui.VersionText(Simulation.Config.buildNumber);
         }
         void RefreshUtility()
         {

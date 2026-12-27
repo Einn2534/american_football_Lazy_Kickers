@@ -325,8 +325,14 @@ namespace LazyKickers.Core
         public long baseCoinsNumerator;
         public int tickCursor = -1;
         public long[] tickBuckets = new long[6000];
+        // Touchdowns before ad boosts, in twentieths, one bucket per second of the same clock.
+        public long[] touchdownBuckets = new long[300];
+        public int touchdownSampleTicks, touchdownRateTicks;
+        public long touchdownRateUnits;
         public void ResetSamples()
         {
+            touchdownSampleTicks = touchdownRateTicks = 0; touchdownRateUnits = 0;
+            Array.Clear(touchdownBuckets, 0, touchdownBuckets.Length);
             baseCoinsPerSecond = 0; sampleSeconds = 0; sampleSecond = 0; observed = false;
             sampleTicks = bucketTicks = baseRateDenominatorTicks = 0; baseCoinsNumerator = 0;
             tickCursor = -1; Array.Clear(tickBuckets, 0, tickBuckets.Length);

@@ -304,10 +304,12 @@ namespace LazyKickers.Simulation
 
                 long reward = baseReward;
                 if (CheerRemaining > 1e-9) reward = Amount.Add(reward, mods.CheerBonus(baseReward), cap);
-                // The permanent pack and the 20-minute ad boost are the same 2x; they never stack.
-                if (State.adFreeBoostOwned || State.adBoostRemaining > 1e-9) reward = Amount.Add(reward, reward, cap);
+                // The permanent pack and the 20-minute ad boost are the same 2x for coins and TD; they never stack.
+                bool boosted = State.adFreeBoostOwned || State.adBoostRemaining > 1e-9;
+                if (boosted) reward = Amount.Add(reward, reward, cap);
 
-                touchdownCarry += mods.touchdownUnits;
+                IncomeSamples.RecordTouchdowns(State.offline, mods.touchdownUnits);
+                touchdownCarry += boosted ? mods.touchdownUnits * 2 : mods.touchdownUnits;
                 int tdCount = touchdownCarry / PrestigeTree.TouchdownUnit;
                 touchdownCarry %= PrestigeTree.TouchdownUnit;
                 double bigPlayChance = mods.bigPlayChance + (role == 0 ? mods.rbBigPlayChance : 0);

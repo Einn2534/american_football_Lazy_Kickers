@@ -113,7 +113,7 @@ namespace LazyKickers.UI
             if(!force && quote==lastClubQuote && key==lastClubKey)return;
             lastClubQuote=quote;lastClubKey=key;
 
-            adFreeDetails.text="広告削除＋恒久2倍パック\n全広告なしで報酬を受け取り、収益が常に2倍";
+            adFreeDetails.text="広告削除＋恒久2倍パック\n全広告なしで報酬を受け取り、コインとTDが常に2倍";
             adFreeBuyCaption.text=store.OwnsAdFreeBoost?"購入済み（恒久2倍・有効）":
                 string.IsNullOrEmpty(store.PriceAdFree)?"価格を確認できていません":$"買い切り　{store.PriceAdFree}";
             clubBuyAdFree.interactable=store.CanBuyAdFree;

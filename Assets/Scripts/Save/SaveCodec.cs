@@ -167,6 +167,7 @@ namespace LazyKickers.Save
             {
                 PadArray(ref state.offline.baseBuckets,300);
                 PadArray(ref state.offline.tickBuckets,6000);
+                PadArray(ref state.offline.touchdownBuckets,300);
             }
         }
         static void PadArray<T>(ref T[] array,int targetLength,Func<T> createDefault=null)

@@ -654,7 +654,7 @@ namespace LazyKickers.UI
             }
             else
             {
-                boostLabel.text=phonePortrait ? "2倍\nブースト" : "2倍ブースト (+20分)";
+                boostLabel.text=phonePortrait ? "動画で2倍\nコイン・TD" : "動画でコイン・TD 2倍 (+20分)";
             }
             boostButton.interactable=!adFree && !Blocked && !store.AdBusy && !capped && store.Available;
 

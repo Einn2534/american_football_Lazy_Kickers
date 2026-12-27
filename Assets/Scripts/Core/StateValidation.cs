@@ -60,6 +60,14 @@ namespace LazyKickers.Core
             Require(s.offline.baseRateDenominatorTicks == 0 || (s.offline.baseRateDenominatorTicks >= 1200 && s.offline.baseRateDenominatorTicks <= 6000), "基準率の分母が不正です。");
             Require(s.offline.baseCoinsNumerator >= 0 && s.offline.baseCoinsNumerator <= c.rules.moneyCap * 300 && s.offline.baseCoinsPerSecond <= c.rules.moneyCap, "基準収益が不正です。");
             foreach (long value in s.offline.baseBuckets) Money(value, c);
+            Length(s.offline.touchdownBuckets, 300); Money(s.offline.touchdownRateUnits, c);
+            Require(s.offline.touchdownSampleTicks >= 0 && s.offline.touchdownSampleTicks <= 6000
+                && (s.offline.touchdownRateTicks == 0 || (s.offline.touchdownRateTicks >= 1200 && s.offline.touchdownRateTicks <= 6000)), "TDサンプルの更新数が不正です。");
+            long touchdownUnits = 0;
+            foreach (long value in s.offline.touchdownBuckets)
+            {
+                Money(value, c); Require(value <= c.rules.moneyCap - touchdownUnits, "TDサンプルの合計が不正です。"); touchdownUnits += value;
+            }
             Require(s.offline.tickCursor >= -1 && s.offline.tickCursor < 6000, "収益記録の位置が不正です。");
             Require((s.offline.sampleTicks == 0 && s.offline.tickCursor == -1) || (s.offline.sampleTicks > 0 && s.offline.tickCursor >= 0), "収益記録の時刻が不正です。");
             for (int bucket = 0; bucket < 300; bucket++)

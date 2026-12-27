@@ -223,6 +223,7 @@ namespace LazyKickers.Simulation
             return CommitImportant(candidate, TransitionKind.ClubReward);
         }
         public const double ShopRewardCooldownSeconds = 600;
+        public const double AdBoostSeconds = 1200, AdBoostCapSeconds = 7200;
         public WriteStatus ReceiveClubBoost(string season, string token, double seconds)
         {
             if (season != State.seasonId || !Guid.TryParseExact(token, "N", out _)
@@ -232,7 +233,7 @@ namespace LazyKickers.Simulation
             if (!PrepareExternalCommand() || store == null || saving || Frozen || OfflineActive || transitionQueued || count > 0)
                 return WriteStatus.Failed;
             var candidate = SaveCodec.Clone(State);
-            candidate.adBoostRemaining = Math.Min(7200.0, Math.Max(0.0, candidate.adBoostRemaining) + seconds);
+            candidate.adBoostRemaining = Math.Min(AdBoostCapSeconds, Math.Max(0.0, candidate.adBoostRemaining) + seconds);
             candidate.lastClubRewardId = token;
             return CommitImportant(candidate, TransitionKind.ClubReward);
         }
@@ -305,10 +306,16 @@ namespace LazyKickers.Simulation
             {
                 State.coins = committed.coins; State.lifetimeIncome = committed.lifetimeIncome;
                 State.lifetimeOfflineIncome = committed.lifetimeOfflineIncome;
+                State.lifetimeTD = committed.lifetimeTD; State.seasonTD = committed.seasonTD;
+                State.roleTD = committed.roleTD; State.seasonRoleTD = committed.seasonRoleTD;
+                State.leagues = committed.leagues;
+                State.adBoostRemaining = committed.adBoostRemaining;
                 State.lastOfflineDoubledSequence = committed.lastOfflineDoubledSequence;
                 State.lastClubRewardId = committed.lastClubRewardId;
                 State.achievements = committed.achievements; State.tutorial = committed.tutorial;
                 ApplySaveMetadata();
+                // Extra touchdowns can unlock an achievement, which raises the base reward.
+                Simulation.SyncModifiers();
             }
             else if (kind == TransitionKind.Result || kind == TransitionKind.Settings)
             {

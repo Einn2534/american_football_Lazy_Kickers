@@ -74,6 +74,7 @@ namespace LazyKickers.Simulation
             candidate.coins = Amount.Add(candidate.coins, quote.coins, cap);
             candidate.lifetimeIncome = Amount.Add(candidate.lifetimeIncome, quote.coins, cap);
             candidate.lifetimeOfflineIncome = Amount.Add(candidate.lifetimeOfflineIncome, quote.coins, cap);
+            CreditOfflineTouchdowns(candidate, quote.touchdowns, cap);
             candidate.offline.claimSequence = Amount.Add(candidate.offline.claimSequence, 1, long.MaxValue);
             if (quote.clockReversed) candidate.offline.ResetSamples();
             if (!wasPaused && !quote.clockReversed)
@@ -86,10 +87,30 @@ namespace LazyKickers.Simulation
             offlineWork = new OfflineWork(quote, candidate, wasPaused); Paused = true;
             return true;
         }
-        public WriteStatus ReceiveOfflineDouble(string season, string token, long sequence, long bonusCoins)
+        /// <summary>Counts offline touchdowns toward the current league, the season and the lifetime records.</summary>
+        static void CreditOfflineTouchdowns(GameState state, long touchdowns, long cap)
+        {
+            if (touchdowns <= 0) return;
+            state.lifetimeTD = Amount.Add(state.lifetimeTD, touchdowns, cap);
+            state.seasonTD = Amount.Add(state.seasonTD, touchdowns, cap);
+            var league = state.leagues[state.currentLeague - 1];
+            league.td = Amount.Add(league.td, touchdowns, cap);
+            // Runners and receivers share them like this season so far, so the role records still add up.
+            decimal runners = state.seasonRoleTD[0], receivers = state.seasonRoleTD[3];
+            long received = receivers <= 0 ? 0 : (long)decimal.Floor(touchdowns * (receivers / (runners + receivers)));
+            CreditRole(state, 3, received, cap);
+            CreditRole(state, 0, touchdowns - received, cap);
+        }
+        static void CreditRole(GameState state, int role, long touchdowns, long cap)
+        {
+            state.roleTD[role] = Amount.Add(state.roleTD[role], touchdowns, cap);
+            state.seasonRoleTD[role] = Amount.Add(state.seasonRoleTD[role], touchdowns, cap);
+        }
+        public WriteStatus ReceiveOfflineDouble(string season, string token, long sequence, long bonusCoins, long bonusTouchdowns)
         {
             if (season != State.seasonId || !Guid.TryParseExact(token, "N", out _)
-                || sequence <= 0 || bonusCoins <= 0 || bonusCoins > config.rules.moneyCap)
+                || sequence <= 0 || bonusCoins < 0 || bonusCoins > config.rules.moneyCap
+                || bonusTouchdowns < 0 || bonusTouchdowns > config.rules.moneyCap || (bonusCoins == 0 && bonusTouchdowns == 0))
                 return WriteStatus.Failed;
             if (State.lastOfflineDoubledSequence == sequence && State.lastClubRewardId == token)
                 return WriteStatus.Saved;
@@ -102,6 +123,10 @@ namespace LazyKickers.Simulation
             candidate.coins = Amount.Add(candidate.coins, bonusCoins, cap);
             candidate.lifetimeIncome = Amount.Add(candidate.lifetimeIncome, bonusCoins, cap);
             candidate.lifetimeOfflineIncome = Amount.Add(candidate.lifetimeOfflineIncome, bonusCoins, cap);
+            CreditOfflineTouchdowns(candidate, bonusTouchdowns, cap);
+            // Time away often finishes the league goal by itself, so the ad also starts a boost. Pack owners already have 2x.
+            if (!candidate.adFreeBoostOwned)
+                candidate.adBoostRemaining = Math.Min(AdBoostCapSeconds, Math.Max(0.0, candidate.adBoostRemaining) + AdBoostSeconds);
             candidate.lastOfflineDoubledSequence = sequence;
             candidate.lastClubRewardId = token;
             return CommitImportant(candidate, TransitionKind.OfflineDouble);

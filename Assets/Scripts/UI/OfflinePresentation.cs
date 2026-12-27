@@ -38,7 +38,7 @@ namespace LazyKickers.UI
                 Session.ResumeFromBackground();
                 var result=Session.OfflineResult;
                 if(leftForClubAd && Session.OfflineResultReady && !Session.Frozen &&
-                    Session.SaveError==null && result.coins==0 && !result.clockReversed && !Session.OfflineSamplesInvalidated)
+                    Session.SaveError==null && result.coins==0 && result.touchdowns==0 && !result.clockReversed && !Session.OfflineSamplesInvalidated)
                 {
                     // Complete the normal persisted close. A failed write leaves its retry screen intact.
                     Session.CloseOfflineResult();
@@ -84,8 +84,8 @@ namespace LazyKickers.UI
             if(!Session.OfflineResultReady || Session.Frozen)return;
             var q=Session.OfflineResult;
             long seq=Session.State.offline.claimSequence;
-            if(q.coins<=0 || Session.State.lastOfflineDoubledSequence>=seq)return;
-            ClubStore.Shared.WatchOfflineDouble(Session,seq,q.coins);
+            if((q.coins<=0 && q.touchdowns<=0) || Session.State.lastOfflineDoubledSequence>=seq)return;
+            ClubStore.Shared.WatchOfflineDouble(Session,seq,q.coins,q.touchdowns);
             RefreshOfflinePanel();
         }
         bool DetectInterruption(double elapsed,DateTime endUtc)
@@ -104,7 +104,7 @@ namespace LazyKickers.UI
                 // Preserve any additional rollback that happens during the following I/O.
                 lastProcessedUtc=endUtc;
                 Clock.SetPaused(true);Session.RetryOfflineSettlement();
-                UnityEngine.Debug.Log("INTERRUPTION_SETTLEMENT seconds="+Session.OfflineResult.eligibleSeconds+" paused="+wasPaused+" coins="+Session.OfflineResult.coins);
+                UnityEngine.Debug.Log("INTERRUPTION_SETTLEMENT seconds="+Session.OfflineResult.eligibleSeconds+" paused="+wasPaused+" coins="+Session.OfflineResult.coins+" td="+Session.OfflineResult.touchdowns);
             }
             OnSaveAttemptFinished();return true;
         }
@@ -144,42 +144,45 @@ namespace LazyKickers.UI
             var q=Session.OfflineResult;
             var store=ClubStore.Shared;
             long seq=Session.State.offline.claimSequence;
-            bool alreadyDoubled=Session.State.lastOfflineDoubledSequence>=seq && q.coins>0;
-            bool eligibleDouble=Session.OfflineResultReady && !Session.Frozen && Session.State.lastOfflineDoubledSequence<seq && q.coins>0;
+            bool gained=q.coins>0 || q.touchdowns>0;
+            bool alreadyDoubled=Session.State.lastOfflineDoubledSequence>=seq && gained;
+            bool eligibleDouble=Session.OfflineResultReady && !Session.Frozen && Session.State.lastOfflineDoubledSequence<seq && gained;
             if(!offlineWasVisible || lastOfflineReady!=Session.OfflineResultReady || lastOfflineError!=Session.SaveError || lastAwaitingCheckpoint!=Session.AwaitingBackgroundCheckpoint || lastOfflineDoubled!=alreadyDoubled)
             {
-                int capHours=Math.Max(1,(int)Math.Round(Simulation.Config.rules.offlineCap/3600.0));
-                int effPct=(int)Math.Round(Simulation.Config.rules.offlineEfficiency*100.0);
-                string reason=q.clockReversed?"時計が戻ったため今回は0コイン。収益を再計測します。":q.paused?"停止状態のため不在報酬は0コインです。":q.rate==0?"変更後の収益を計測中です。今回は0コイン。":$"最大{capHours}時間、基準収益の{effPct}%を加算します。";
+                int capSeconds=PrestigeTree.OfflineCapSeconds(Session.State.Node(PrestigeTree.C2)),capHours=capSeconds/3600;
+                int effPct=(int)Math.Round(PrestigeTree.OfflineEfficiency(Session.State.Node(PrestigeTree.C2))*100.0);
+                string reason=q.clockReversed?"時計が戻ったため今回の報酬は0。収益を再計測します。":q.paused?"停止状態のため不在報酬は0です。":q.rate==0 && q.touchdownRate==0?"変更後の収益を計測中です。今回の報酬は0。":$"最大{capHours}時間・試合中の{effPct}%を加算";
                 double elapsed=Math.Max(0,(q.endUtc-q.originUtc).TotalSeconds);
-                string cap=q.paused||q.clockReversed?"停止・時計逆行のため上限判定対象外":elapsed>Simulation.Config.rules.offlineCap?$"{capHours}時間の上限を適用":$"{capHours}時間の上限内（上限適用なし）";
+                string cap=q.paused||q.clockReversed?"停止・時計逆行のため上限判定対象外":elapsed>capSeconds?$"{capHours}時間の上限を適用":$"{capHours}時間の上限内（上限適用なし）";
                 offlineText.text=Session.AwaitingBackgroundCheckpoint
                     ?"中断直前の保存を確認できません。\n「保存を再試行」で確認後、不在報酬を精算します。"
-                    :(Session.OfflineResultReady?"不在精算を保存しました":"不在精算の保存を待っています")+$"\n経過 {elapsed:F1}秒 / 対象 {q.eligibleSeconds:F1}秒\n{cap} / 効率{effPct}%\n基準 {q.rate:F3}コイン/秒 / 今回 {q.coins:N0}コイン\n{reason}\n"+(Session.OfflineResultReady?"加算済みです。閉じる操作では入金しません。":Session.SaveError??"進行と購入を停止しています。");
+                    :(Session.OfflineResultReady?"不在精算を保存しました":"不在精算の保存を待っています")+$"\n経過 {elapsed:F1}秒 / 対象 {q.eligibleSeconds:F1}秒\n{cap} / 効率{effPct}%\n基準 {q.rate:F3}コイン/秒・{q.touchdownRate*60:F1}TD/分 / 今回 {q.coins:N0}コイン・{q.touchdowns:N0}TD\n{reason}\n"+(Session.OfflineResultReady?"加算済みです。閉じる操作では入金しません。":Session.SaveError??"進行と購入を停止しています。");
                 if (offlineAmount != null)
                 {
                     long shownCoins=alreadyDoubled?Amount.Add(q.coins,q.coins,Simulation.Config.rules.moneyCap):q.coins;
-                    offlineAmount.text=Session.OfflineResultReady ? $"＋{shownCoins:N0} コイン" : "保存を確認中";
+                    long shownTouchdowns=alreadyDoubled?Amount.Add(q.touchdowns,q.touchdowns,Simulation.Config.rules.moneyCap):q.touchdowns;
+                    offlineAmount.text=Session.OfflineResultReady ? $"＋{MoneyText.Reward(shownCoins)} コイン"+(shownTouchdowns>0?$"\n＋{MoneyText.Reward(shownTouchdowns)} TD":"") : "保存を確認中";
                     if (Session.OfflineResultReady)
                     {
                         var time=TimeSpan.FromSeconds((double)q.eligibleSeconds);
                         string duration=time.TotalHours>=1 ? $"{(int)time.TotalHours}時間{time.Minutes}分" : time.TotalMinutes>=1 ? $"{(int)time.TotalMinutes}分{time.Seconds}秒" : $"{time.Seconds}秒";
-                        offlineText.text=$"対象時間　{duration}\n基準収益　{q.rate:F2} コイン/秒\n{reason}\n"+(alreadyDoubled?"2倍ボーナスを保存しました。":"報酬を保存しました。");
+                        offlineText.text=$"対象時間　{duration}\n基準　{MoneyText.Rate((double)q.rate)} コイン/秒・{q.touchdownRate*60:N0} TD/分\n{reason}\n"+(alreadyDoubled?(store.OwnsAdFreeBoost?"2倍ボーナスを保存しました。":"2倍と20分ブーストを保存しました。"):"報酬を保存しました。");
                     }
                 }
                 lastOfflineReady=Session.OfflineResultReady;lastOfflineError=Session.SaveError;lastAwaitingCheckpoint=Session.AwaitingBackgroundCheckpoint;lastOfflineDoubled=alreadyDoubled;
             }
             if(offlineDouble!=null)
             {
-                bool showDouble=Session.OfflineResultReady && q.coins>0;
+                bool showDouble=Session.OfflineResultReady && gained;
                 offlineDouble.gameObject.SetActive(showDouble);
                 offlineDouble.interactable=eligibleDouble && (store.Available || store.OwnsAdFreeBoost) && !store.AdBusy;
                 if(offlineDoubleCaption!=null)
                 {
-                    if(alreadyDoubled)offlineDoubleCaption.text=$"2倍ボーナス受取済み（＋{q.coins:N0}コイン）";
+                    string gain=ClubStore.OfflineGain(q.coins,q.touchdowns);
+                    if(alreadyDoubled)offlineDoubleCaption.text="2倍ボーナス受取済み\n"+gain;
                     else if(store.AdBusy)offlineDoubleCaption.text=store.OwnsAdFreeBoost?"保存中...":"準備中...";
-                    else if(store.OwnsAdFreeBoost)offlineDoubleCaption.text=$"＋{q.coins:N0}コインを受け取る";
-                    else offlineDoubleCaption.text=$"動画で2倍（＋{q.coins:N0}コイン）";
+                    else if(store.OwnsAdFreeBoost)offlineDoubleCaption.text="もう1回分を受け取る\n"+gain;
+                    else offlineDoubleCaption.text="動画で2倍＋20分ブースト\n"+gain;
                 }
             }
             // The base reward is committed. A delayed ad callback must not trap the player here.
@@ -195,7 +198,7 @@ namespace LazyKickers.UI
             {
                 offlineWasVisible=true;
                 EventSystem.current.SetSelectedGameObject((offlineClose.IsInteractable()?offlineClose:offlineRetry).gameObject);
-                UnityEngine.Debug.Log("OFFLINE_PANEL origin="+q.originUtc.ToString("O")+" end="+q.endUtc.ToString("O")+" coins="+q.coins+" committed="+Session.OfflineResultReady);
+                UnityEngine.Debug.Log("OFFLINE_PANEL origin="+q.originUtc.ToString("O")+" end="+q.endUtc.ToString("O")+" coins="+q.coins+" td="+q.touchdowns+" committed="+Session.OfflineResultReady);
             }
             var selected=EventSystem.current.currentSelectedGameObject;
             var selectable=selected==null?null:selected.GetComponent<UnityEngine.UI.Selectable>();

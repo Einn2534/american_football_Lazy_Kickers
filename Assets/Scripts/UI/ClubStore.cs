@@ -18,14 +18,14 @@ namespace LazyKickers.UI
         public const string KindCoins="coins";
         public const string KindBoost20m="boost20m";
         public const string KindOffline2x="offline2x";
-        const long BoostDurationSeconds=1200;
+        const long BoostDurationSeconds=(long)GameSession.AdBoostSeconds;
         const string OwnedKey="clubColors.playOwned", AdFreeOwnedKey="clubAdFree.playOwned", ThemeKey="clubColors.night";
         readonly string requestKey,receiptKey;
 
         [Serializable] sealed class Receipt
         {
             public string token,season,kind;
-            public long amount,targetSequence;
+            public long amount,targetSequence,touchdowns;
         }
         Receipt request,earned;
         string receiptStatus="";
@@ -70,7 +70,8 @@ namespace LazyKickers.UI
                 bool validKind=value.kind==KindCoins || value.kind==KindBoost20m ||
                     (value.kind==KindOffline2x && value.targetSequence>0);
                 if(validKind && Guid.TryParseExact(value.token,"N",out _) &&
-                    Guid.TryParse(value.season,out _) && value.amount>0)return value;
+                    Guid.TryParse(value.season,out _) && value.touchdowns>=0 &&
+                    (value.amount>0 || (value.kind==KindOffline2x && value.amount==0 && value.touchdowns>0)))return value;
             }
             catch(ArgumentException){}
             return null;
@@ -150,6 +151,9 @@ namespace LazyKickers.UI
             decimal chosen=fiveMinOffer>minOffer?fiveMinOffer:minOffer;
             return (long)Math.Min(chosen,(decimal)capRoom);
         }
+        public static string OfflineGain(long coins,long touchdowns)
+            =>coins>0 && touchdowns>0 ? $"＋{MoneyText.Reward(coins)}コイン・＋{MoneyText.Reward(touchdowns)}TD" :
+                touchdowns>0 ? $"＋{MoneyText.Reward(touchdowns)}TD" : $"＋{MoneyText.Reward(coins)}コイン";
         public static bool ShopRewardCoolingDown(GameSession game)=>game.State.shopRewardCooldownRemaining>1e-9;
         public void Watch(GameSession game)
         {
@@ -159,10 +163,10 @@ namespace LazyKickers.UI
                 ShopRewardCoolingDown(game))return;
             if(OwnsAdFreeBoost)
             {
-                GrantAdFreeReward(game,game.State.seasonId,amount,KindCoins,0);
+                GrantAdFreeReward(game,game.State.seasonId,amount,KindCoins,0,0);
                 return;
             }
-            string token=BeginReward(game.State.seasonId,amount,KindCoins,0);
+            string token=BeginReward(game.State.seasonId,amount,KindCoins,0,0);
             receiptStatus="";AdStatus="動画広告を準備しています。";
             if(!Call("watchAd",token)) EndRequest();
         }
@@ -171,25 +175,25 @@ namespace LazyKickers.UI
             if(game==null)return;
             // The permanent pack already doubles every TD; the ad boost would add nothing.
             if(!available || OwnsAdFreeBoost || game.State.adFreeBoostOwned || AdBusy || game.Frozen || game.OfflineActive)return;
-            string token=BeginReward(game.State.seasonId,BoostDurationSeconds,KindBoost20m,0);
+            string token=BeginReward(game.State.seasonId,BoostDurationSeconds,KindBoost20m,0,0);
             receiptStatus="";AdStatus="動画広告を準備しています。";
             if(!Call("watchAd",token)) EndRequest();
         }
-        public void WatchOfflineDouble(GameSession game,long sequence,long bonusCoins)
+        public void WatchOfflineDouble(GameSession game,long sequence,long bonusCoins,long bonusTouchdowns)
         {
-            if(game==null || sequence<=0 || bonusCoins<=0)return;
+            if(game==null || sequence<=0 || bonusCoins<0 || bonusTouchdowns<0 || (bonusCoins==0 && bonusTouchdowns==0))return;
             if((!available && !OwnsAdFreeBoost) || AdBusy || game.Frozen || !game.OfflineResultReady ||
                 game.State.lastOfflineDoubledSequence>=sequence)return;
             if(OwnsAdFreeBoost)
             {
-                GrantAdFreeReward(game,game.State.seasonId,bonusCoins,KindOffline2x,sequence);
+                GrantAdFreeReward(game,game.State.seasonId,bonusCoins,KindOffline2x,sequence,bonusTouchdowns);
                 return;
             }
-            string token=BeginReward(game.State.seasonId,bonusCoins,KindOffline2x,sequence);
+            string token=BeginReward(game.State.seasonId,bonusCoins,KindOffline2x,sequence,bonusTouchdowns);
             receiptStatus="";AdStatus="動画広告を準備しています。";
             if(!Call("watchAd",token)) EndRequest();
         }
-        void GrantAdFreeReward(GameSession game,string season,long amount,string kind,long targetSequence)
+        void GrantAdFreeReward(GameSession game,string season,long amount,string kind,long targetSequence,long touchdowns)
         {
             earned=new Receipt
             {
@@ -197,15 +201,16 @@ namespace LazyKickers.UI
                 season=season,
                 kind=kind,
                 amount=amount,
-                targetSequence=targetSequence
+                targetSequence=targetSequence,
+                touchdowns=touchdowns
             };
             PlayerPrefs.SetString(receiptKey,JsonUtility.ToJson(earned));PlayerPrefs.Save();
             nextSave=0;nextPoll=0;
             receiptStatus="ボーナスを保存します。";
             TryCommitEarned(game,Time.unscaledTime);
         }
-        internal string BeginReward(string season,long amount)=>BeginReward(season,amount,KindCoins,0);
-        internal string BeginReward(string season,long amount,string kind,long targetSequence)
+        internal string BeginReward(string season,long amount)=>BeginReward(season,amount,KindCoins,0,0);
+        internal string BeginReward(string season,long amount,string kind,long targetSequence,long touchdowns)
         {
             request=new Receipt
             {
@@ -213,7 +218,8 @@ namespace LazyKickers.UI
                 season=season,
                 kind=string.IsNullOrEmpty(kind)?KindCoins:kind,
                 amount=amount,
-                targetSequence=targetSequence
+                targetSequence=targetSequence,
+                touchdowns=touchdowns
             };
             PlayerPrefs.SetString(requestKey,JsonUtility.ToJson(request));PlayerPrefs.Save();
             return request.token;
@@ -305,8 +311,8 @@ namespace LazyKickers.UI
                     successMessage="2倍ブースト（20分）を保存しました。";
                     break;
                 case KindOffline2x:
-                    result=game.ReceiveOfflineDouble(earned.season,earned.token,earned.targetSequence,earned.amount);
-                    successMessage=$"不在報酬2倍　＋{earned.amount:N0} コインを保存しました。";
+                    result=game.ReceiveOfflineDouble(earned.season,earned.token,earned.targetSequence,earned.amount,earned.touchdowns);
+                    successMessage=$"不在報酬2倍　{OfflineGain(earned.amount,earned.touchdowns)}"+(OwnsAdFreeBoost?"":"と20分ブースト")+"を保存しました。";
                     break;
                 default:
                     result=game.ReceiveClubReward(earned.season,earned.token,earned.amount);
