@@ -14,7 +14,7 @@ namespace LazyKickers.UI
         GameAudio titleAudio;
         RectTransform titleHeading, titleField, newGamePrompt;
         UnityEngine.UI.Button cancelNewGame, confirmNewGame;
-        UnityEngine.UI.RawImage titleIllustration;
+        TitleDemo titleDemo;
         Vector2 lastTitleSize;
         bool infoFromSettings, lastCanContinue, lastTitleNotice, lastTitleRetry;
         bool TitleUtilityOpen=>(titleSettings?.Root.activeSelf??false)||(titleInformation?.activeSelf??false);
@@ -40,39 +40,35 @@ namespace LazyKickers.UI
             ui.Navigation.ScopeProvider=()=>confirmation!=null&&confirmation.activeSelf?confirmation.transform:
                 titleInformation.activeSelf?titleInformation.transform:titleSettings.Root.activeSelf?titleSettings.Root.transform:ui.Root;
         }
-        void BuildTitleCover(RectTransform background)
+        // The logo sits above a live match, so the title already looks like the game it opens.
+        void BuildTitleCover(RectTransform background, GameConfig config)
         {
             background.GetComponent<UnityEngine.UI.Image>().color = new Color32(10,22,39,255);
-            titleField = ui.Panel("KickoffCover", background, Color.clear, Vector2.zero, Vector2.one);
-            var art = new GameObject("KickoffIllustration", typeof(RectTransform), typeof(UnityEngine.UI.RawImage));
-            art.transform.SetParent(titleField, false);
-            UiFactory.Place(art.transform, 0, .19f, 1, 1);
-            titleIllustration = art.GetComponent<UnityEngine.UI.RawImage>();
-            titleIllustration.texture = Resources.Load<Texture2D>("Art/Kickoff22");
-            titleIllustration.raycastTarget = false;
+            titleField = ui.Panel("TitleCover", background, Color.clear, Vector2.zero, Vector2.one);
+            var stage = new GameObject("TitleDemo", typeof(RectTransform));
+            stage.transform.SetParent(titleField, false);
+            UiFactory.Place(stage.transform, 0, 0, 1, .81f);
+            titleDemo = stage.AddComponent<TitleDemo>();
+            titleDemo.Initialize(ui, config, host.Preferences);
 
-            var nameplate = ui.Panel("KickoffNameplate", titleField, Color.white, Vector2.zero, new Vector2(1,.19f));
-            nameplate.GetComponent<UnityEngine.UI.Image>().color = new Color32(13,35,59,255);
-            ui.Panel("GoldTrim",nameplate,new Color32(255,184,61,255),new Vector2(0,.96f),Vector2.one);
-            ui.Panel("SkyTrim",nameplate,new Color32(62,180,248,255),Vector2.zero,new Vector2(1,.024f));
+            var nameplate = ui.Panel("TitleNameplate", titleField, Color.clear, new Vector2(0,.81f), Vector2.one);
+            Rule("GoldTrim", new Color32(255,184,61,255), .16f);
+            Rule("SkyTrim", new Color32(62,180,248,255), .08f);
             titleHeading.SetParent(nameplate, false);
             var wordmark = titleHeading.GetComponent<TextMeshProUGUI>();
             wordmark.fontStyle = FontStyles.Bold | FontStyles.Italic;
             wordmark.color = new Color32(255,248,219,255);
             wordmark.alignment = TextAlignmentOptions.Center;
-            wordmark.fontSizeMax = 78;
+            wordmark.fontSizeMax = 130;
             wordmark.textWrappingMode = TextWrappingModes.NoWrap;
             wordmark.margin = Vector4.zero;
-            UiFactory.Place(titleHeading,.04f,.07f,.96f,.92f);
-        }
+            UiFactory.Place(titleHeading,.045f,.22f,.955f,.98f);
 
-        void CropTitleCover(float width, float height)
-        {
-            var texture = titleIllustration.texture;
-            if (!texture || width <= 0 || height <= 0) return;
-            float ratio = width / (height*.81f) * texture.height / texture.width;
-            float u = Mathf.Min(1,ratio), v = Mathf.Min(1,1/ratio);
-            titleIllustration.uvRect = new Rect((1-u)*.5f,(1-v)*.58f,u,v);
+            void Rule(string name, Color color, float bottom)
+            {
+                var rule = ui.Panel(name, nameplate, color, new Vector2(.025f,bottom), new Vector2(.975f,bottom+.025f));
+                rule.GetComponent<UnityEngine.UI.Image>().sprite = null;
+            }
         }
 
         void LayoutPhoneTitle(bool hasNotice, bool showRetry)
@@ -92,6 +88,7 @@ namespace LazyKickers.UI
             primary.GetComponentInChildren<TextMeshProUGUI>(true).fontSizeMax = 49;
             secondary.GetComponentInChildren<TextMeshProUGUI>(true).fontSizeMax = 32;
             message.color = new Color32(220,234,246,255);
+            titleDemo.PortraitTurf = size.x < size.y;
             if (size.x < size.y)
             {
                 float utilityBottom = showRetry ? .123f : .055f;
@@ -112,7 +109,6 @@ namespace LazyKickers.UI
                     coverBottom+=.126f;
                 }
                 UiFactory.Place(titleField,0,coverBottom,1,1);
-                CropTitleCover(size.x,size.y*(1-coverBottom));
                 UiFactory.Place(confirmation.transform,.05f,.21f,.95f,.79f);
                 UiFactory.Place(newGamePrompt,.06f,.48f,.94f,.96f);
                 UiFactory.Place(cancelNewGame.transform,.09f,.265f,.91f,.445f);
@@ -121,7 +117,6 @@ namespace LazyKickers.UI
             else
             {
                 UiFactory.Place(titleField,.015f,.15f,.57f,.98f);
-                CropTitleCover(size.x*.555f,size.y*.83f);
                 float primaryBottom = canContinue ? .51f : .37f;
                 UiFactory.Place(primary.transform,.60f,primaryBottom,.97f,primaryBottom+.16f);
                 UiFactory.Place(secondary.transform,.60f,.36f,.97f,.49f);

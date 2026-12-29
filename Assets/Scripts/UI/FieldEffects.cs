@@ -16,6 +16,8 @@ namespace LazyKickers.UI
         FieldGraphic owner;
         Texture2D sheet;
         float flush,shakeUntil;
+        // The title demo shows scores ("TD ＋1") where the match shows the coins earned.
+        internal bool CountScores;
         public int ActiveParticleCount {get{int count=0;foreach(var p in particles)if(p.life>0)count++;return count;}}
         public override Texture mainTexture=>sheet==null?Texture2D.whiteTexture:sheet;
         public void Initialize(FieldGraphic field,UiFactory ui)
@@ -51,7 +53,7 @@ namespace LazyKickers.UI
                     offset=new Vector2(Mathf.Cos(angle)*8,Mathf.Sin(angle)*8),velocity=type==0?new Vector2(Mathf.Cos(angle)*20,42+n*8):new Vector2(Mathf.Cos(angle)*28,Mathf.Sin(angle)*28)};break;
             }
             if(message.kind==FeedbackKind.Touchdown)
-            {pending[message.lane*Rows+rowIndex]+=message.coins;if(settings.shake&&!settings.reducedEffects)shakeUntil=Time.unscaledTime+.12f;}
+            {pending[message.lane*Rows+rowIndex]+=CountScores?1:message.coins;if(settings.shake&&!settings.reducedEffects)shakeUntil=Time.unscaledTime+.12f;}
         }
         void Update()
         {

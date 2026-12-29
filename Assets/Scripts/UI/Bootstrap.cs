@@ -15,6 +15,9 @@ namespace LazyKickers.UI
         TextMeshProUGUI message;
         UnityEngine.UI.Button start,continued,retry,openFolder,quit;
         GameObject confirmation;
+#if UNITY_EDITOR
+        public static bool TestTouchLayout;
+#endif
         void Start()
         {
             Application.runInBackground=!Application.isMobilePlatform; Application.targetFrameRate=60;
@@ -31,10 +34,14 @@ namespace LazyKickers.UI
                 if(host.Session==null) { SceneManager.LoadScene("Title"); return; }
                 gameObject.AddComponent<GamePresentation>().Initialize(config,host.Session); return;
             }
+#if UNITY_EDITOR
+            ui=new UiFactory(TestTouchLayout||Application.isMobilePlatform);
+#else
             ui=new UiFactory();
+#endif
             var bg=ui.Panel("Background",ui.Root,new Color(.035f,.065f,.10f),Vector2.zero,Vector2.one);
             titleHeading=ui.Label(bg,UiFactory.GameTitle,60,new Vector2(.1f,.79f),new Vector2(.9f,.93f)).rectTransform;
-            BuildTitleCover(bg);
+            BuildTitleCover(bg,config);
             if (!ui.TouchLayout)
             {
                 UiFactory.Place(titleField,.025f,.12f,.57f,.96f);
@@ -111,6 +118,8 @@ namespace LazyKickers.UI
             continued.interactable=host.CanContinue && !modal;
             bool showRetry=host.Error!=null || host.Loaded?.status==LoadStatus.Unreadable;
             retry.interactable=showRetry && !modal;
+            titleDemo.Running=!modal;
+            titleDemo.ApplyPreferences(host.Preferences);
             string notice=TitleNotice();
             message.text=notice;
             if (!ui.TouchLayout)
@@ -121,7 +130,6 @@ namespace LazyKickers.UI
                 {
                     lastTitleSize=size;
                     lastCanContinue=host.CanContinue;
-                    CropTitleCover(size.x*.545f,size.y*.84f);
                     UiFactory.StylePhoneButton(start,!lastCanContinue);
                     UiFactory.StylePhoneButton(continued,lastCanContinue);
                 }
