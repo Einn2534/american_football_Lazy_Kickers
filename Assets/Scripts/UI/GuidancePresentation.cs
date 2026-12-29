@@ -111,7 +111,7 @@ namespace LazyKickers.UI
             if(notices.Count>0)
             {
                 var notice=notices[0];guidanceText.text=notice.text;
-                guidanceAction.gameObject.SetActive(notice.target>0);guidanceAction.GetComponentInChildren<TextMeshProUGUI>().text=notice.target==1?"L1へ":"無料で移動";
+                guidanceAction.gameObject.SetActive(notice.target>0);guidanceAction.GetComponentInChildren<TextMeshProUGUI>().text=notice.target==1?"L1へ":"移動する";
                 guidanceClose.GetComponentInChildren<TextMeshProUGUI>().text=notice.target>0?"残る":"閉じる";
             }
             else

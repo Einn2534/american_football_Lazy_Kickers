@@ -690,7 +690,7 @@ namespace LazyKickers.UI
             RefreshGuidance();LayoutPurchases();
             long requiredTD=Session.RequiredTD(s.currentLeague),requiredCoins=Session.RequiredCoins(s.currentLeague);
             stageInfo.text=$"TD {progress.td:N0} / {requiredTD:N0}　累計収益 {MoneyText.Compact(progress.earnedCoins)} / {MoneyText.Compact(requiredCoins)} コイン";
-            leagueInfo.text=$"L{s.currentLeague} {league.name}\n報酬{league.multiplier}倍・守備{Simulation.DefenseCount}人\n移動は無料。進捗は保持します。";
+            leagueInfo.text=$"L{s.currentLeague} {league.name}\n報酬{league.multiplier}倍・守備{Simulation.DefenseCount}人\n移動しても進捗は残ります。";
             header.text=verificationPrefix+$"L{s.currentLeague} {league.name}　{MoneyText.Compact(s.coins)} コイン";
             metrics.text=$"{MoneyText.Rate(Simulation.Recent.CoinsPerSecond)} コイン/秒　{Simulation.Recent.TouchdownsPerMinute} TD/分\n{Simulation.AgentCount}人　在庫{Simulation.Supply.Inventory}/{Simulation.Supply.Cap}　優勝特典{s.prestigeCount}　実績+{Simulation.Modifiers.achievementCount*5}%";
             for(int i=0;i<4;i++)roleLabels[i].text=RoleDescription(i)+"\n<size=78%>"+NextMilestoneLine("roleCount",c.roles[i].id)+"</size>";
@@ -742,7 +742,7 @@ namespace LazyKickers.UI
                     string status=target==s.currentLeague?"現在地":record.cleared?"クリア済み":target<=s.highestLeague?"解放済み":$"未解放：L{target-1}クリア";
                     leagueLabels[i].text=$"L{target} {definition.name}{ExGimmick(definition)}\n{status}\nTD {record.td:N0}/{Session.RequiredTD(target):N0}\n累計 {record.earnedCoins:N0}/{Session.RequiredCoins(target):N0}\n守備 {definition.defenseCounts[0]}/{definition.defenseCounts[1]}/{definition.defenseCounts[2]}・D{definition.defenseRating}";
                 }
-                b.GetComponentInChildren<TextMeshProUGUI>().text=target==s.currentLeague?"現在地":target<=s.highestLeague?"無料で移動":$"L{target-1}クリアで解放";
+                b.GetComponentInChildren<TextMeshProUGUI>().text=target==s.currentLeague?"現在地":target<=s.highestLeague?"移動する":$"L{target-1}クリアで解放";
                 b.interactable=!Blocked&&target<=s.highestLeague&&target!=s.currentLeague;
             }
             foreach(var view in purchases)
