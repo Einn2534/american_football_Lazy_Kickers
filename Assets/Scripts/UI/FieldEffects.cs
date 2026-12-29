@@ -98,7 +98,7 @@ namespace LazyKickers.UI
                     if(settings.numbers&&pending[slot]>0)for(int i=0;i<limit;i++)if(numbers[i].life<=0)
                     {
                         var number=numbers[i];number.life=.7f;number.position=owner.Position(100,lane,row);
-                        number.position.x-=125;number.text.SetText("TD ＋{0:N0}",pending[slot]);number.text.alpha=1;
+                        number.position.x-=125;number.text.text="TD ＋"+(pending[slot]<1_000_000?pending[slot].ToString("N0",System.Globalization.CultureInfo.InvariantCulture):MoneyText.Compact(pending[slot]));number.text.alpha=1;
                         number.text.rectTransform.anchoredPosition=number.position;number.text.gameObject.SetActive(true);break;
                     }
                     pending[slot]=0;

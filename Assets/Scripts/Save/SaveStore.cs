@@ -106,12 +106,8 @@ namespace LazyKickers.Save
                         catch(System.Text.DecoderFallbackException) { }
                     }
                 }
-                // Only profiles with a permanent bonus require a reader that preserves it.
-                bool treeBonus = PrestigeTree.TotalCost(snapshot.prestigeNodes) > 0 || snapshot.exFirstClearMask != 0
-                    || snapshot.prestigeStars > 0;
-                int minimumLevel = treeBonus
-                    ? GameConfig.StarBankReaderLevel
-                    : Math.Min(config.saveReaderLevel, GameConfig.SeasonBonusReaderLevel - 1);
+                // Older apps would call a 20-league save damaged, so every save asks for a reader that knows it.
+                int minimumLevel = GameConfig.TwentyLeagueReaderLevel;
                 var envelope=new SaveEnvelope { minimumReaderLevel=minimumLevel,saveId=reset?Guid.NewGuid().ToString("N"):current?.saveId ?? Guid.NewGuid().ToString("N"),
                     saveRevision=reset?1:Revision+1,payload=SaveCodec.Clone(snapshot),preservedPreviousFiles=preserved };
                 IncomeSamples.FreezeRate(envelope.payload.offline);

@@ -377,7 +377,7 @@ namespace LazyKickers.UI
             int maxAvailable=Math.Min(Simulation.Config.availableLeagues,Simulation.Config.leagues.Length);
             bool exCleared=maxAvailable>8 && s.leagues.Length>=maxAvailable && s.leagues[maxAvailable-1].cleared;
             string clearLine=exCleared
-                ? $"EX全{maxAvailable}リーグを制覇しました"
+                ? $"全{maxAvailable}リーグを制覇しました"
                 : (maxAvailable>8 ? "L8制覇！EXリーグ解放中" : $"{Math.Min(8,maxAvailable)}リーグを制覇しました");
             bool firstLabel=resultPanel.activeSelf ? showingFirstEnding : !s.firstEndingSeen;
             resultText.text=(firstLabel?"初めての優勝！":"シーズン優勝！")+$"\n{clearLine}\nチーム RB{rbCount} / OL{olCount} / QB{qbCount} / WR{wrCount}\n初回クリア {TimeText(s.firstClearSeconds)}\n今季TD {s.seasonTD:N0} / 最多得点 {Simulation.Config.roles[best].name}\n優勝特典 {s.prestigeCount}　コイン・TD {(4+s.prestigeCount)/4.0:F2}倍"+(Session.SaveError==null?"":"\n"+Session.SaveError);

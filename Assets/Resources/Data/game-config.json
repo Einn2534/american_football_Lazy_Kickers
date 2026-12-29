@@ -2,8 +2,8 @@
   "contentVersion": "1.0.0",
   "buildNumber": "M8.4",
   "schemaVersion": 1,
-  "saveReaderLevel": 11,
-  "availableLeagues": 12,
+  "saveReaderLevel": 12,
+  "availableLeagues": 20,
   "roles": [
     {
       "id": "rb",
@@ -647,6 +647,142 @@
       "interceptMax": 0.35,
       "tackleCooldownMult": 0.75,
       "blockResistanceAdd": 0.4
+    },
+    {
+      "id": 13,
+      "name": "EX5 大陸カップ",
+      "multiplier": 550,
+      "defenseRating": 24,
+      "requiredTD": 650000,
+      "requiredCoins": 200000000000,
+      "defenseCounts": [
+        8,
+        10,
+        12
+      ],
+      "defenseSpeedMult": 1.2,
+      "interceptMax": 0.0,
+      "tackleCooldownMult": 0.0,
+      "blockResistanceAdd": 0.0
+    },
+    {
+      "id": 14,
+      "name": "EX6 黄金シールド",
+      "multiplier": 1000,
+      "defenseRating": 26,
+      "requiredTD": 1500000,
+      "requiredCoins": 800000000000,
+      "defenseCounts": [
+        6,
+        12,
+        12
+      ],
+      "defenseSpeedMult": 0.0,
+      "interceptMax": 0.4,
+      "tackleCooldownMult": 0.0,
+      "blockResistanceAdd": 0.0
+    },
+    {
+      "id": 15,
+      "name": "EX7 ドリームボウル",
+      "multiplier": 1800,
+      "defenseRating": 28,
+      "requiredTD": 3200000,
+      "requiredCoins": 3000000000000,
+      "defenseCounts": [
+        10,
+        10,
+        10
+      ],
+      "defenseSpeedMult": 0.0,
+      "interceptMax": 0.0,
+      "tackleCooldownMult": 0.7,
+      "blockResistanceAdd": 0.5
+    },
+    {
+      "id": 16,
+      "name": "EX8 スターダム",
+      "multiplier": 3200,
+      "defenseRating": 30,
+      "requiredTD": 7000000,
+      "requiredCoins": 12000000000000,
+      "defenseCounts": [
+        8,
+        8,
+        14
+      ],
+      "defenseSpeedMult": 1.2,
+      "interceptMax": 0.4,
+      "tackleCooldownMult": 0.0,
+      "blockResistanceAdd": 0.5
+    },
+    {
+      "id": 17,
+      "name": "EX9 ギャラクシー",
+      "multiplier": 5600,
+      "defenseRating": 32,
+      "requiredTD": 15000000,
+      "requiredCoins": 50000000000000,
+      "defenseCounts": [
+        10,
+        12,
+        8
+      ],
+      "defenseSpeedMult": 1.25,
+      "interceptMax": 0.0,
+      "tackleCooldownMult": 0.7,
+      "blockResistanceAdd": 0.0
+    },
+    {
+      "id": 18,
+      "name": "EX10 インフィニティ",
+      "multiplier": 10000,
+      "defenseRating": 34,
+      "requiredTD": 34000000,
+      "requiredCoins": 200000000000000,
+      "defenseCounts": [
+        6,
+        10,
+        14
+      ],
+      "defenseSpeedMult": 0.0,
+      "interceptMax": 0.45,
+      "tackleCooldownMult": 0.65,
+      "blockResistanceAdd": 0.6
+    },
+    {
+      "id": 19,
+      "name": "EX11 神話の芝",
+      "multiplier": 18000,
+      "defenseRating": 36,
+      "requiredTD": 75000000,
+      "requiredCoins": 800000000000000,
+      "defenseCounts": [
+        10,
+        8,
+        12
+      ],
+      "defenseSpeedMult": 1.25,
+      "interceptMax": 0.45,
+      "tackleCooldownMult": 0.65,
+      "blockResistanceAdd": 0.6
+    },
+    {
+      "id": 20,
+      "name": "EX12 芝まちの頂点",
+      "multiplier": 32000,
+      "defenseRating": 38,
+      "requiredTD": 165000000,
+      "requiredCoins": 3000000000000000,
+      "defenseCounts": [
+        8,
+        10,
+        12
+      ],
+      "defenseSpeedMult": 1.3,
+      "interceptMax": 0.5,
+      "tackleCooldownMult": 0.6,
+      "blockResistanceAdd": 0.7
     }
   ],
   "achievements": [

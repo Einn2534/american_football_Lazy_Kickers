@@ -137,7 +137,7 @@ namespace LazyKickers.Save
             if(state==null)return;
             PadArray(ref state.paidHires,4);
             PadArray(ref state.levels,6);
-            PadArray(ref state.leagues,12,()=>new LeagueProgress());
+            PadArray(ref state.leagues,GameState.LeagueCount,()=>new LeagueProgress());
             PadArray(ref state.roleUnlocked,4);
             PadArray(ref state.achievements,15);
             PadArray(ref state.tutorial,8,()=>new TutorialFlag());

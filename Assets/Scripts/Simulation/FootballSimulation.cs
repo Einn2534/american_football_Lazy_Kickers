@@ -319,7 +319,7 @@ namespace LazyKickers.Simulation
                     BigPlays++;
                 }
 
-                reward = Math.Min(reward, Math.Max(0, cap - State.coins));
+                // A full wallet only stops the wallet: income still counts toward the league goal and the records.
                 State.coins = Amount.Add(State.coins, reward, cap);
                 Recent.Score(reward, tdCount);
                 State.lifetimeTD = Amount.Add(State.lifetimeTD, tdCount, cap);

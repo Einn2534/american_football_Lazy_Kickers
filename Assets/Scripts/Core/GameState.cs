@@ -14,6 +14,7 @@ namespace LazyKickers.Core
         public long lifetimeOfflineIncome, blocks, catches, passAttempts, seasonTD, seasonIncome;
         public long[] roleTD = new long[4];
         public long[] seasonRoleTD = new long[4];
+        public const int LeagueCount = 20;
         public int currentLeague = 1, highestLeague = 1, prestigeCount;
         // Legacy prestige tiers. SaveCodec moves them into prestigeNodes and leaves them at zero.
         public int rewardBonusTier, supplyBonusTier, cashBonusTier;
@@ -39,7 +40,7 @@ namespace LazyKickers.Core
         public int exFirstClearMask;
         public GameSettings settings = new GameSettings();
         public OfflineData offline = new OfflineData();
-        public LeagueProgress[] leagues = new LeagueProgress[12];
+        public LeagueProgress[] leagues = new LeagueProgress[LeagueCount];
         public double onlineSeconds;
         public GameState()
         {
@@ -140,7 +141,7 @@ namespace LazyKickers.Core
 
         // ---- Stars ----
         /// <summary>
-        /// Every league cleared in a season pays 2^(L-1) stars: L1 = 1, L2 = 2 … L8 = 128, EX4 = 2,048.
+        /// Every league cleared in a season pays 2^(L-1) stars: L1 = 1, L2 = 2 … L8 = 128, EX12 (L20) = 524,288.
         /// C4 adds 25% per level. Stars are banked, never spent, and the tree is re-allocated each season.
         /// </summary>
         public static long LeagueStars(int league, int c4)

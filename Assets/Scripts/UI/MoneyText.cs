@@ -9,8 +9,8 @@ namespace LazyKickers.UI
         {
             if(value<0)throw new ArgumentOutOfRangeException(nameof(value));
             if(value<1000)return value.ToString(CultureInfo.InvariantCulture);
-            decimal unit=value>=1_000_000_000?1_000_000_000m:value>=1_000_000?1_000_000m:1000m;
-            string suffix=value>=1_000_000_000?"B":value>=1_000_000?"M":"K";
+            decimal unit=value>=1_000_000_000_000?1_000_000_000_000m:value>=1_000_000_000?1_000_000_000m:value>=1_000_000?1_000_000m:1000m;
+            string suffix=value>=1_000_000_000_000?"T":value>=1_000_000_000?"B":value>=1_000_000?"M":"K";
             return (Math.Floor(value/unit*10)/10).ToString("0.0",CultureInfo.InvariantCulture)+suffix;
         }
         /// <summary>Every digit up to 100 million, then the short form, so a reward stays on one line.</summary>

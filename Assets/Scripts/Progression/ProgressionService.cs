@@ -40,12 +40,12 @@ namespace LazyKickers.Progression
             // Each league clear banks 2^(L-1) stars (C4 adds 25% per level), every season.
             state.prestigeStars = Amount.Add(Math.Max(0, state.prestigeStars),
                 PrestigeTree.LeagueStars(state.currentLeague, state.Node(PrestigeTree.C4)), config.rules.moneyCap);
-            // EX first clears are still recorded for the profile.
+            // First clears of EX1–EX4 are still recorded for the profile.
             if (state.currentLeague >= 9 && state.currentLeague <= 12) state.exFirstClearMask |= 1 << (state.currentLeague - 9);
             return true;
         }
 
-        /// <summary>EX leagues (L9–L12) open in order once L8 is cleared; no prestige node is required.</summary>
+        /// <summary>EX leagues (L9–L20) open in order once L8 is cleared; no prestige node is required.</summary>
         public static bool CanMove(GameConfig config, GameState state, int target)
             => target >= 1 && target <= config.availableLeagues && target <= config.leagues.Length
                 && target <= state.leagues.Length && target <= state.highestLeague && target != state.currentLeague;

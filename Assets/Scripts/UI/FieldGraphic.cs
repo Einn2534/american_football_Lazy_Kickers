@@ -12,13 +12,21 @@ namespace LazyKickers.UI
         // Rows in the 960×540 field art that contain only repeatable turf and end-zone stripes.
         const int TurfHeight = 488, TextureWidth = 960, TextureHeight = 540, StripePeriod = 24;
         static readonly int[] TurfRepeatRows = { 96, 192, 300, 408 };
-        // Calm gold / deep green tints for EX leagues (L9-L12) that stay distinct from the blue night-turf theme.
+        // Calm gold / deep green tints for EX leagues (L9-L20) that stay distinct from the blue night-turf theme.
         static readonly Color[] ExLeagueTints =
         {
             new Color(.96f, .92f, .78f, 1f),
             new Color(.82f, .94f, .84f, 1f),
             new Color(.95f, .86f, .70f, 1f),
-            new Color(.80f, .90f, .82f, 1f)
+            new Color(.80f, .90f, .82f, 1f),
+            new Color(.98f, .80f, .74f, 1f),
+            new Color(.74f, .92f, .94f, 1f),
+            new Color(.90f, .82f, .96f, 1f),
+            new Color(1f, .90f, .62f, 1f),
+            new Color(.70f, .78f, .96f, 1f),
+            new Color(.96f, .74f, .84f, 1f),
+            new Color(.72f, .84f, .72f, 1f),
+            new Color(1f, .84f, .56f, 1f)
         };
         internal bool UsePortraitTurf { get; set; }
         public float Interpolation;
