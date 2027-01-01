@@ -106,8 +106,8 @@ namespace LazyKickers.Save
                         catch(System.Text.DecoderFallbackException) { }
                     }
                 }
-                // Older apps would call a 20-league save damaged, so every save asks for a reader that knows it.
-                int minimumLevel = GameConfig.TwentyLeagueReaderLevel;
+                // Older apps would call a 20-league save damaged, so and older ones would drop the season rules, so every save asks for a reader that knows both.
+                int minimumLevel = GameConfig.SeasonRuleReaderLevel;
                 var envelope=new SaveEnvelope { minimumReaderLevel=minimumLevel,saveId=reset?Guid.NewGuid().ToString("N"):current?.saveId ?? Guid.NewGuid().ToString("N"),
                     saveRevision=reset?1:Revision+1,payload=SaveCodec.Clone(snapshot),preservedPreviousFiles=preserved };
                 IncomeSamples.FreezeRate(envelope.payload.offline);

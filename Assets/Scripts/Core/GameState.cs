@@ -38,6 +38,9 @@ namespace LazyKickers.Core
         public long prestigeStars;
         public bool[] autoFlags = new bool[3];
         public int exFirstClearMask;
+        // Restricted season (SeasonRules): the rule binding this season, and the levels cleared per rule.
+        public int seasonRule;
+        public int[] ruleClears = new int[SeasonRules.Count];
         public GameSettings settings = new GameSettings();
         public OfflineData offline = new OfflineData();
         public LeagueProgress[] leagues = new LeagueProgress[LeagueCount];
@@ -270,19 +273,23 @@ namespace LazyKickers.Core
         public long NextLeagueRequiredTD { get; }
         public long FirstTouchdownCoins { get; }
         public long StartingCoins { get; }
+        /// <summary>SeasonRules id for the new season.</summary>
+        public int Rule { get; }
         public long UnspentPoints => TotalPoints - SpentPoints;
         public double RewardMultiplier => RewardNumerator(PrestigeCount, PrestigeTree.Level(Nodes, PrestigeTree.A1)) / 20.0;
         public double SupplyMultiplier => PrestigeTree.SupplyFactor(PrestigeTree.Level(Nodes, PrestigeTree.B1));
         public double TouchdownMultiplier => PrestigeTree.TouchdownUnits(PrestigeTree.Level(Nodes, PrestigeTree.B1), PrestigeCount) / (double)PrestigeTree.TouchdownUnit;
 
-        public PrestigePreview(GameConfig config, GameState state, int[] nodes) : this()
+        public PrestigePreview(GameConfig config, GameState state, int[] nodes, int rule = SeasonRules.None) : this()
         {
             bool baseFinalCleared = state.leagues != null && state.leagues.Length > 7 && state.leagues[7].cleared;
             PrestigeCount = state.champion && baseFinalCleared
                 ? Math.Min(config.rules.maxPrestige, state.prestigeCount + 1)
                 : state.prestigeCount;
             var requested = PrestigeTree.Copy(nodes ?? state.prestigeNodes);
-            Valid = nodes != null && nodes.Length == PrestigeTree.NodeCount && PrestigeTree.ValidAllocation(state, requested);
+            Valid = nodes != null && nodes.Length == PrestigeTree.NodeCount && PrestigeTree.ValidAllocation(state, requested)
+                && SeasonRules.CanChoose(state, rule, PrestigeCount);
+            Rule = Valid ? rule : SeasonRules.None;
             Nodes = Valid ? requested : PrestigeTree.Copy(state.prestigeNodes);
             TotalPoints = PrestigeTree.EarnedPoints(state);
             SpentPoints = PrestigeTree.TotalCost(Nodes);
@@ -299,7 +306,7 @@ namespace LazyKickers.Core
                 break;
             }
             FirstTouchdownCoins = TouchdownReward(config, 1, 0, PrestigeCount, PrestigeTree.Level(Nodes, PrestigeTree.A1));
-            StartingCoins = PrestigeTree.StartingCash(PrestigeTree.Level(Nodes, PrestigeTree.C1), PrestigeCount);
+            StartingCoins = Rule != SeasonRules.None ? 0 : PrestigeTree.StartingCash(PrestigeTree.Level(Nodes, PrestigeTree.C1), PrestigeCount);
         }
 
         // Keep both multipliers exact until the final division into whole coins.

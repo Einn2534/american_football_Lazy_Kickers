@@ -150,7 +150,7 @@ namespace LazyKickers.UI
             if(!offlineWasVisible || lastOfflineReady!=Session.OfflineResultReady || lastOfflineError!=Session.SaveError || lastAwaitingCheckpoint!=Session.AwaitingBackgroundCheckpoint || lastOfflineDoubled!=alreadyDoubled)
             {
                 int capSeconds=PrestigeTree.OfflineCapSeconds(Session.State.Node(PrestigeTree.C2)),capHours=capSeconds/3600;
-                int effPct=(int)Math.Round(PrestigeTree.OfflineEfficiency(Session.State.Node(PrestigeTree.C2))*100.0);
+                int effPct=(int)Math.Round(SeasonRules.OfflineEfficiency(Session.State)*100.0);
                 string reason=q.clockReversed?"時計が戻ったため今回の報酬は0。収益を再計測します。":q.paused?"停止状態のため不在報酬は0です。":q.rate==0 && q.touchdownRate==0?"変更後の収益を計測中です。今回の報酬は0。":$"最大{capHours}時間・試合中の{effPct}%を加算";
                 double elapsed=Math.Max(0,(q.endUtc-q.originUtc).TotalSeconds);
                 string cap=q.paused||q.clockReversed?"停止・時計逆行のため上限判定対象外":elapsed>capSeconds?$"{capHours}時間の上限を適用":$"{capHours}時間の上限内（上限適用なし）";

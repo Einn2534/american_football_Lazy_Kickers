@@ -259,7 +259,7 @@ namespace LazyKickers.UI
             }
             if(GameObject.Find("PrestigePanel")!=null)
             {
-                if(TryInvoke("ReviewPrestige"))return;
+                if(TryInvoke("ReviewPrestige")||TryInvoke("ReviewRules"))return;
                 if(ModalReady(state.seasonId+":confirm","confirm-"+state.prestigeCount+".png"))TryInvoke("ConfirmPrestige");
                 return;
             }

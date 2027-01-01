@@ -176,7 +176,7 @@ namespace LazyKickers.Simulation
         public long RequiredTD(int league) => ProgressionService.RequiredTD(config, State, league);
         public long RequiredCoins(int league) => ProgressionService.RequiredCoins(config, State, league);
         public PrestigePreview PreviewPrestige() => PreviewPrestige(State.prestigeNodes);
-        public PrestigePreview PreviewPrestige(int[] nodes) => new PrestigePreview(config, State, nodes);
+        public PrestigePreview PreviewPrestige(int[] nodes, int rule = SeasonRules.None) => new PrestigePreview(config, State, nodes, rule);
         public WriteStatus UpdateSettings(Action<GameSettings> edit)
             => UpdatePresentationState(s => edit(s.settings));
         public WriteStatus SetAdFreeBoostOwned(bool owned)
@@ -254,11 +254,11 @@ namespace LazyKickers.Simulation
         }
         public WriteStatus ConfirmPrestige(string seasonId) => ConfirmPrestige(seasonId, State.prestigeNodes);
         /// <summary>Starts a new season with the requested node allocation (free respec every season).</summary>
-        public WriteStatus ConfirmPrestige(string seasonId, int[] nodes)
+        public WriteStatus ConfirmPrestige(string seasonId, int[] nodes, int rule = SeasonRules.None)
         {
             if (!PrepareExternalCommand()) return WriteStatus.Failed;
             if (store == null || saving || Frozen || OfflineActive || transitionQueued || count > 0 || !CanPrestige(seasonId)) return WriteStatus.Failed;
-            var opening = PreviewPrestige(PrestigeTree.Copy(nodes));
+            var opening = PreviewPrestige(PrestigeTree.Copy(nodes), rule);
             if (!opening.Valid) return WriteStatus.Failed;
             var candidate = SaveCodec.Clone(State);
             ProgressionService.ApplyPrestige(config, candidate, opening);

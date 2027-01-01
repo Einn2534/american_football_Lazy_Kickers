@@ -19,6 +19,9 @@ namespace LazyKickers.Core
             Money(s.prestigeStars, c);
             Require(PrestigeTree.ValidAllocation(s, s.prestigeNodes), "転生ポイントの配分が不正です。");
             Require(s.exFirstClearMask >= 0 && s.exFirstClearMask <= 15, "EX初回クリア記録が不正です。");
+            Length(s.ruleClears, SeasonRules.Count);
+            foreach (int level in s.ruleClears) Require(level >= 0 && level <= SeasonRules.MaxLevel, "縛りシーズンの記録が不正です。");
+            Require(SeasonRules.Valid(s.seasonRule) && (s.seasonRule == SeasonRules.None || SeasonRules.Cleared(s, s.seasonRule) < SeasonRules.MaxLevel), "縛りシーズンの指定が不正です。");
             // The opening purse comes from this season's C1 level (the 9-node tree once paid up to 100,000).
             long openingBound = Math.Max(PrestigeTree.StartingCash(s.Node(PrestigeTree.C1), s.prestigeCount), 100000);
             Require(s.coins <= s.lifetimeIncome + openingBound

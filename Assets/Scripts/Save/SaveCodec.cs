@@ -163,6 +163,8 @@ namespace LazyKickers.Save
             if(state.prestigeNodes.Length==PrestigeTree.NodeCount && !PrestigeTree.ValidAllocation(state,state.prestigeNodes))
                 state.prestigeNodes=PrestigeTree.Sanitize(state,state.prestigeNodes);
             if(state.activeTactic<0) state.activeTactic=0;
+            if(state.ruleClears==null) state.ruleClears=new int[SeasonRules.Count];
+            else PadArray(ref state.ruleClears,SeasonRules.Count);
             if(state.offline!=null)
             {
                 PadArray(ref state.offline.baseBuckets,300);

@@ -15,7 +15,12 @@ namespace LazyKickers.UI
         UnityEngine.UI.Button resultRetry,prestigeRetry;
         string prestigeSeason;
         bool prestigeFromResult,prestigeFromMenu,resumeAfterPrestige,showingFirstEnding;
-        GameObject prestigeChoices,prestigeReview;
+        GameObject prestigeChoices,prestigeRules,prestigeReview;
+        // One row per SeasonRules id, 0 being a season without restrictions.
+        readonly UnityEngine.UI.Button[] ruleButtons=new UnityEngine.UI.Button[SeasonRules.Count+1];
+        readonly TextMeshProUGUI[] ruleTexts=new TextMeshProUGUI[SeasonRules.Count+1];
+        UnityEngine.UI.Button rulesNext;
+        int chosenRule,presentedRule;
         TextMeshProUGUI pointsText,nextPointText,championText,reviewNumbers;
         RectTransform pointsFill;
         UnityEngine.UI.Button reviewButton;
@@ -40,6 +45,7 @@ namespace LazyKickers.UI
         void BuildProgressionPanels(Transform parent,GameConfig config)
         {
             Session.LeagueCleared+=OnProgressionLeagueCleared;
+            presentedRule=Session.State.seasonRule;
             resultOpen=MainButton(leagueActions,"OpenResult","優勝結果",new Vector2(.02f,.54f),new Vector2(.98f,.96f),ShowResult,hasAvailabilityRule:true);
             prestigeOpen=MainButton(leagueActions,"OpenPrestige","転生",new Vector2(.02f,.04f),new Vector2(.98f,.46f),()=>ShowPrestige(false),hasAvailabilityRule:true);
             var result=ui.Panel("ResultPanel",parent,new Color(.025f,.06f,.1f,.99f),Vector2.zero,Vector2.one);
@@ -68,6 +74,14 @@ namespace LazyKickers.UI
         void OnProgressionLeagueCleared(int league)
         {
             int maxAvailable=Math.Min(Simulation.Config.availableLeagues,Simulation.Config.leagues.Length);
+            // Meeting the goal already lifted the rule, so its name comes from the last one shown.
+            if(presentedRule!=SeasonRules.None && Session.State.seasonRule==SeasonRules.None)
+            {
+                int level=SeasonRules.Cleared(Session.State,presentedRule);
+                AddNotice("SEASON_RULE",$"<color=#FFD46B><b>{SeasonRules.Name(presentedRule)}Lv{level} 達成！　縛り解除</b></color>\nずっと有効：{SeasonRules.DescribeReward(presentedRule,level)}");
+                audio?.Play(GameSound.Promote);
+                presentedRule=SeasonRules.None;
+            }
             // The stars were banked in ProgressionService.Evaluate with the same formula.
             long stars=PrestigeTree.LeagueStars(league,Session.State.Node(PrestigeTree.C4));
             AddNotice("LEAGUE_STARS"+league,$"<color=#FFD46B><b>L{league} 制覇！　★+{stars:N0}</b></color>\n転生用の★ 合計{PrestigeTree.EarnedPoints(Session.State):N0}");
@@ -125,8 +139,26 @@ namespace LazyKickers.UI
             }
             championText=ui.Label(choices,"",25,new Vector2(.42f,.185f),new Vector2(.95f,.252f));
             championText.color=StadiumMuted;
-            reviewButton=ui.Button(choices,"ReviewPrestige","転生を確認",new Vector2(.4f,.075f),new Vector2(.95f,.175f),()=>ShowPrestigeReview(true));
+            reviewButton=ui.Button(choices,"ReviewPrestige","転生を確認",new Vector2(.4f,.075f),new Vector2(.95f,.175f),()=>ShowPrestigePage(RulesOffered ? prestigeRules : prestigeReview));
             prestigeReset=ui.Button(choices,"ResetPrestigeNodes","★を全て戻す",new Vector2(.05f,.19f),new Vector2(.40f,.25f),ResetAllocation);
+
+            var rules=ui.Panel("PrestigeRules",panel,Color.clear,Vector2.zero,Vector2.one);
+            prestigeRules=rules.gameObject;
+            heading=ui.Label(rules,"次のシーズンを選ぶ",40,new Vector2(.05f,.915f),new Vector2(.95f,.985f));
+            heading.fontStyle=FontStyles.Bold;
+            ui.Label(rules,"目標を達成すると縛りが解け、ごほうびはずっと残ります",25,new Vector2(.05f,.872f),new Vector2(.95f,.915f)).color=StadiumMuted;
+            for(int i=0;i<=SeasonRules.Count;i++)
+            {
+                int rule=i;
+                const float height=.089f,gap=.008f;
+                float top=.866f-(height+gap)*i;
+                ruleButtons[i]=ui.Button(rules,"SeasonRule"+i,"",new Vector2(.05f,top-height),new Vector2(.95f,top),()=>{chosenRule=rule;RefreshProgressionPanels();});
+                ruleTexts[i]=ruleButtons[i].GetComponentInChildren<TextMeshProUGUI>(true);
+                ruleTexts[i].alignment=TextAlignmentOptions.MidlineLeft;
+                ruleTexts[i].margin=new Vector4(24,4,16,4);
+                ruleTexts[i].lineSpacing=-14;
+            }
+            rulesNext=ui.Button(rules,"ReviewRules","次へ",new Vector2(.4f,.075f),new Vector2(.95f,.175f),()=>ShowPrestigePage(prestigeReview));
 
             var review=ui.Panel("PrestigeReview",panel,Color.clear,Vector2.zero,Vector2.one);
             prestigeReview=review.gameObject;
@@ -145,7 +177,8 @@ namespace LazyKickers.UI
         }
 
         PrestigePreview PreviewAllocation()
-            => new PrestigePreview(Simulation.Config,Session.State,(int[])nodeAllocation.Clone());
+            => new PrestigePreview(Simulation.Config,Session.State,(int[])nodeAllocation.Clone(),chosenRule);
+        bool RulesOffered=>SeasonRules.Unlocked(PreviewAllocation().PrestigeCount);
 
         PrestigePreview PreviewCandidate(int nodeIndex,int delta)
         {
@@ -193,10 +226,9 @@ namespace LazyKickers.UI
             if(label.text!=value)label.text=value;
         }
 
-        void ShowPrestigeReview(bool reviewing)
+        void ShowPrestigePage(GameObject page)
         {
-            prestigeChoices.SetActive(!reviewing);
-            prestigeReview.SetActive(reviewing);
+            foreach(var candidate in new[]{prestigeChoices,prestigeRules,prestigeReview})candidate.SetActive(candidate==page);
             RefreshProgressionPanels();
             EventSystem.current.SetSelectedGameObject(prestigeBack.gameObject);
         }
@@ -208,14 +240,27 @@ namespace LazyKickers.UI
             bool retry=Session.SaveError!=null || Session.Frozen;
             prestigeRetry.gameObject.SetActive(retry);
             reviewButton.gameObject.SetActive(!retry);
+            rulesNext.gameObject.SetActive(!retry);
             bool hasNodes=PrestigeTree.TotalCost(s.prestigeNodes)>0;
             bool hasMeaningfulGain=s.champion || next.TotalPoints>0 || hasNodes;
             bool ready=allowed && !retry && next.Valid && hasMeaningfulGain && Session.CanPrestige(prestigeSeason);
             bool reviewing=prestigeReview.activeSelf;
-            reviewButton.interactable=ready;
+            reviewButton.interactable=rulesNext.interactable=ready;
             prestigeConfirm.interactable=ready && reviewing;
             prestigeReset.interactable=ready && PrestigeTree.TotalCost(nodeAllocation)>0;
             UiFactory.Place(prestigeBack.transform,reviewing && !retry ? .18f : .05f,.075f,reviewing && !retry ? .82f : .38f,.175f);
+            if(prestigeRules.activeSelf)
+            {
+                for(int i=0;i<=SeasonRules.Count;i++)
+                {
+                    bool available=SeasonRules.CanChoose(s,i,next.PrestigeCount),selected=i==chosenRule;
+                    if(ui.TouchLayout)UiFactory.StylePhoneButton(ruleButtons[i],selected);
+                    else UiFactory.Select(ruleButtons[i],selected);
+                    ruleButtons[i].interactable=allowed && !retry && available;
+                    ruleTexts[i].text=RuleLabel(s,i,selected);
+                }
+                return;
+            }
             if(reviewing)
             {
                 string nodeSummary="";
@@ -225,8 +270,9 @@ namespace LazyKickers.UI
                     nodeSummary+=(nodeSummary.Length>0 ? " / " : "\n")+$"{PrestigeTree.Name(i)} Lv{nodeAllocation[i]}";
                 }
                 string unspent=next.UnspentPoints>0 ? $"\n★{next.UnspentPoints:N0} 持ち越し" : "";
-                reviewNumbers.text=$"<b>L1　走者1人</b>\n所持金 {s.coins:N0} → {next.StartingCoins:N0}\n初TD <color=#FFD46B>{next.FirstTouchdownCoins}コイン</color>\n補給 {next.SupplyMultiplier:F2}倍　TD数 {next.TouchdownMultiplier:F2}倍"+nodeSummary+unspent;
+                reviewNumbers.text=(chosenRule==SeasonRules.None ? "" : $"<b><color=#FFD46B>{RuleHeading(s,chosenRule)}</color></b>\n")+$"<b>L1　走者1人</b>\n所持金 {s.coins:N0} → {next.StartingCoins:N0}\n初TD <color=#FFD46B>{next.FirstTouchdownCoins}コイン</color>\n補給 {next.SupplyMultiplier:F2}倍　TD数 {next.TouchdownMultiplier:F2}倍"+nodeSummary+unspent;
                 prestigeText.text=Session.SaveError ??
+                    (chosenRule==SeasonRules.None ? "" : "縛り中は★の開始コインと割引が使えず、価格が上がります\n")+
                     "増員・選手と設備のLv・リーグ進捗をリセット\n★・役割解放・実績・通算記録を引き継ぎます\n<color=#FFD46B>この操作は取り消せません</color>";
                 return;
             }
@@ -265,6 +311,28 @@ namespace LazyKickers.UI
             }
             championText.text=Session.SaveError ?? (!hasMeaningfulGain ? "L1を制覇して★を獲得すると転生できます" : next.PrestigeCount>s.prestigeCount ?
                 $"優勝特典（コイン・TD）\n{1+s.prestigeCount*.25:F2} → {1+next.PrestigeCount*.25:F2}倍" : "★は転生のたびに自由に振り直せます");
+            if(Session.SaveError==null && !RulesOffered && hasMeaningfulGain)
+                championText.text+=$"\n優勝特典{SeasonRules.UnlockChampionships}で「縛りシーズン」解放";
+        }
+
+        static string RuleHeading(GameState state,int rule)
+        {
+            int level=Math.Min(SeasonRules.MaxLevel,SeasonRules.Cleared(state,rule)+1);
+            return $"{SeasonRules.Name(rule)} Lv{level}　目標 L{SeasonRules.GoalLeague(rule,level)}制覇";
+        }
+        /// <summary>The running restriction with its goal, or an empty string.</summary>
+        static string ActiveRuleText(GameState state)=>state.seasonRule==SeasonRules.None ? "" : RuleHeading(state,state.seasonRule);
+
+        string RuleLabel(GameState state,int rule,bool selected)
+        {
+            if(rule==SeasonRules.None)return $"<b>{SeasonRules.Name(rule)}</b>\n<size=86%>{SeasonRules.DescribeRule(rule,1)}</size>";
+            int cleared=SeasonRules.Cleared(state,rule),level=Math.Min(SeasonRules.MaxLevel,cleared+1);
+            string accent=selected ? "#7A3B00" : "#70EEB7";
+            if(cleared>=SeasonRules.MaxLevel)
+                return $"<b>{SeasonRules.Name(rule)}　全て達成</b>\n<size=86%><color={accent}>{SeasonRules.DescribeReward(rule,cleared)}</color></size>";
+            // Landscape rows are wide but only two lines tall.
+            string restriction=(phonePortrait ? "</b>\n<size=86%>" : "</b>　<size=86%>")+SeasonRules.DescribeRule(rule,level);
+            return $"<b>{RuleHeading(state,rule)}{restriction}\n<color={accent}>ごほうび　{SeasonRules.DescribeReward(rule,level)}</color></size>";
         }
 
         static string BenefitLabel(string title,int levelValue,int maxLevel,string value)
@@ -323,16 +391,17 @@ namespace LazyKickers.UI
             prestigeSeason=state.seasonId;
             prestigeFromResult=fromResult;
             prestigeTab=0;
+            chosenRule=SeasonRules.None;
             for(int i=0;i<PrestigeTree.NodeCount;i++)nodeAllocation[i]=state.Node(i);
             pausePanel.SetActive(false);
             resultPanel.SetActive(false);
             prestigePanel.SetActive(true);
-            ShowPrestigeReview(false);
+            ShowPrestigePage(prestigeChoices);
         }
         void ConfirmPrestige()
         {
             if(!prestigeReview.activeInHierarchy || !prestigeConfirm.interactable)return;
-            if(Session.ConfirmPrestige(prestigeSeason,(int[])nodeAllocation.Clone())!=WriteStatus.Saved)
+            if(Session.ConfirmPrestige(prestigeSeason,(int[])nodeAllocation.Clone(),chosenRule)!=WriteStatus.Saved)
                 RefreshProgressionPanels();
         }
         void OnPrestigeChanged(int count)
@@ -343,6 +412,9 @@ namespace LazyKickers.UI
             notices.RemoveAll(n=>!n.id.StartsWith("ACH") || n.id=="ACH0");
             ResetVisit();
             audio?.SetLeague(1);
+            presentedRule=Session.State.seasonRule;
+            if(presentedRule!=SeasonRules.None)
+                AddNotice("SEASON_RULE_START",$"<b>{RuleHeading(Session.State,presentedRule)}</b>\n{SeasonRules.DescribeRule(presentedRule,SeasonRules.ActiveLevel(Session.State,presentedRule))}");
             string heading=count>0 ? $"優勝特典 {count}　コイン・TD {1+count*.25:F2}倍" : "転生　L1";
             AddNotice("SEASON_MULTIPLIER",$"{heading}\n1 TD　{Simulation.BaseTouchdownReward(0)}コイン");
             UnityEngine.Debug.Log("PRESTIGE_COMMITTED p="+count+" season="+Session.State.seasonId+" coins="+Session.State.coins+" roster="+Simulation.AgentCount);
@@ -352,7 +424,8 @@ namespace LazyKickers.UI
             if(Session.Frozen)return;
             if(prestigePanel.activeSelf)
             {
-                if(prestigeReview.activeSelf){ShowPrestigeReview(false);return;}
+                if(prestigeReview.activeSelf && RulesOffered){ShowPrestigePage(prestigeRules);return;}
+                if(!prestigeChoices.activeSelf){ShowPrestigePage(prestigeChoices);return;}
                 prestigePanel.SetActive(false);
                 if(prestigeFromResult){resultPanel.SetActive(true);RefreshProgressionPanels();EventSystem.current.SetSelectedGameObject(resultContinue.gameObject);}
                 else if(prestigeFromMenu){pausePanel.SetActive(true);EventSystem.current.SetSelectedGameObject(menuPrestige.gameObject);}

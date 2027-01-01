@@ -162,7 +162,7 @@ namespace LazyKickers.Simulation
                     {
                         ball.interceptRolled = true; InterceptAttempts++; Defenders[candidate].interceptCooldown = Config.rules.interceptCooldown;
                         double baseIntercept = Clamp(
-                            Config.rules.interceptBase + Config.rules.interceptPerDefense * Config.leagues[State.currentLeague - 1].defenseRating
+                            Config.rules.interceptBase + Config.rules.interceptPerDefense * mods.defenseRating
                             - Config.rules.interceptPerWRLevel * State.levels[3],
                             Config.rules.interceptMin, mods.interceptMax);
                         double probability = Clamp(baseIntercept + mods.interceptAdd, 0.0, mods.interceptMax);

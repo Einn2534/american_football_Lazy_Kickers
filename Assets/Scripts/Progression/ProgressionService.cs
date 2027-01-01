@@ -42,6 +42,7 @@ namespace LazyKickers.Progression
                 PrestigeTree.LeagueStars(state.currentLeague, state.Node(PrestigeTree.C4)), config.rules.moneyCap);
             // First clears of EX1–EX4 are still recorded for the profile.
             if (state.currentLeague >= 9 && state.currentLeague <= 12) state.exFirstClearMask |= 1 << (state.currentLeague - 9);
+            SeasonRules.Complete(state, state.currentLeague);
             return true;
         }
 
@@ -70,6 +71,7 @@ namespace LazyKickers.Progression
             candidate.prestigeCount = opening.PrestigeCount;
             candidate.rewardBonusTier = candidate.supplyBonusTier = candidate.cashBonusTier = 0;
             candidate.prestigeNodes = PrestigeTree.Copy(opening.Nodes);
+            candidate.seasonRule = opening.Rule;
             candidate.activeTactic = 0;
             candidate.adBoostRemaining = 0;
             candidate.coins = opening.StartingCoins;
@@ -86,8 +88,11 @@ namespace LazyKickers.Progression
             if (starter >= 2)
             {
                 candidate.roleUnlocked[2] = candidate.roleUnlocked[3] = true;
-                candidate.paidHires[2] = 1;
-                candidate.paidHires[3] = 3;
+                if (opening.Rule != SeasonRules.Ground)
+                {
+                    candidate.paidHires[2] = 1;
+                    candidate.paidHires[3] = 3;
+                }
             }
             for (int i = 0; i < candidate.leagues.Length; i++) candidate.leagues[i] = new LeagueProgress();
             candidate.champion = candidate.seasonResultSeen = false;

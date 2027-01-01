@@ -298,6 +298,7 @@ namespace LazyKickers.UI
             // Applying UI scale resets the font floor. Allow long roster totals to fit without wrapping.
             if (roster) label.fontSizeMin = 12;
             if (quote.reason == PurchaseReason.Limit) label.text=verb+"\n上限";
+            else if (quote.reason == PurchaseReason.Banned) label.text=verb+"\n縛り中";
             else
             {
                 long price=quote.reason == PurchaseReason.Available ? quote.cost : quote.nextCost;
@@ -430,7 +431,8 @@ namespace LazyKickers.UI
             string nextLeague=state.currentLeague<maxLeague
                 ? (state.highestLeague>state.currentLeague ? $"L{state.currentLeague+1}へ移動可" : $"→ L{state.currentLeague+1}")
                 : (state.champion ? "優勝" : "優勝まで");
-            stageInfo.text = $"<color=#F9CA65>L{state.currentLeague}</color>　{league.name}　<size=78%><color=#BDD4E1>{nextLeague}</color></size>";
+            stageInfo.text = $"<color=#F9CA65>L{state.currentLeague}</color>　{league.name}　<size=78%><color=#BDD4E1>{nextLeague}</color></size>"
+                + (state.seasonRule == SeasonRules.None ? "" : $"　<size=78%><color=#FF9C7A>{SeasonRules.Name(state.seasonRule)} 目標L{SeasonRules.GoalLeague(state.seasonRule,SeasonRules.ActiveLevel(state,state.seasonRule))}</color></size>");
             long requiredTD = Session.RequiredTD(state.currentLeague);
             long requiredCoins = Session.RequiredCoins(state.currentLeague);
             tdGoalText.text = $"TD　<b>{MoneyText.Compact(progress.td)} / {MoneyText.Compact(requiredTD)}</b>";
@@ -440,11 +442,13 @@ namespace LazyKickers.UI
 
             var quote = Session.Economy.Quote(state,PurchaseKind.Hire,0,PurchaseAmount.One);
             int runners=Simulation.Config.roles[0].freeCount+state.paidHires[0];
-            quickHireTitle.text=quote.reason==PurchaseReason.Limit ? $"走者\n<size=74%>{runners}人</size>" :
+            quickHireTitle.text=quote.reason==PurchaseReason.Limit || quote.reason==PurchaseReason.Banned ? $"走者\n<size=74%>{runners}人</size>" :
                 $"走者を増員\n<size=74%>{runners}人 → {runners+1}人</size>";
             quickHire.interactable = quickHireTick != Simulation.Tick && !Blocked && !ProgressionModalOpen && quote.reason == PurchaseReason.Available;
             if (quote.reason == PurchaseReason.Limit)
                 quickHireText.text = "人数上限";
+            else if (quote.reason == PurchaseReason.Banned)
+                quickHireText.text = "縛り中";
             else if (quote.reason == PurchaseReason.Available)
                 quickHireText.text = $"{quote.cost:N0}";
             else if (quote.reason == PurchaseReason.Insufficient)

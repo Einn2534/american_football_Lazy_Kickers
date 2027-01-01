@@ -690,8 +690,8 @@ namespace LazyKickers.UI
             RefreshGuidance();LayoutPurchases();
             long requiredTD=Session.RequiredTD(s.currentLeague),requiredCoins=Session.RequiredCoins(s.currentLeague);
             stageInfo.text=$"TD {progress.td:N0} / {requiredTD:N0}　累計収益 {MoneyText.Compact(progress.earnedCoins)} / {MoneyText.Compact(requiredCoins)} コイン";
-            leagueInfo.text=$"L{s.currentLeague} {league.name}\n報酬{league.multiplier}倍・守備{Simulation.DefenseCount}人\n移動しても進捗は残ります。";
-            header.text=verificationPrefix+$"L{s.currentLeague} {league.name}　{MoneyText.Compact(s.coins)} コイン";
+            leagueInfo.text=$"L{s.currentLeague} {league.name}\n報酬{league.multiplier}倍・守備{Simulation.DefenseCount}人\n移動しても進捗は残ります。"+(s.seasonRule==SeasonRules.None?"":"\n<color=#FF9C7A>"+ActiveRuleText(s)+"</color>");
+            header.text=verificationPrefix+(s.seasonRule==SeasonRules.None?"":$"<color=#FF9C7A>{SeasonRules.Name(s.seasonRule)}</color>　")+$"L{s.currentLeague} {league.name}　{MoneyText.Compact(s.coins)} コイン";
             metrics.text=$"{MoneyText.Rate(Simulation.Recent.CoinsPerSecond)} コイン/秒　{Simulation.Recent.TouchdownsPerMinute} TD/分\n{Simulation.AgentCount}人　在庫{Simulation.Supply.Inventory}/{Simulation.Supply.Cap}　優勝特典{s.prestigeCount}　実績+{Simulation.Modifiers.achievementCount*5}%";
             for(int i=0;i<4;i++)roleLabels[i].text=RoleDescription(i)+"\n<size=78%>"+NextMilestoneLine("roleCount",c.roles[i].id)+"</size>";
             if(detailRole>=0)roleDetailText.text=RoleDescription(detailRole,true);
@@ -757,6 +757,7 @@ namespace LazyKickers.UI
                 }
                 else if(quote.reason==PurchaseReason.Available)view.text.text=$"{verb} {quote.count}件\n合計 {quote.cost:N0}コイン";
                 else if(quote.reason==PurchaseReason.Limit)view.text.text="MAX（上限）";
+                else if(quote.reason==PurchaseReason.Banned)view.text.text="縛り中";
                 else if(quote.reason==PurchaseReason.Locked)view.text.text=$"未解放\nL{c.roles[view.index].unlockLeague}に入ると解放";
                 else if(quote.reason==PurchaseReason.Insufficient)view.text.text=$"必要 {quote.nextCost:N0}コイン\n不足 {quote.nextCost-s.coins:N0}コイン";
                 else view.text.text="購入できません";
@@ -789,13 +790,13 @@ namespace LazyKickers.UI
         string RoleDescription(int role,bool details=false)
         {
             var s=Session.State;var c=Simulation.Config;var r=c.rules;int level=s.levels[role],next=Math.Min(c.upgrades[role].maxLevel,level+1);
-            double defense=c.leagues[s.currentLeague-1].defenseRating;
+            double defense=Simulation.Modifiers.defenseRating;
             double Speed(int lv)=>c.roles[role].baseSpeed*(1+(role==1?r.olSpeedPerLevel:r.rbSpeedPerLevel)*lv);
             double Block(int lv)=>Math.Max(r.blockMin,Math.Min(r.blockMax,r.blockBase+r.blockPerLevel*lv-r.blockPerDefense*defense));
             double Break(int lv)=>100*Math.Max(r.breakthroughMin,Math.Min(r.breakthroughMax,r.breakthroughBase+r.breakthroughPerLevel*lv-r.breakthroughPerDefense*defense));
             string text=$"{c.roles[role].name} {c.roles[role].freeCount+s.paidHires[role]}/{c.roles[role].maxCount}人\n能力 Lv{level}/{c.upgrades[role].maxLevel}";
             if(!s.roleUnlocked[role])text+=$"\nL{c.roles[role].unlockLeague}入場で解放";
-            if(role>=2&&s.roleUnlocked[2]&&s.roleUnlocked[3]&&(s.paidHires[2]==0||s.paidHires[3]==0))text+="\nパスにはQBとWRが各1人必要";
+            if(role>=2&&!SeasonRules.RoleBanned(s,role)&&s.roleUnlocked[2]&&s.roleUnlocked[3]&&(s.paidHires[2]==0||s.paidHires[3]==0))text+="\nパスにはQBとWRが各1人必要";
             if(!details)return text;
             text+="\n";
             if(role==2)text+=$"投球距離 {r.qbBaseRange+level:F0} → {r.qbBaseRange+next:F0}\n待ち {r.qbCooldown/(1+r.qbCooldownPerLevel*level):F2} → {r.qbCooldown/(1+r.qbCooldownPerLevel*next):F2}秒";
@@ -815,6 +816,7 @@ namespace LazyKickers.UI
         {
             var q=Session.Economy.Quote(Session.State,kind,index,amount);
             if(q.reason==PurchaseReason.Locked)return verb+"：L"+Simulation.Config.roles[index].unlockLeague+"入場で解放";
+            if(q.reason==PurchaseReason.Banned)return verb+"：縛り中は増員・強化できません";
             if(q.reason==PurchaseReason.Limit)return verb+"：MAX（上限）";
             if(q.reason==PurchaseReason.Insufficient)return verb+$"：不足 {q.nextCost-Session.State.coins:N0}コイン";
             return verb+"：購入できます";
@@ -867,7 +869,7 @@ namespace LazyKickers.UI
             audio?.Play(kind==PurchaseKind.Hire?GameSound.Hire:GameSound.Upgrade);
             UnityEngine.Debug.Log("PURCHASE kind="+kind+" index="+index+" count="+quote.count+" cost="+quote.cost+" coins="+Session.State.coins);
         }
-        void OnPurchaseRejected(PurchaseReason reason){audio?.Play(GameSound.Denied);AddNotice("PURCHASE_REJECTED",reason==PurchaseReason.Insufficient?"資金が足りません。\n必要額と不足額をご確認ください。":reason==PurchaseReason.Limit?"人数・Lvは上限です。":"今は購入できません。\n解放条件をご確認ください。");}
+        void OnPurchaseRejected(PurchaseReason reason){audio?.Play(GameSound.Denied);AddNotice("PURCHASE_REJECTED",reason==PurchaseReason.Insufficient?"資金が足りません。\n必要額と不足額をご確認ください。":reason==PurchaseReason.Limit?"人数・Lvは上限です。":reason==PurchaseReason.Banned?"縛り中は増員・強化できません。":"今は購入できません。\n解放条件をご確認ください。");}
         void OnSaved(long revision,string state)=>UnityEngine.Debug.Log("SAVE_SUCCESS revision="+revision+" session="+state+" coins="+Session.State.coins+" paidRB="+Session.State.paidHires[0]+" supply="+Session.State.levels[4]);
         void OnLeagueChanged(int target){audio?.SetLeague(target);notices.RemoveAll(n=>n.target>0&&n.target<=target);ResetVisit();UnityEngine.Debug.Log("LEAGUE_MOVED target="+target+" coins="+Session.State.coins+" defenses="+Simulation.DefenseCount);Refresh();}
         void OnFeedback(SimulationFeedback feedback)

@@ -27,6 +27,9 @@ namespace LazyKickers.Core
         public int inventoryCap;
         // EX league gimmicks.
         public double defenseSpeedMult, interceptMax, tackleCooldownMult, blockResistanceAdd;
+        public int defenseRating;
+        // Permanent rewards of restricted seasons.
+        public double rbDoubleTouchdown, wrDoubleTouchdown, failRestFactor;
 
         /// <summary>Cheer bonus as a fraction of the reward: 25%, or 50% after the team milestone.</summary>
         public long CheerBonus(long reward) => cheerUpgraded ? reward / 2 : reward / 4;
@@ -48,19 +51,23 @@ namespace LazyKickers.Core
             var tactic = ActiveTactic(config, state);
             if (tactic != null)
             {
-                m.rbSpeed *= tactic.rbSpeedMult;
-                m.olSpeed *= tactic.olSpeedMult;
-                m.breakthroughAdd += tactic.breakthroughAdd;
-                m.blockTimeMult *= tactic.blockTimeMult;
-                m.qbCooldownMult *= tactic.qbCooldownMult;
-                m.interceptAdd += tactic.interceptAdd;
-                m.catchAdd += tactic.catchAdd;
-                m.supply *= tactic.supplyMult;
-                m.cheerCooldownSeconds *= tactic.cheerCooldownMult;
-                m.wrReward *= tactic.wrRewardMult;
-                m.bigPlayChance += tactic.bigPlayChance;
-                m.wrWaitAdd += tactic.wrWaitAdd;
-                m.failRecoveryAdd += tactic.failRecoveryAddSeconds;
+                // The "tactic master" reward strengthens advantages and leaves drawbacks alone.
+                double gain = SeasonRules.TacticBenefit(state);
+                double More(double value, double neutral) => value > neutral ? neutral + (value - neutral) * gain : value;
+                double Less(double value, double neutral) => value < neutral ? neutral + (value - neutral) * gain : value;
+                m.rbSpeed *= More(tactic.rbSpeedMult, 1);
+                m.olSpeed *= More(tactic.olSpeedMult, 1);
+                m.breakthroughAdd += More(tactic.breakthroughAdd, 0);
+                m.blockTimeMult *= More(tactic.blockTimeMult, 1);
+                m.qbCooldownMult *= Less(tactic.qbCooldownMult, 1);
+                m.interceptAdd += Less(tactic.interceptAdd, 0);
+                m.catchAdd += More(tactic.catchAdd, 0);
+                m.supply *= More(tactic.supplyMult, 1);
+                m.cheerCooldownSeconds *= Less(tactic.cheerCooldownMult, 1);
+                m.wrReward *= More(tactic.wrRewardMult, 1);
+                m.bigPlayChance += More(tactic.bigPlayChance, 0);
+                m.wrWaitAdd += More(tactic.wrWaitAdd, 0);
+                m.failRecoveryAdd += Less(tactic.failRecoveryAddSeconds, 0);
             }
             if (config.milestones != null)
                 for (int i = 0; i < config.milestones.Length; i++)
@@ -87,7 +94,13 @@ namespace LazyKickers.Core
                 if (league.interceptMax > 0) m.interceptMax = league.interceptMax;
                 if (league.tackleCooldownMult > 0) m.tackleCooldownMult = league.tackleCooldownMult;
                 m.blockResistanceAdd = league.blockResistanceAdd;
+                m.defenseRating = Math.Max(0, league.defenseRating + SeasonRules.RatingChange(state));
             }
+            m.defenseSpeedMult *= SeasonRules.RivalSpeedFactor(state);
+            m.supply *= SeasonRules.SupplyFactor(state);
+            m.rbDoubleTouchdown = SeasonRules.DoubleTouchdownChance(state, 0);
+            m.wrDoubleTouchdown = SeasonRules.DoubleTouchdownChance(state, 3);
+            m.failRestFactor = SeasonRules.FailRestFactor(state);
             return m;
         }
 

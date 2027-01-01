@@ -112,7 +112,7 @@ namespace LazyKickers.Core
             if (originUtc.Kind != DateTimeKind.Utc || nowUtc.Kind != DateTimeKind.Utc) throw new ArgumentException("UTC required");
             bool reversed = nowUtc < originUtc;
             int offlineCap = PrestigeTree.OfflineCapSeconds(state.Node(PrestigeTree.C2));
-            double offlineEfficiency = PrestigeTree.OfflineEfficiency(state.Node(PrestigeTree.C2));
+            double offlineEfficiency = SeasonRules.OfflineEfficiency(state);
             decimal seconds = paused || reversed ? 0 : Math.Min(offlineCap, (nowUtc - originUtc).Ticks / (decimal)TimeSpan.TicksPerSecond);
             decimal rate = IncomeSamples.SavedRate(state.offline);
             decimal reward = state.offline.baseRateDenominatorTicks > 0 ?

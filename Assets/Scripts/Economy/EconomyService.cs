@@ -5,7 +5,7 @@ namespace LazyKickers.Economy
 {
     public enum PurchaseKind { Hire, Upgrade }
     public enum PurchaseAmount { Max = 0, One = 1, Ten = 10 }
-    public enum PurchaseReason { Available, Locked, Limit, Insufficient, Invalid }
+    public enum PurchaseReason { Available, Locked, Limit, Insufficient, Invalid, Banned }
     public readonly struct PurchaseQuote
     {
         public readonly int count;
@@ -48,6 +48,12 @@ namespace LazyKickers.Economy
             return prices == null || count >= prices.Length ? 0 : DiscountedPrice(config, prices[count], discountTier);
         }
 
+        long ScaledPrice(long price, long factor)
+        {
+            long cap = config.rules.moneyCap;
+            return price <= 0 || factor <= 1 ? price : price >= cap / factor ? cap : price * factor;
+        }
+
         public PurchaseQuote Quote(GameState state, PurchaseKind kind, int index, PurchaseAmount amount)
         {
             if (state == null || (kind != PurchaseKind.Hire && kind != PurchaseKind.Upgrade)
@@ -56,17 +62,22 @@ namespace LazyKickers.Economy
                 return new PurchaseQuote(0, 0, 0, PurchaseReason.Invalid);
 
             bool hire = kind == PurchaseKind.Hire;
-            int discountTier = state.Node(PrestigeTree.C3);
+            long priceFactor = SeasonRules.PriceFactor(state);
+            int discountTier = priceFactor > 1 ? 0 : state.Node(PrestigeTree.C3);
+            long Price(int owned) => ScaledPrice(hire
+                ? GetRolePrice(config, index, owned, discountTier) : GetUpgradePrice(config, index, owned, discountTier), priceFactor);
             int maxCount = hire ? config.roles[index].prices.Length : config.upgrades[index].maxLevel;
             int purchased = hire ? state.paidHires[index] : state.levels[index];
             if (purchased < 0 || purchased > maxCount) return new PurchaseQuote(0, 0, 0, PurchaseReason.Invalid);
 
-            long nextPrice = purchased < maxCount
-                ? (hire ? GetRolePrice(config, index, purchased, discountTier) : GetUpgradePrice(config, index, purchased, discountTier))
-                : 0;
+            long nextPrice = purchased < maxCount ? Price(purchased) : 0;
             if ((hire || index < 4) && !state.roleUnlocked[index])
                 return new PurchaseQuote(0, 0, nextPrice, PurchaseReason.Locked);
-            if (purchased == maxCount)
+            // Restricted seasons close a role, or stop hiring at a smaller team.
+            if ((hire || index < 4) && SeasonRules.RoleBanned(state, index))
+                return new PurchaseQuote(0, 0, 0, PurchaseReason.Banned);
+            if (hire) maxCount = Math.Min(maxCount, SeasonRules.HireLimit(config, state, index));
+            if (purchased >= maxCount)
                 return new PurchaseQuote(0, 0, 0, PurchaseReason.Limit);
 
             int limit = amount == PurchaseAmount.Max ? maxCount - purchased : Math.Min((int)amount, maxCount - purchased);
@@ -74,9 +85,7 @@ namespace LazyKickers.Economy
             int count = 0;
             while (count < limit)
             {
-                long stepPrice = hire
-                    ? GetRolePrice(config, index, purchased + count, discountTier)
-                    : GetUpgradePrice(config, index, purchased + count, discountTier);
+                long stepPrice = Price(purchased + count);
                 if (stepPrice <= 0 || stepPrice > state.coins - cost) break;
                 cost += stepPrice;
                 count++;

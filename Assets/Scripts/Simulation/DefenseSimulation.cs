@@ -167,7 +167,7 @@ namespace LazyKickers.Simulation
                 d.reservedBy = i;
                 d.blockDuration = (Clamp(
                     Config.rules.blockBase + Config.rules.blockPerLevel * State.levels[1]
-                    - Config.rules.blockPerDefense * Config.leagues[State.currentLeague - 1].defenseRating,
+                    - Config.rules.blockPerDefense * mods.defenseRating,
                     Config.rules.blockMin,
                     Config.rules.blockMax) + mods.blockAddSeconds) * mods.blockTimeMult;
                 d.blockRemaining = d.blockDuration;
@@ -202,7 +202,7 @@ namespace LazyKickers.Simulation
                 ball.tackledDefenses |= 1u << candidate; Defenders[candidate].tackleCooldown = Config.rules.tackleCooldown * mods.tackleCooldownMult; TackleAttempts++;
                 double probability = Clamp(
                     Config.rules.breakthroughBase + Config.rules.breakthroughPerLevel * State.levels[a.role]
-                    - Config.rules.breakthroughPerDefense * Config.leagues[State.currentLeague - 1].defenseRating
+                    - Config.rules.breakthroughPerDefense * mods.defenseRating
                     + mods.breakthroughAdd,
                     Config.rules.breakthroughMin, Config.rules.breakthroughMax);
                 if (Draw() < probability) { a.immunitySeconds = Config.rules.tackleImmunity + mods.tackleImmunityAdd; Breakthroughs++; }

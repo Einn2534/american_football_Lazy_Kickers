@@ -172,7 +172,9 @@ namespace LazyKickers.Simulation
                         if (a.state == AgentState.Celebrating)
                         {
                             a.state = AgentState.Recovering;
-                            a.stateRemaining = Math.Max(0.05, Config.rules.recoverySeconds + (a.lastAttackFailed ? mods.failRecoveryAdd : 0));
+                            a.stateRemaining = a.lastAttackFailed
+                                ? Math.Max(0.05, (Config.rules.recoverySeconds + mods.failRecoveryAdd) * mods.failRestFactor)
+                                : Math.Max(0.05, Config.rules.recoverySeconds);
                         }
                         else if (a.role == 1) { a.state = AgentState.Seeking; a.targetDefense = -1; }
                         else { a.state = a.role == 3 ? AgentState.RouteToWait : AgentState.Waiting; a.x = a.previousX = Config.rules.startX; a.waitingSince = Tick; }
@@ -290,7 +292,7 @@ namespace LazyKickers.Simulation
             {
                 Agents[ownerIndex].lastAttackFailed = !scored;
                 Agents[ownerIndex].ballSlot = -1; Agents[ownerIndex].inBallQueue = false;
-                Agents[ownerIndex].state = AgentState.Celebrating; Agents[ownerIndex].stateRemaining = Config.rules.celebrationSeconds;
+                Agents[ownerIndex].state = AgentState.Celebrating; Agents[ownerIndex].stateRemaining = scored ? Config.rules.celebrationSeconds : Config.rules.celebrationSeconds * mods.failRestFactor;
             }
             if (scored)
             {
@@ -308,8 +310,11 @@ namespace LazyKickers.Simulation
                 bool boosted = State.adFreeBoostOwned || State.adBoostRemaining > 1e-9;
                 if (boosted) reward = Amount.Add(reward, reward, cap);
 
-                IncomeSamples.RecordTouchdowns(State.offline, mods.touchdownUnits);
-                touchdownCarry += boosted ? mods.touchdownUnits * 2 : mods.touchdownUnits;
+                int touchdownUnits = mods.touchdownUnits;
+                double doubleChance = role == 0 ? mods.rbDoubleTouchdown : role == 3 ? mods.wrDoubleTouchdown : 0;
+                if (doubleChance > 0 && Draw() < doubleChance) touchdownUnits *= 2;
+                IncomeSamples.RecordTouchdowns(State.offline, touchdownUnits);
+                touchdownCarry += boosted ? touchdownUnits * 2 : touchdownUnits;
                 int tdCount = touchdownCarry / PrestigeTree.TouchdownUnit;
                 touchdownCarry %= PrestigeTree.TouchdownUnit;
                 double bigPlayChance = mods.bigPlayChance + (role == 0 ? mods.rbBigPlayChance : 0);
